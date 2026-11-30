@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FaGraduationCap, FaBuilding, FaUsers } from "react-icons/fa";
+import { FaGraduationCap, FaBuilding, FaUsers, FaUserGraduate } from "react-icons/fa";
 
 import departmentAlumniPublicService from "../../../services/departmentAlumniPublicService";
 
@@ -150,7 +150,7 @@ const DepartmentAlumni = () => {
           </div>
 
           <div className="department-alumni-intro-icon">
-            <FaGraduationCap />
+            <FaUserGraduate />
           </div>
         </div>
       </section>

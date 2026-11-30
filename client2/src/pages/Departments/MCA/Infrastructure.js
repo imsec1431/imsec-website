@@ -8,6 +8,7 @@ import {
   FaMicrochip,
   FaChalkboardTeacher,
   FaServer,
+  FaBuilding,
 } from "react-icons/fa";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
@@ -192,17 +193,26 @@ const Infrastructure = () => {
   return (
     <div className="infrastructurePage">
       {/* =====================================================
-          HERO
+          HERO (Solid Footer Theme - Matched with Research)
       ===================================================== */}
 
       <section className="infraHero">
-        <div className="container">
-          <h1>{infrastructure.title || "Infrastructure"}</h1>
+        <div className="infraHeroContainer">
+          <div className="infraHeroContent">
+            <span className="infraHeroLabel">CAMPUS & LAB FACILITIES</span>
 
-          <p style={{ color: "white" }}>
-            Providing excellent facilities for learning, innovation, research
-            and professional development.
-          </p>
+            <h2>{infrastructure.title || "Infrastructure"}</h2>
+
+            <p>
+              Providing state-of-the-art computing laboratories, high-speed campus
+              connectivity, advanced seminar halls, and modern research facilities
+              for holistic learning and technical innovation.
+            </p>
+          </div>
+
+          <div className="infraHeroIcon">
+            <FaBuilding />
+          </div>
         </div>
       </section>
 

@@ -100,14 +100,22 @@ const DepartmentPlacement = () => {
 
   const Hero = () => (
     <section className="placementHero">
-      <div className="heroContent">
-        <h1>Placement & Career Opportunities</h1>
+      <div className="placementHeroContainer">
+        <div className="placementHeroContent">
+          <span className="placementHeroLabel">CAREER &amp; PLACEMENT</span>
 
-        <p>
-          Our Department of MCA consistently achieves excellent placement
-          records through industry collaborations, career development programs,
-          coding culture, internships and dedicated placement training.
-        </p>
+          <h2>Placement &amp; Career Opportunities</h2>
+
+          <p>
+            Our Department of MCA consistently achieves excellent placement
+            records through industry collaborations, career development programs,
+            coding culture, internships and dedicated placement training.
+          </p>
+        </div>
+
+        <div className="placementHeroIcon">
+          <FaBriefcase />
+        </div>
       </div>
     </section>
   );

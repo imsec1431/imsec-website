@@ -395,12 +395,22 @@ const DepartmentAchievements = () => {
       ====================================================== */}
 
       <section className="achievementHero">
-        <h1>Department Achievements</h1>
+        <div className="achievementHeroContainer">
+          <div className="achievementHeroContent">
+            <span className="achievementHeroLabel">EXCELLENCE &amp; HONORS</span>
 
-        <p style={{ color: "white" }}>
-          Celebrating the academic excellence, global achievements, internship
-          success, department achievements and faculty achievements of MCA.
-        </p>
+            <h2>Department Achievements</h2>
+
+            <p>
+              Celebrating the academic excellence, global achievements, internship
+              success, department milestones and faculty recognitions of MCA.
+            </p>
+          </div>
+
+          <div className="achievementHeroIcon">
+            <FaTrophy />
+          </div>
+        </div>
       </section>
 
       {/* =====================================================

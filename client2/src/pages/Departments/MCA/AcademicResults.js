@@ -717,14 +717,24 @@ const AcademicResults = () => {
     return (
       <div className="academicResultsPage">
         <section className="resultsHero">
-          <h1>MCA Academic Performance</h1>
+          <div className="resultsHeroContainer">
+            <div className="resultsHeroContent">
+              <span className="resultsHeroLabel">ACADEMIC EXCELLENCE</span>
 
-          <p>
-            The Department of Master of Computer Applications consistently
-            demonstrates academic excellence with outstanding AKTU university
-            results, university rank holders, and excellent student performance
-            across all academic sessions.
-          </p>
+              <h2>MCA Academic Performance</h2>
+
+              <p>
+                The Department of Master of Computer Applications consistently
+                demonstrates academic excellence with outstanding AKTU university
+                results, university rank holders, and excellent student performance
+                across all academic sessions.
+              </p>
+            </div>
+
+            <div className="resultsHeroIcon">
+              <FaChartLine />
+            </div>
+          </div>
         </section>
 
         <div className="resultsLoading">
@@ -745,22 +755,28 @@ const AcademicResults = () => {
   return (
     <div className="academicResultsPage">
       {/* ===================================================
-          HERO
+          HERO (Solid Footer Theme - Matched with Research)
       =================================================== */}
 
       <section className="resultsHero">
-        <div className="heroDecoration heroDecorationOne"></div>
+        <div className="resultsHeroContainer">
+          <div className="resultsHeroContent">
+            <span className="resultsHeroLabel">ACADEMIC EXCELLENCE</span>
 
-        <div className="heroDecoration heroDecorationTwo"></div>
+            <h2>MCA Academic Performance</h2>
 
-        <h1>MCA Academic Performance</h1>
+            <p>
+              The Department of Master of Computer Applications consistently
+              demonstrates academic excellence with outstanding AKTU university
+              results, university rank holders, and excellent student performance
+              across all academic sessions.
+            </p>
+          </div>
 
-        <p>
-          The Department of Master of Computer Applications consistently
-          demonstrates academic excellence with outstanding AKTU university
-          results, university rank holders, and excellent student performance
-          across all academic sessions.
-        </p>
+          <div className="resultsHeroIcon">
+            <FaChartLine />
+          </div>
+        </div>
       </section>
 
       {/* ===================================================

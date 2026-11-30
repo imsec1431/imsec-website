@@ -311,12 +311,22 @@ const DepartmentEvents = () => {
       ===================================================== */}
 
       <section className="eventsHero">
-        <h1>Departmental Events</h1>
+        <div className="eventsHeroContainer">
+          <div className="eventsHeroContent">
+            <span className="eventsHeroLabel">ACTIVITIES &amp; WORKSHOPS</span>
 
-        <p>
-          Discover workshops, coding contests, alumni talks, seminars and
-          technical activities organized by the Department of MCA.
-        </p>
+            <h2>Departmental Events</h2>
+
+            <p>
+              Discover workshops, coding contests, alumni talks, seminars and
+              technical activities organized by the Department of MCA.
+            </p>
+          </div>
+
+          <div className="eventsHeroIcon">
+            <FaCalendarAlt />
+          </div>
+        </div>
       </section>
 
       {/* =====================================================

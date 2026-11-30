@@ -432,23 +432,6 @@ const DepartmentResearch = () => {
   return (
     <div className="department-research-public">
       {/* =================================================
-          HERO
-      ================================================= */}
-
-      <section className="department-research-hero">
-        <div className="department-research-container">
-          <div className="department-research-hero-content">
-            <h1>Department Research</h1>
-
-            <p>
-              Explore the research activities, publications, innovations and
-              academic contributions of our department.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================
           INTRO
       ================================================= */}
 

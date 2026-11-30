@@ -132,7 +132,7 @@ const CSOverview = () => {
           DEPARTMENT HERO / BANNER
       ===================================================== */}
 
-      <section className="overviewHero">
+      {/* <section className="overviewHero">
         <div className="overviewHeroContent">
           <span className="overviewEyebrow">IT DEPARTMENT</span>
 
@@ -148,7 +148,7 @@ const CSOverview = () => {
             }
           </p>
         </div>
-      </section>
+      </section> */}
 
       {/* =====================================================
           MAIN OVERVIEW IMAGE

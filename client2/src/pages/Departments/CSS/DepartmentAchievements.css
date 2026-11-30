@@ -48,93 +48,117 @@ body {
 }
 
 /* =========================================================
-   HERO
+   HERO (Solid Footer Theme #002147 - Matched with Research)
 ========================================================= */
 
 .achievementHero {
   position: relative;
-
-  width: 100%;
-
-  min-height: auto;
-  height: auto;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  justify-content: center;
-
-  padding: 28px 20px;
-
-  margin-bottom: 20px;
-
-  border-radius: 0;
-
-  background: #002147;
-
-  color: #fff;
-
-  text-align: center;
-
   overflow: hidden;
-
-  z-index: 1;
+  width: 100%;
+  margin: 0 0 28px;
+  background: #002147 !important;
+  background-image: none !important;
+  color: #ffffff;
+  border-radius: 12px;
+  border-bottom: 3px solid #fdb913;
+  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.12);
 }
-
-/* =========================================================
-   HERO DECORATION
-========================================================= */
 
 .achievementHero::before,
 .achievementHero::after {
   display: none !important;
+  content: none !important;
 }
 
-/* =========================================================
-   HERO CONTENT
-========================================================= */
-
-.achievementHero h1 {
+.achievementHeroContainer {
   position: relative;
-
   z-index: 2;
-
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 34px 38px;
+}
 
-  margin-bottom: 8px;
+.achievementHeroContent {
+  max-width: 850px;
+}
 
-  color: #fff;
-
-  font-size: 30px;
-
+.achievementHeroLabel,
+.achievementHeroContent > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #fdb913;
+  font-size: 12px;
   font-weight: 700;
-
-  line-height: 1.2;
-
-  overflow-wrap: anywhere;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
 }
 
-.achievementHero p {
-  position: relative;
+.achievementHeroLabel::before,
+.achievementHeroContent > span::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #fdb913;
+  border-radius: 50%;
+}
 
-  z-index: 2;
-
-  width: 100%;
-
-  max-width: 800px;
-
-  margin: 0 auto;
-
+.achievementHero h1,
+.achievementHero h2,
+.achievementHeroContent h2 {
+  margin: 0 0 14px;
   color: #ffffff !important;
+  font-size: clamp(26px, 3.2vw, 34px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  text-align: left;
+}
 
+.achievementHero p,
+.achievementHeroContent p {
+  max-width: 820px;
+  margin: 0;
+  color: #ffffff !important;
   font-size: 15px;
+  line-height: 1.8;
+  text-align: justify;
+  opacity: 0.95;
+}
 
-  line-height: 1.5;
+.achievementHeroIcon {
+  position: relative;
+  z-index: 2;
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(253, 185, 19, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fdb913;
+  font-size: 32px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
 
-  overflow-wrap: anywhere;
+.achievementHero:hover .achievementHeroIcon {
+  background: rgba(253, 185, 19, 0.12);
+  border-color: #fdb913;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.achievementHeroIcon svg {
+  width: 32px;
+  height: 32px;
 }
 
 /* =========================================================
@@ -477,21 +501,24 @@ body {
 }
 
 /* =========================================================
-   TABLE HEADER
+   TABLE HEADER (Solid Footer Theme #002147)
 ========================================================= */
 
 .tableResponsive thead {
-  background: #002147;
+  background: #002147 !important;
 
   color: #fff;
 }
 
-.tableResponsive thead th {
+.tableResponsive thead th,
+.tableResponsive th {
+  background: #002147 !important;
+
   padding: 18px;
 
   text-align: left;
 
-  color: #fff;
+  color: #fff !important;
 
   font-size: 15px;
 
@@ -506,6 +533,8 @@ body {
   position: static;
 
   z-index: 1;
+
+  border-bottom: 2px solid #fdb913;
 }
 
 /*
@@ -1097,17 +1126,20 @@ body {
   }
 
   .achievementHero {
-    padding: 24px 18px;
-    border-radius: 0;
-    margin-bottom: 16px;
+    border-radius: 10px;
+    border-bottom: 2px solid #fdb913;
+    margin-bottom: 20px;
   }
 
-  .achievementHero h1 {
+  .achievementHeroContainer {
+    padding: 26px 22px;
+    gap: 24px;
+  }
+
+  .achievementHero h1,
+  .achievementHero h2,
+  .achievementHeroContent h2 {
     font-size: 26px;
-  }
-
-  .achievementHero p {
-    font-size: 14px;
   }
 
   .tableTitle h2 {
@@ -1125,23 +1157,41 @@ body {
   }
 
   .achievementHero {
-    min-height: auto;
-
-    padding: 20px 16px;
-
-    margin-bottom: 14px;
-
-    border-radius: 0;
+    border-radius: 10px;
+    border-bottom: 2px solid #fdb913;
+    margin-bottom: 16px;
   }
 
-  .achievementHero h1 {
+  .achievementHeroContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 18px;
+  }
+
+  .achievementHero h1,
+  .achievementHero h2,
+  .achievementHeroContent h2 {
     font-size: 22px;
   }
 
-  .achievementHero p {
-    font-size: 13px;
+  .achievementHero p,
+  .achievementHeroContent p {
+    font-size: 13.5px;
+    text-align: left;
+  }
 
-    line-height: 1.5;
+  .achievementHeroIcon {
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
+    border-radius: 12px;
+    font-size: 24px;
+  }
+
+  .achievementHeroIcon svg {
+    width: 24px;
+    height: 24px;
   }
 
   /*
@@ -1219,7 +1269,10 @@ body {
     min-width: 750px;
   }
 
-  .tableResponsive thead th {
+  .tableResponsive thead th,
+  .tableResponsive th {
+    background: #002147 !important;
+    color: #ffffff !important;
     padding: 15px;
   }
 
