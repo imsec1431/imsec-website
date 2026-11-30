@@ -150,11 +150,11 @@ const Location = () => {
       <section className="travel-section">
         <Container>
           <div className="text-center mb-4">
-            <h6 className="section-tag">HOW TO REACH</h6>
+            <h6 className="section-tag"></h6>
 
             <h2 className="section-title">
-              Reach
-              <span> IMSEC</span>
+              HOW TO REACH
+              {/* <span> IMSEC</span> */}
             </h2>
           </div>
 
@@ -179,10 +179,10 @@ const Location = () => {
       <section className="contact-section">
         <Container>
           <div className="text-center mb-4">
-            <h6 className="section-tag">CONTACT INFORMATION</h6>
+            <h6 className="section-tag"></h6>
 
             <h2 className="section-title">
-              Need <span>Assistance?</span>
+              Need Assistance?<span></span>
             </h2>
           </div>
 

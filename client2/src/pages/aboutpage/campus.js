@@ -121,20 +121,18 @@ const Campus = () => {
         <div className="campus-hero-overlay">
           <Container>
             <div className="campus-hero-content">
-              <span className="campus-hero-tag">
-                CAMPUS &amp; INFRASTRUCTURE
-              </span>
+
 
               <h1>
-                Experience the IMSEC Campus
+                CAMPUS & INFRASTRUCTURE
                 <span> </span>
               </h1>
 
-              <p style={{ color: "white" }}>
+              {/* <p style={{ color: "white" }}>
                 Discover a vibrant, technology-enabled campus designed to
                 inspire learning, innovation and an enriching student
                 experience.
-              </p>
+              </p> */}
             </div>
           </Container>
         </div>

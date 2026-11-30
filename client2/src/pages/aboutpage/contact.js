@@ -191,11 +191,11 @@ const ContactUs = () => {
         <Container>
           <Row className="g-4">
             <Col lg={6}>
-              <h6 className="section-tag">SEND MESSAGE</h6>
+              <h6 className="section-tag"></h6>
 
               <h2 className="section-title">
-                We'd Love to
-                <span> Hear From You</span>
+                Contact Us
+                {/* <span> Hear From You</span> */}
               </h2>
 
               <Form onSubmit={handleSubmit}>
