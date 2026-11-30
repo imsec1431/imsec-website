@@ -8,6 +8,7 @@ import {
   FaBriefcase,
   FaArrowRight,
   FaAward,
+  FaChalkboardTeacher,
 } from "react-icons/fa";
 
 const Faculty = () => {
@@ -155,11 +156,21 @@ const Faculty = () => {
     return (
       <div className="facultyPage">
         <section className="facultyHero">
-          <h1>Department Faculty</h1>
+          <div className="facultyHeroContainer">
+            <div className="facultyHeroContent">
+              <span className="facultyHeroLabel">FACULTY &amp; MENTORS</span>
 
-          <p style={{ color: "white" }}>
-            Meet our highly qualified and experienced faculty members.
-          </p>
+              <h2>Department Faculty</h2>
+
+              <p>
+                Meet our highly qualified and experienced faculty members.
+              </p>
+            </div>
+
+            <div className="facultyHeroIcon">
+              <FaChalkboardTeacher />
+            </div>
+          </div>
         </section>
 
         <div
@@ -182,12 +193,22 @@ const Faculty = () => {
       ======================================================*/}
 
       <section className="facultyHero">
-        <h1>Department Faculty</h1>
+        <div className="facultyHeroContainer">
+          <div className="facultyHeroContent">
+            <span className="facultyHeroLabel">FACULTY &amp; MENTORS</span>
 
-        <p style={{ color: "white" }}>
-          Meet our highly qualified and experienced faculty members dedicated to
-          excellence in teaching, research and innovation.
-        </p>
+            <h2>Department Faculty</h2>
+
+            <p>
+              Meet our highly qualified and experienced faculty members dedicated to
+              excellence in teaching, research and student mentoring.
+            </p>
+          </div>
+
+          <div className="facultyHeroIcon">
+            <FaChalkboardTeacher />
+          </div>
+        </div>
       </section>
 
       {/*======================================================
