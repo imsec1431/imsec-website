@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./imsec-society.css";
+import imsSocietyCampusImg from "../images/ims-society-campus.jpg";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 const API_URL = `${API_BASE_URL}/api/ims-society`;
@@ -81,18 +82,18 @@ const IMSSociety = () => {
   return (
     <main className="ims-society-page">
       <section className="ims-society-hero">
-        <div className="ims-society-hero-content">
+        {/* <div className="ims-society-hero-content">
           <h1>{society.title}</h1>
-        </div>
+        </div> */}
       </section>
 
       <section className="ims-society-content">
         <div className="ims-society-container">
-          {society.introduction && (
+          {/* {society.introduction && (
             <div className="ims-society-introduction" style={{ textAlign: "justify" }}>
               <p style={{ textAlign: "justify" }}>{society.introduction}</p>
             </div>
-          )}
+          )} */}
 
           {society.content && (
             <section className="ims-society-section">
@@ -104,15 +105,22 @@ const IMSSociety = () => {
             </section>
           )}
 
-          {society.vision && (
+          <section className="ims-society-image-section">
+            <img
+              src={imsSocietyCampusImg}
+              alt="IMS Society Campuses - IMS Engineering College and IMS Ghaziabad"
+            />
+          </section>
+
+          {/* {society.vision && (
             <section className="ims-society-section">
               <h2>Vision</h2>
 
               <p style={{ textAlign: "justify" }}>{society.vision}</p>
             </section>
-          )}
+          )} */}
 
-          {society.mission && (
+          {/* {society.mission && (
             <section className="ims-society-section">
               <h2>Mission</h2>
 
@@ -120,7 +128,7 @@ const IMSSociety = () => {
                 {renderParagraphs(society.mission)}
               </div>
             </section>
-          )}
+          )} */}
         </div>
       </section>
     </main>

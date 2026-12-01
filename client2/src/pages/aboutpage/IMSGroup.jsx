@@ -115,11 +115,11 @@ const IMSGroup = () => {
       <section className="ims-group-hero">
         <div className="ims-group-hero-overlay" />
 
-        <div className="ims-group-hero-content">
+        {/* <div className="ims-group-hero-content">
           <h1>{group.title}</h1>
 
           {group.subtitle && <p>{group.subtitle}</p>}
-        </div>
+        </div> */}
       </section>
 
       {/*=====================================

@@ -19,14 +19,17 @@
 .ims-group-hero {
   position: relative;
   width: 100%;
-  min-height: 180px;
+  min-height: 360px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 38px 24px 34px;
-  background: #002147 !important;
-  background-image: none !important;
-  border-bottom: 2px solid #fdb913;
+  padding: 40px 24px;
+  background-color: #002147;
+  background-image: url("../images/ims-society-hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-bottom: 3px solid #fdb913;
   color: #ffffff;
   text-align: center;
   margin-bottom: 20px;
@@ -507,8 +510,8 @@
   }
 
   .ims-group-hero {
-    min-height: 150px;
-    padding: 30px 16px;
+    min-height: 220px;
+    padding: 28px 18px 24px;
   }
 
   .ims-group-hero h1 {
