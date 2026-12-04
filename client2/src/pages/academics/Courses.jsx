@@ -1,10 +1,15 @@
-import React, { useEffect, useMemo, useState } from "react";
-
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Spinner } from "react-bootstrap";
 import {
   FaBookOpen,
-  FaExternalLinkAlt,
+  FaChevronUp,
   FaDownload,
+  FaExternalLinkAlt,
+  FaEye,
   FaGraduationCap,
+  FaSearch,
+  FaSyncAlt,
+  FaTimes,
 } from "react-icons/fa";
 
 import { getPublishedCourses } from "../../services/courseService";
@@ -28,25 +33,22 @@ const yearOrder = {
 
 const Courses = () => {
   const [courses, setCourses] = useState([]);
-
   const [activeCategory, setActiveCategory] = useState("UG");
-
+  const [searchText, setSearchText] = useState("");
+  const [previewId, setPreviewId] = useState(null);
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
 
   /* =======================================================
      LOAD COURSES
   ======================================================= */
 
-  const loadCourses = async () => {
+  const loadCourses = useCallback(async () => {
     try {
       setLoading(true);
-
       setError("");
 
       const response = await getPublishedCourses();
-
       const data = Array.isArray(response?.data?.data)
         ? response.data.data
         : [];
@@ -54,43 +56,69 @@ const Courses = () => {
       setCourses(data);
     } catch (err) {
       console.error("Public course loading error:", err);
-
       setError(err?.response?.data?.message || "Unable to load courses.");
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     loadCourses();
-  }, []);
+  }, [loadCourses]);
 
   /* =======================================================
-     FILTER CATEGORY
+     COUNTS & FILTER CATEGORY
   ======================================================= */
 
+  const categoryCounts = useMemo(() => {
+    const ugSet = new Set();
+    const pgSet = new Set();
+    for (const item of courses) {
+      if (item.category === "UG" && item.courseName) ugSet.add(item.courseName);
+      if (item.category === "PG" && item.courseName) pgSet.add(item.courseName);
+    }
+    return {
+      UG: ugSet.size,
+      PG: pgSet.size,
+      totalProgrammes: ugSet.size + pgSet.size,
+    };
+  }, [courses]);
+
   const categoryCourses = useMemo(() => {
+    const query = searchText.trim().toLowerCase();
+
     return courses
-      .filter((item) => item.category === activeCategory)
+      .filter((item) => {
+        if (item.category !== activeCategory) return false;
+        if (!query) return true;
+        return (
+          String(item.courseName || "")
+            .toLowerCase()
+            .includes(query) ||
+          String(item.title || "")
+            .toLowerCase()
+            .includes(query) ||
+          String(item.year || "")
+            .toLowerCase()
+            .includes(query) ||
+          String(item.description || "")
+            .toLowerCase()
+            .includes(query)
+        );
+      })
       .sort((a, b) => {
         const courseCompare = String(a.courseName || "").localeCompare(
           String(b.courseName || ""),
         );
-
-        if (courseCompare !== 0) {
-          return courseCompare;
-        }
+        if (courseCompare !== 0) return courseCompare;
 
         const yearCompare =
           (yearOrder[a.year] || 99) - (yearOrder[b.year] || 99);
-
-        if (yearCompare !== 0) {
-          return yearCompare;
-        }
+        if (yearCompare !== 0) return yearCompare;
 
         return Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
       });
-  }, [courses, activeCategory]);
+  }, [courses, activeCategory, searchText]);
 
   /* =======================================================
      GROUP COURSES
@@ -99,16 +127,18 @@ const Courses = () => {
   const groupedCourses = useMemo(() => {
     return categoryCourses.reduce((groups, item) => {
       const courseName = item.courseName || "Course";
-
       if (!groups[courseName]) {
         groups[courseName] = [];
       }
-
       groups[courseName].push(item);
-
       return groups;
     }, {});
   }, [categoryCourses]);
+
+  const handleCategorySwitch = (category) => {
+    setActiveCategory(category);
+    setPreviewId(null);
+  };
 
   /* =======================================================
      RENDER
@@ -117,93 +147,149 @@ const Courses = () => {
   return (
     <main className="coursesPage">
       {/* ===================================================
-          HERO (FULL WIDTH)
+          HERO
       =================================================== */}
 
       <section className="coursesHero">
         <div className="coursesHeroContainer text-center">
-          {/* <span className="coursesEyebrow">ACADEMICS</span> */}
+          <span className="coursesEyebrow">ACADEMICS</span>
 
-          <h1 className="text-center">Courses</h1>
+          <h1 className="text-center">Courses &amp; Curriculum</h1>
 
           <p className="text-center">
-            Explore our academic programmes, degree structures, and curriculum.
+            Explore our academic programmes, degree structures, and year-wise
+            curriculum.
           </p>
+
+          {courses.length > 0 && (
+            <div className="coursesHeroMeta">
+              <span>
+                <strong>{categoryCounts.UG}</strong> Undergraduate Programmes
+              </span>
+              <span>
+                <strong>{categoryCounts.PG}</strong> Postgraduate Programmes
+              </span>
+            </div>
+          )}
         </div>
       </section>
 
       <div className="coursesContainer">
         {/* ===================================================
-            CATEGORY TABS
+            CATEGORY TABS & SEARCH TOOLBAR
         =================================================== */}
 
-        <div className="coursesTabs">
-          <button
-            type="button"
-            className={activeCategory === "UG" ? "active" : ""}
-            onClick={() => setActiveCategory("UG")}
-          >
-            <FaGraduationCap />
+        <div className="coursesToolbar">
+          <div className="coursesTabs" role="tablist" aria-label="Course level">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === "UG"}
+              className={activeCategory === "UG" ? "active" : ""}
+              onClick={() => handleCategorySwitch("UG")}
+            >
+              <FaGraduationCap />
+              <span>Undergraduate</span>
+              {courses.length > 0 && <small>{categoryCounts.UG}</small>}
+            </button>
 
-            <span>Undergraduate</span>
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === "PG"}
+              className={activeCategory === "PG" ? "active" : ""}
+              onClick={() => handleCategorySwitch("PG")}
+            >
+              <FaBookOpen />
+              <span>Postgraduate</span>
+              {courses.length > 0 && <small>{categoryCounts.PG}</small>}
+            </button>
+          </div>
 
-          <button
-            type="button"
-            className={activeCategory === "PG" ? "active" : ""}
-            onClick={() => setActiveCategory("PG")}
-          >
-            <FaBookOpen />
-
-            <span>Postgraduate</span>
-          </button>
+          <div className="coursesSearchBox">
+            <FaSearch className="coursesSearchIcon" aria-hidden="true" />
+            <input
+              type="text"
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+              placeholder="Search course name, year or syllabus title..."
+              aria-label="Search Courses"
+            />
+            {searchText && (
+              <button
+                type="button"
+                className="coursesClearSearchBtn"
+                onClick={() => setSearchText("")}
+                aria-label="Clear search"
+              >
+                <FaTimes />
+              </button>
+            )}
+          </div>
         </div>
 
         {/* =================================================
             ERROR
         ================================================= */}
 
-        {error && <div className="coursesError">{error}</div>}
+        {error && (
+          <div className="coursesError">
+            <span>{error}</span>
+            <button
+              type="button"
+              className="coursesRetryBtn"
+              onClick={loadCourses}
+            >
+              <FaSyncAlt /> Retry
+            </button>
+          </div>
+        )}
 
         {/* =================================================
-            LOADING
+            LOADING / EMPTY / COURSE GROUPS
         ================================================= */}
 
         {loading ? (
           <div className="coursesLoading">
-            <div className="coursesSpinner" />
-
+            <Spinner animation="border" />
             <p>Loading courses...</p>
           </div>
         ) : categoryCourses.length === 0 ? (
-          /* ===============================================
-             EMPTY
-          =============================================== */
-
           <div className="coursesEmpty">
             <div className="coursesEmptyIcon">
               <FaBookOpen />
             </div>
 
-            <h2>No Courses Available</h2>
+            <h2>
+              {searchText ? "No Matching Courses Found" : "No Courses Available"}
+            </h2>
 
-            <p>Course information for this category will be available soon.</p>
+            <p>
+              {searchText
+                ? `No courses match "${searchText}" in ${
+                    activeCategory === "UG" ? "Undergraduate" : "Postgraduate"
+                  }.`
+                : "Course information for this category will be available soon."}
+            </p>
+
+            {searchText && (
+              <button
+                type="button"
+                className="coursesRetryBtn"
+                onClick={() => setSearchText("")}
+              >
+                Clear Search
+              </button>
+            )}
           </div>
         ) : (
-          /* ===============================================
-             COURSE GROUPS
-          =============================================== */
-
           <div className="coursesGroups">
             {Object.entries(groupedCourses).map(([courseName, items]) => (
               <section className="publicCourseGroup" key={courseName}>
-                {/* =====================================
-                      COURSE HEADER
-                  ===================================== */}
-
+                {/* COURSE HEADER */}
                 <div className="publicCourseHeader">
                   <div className="publicCourseTitle">
-                    <div className="publicCourseIcon">
+                    <div className="publicCourseIcon" aria-hidden="true">
                       <FaBookOpen />
                     </div>
 
@@ -223,50 +309,90 @@ const Courses = () => {
                   </div>
                 </div>
 
-                {/* =====================================
-                      YEAR LIST
-                  ===================================== */}
-
+                {/* YEAR LIST */}
                 <div className="publicCourseYears">
-                  {items.map((item) => (
-                    <article className="publicCourseCard" key={item._id}>
-                      <div className="publicCourseYear">
-                        <span>{item.year}</span>
-                      </div>
+                  {items.map((item, idx) => {
+                    const rowId = item._id || `${courseName}-${idx}`;
+                    const isPreviewOpen = previewId === rowId;
 
-                      <div className="publicCourseInfo">
-                        <h3>{item.title}</h3>
+                    return (
+                      <article
+                        className={`publicCourseCardWrapper ${
+                          isPreviewOpen ? "is-preview-open" : ""
+                        }`}
+                        key={rowId}
+                      >
+                        <div className="publicCourseCard">
+                          <div className="publicCourseYear">
+                            <span>{item.year}</span>
+                          </div>
 
-                        {item.description && <p>{item.description}</p>}
-                      </div>
+                          <div className="publicCourseInfo">
+                            <h3>{item.title}</h3>
 
-                      {/* =================================
-                              ACTIONS
-                          ================================= */}
+                            {item.description && <p>{item.description}</p>}
+                          </div>
 
-                      <div className="publicCourseActions">
-                        <a
-                          href={item.pdfLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="publicViewPdf"
-                        >
-                          <FaExternalLinkAlt />
-                          View PDF
-                        </a>
+                          {item.pdfLink && (
+                            <div className="publicCourseActions">
+                              <button
+                                type="button"
+                                className={`publicPreviewPdf ${
+                                  isPreviewOpen ? "is-open" : ""
+                                }`}
+                                onClick={() =>
+                                  setPreviewId((prev) =>
+                                    prev === rowId ? null : rowId,
+                                  )
+                                }
+                                aria-expanded={isPreviewOpen}
+                              >
+                                {isPreviewOpen ? (
+                                  <>
+                                    <FaChevronUp /> Hide Preview
+                                  </>
+                                ) : (
+                                  <>
+                                    <FaEye /> Preview PDF
+                                  </>
+                                )}
+                              </button>
 
-                        <a
-                          href={item.pdfLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="publicDownloadPdf"
-                        >
-                          <FaDownload />
-                          Download
-                        </a>
-                      </div>
-                    </article>
-                  ))}
+                              <a
+                                href={item.pdfLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="publicViewPdf"
+                              >
+                                <FaExternalLinkAlt />
+                                View PDF
+                              </a>
+
+                              <a
+                                href={item.pdfLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                download
+                                className="publicDownloadPdf"
+                              >
+                                <FaDownload />
+                                Download
+                              </a>
+                            </div>
+                          )}
+                        </div>
+
+                        {isPreviewOpen && item.pdfLink && (
+                          <div className="publicCoursePreviewFrame">
+                            <iframe
+                              src={item.pdfLink}
+                              title={`${courseName} - ${item.year} Syllabus`}
+                            />
+                          </div>
+                        )}
+                      </article>
+                    );
+                  })}
                 </div>
               </section>
             ))}

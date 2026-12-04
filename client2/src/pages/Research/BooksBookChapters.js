@@ -1,15 +1,24 @@
-import React, { useState, useEffect } from "react";
-import { Row, Col, Spinner, Alert, Pagination } from "react-bootstrap";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Col, Form, Pagination, Row, Spinner } from "react-bootstrap";
 import {
-  FaSearch,
+  FaBook,
   FaBookOpen,
+  FaBuilding,
+  FaCalendarAlt,
+  FaChartBar,
+  FaCheckCircle,
+  FaExclamationCircle,
   FaExternalLinkAlt,
   FaGlobe,
+  FaLayerGroup,
+  FaSearch,
+  FaSyncAlt,
+  FaTimes,
 } from "react-icons/fa";
 
 import {
-  getPublicBooks,
   getPublicBookContent,
+  getPublicBooks,
 } from "../../services/bookService";
 
 import "./BooksBookChapters.css";
@@ -49,60 +58,163 @@ const defaultContent = {
     "IMS Engineering College encourages researchers and academicians to publish books and book chapters with recognized global and national publishing houses.",
 };
 
+const formatTimelineCount = (countValue) => {
+  const text = String(countValue || "").trim();
+  if (!text) return "0 Publications";
+  return /publication|book|chapter/i.test(text) ? text : `${text} Publications`;
+};
+
 const BooksBookChapters = () => {
   const [search, setSearch] = useState("");
+  const [typeFilter, setTypeFilter] = useState("All");
+  const [departmentFilter, setDepartmentFilter] = useState("All");
+  const [yearFilter, setYearFilter] = useState("All");
   const [books, setBooks] = useState([]);
   const [content, setContent] = useState(defaultContent);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
 
-  // Pagination state (20 per page)
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 20;
 
-  useEffect(() => {
-    const fetchPageData = async () => {
-      try {
-        setLoading(true);
-        const [booksData, contentData] = await Promise.all([
-          getPublicBooks(),
-          getPublicBookContent(),
-        ]);
+  const fetchPageData = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-        setBooks(Array.isArray(booksData) ? booksData : []);
+      const [booksRes, contentRes] = await Promise.allSettled([
+        getPublicBooks(),
+        getPublicBookContent(),
+      ]);
+
+      if (booksRes.status === "fulfilled") {
+        const raw = Array.isArray(booksRes.value) ? booksRes.value : [];
+        setBooks(raw.filter((item) => item.status !== "Inactive"));
+      }
+
+      if (contentRes.status === "fulfilled" && contentRes.value) {
         setContent({
           ...defaultContent,
-          ...contentData,
+          ...contentRes.value,
         });
-        setError(null);
-      } catch (err) {
-        console.error("Error fetching Books & Book Chapters data:", err);
-        setError("Failed to load publications. Please try again later.");
-      } finally {
-        setLoading(false);
       }
-    };
 
-    fetchPageData();
+      if (
+        booksRes.status === "rejected" &&
+        contentRes.status === "rejected"
+      ) {
+        setError("Failed to load publications. Please try again later.");
+      } else if (booksRes.status === "rejected") {
+        setError("Unable to load books and chapters directory right now.");
+      }
+    } catch (err) {
+      console.error("Error fetching Books & Book Chapters data:", err);
+      setError("Failed to load publications. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchPageData();
+  }, [fetchPageData]);
+
+  const typeOptions = useMemo(
+    () => [
+      "All",
+      ...new Set(books.map((item) => item.type).filter(Boolean)),
+    ],
+    [books]
+  );
+
+  const departmentOptions = useMemo(
+    () => [
+      "All",
+      ...new Set(books.map((item) => item.department).filter(Boolean)),
+    ],
+    [books]
+  );
+
+  const yearOptions = useMemo(
+    () => [
+      "All",
+      ...Array.from(
+        new Set(
+          books
+            .map((item) => item.publicationYear)
+            .filter((year) => year !== undefined && year !== null && year !== "")
+            .map(String)
+        )
+      ).sort((a, b) => Number(b) - Number(a)),
+    ],
+    [books]
+  );
+
+  const publisherCount = useMemo(
+    () => new Set(books.map((item) => item.publisher).filter(Boolean)).size,
+    [books]
+  );
+
+  const hasActiveFilters =
+    Boolean(search.trim()) ||
+    typeFilter !== "All" ||
+    departmentFilter !== "All" ||
+    yearFilter !== "All";
+
+  const clearFilters = () => {
+    setSearch("");
+    setTypeFilter("All");
+    setDepartmentFilter("All");
+    setYearFilter("All");
+    setCurrentPage(1);
+  };
 
   const handleSearchChange = (e) => {
     setSearch(e.target.value);
-    setCurrentPage(1); // Reset to page 1 on new search
+    setCurrentPage(1);
   };
 
-  const filteredBooks = books.filter((item) => {
-    const term = search.toLowerCase();
-    return (
-      (item.title && item.title.toLowerCase().includes(term)) ||
-      (item.authors && item.authors.toLowerCase().includes(term)) ||
-      (item.publisher && item.publisher.toLowerCase().includes(term)) ||
-      (item.department && item.department.toLowerCase().includes(term)) ||
-      (item.type && item.type.toLowerCase().includes(term))
-    );
-  });
+  const filteredBooks = useMemo(() => {
+    const term = search.trim().toLowerCase();
 
-  // Pagination calculations
+    return books
+      .filter((item) => {
+        const matchesSearch =
+          !term ||
+          [
+            item.title,
+            item.authors,
+            item.publisher,
+            item.department,
+            item.type,
+            item.publicationYear,
+            item.isbn,
+            item.doi,
+          ]
+            .filter((val) => val !== undefined && val !== null && val !== "")
+            .some((value) => String(value).toLowerCase().includes(term));
+
+        const matchesType = typeFilter === "All" || item.type === typeFilter;
+
+        const matchesDepartment =
+          departmentFilter === "All" || item.department === departmentFilter;
+
+        const matchesYear =
+          yearFilter === "All" ||
+          String(item.publicationYear || "") === yearFilter;
+
+        return (
+          matchesSearch && matchesType && matchesDepartment && matchesYear
+        );
+      })
+      .sort((a, b) => {
+        const yearDiff =
+          Number(b.publicationYear || 0) - Number(a.publicationYear || 0);
+        if (yearDiff !== 0) return yearDiff;
+        return Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
+      });
+  }, [books, search, typeFilter, departmentFilter, yearFilter]);
+
   const totalPages = Math.ceil(filteredBooks.length / itemsPerPage);
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -118,64 +230,122 @@ const BooksBookChapters = () => {
 
   if (loading) {
     return (
-      <div className="books-chapters-page">
+      <main className="books-chapters-page">
         <div className="books-chapters-status">
-          <div className="text-center">
-            <Spinner
-              animation="border"
-              role="status"
-              style={{
-                width: "42px",
-                height: "42px",
-                color: "#002147",
-              }}
-            />
-            <p className="mt-3 text-muted">Loading publications...</p>
-          </div>
+          <Spinner animation="border" />
+          <p>Loading publications...</p>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
     <main className="books-chapters-page">
-      {/* ================= Hero Banner ================= */}
+      {/* ================= Hero Banner (90% Width) ================= */}
       <section className="books-chapters-hero">
         <div className="books-chapters-hero-content">
+          <span className="book-hero-eyebrow">
+            {content.sectionTag || "KNOWLEDGE CREATION"}
+          </span>
           <h1>{content.heroTitle || "Books & Book Chapters"}</h1>
+          <p>
+            Authored textbooks, edited volumes, monographs, and specialized
+            book chapters published by IMSEC faculty with reputed national and
+            international publishers.
+          </p>
+
+          <div className="book-hero-meta">
+            <span>
+              <FaBook />
+              <strong>{books.length}</strong> Published Titles
+            </span>
+            <span>
+              <FaBuilding />
+              <strong>{publisherCount}</strong> Publishing Houses
+            </span>
+            <span>
+              <FaLayerGroup />
+              <strong>{Math.max(typeOptions.length - 1, 0)}</strong> Publication
+              Formats
+            </span>
+          </div>
         </div>
       </section>
 
-      {/* ================= Content Area ================= */}
+      {/* ================= Content Area (90% Width) ================= */}
       <section className="books-chapters-content">
         <div className="books-chapters-container">
-          {error && <Alert variant="danger" className="mb-4">{error}</Alert>}
+          {error && (
+            <div className="book-error-banner">
+              <div className="book-error-text">
+                <FaExclamationCircle />
+                <span>{error}</span>
+              </div>
+              <button
+                type="button"
+                className="book-retry-btn"
+                onClick={fetchPageData}
+              >
+                <FaSyncAlt /> Retry
+              </button>
+            </div>
+          )}
 
-          {/* Introduction Box */}
-          <div
-            className="books-chapters-introduction"
-            style={{ textAlign: "justify" }}
-          >
-            {content.aboutDescriptionOne && (
-              <p style={{ textAlign: "justify" }}>
-                {content.aboutDescriptionOne}
-              </p>
-            )}
-            {content.aboutDescriptionTwo && (
-              <p style={{ textAlign: "justify" }}>
-                {content.aboutDescriptionTwo}
-              </p>
-            )}
+          {/* ================= Introduction Highlight Box ================= */}
+          <div className="books-chapters-introduction">
+            <Row className="align-items-center g-4">
+              {content.aboutImage && (
+                <Col lg={5}>
+                  <div className="book-intro-image-frame">
+                    <img
+                      src={content.aboutImage}
+                      alt={content.sectionTitle || "Books & Book Chapters"}
+                      className="book-intro-image"
+                    />
+                  </div>
+                </Col>
+              )}
+
+              <Col lg={content.aboutImage ? 7 : 12}>
+                <span className="book-section-eyebrow">
+                  {content.sectionTag || "KNOWLEDGE CREATION"}
+                </span>
+                <h2>{content.sectionTitle || "Books & Book Chapters"}</h2>
+                {content.aboutDescriptionOne && (
+                  <p>{content.aboutDescriptionOne}</p>
+                )}
+                {content.aboutDescriptionTwo && (
+                  <p>{content.aboutDescriptionTwo}</p>
+                )}
+                <div className="book-intro-chips">
+                  <span>
+                    <FaCheckCircle /> Authored &amp; Edited Books
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Specialized Book Chapters
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Global Publishers
+                  </span>
+                </div>
+              </Col>
+            </Row>
           </div>
 
-          {/* Statistics */}
+          {/* ================= Statistics ================= */}
           {content.statistics && content.statistics.length > 0 && (
             <section className="books-chapters-section">
-              <h2>Key Publication Statistics</h2>
-              <Row className="g-3 mt-1">
+              <div className="book-section-header">
+                <span className="book-section-eyebrow">KEY METRICS</span>
+                <h2>Key Publication Statistics</h2>
+              </div>
+              <Row className="g-3">
                 {content.statistics.map((item, index) => (
-                  <Col lg={3} sm={6} key={index}>
+                  <Col lg={3} md={6} sm={6} key={index}>
                     <div className="book-stat-card">
+                      <div className="book-stat-icon">
+                        <FaChartBar />
+                      </div>
                       <h3>{item.number}</h3>
                       <p>{item.title}</p>
                     </div>
@@ -185,19 +355,22 @@ const BooksBookChapters = () => {
             </section>
           )}
 
-          {/* Publication Timeline */}
+          {/* ================= Publication Timeline ================= */}
           {content.timeline && content.timeline.length > 0 && (
             <section className="books-chapters-section">
-              <h2>Publication Timeline</h2>
-              <Row className="g-3 mt-1">
+              <div className="book-section-header">
+                <span className="book-section-eyebrow">YEARLY GROWTH</span>
+                <h2>Publication Timeline</h2>
+              </div>
+              <Row className="g-3">
                 {content.timeline.map((item, index) => (
-                  <Col lg={3} sm={6} key={index}>
+                  <Col lg={3} md={6} sm={6} key={index}>
                     <div className="book-timeline-card">
                       <div className="book-timeline-icon">
-                        <FaBookOpen />
+                        <FaCalendarAlt />
                       </div>
                       <h4>{item.year}</h4>
-                      <p>{item.count}</p>
+                      <p>{formatTimelineCount(item.count)}</p>
                     </div>
                   </Col>
                 ))}
@@ -205,18 +378,24 @@ const BooksBookChapters = () => {
             </section>
           )}
 
-          {/* Publication Categories */}
+          {/* ================= Publication Categories ================= */}
           {content.categories && content.categories.length > 0 && (
             <section className="books-chapters-section">
-              <h2>Books &amp; Publications Collection</h2>
-              <Row className="g-3 mt-1">
+              <div className="book-section-header">
+                <span className="book-section-eyebrow">PUBLICATION TYPES</span>
+                <h2>Books &amp; Publications Collection</h2>
+              </div>
+              <Row className="g-3">
                 {content.categories.map((item, index) => (
-                  <Col lg={4} sm={6} key={index}>
+                  <Col lg={4} md={6} sm={6} key={index}>
                     <div className="book-category-card">
                       <div className="book-category-icon">
                         <FaGlobe />
                       </div>
-                      <h5>{item}</h5>
+                      <div>
+                        <span className="book-card-kicker">Category</span>
+                        <h5>{item}</h5>
+                      </div>
                     </div>
                   </Col>
                 ))}
@@ -224,41 +403,146 @@ const BooksBookChapters = () => {
             </section>
           )}
 
-          {/* Table Section */}
-          <section
-            className="books-chapters-section"
-            id="books-table-view"
-          >
-            <h2>Books &amp; Chapters Directory</h2>
-            <p style={{ textAlign: "justify" }}>
-              Explore authored and edited books, textbooks, reference materials,
+          {/* ================= Table Section ================= */}
+          <section className="books-chapters-section" id="books-table-view">
+            <div className="book-directory-head">
+              <div className="book-section-header mb-0">
+                <span className="book-section-eyebrow">CATALOGUE</span>
+                <h2>Books &amp; Chapters Directory</h2>
+              </div>
+              <div className="book-count-chip">
+                <FaBookOpen />
+                <span>
+                  Showing <strong>{filteredBooks.length}</strong> of{" "}
+                  {books.length}
+                </span>
+              </div>
+            </div>
+
+            <p className="book-directory-desc">
+              Explore authored and edited books, textbooks, reference volumes,
               monographs, and specialized book chapters contributed by IMSEC
-              faculty across multiple academic disciplines.
+              faculty across academic disciplines.
             </p>
 
-            {/* Search Bar */}
-            <div className="book-search-wrapper mt-3">
-              <Row>
-                <Col lg={6} md={8}>
+            {/* Filter & Search Toolbar */}
+            <div className="book-search-wrapper">
+              <Row className="g-3 align-items-center">
+                <Col lg={5} md={12}>
                   <div className="book-search-box">
-                    <FaSearch />
+                    <FaSearch className="book-search-icon" />
                     <input
                       type="text"
-                      placeholder="Search by Title, Author, Type or Publisher..."
+                      placeholder="Search by title, author, publisher, department, or ISBN..."
+                      aria-label="Search books and chapters"
                       value={search}
                       onChange={handleSearchChange}
                     />
+                    {search && (
+                      <button
+                        type="button"
+                        className="book-search-clear-btn"
+                        onClick={() => {
+                          setSearch("");
+                          setCurrentPage(1);
+                        }}
+                        aria-label="Clear search"
+                      >
+                        <FaTimes />
+                      </button>
+                    )}
                   </div>
                 </Col>
+
+                <Col lg={2} md={4} sm={6}>
+                  <Form.Select
+                    aria-label="Filter by publication type"
+                    value={typeFilter}
+                    onChange={(e) => {
+                      setTypeFilter(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                  >
+                    {typeOptions.map((type) => (
+                      <option key={type} value={type}>
+                        {type === "All" ? "All Formats" : type}
+                      </option>
+                    ))}
+                  </Form.Select>
+                </Col>
+
+                <Col lg={3} md={4} sm={6}>
+                  <Form.Select
+                    aria-label="Filter by department"
+                    value={departmentFilter}
+                    onChange={(e) => {
+                      setDepartmentFilter(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                  >
+                    {departmentOptions.map((dept) => (
+                      <option key={dept} value={dept}>
+                        {dept === "All" ? "All Departments" : dept}
+                      </option>
+                    ))}
+                  </Form.Select>
+                </Col>
+
+                <Col lg={2} md={4} sm={12}>
+                  <Form.Select
+                    aria-label="Filter by year"
+                    value={yearFilter}
+                    onChange={(e) => {
+                      setYearFilter(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                  >
+                    {yearOptions.map((year) => (
+                      <option key={year} value={year}>
+                        {year === "All" ? "All Years" : year}
+                      </option>
+                    ))}
+                  </Form.Select>
+                </Col>
               </Row>
+
+              {typeOptions.length > 2 && (
+                <div className="book-type-pills">
+                  {typeOptions.map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      className={`book-type-pill ${
+                        typeFilter === type ? "is-active" : ""
+                      }`}
+                      onClick={() => {
+                        setTypeFilter(type);
+                        setCurrentPage(1);
+                      }}
+                    >
+                      {type}
+                    </button>
+                  ))}
+
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      className="book-reset-pills-btn"
+                      onClick={clearFilters}
+                    >
+                      Clear All
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Table */}
-            <div className="book-table-container mt-3">
+            <div className="book-table-container">
               <table className="book-table">
                 <thead>
                   <tr>
-                    <th className="text-center" style={{ width: "60px" }}>
+                    <th className="text-center" style={{ width: "64px" }}>
                       S.No.
                     </th>
                     <th>Publication Title</th>
@@ -285,18 +569,32 @@ const BooksBookChapters = () => {
                   {currentBooks.length > 0 ? (
                     currentBooks.map((item, index) => (
                       <tr key={item._id || item.id || index}>
-                        <td className="text-center">
-                          {indexOfFirstItem + index + 1}
+                        <td className="text-center book-sn-cell">
+                          {String(indexOfFirstItem + index + 1).padStart(
+                            2,
+                            "0"
+                          )}
                         </td>
                         <td className="book-title-cell">{item.title}</td>
-                        <td>{item.authors}</td>
+                        <td>
+                          <div>{item.authors}</div>
+                          {item.department && (
+                            <span className="book-dept-pill">
+                              {item.department}
+                            </span>
+                          )}
+                        </td>
                         <td className="text-center">
                           <span className="book-type-badge">
                             {item.type || "Book"}
                           </span>
                         </td>
                         <td>{item.publisher}</td>
-                        <td className="text-center">{item.publicationYear}</td>
+                        <td className="text-center">
+                          <span className="book-year-pill">
+                            {item.publicationYear}
+                          </span>
+                        </td>
                         <td className="text-center">{item.isbn || "—"}</td>
                         <td className="text-center">{item.doi || "—"}</td>
                         <td className="text-center">
@@ -308,7 +606,7 @@ const BooksBookChapters = () => {
                               className="book-view-link"
                             >
                               <span>View</span>
-                              <FaExternalLinkAlt style={{ fontSize: "10px" }} />
+                              <FaExternalLinkAlt />
                             </a>
                           ) : (
                             <span className="text-muted small">N/A</span>
@@ -318,8 +616,29 @@ const BooksBookChapters = () => {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan="9" className="text-center py-4 text-muted">
-                        No publications found matching your search.
+                      <td colSpan="9" className="book-empty-cell">
+                        <div className="book-empty-state">
+                          <FaBookOpen />
+                          <h5>
+                            {books.length === 0
+                              ? "No Books or Chapters Published Yet"
+                              : "No Publications Found"}
+                          </h5>
+                          <p>
+                            {books.length === 0
+                              ? "Published books and book chapters will appear here once added."
+                              : "Try clearing your search term or adjusting the selected filters."}
+                          </p>
+                          {hasActiveFilters && (
+                            <button
+                              type="button"
+                              className="book-retry-btn"
+                              onClick={clearFilters}
+                            >
+                              Clear Filters
+                            </button>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   )}
@@ -384,9 +703,10 @@ const BooksBookChapters = () => {
             )}
           </section>
 
-          {/* CTA Banner */}
+          {/* ================= CTA Banner ================= */}
           {content.ctaTitle && (
             <div className="book-cta-banner">
+              <span className="book-cta-badge">ACADEMIC AUTHORSHIP</span>
               <h3>{content.ctaTitle}</h3>
               {content.ctaDescription && <p>{content.ctaDescription}</p>}
             </div>

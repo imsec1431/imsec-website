@@ -1,403 +1,725 @@
-/* =========================================
-   RESEARCH ABOUT PAGE
-   Styled in IMSEC Society Design Language
-========================================= */
+/* =========================================================
+   IMSEC — RESEARCH ABOUT (PUBLIC PAGE)
+========================================================= */
 
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 .research-about-page {
-  min-height: 100vh;
-  background: #f8fafc;
-  color: #1e293b;
-  font-family: "Poppins", "Segoe UI", sans-serif;
-}
-
-/* =========================================
-   HERO
-========================================= */
-
-.research-about-hero {
-  min-height: 150px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px 24px;
-  background: #002147;
-  border-bottom: 2px solid #fdb913;
-  color: #ffffff;
-  text-align: center;
-}
-
-.research-about-hero-content {
   width: 100%;
-  max-width: 1050px;
-  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding: 0 0 60px;
+  background: #f8fafc;
+  color: #172033;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  box-sizing: border-box;
 }
 
-.research-about-hero-content h1 {
-  margin: 0;
-  font-size: clamp(26px, 4vw, 38px);
-  line-height: 1.2;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.3px;
+.research-about-page * {
+  box-sizing: border-box;
 }
 
 /* =========================================================
-   ALL SECTIONS EXCEPT HERO (90% WIDTH)
+   HERO (Rounded Navy #002147 + Gold Accent, 90% Width)
 ========================================================= */
 
-.research-about-content,
-.research-about-container {
-  width: 90% !important;
-  max-width: 90% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  box-sizing: border-box !important;
+.research-about-page .research-about-hero {
+  width: 90%;
+  max-width: 90%;
+  margin: 28px auto 28px;
+  padding: 42px 32px;
+  background: #002147;
+  border-bottom: 3px solid #fdb913;
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
 }
 
-.research-about-content {
-  padding: 28px 0 45px;
+.research-about-page .research-about-hero-content {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.research-about-page .research-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 14px;
+  padding: 6px 16px;
+  color: #fdb913;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.research-about-page .research-hero-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fdb913;
+}
+
+.research-about-page .research-about-hero-content h1 {
+  margin: 0 auto 10px;
+  font-size: clamp(1.95rem, 3.8vw, 2.7rem);
+  line-height: 1.2;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.4px;
+}
+
+.research-about-page .research-about-hero-content p {
+  max-width: 720px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.research-about-page .research-hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.research-about-page .research-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+}
+
+.research-about-page .research-hero-meta svg,
+.research-about-page .research-hero-meta strong {
+  color: #fdb913;
+}
+
+/* =========================================================
+   MAIN CONTENT CONTAINER (90% WIDTH)
+========================================================= */
+
+.research-about-page .research-about-content {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto;
+  padding: 0;
   background: transparent;
 }
 
-.research-about-content .research-about-container {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
+.research-about-page .research-about-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
 }
 
-.research-about-container > section,
-.research-about-container > div,
-.research-about-container > .research-about-introduction,
-.research-about-container > .research-about-section {
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
+/* =========================================================
+   ERROR BANNER
+========================================================= */
+
+.research-about-page .research-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 12px;
+  color: #991b1b;
+  font-size: 14px;
+  font-weight: 500;
 }
 
-/* =========================================
-   INTRODUCTION HIGHLIGHT BOX
-========================================= */
+.research-about-page .research-error-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 
-.research-about-introduction {
-  margin: 0 0 20px 0;
-  padding: 18px 24px;
-  border-left: 4px solid #fdb913;
-  border-top: 1px solid #e2e8f0;
-  border-right: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
-  border-radius: 6px;
+.research-about-page .research-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.research-about-page .research-retry-btn:hover {
+  background: #0b3466;
+}
+
+/* =========================================================
+   SECTION EYEBROWS & HEADINGS
+========================================================= */
+
+.research-about-page .research-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: #eaf3fb;
+  color: #002147;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.research-about-page .research-section-header {
+  margin-bottom: 18px;
+}
+
+/* =========================================================
+   INTRODUCTION OVERVIEW CARD
+========================================================= */
+
+.research-about-page .research-about-introduction {
+  margin: 0 0 24px;
+  padding: 26px 28px;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  border-radius: 16px;
   background: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  text-align: justify !important;
-  text-justify: inter-word;
+  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.05);
 }
 
-.research-about-introduction p {
+.research-about-page .research-about-introduction h2 {
+  margin: 0 0 12px;
+  color: #002147;
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.28;
+}
+
+.research-about-page .research-about-introduction h2::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 3px;
+  margin-top: 10px;
+  background: #fdb913;
+  border-radius: 999px;
+}
+
+.research-about-page .research-about-introduction p {
   margin: 0;
-  color: #334155;
-  font-size: 16px;
-  line-height: 1.7;
-  font-weight: 450;
-  text-align: justify !important;
-  text-justify: inter-word;
+  color: #475569;
+  font-size: 15.5px;
+  line-height: 1.78;
 }
 
-/* =========================================
-   GENERAL SECTIONS
-========================================= */
+.research-about-page .research-overview-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
 
-.research-about-section {
-  margin: 0 0 20px 0;
-  padding: 22px 26px;
+.research-about-page .research-overview-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #002147;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.research-about-page .research-overview-chips svg {
+  color: #fdb913;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   GENERAL SECTIONS & VISION / MISSION
+========================================================= */
+
+.research-about-page .research-about-section {
+  margin: 0 0 24px;
+  padding: 26px 28px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
-  text-align: justify !important;
-  text-justify: inter-word;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.05);
 }
 
-.research-about-section:last-child {
+.research-about-page .research-about-section:last-child {
   margin-bottom: 0;
 }
 
-.research-about-section h2 {
-  margin: 0 0 12px 0;
-  padding: 0;
+.research-about-page .research-about-section h2 {
+  margin: 0;
   color: #002147;
-  font-size: 22px;
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
   line-height: 1.25;
   font-weight: 800;
-  display: flex;
-  flex-direction: column;
-  text-align: left !important;
 }
 
-.research-about-section h2::after {
+.research-about-page .research-about-section h2::after {
   content: "";
   display: block;
-  width: 42px;
+  width: 48px;
   height: 3px;
-  margin: 8px 0 0;
+  margin-top: 8px;
   background: #fdb913;
-  border-radius: 2px;
+  border-radius: 999px;
 }
 
-.research-about-text {
-  text-align: justify !important;
-  text-justify: inter-word;
+.research-about-page .research-vm-vision {
+  border-top: 4px solid #002147;
 }
 
-.research-about-section p,
-.research-about-text p {
-  margin: 0 0 12px 0;
-  padding: 0;
+.research-about-page .research-vm-mission {
+  border-top: 4px solid #fdb913;
+}
+
+.research-about-page .research-vm-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.research-about-page .research-vm-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #002147;
+  color: #fdb913;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.research-about-page .research-about-section p,
+.research-about-page .research-about-text p {
+  margin: 0 0 10px;
   color: #475569;
   font-size: 15px;
   line-height: 1.75;
-  text-align: justify !important;
-  text-justify: inter-word;
 }
 
-.research-about-section p:last-child,
-.research-about-text p:last-child {
+.research-about-page .research-about-section p:last-child,
+.research-about-page .research-about-text p:last-child {
   margin-bottom: 0;
 }
 
-/* =========================================
+/* =========================================================
    GRID CARDS (PHILOSOPHY, ECOSYSTEM, FOCUS)
-========================================= */
+========================================================= */
 
-.research-grid-card {
+.research-about-page .research-grid-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 20px 16px;
+  border-top: 3px solid #002147;
+  border-radius: 14px;
+  padding: 22px 18px;
   height: 100%;
-  transition: all 0.25s ease;
   display: flex;
   flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease,
+    background 0.22s ease, border-top-color 0.22s ease;
 }
 
-.research-grid-card:hover {
+.research-about-page .research-grid-card:hover {
   background: #ffffff;
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.08);
-  transform: translateY(-2px);
+  border-top-color: #fdb913;
+  box-shadow: 0 8px 22px rgba(0, 33, 71, 0.08);
+  transform: translateY(-3px);
 }
 
-.research-card-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 8px;
-  background: rgba(0, 33, 71, 0.06);
+.research-about-page .research-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.research-about-page .research-card-num {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #94a3b8;
+}
+
+.research-about-page .research-card-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: #eaf3fb;
   color: #002147;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
-  margin-bottom: 12px;
-  transition: background 0.25s ease, color 0.25s ease;
+  font-size: 21px;
+  margin-bottom: 14px;
+  transition: background 0.22s ease, color 0.22s ease;
 }
 
-.research-grid-card:hover .research-card-icon {
+.research-about-page .research-card-top .research-card-icon {
+  margin-bottom: 0;
+}
+
+.research-about-page .research-grid-card:hover .research-card-icon {
   background: #002147;
   color: #fdb913;
 }
 
-.text-center .research-card-icon {
+.research-about-page .text-center .research-card-icon {
   margin-left: auto;
   margin-right: auto;
 }
 
-.research-grid-card h4,
-.research-grid-card h5 {
+.research-about-page .research-grid-card h4,
+.research-about-page .research-grid-card h5 {
   color: #002147;
   font-weight: 700;
-  margin-bottom: 8px;
-  font-size: 16px;
+  margin: 0 0 8px;
+  font-size: 16.5px;
 }
 
-.research-grid-card p {
+.research-about-page .research-grid-card p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.research-about-page .research-grid-card .research-grid-subtext {
   color: #64748b;
   font-size: 13.5px;
-  line-height: 1.6;
-  margin: 0;
-  text-align: justify !important;
-  text-justify: inter-word;
 }
 
-/* =========================================
-   PARTNERS CARDS
-========================================= */
+.research-about-page .research-focus-domain {
+  display: inline-block;
+  margin: 2px auto 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eaf3fb;
+  color: #002147;
+  font-size: 11.5px;
+  font-weight: 600;
+}
 
-.research-partner-card {
+/* =========================================================
+   PARTNERS CARDS & FILTER PILLS
+========================================================= */
+
+.research-about-page .research-partners-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.research-about-page .research-partner-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.research-about-page .research-partner-filter-btn {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.research-about-page .research-partner-filter-btn:hover {
+  border-color: #002147;
+  color: #002147;
+  background: #ffffff;
+}
+
+.research-about-page .research-partner-filter-btn.is-active {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+}
+
+.research-about-page .research-partner-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 18px 16px;
+  border-top: 3px solid #002147;
+  border-radius: 14px;
+  padding: 20px 18px;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: all 0.25s ease;
+  gap: 14px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease,
+    background 0.22s ease, border-top-color 0.22s ease;
 }
 
-.research-partner-card:hover {
+.research-about-page .research-partner-card:hover {
   background: #ffffff;
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.08);
-  transform: translateY(-2px);
+  border-top-color: #fdb913;
+  box-shadow: 0 8px 22px rgba(0, 33, 71, 0.08);
+  transform: translateY(-3px);
 }
 
-.research-partner-card h4 {
-  font-size: 16px;
+.research-about-page .research-partner-head {
+  margin-bottom: 10px;
+}
+
+.research-about-page .partner-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.research-about-page .partner-type-badge.is-industry {
+  background: #002147;
+  color: #fdb913;
+}
+
+.research-about-page .partner-type-badge.is-academic {
+  background: #eaf3fb;
+  color: #002147;
+  border: 1px solid #cbd5e1;
+}
+
+.research-about-page .research-partner-card h4 {
+  font-size: 16.5px;
   font-weight: 700;
   color: #002147;
-  margin-bottom: 6px;
+  margin: 0 0 8px;
 }
 
-.partner-type-badge {
-  display: inline-block;
-  font-size: 12px;
+.research-about-page .research-partner-card .partner-desc {
+  font-size: 13.5px;
   color: #475569;
-  background: #e2e8f0;
-  padding: 3px 8px;
-  border-radius: 4px;
-  margin-bottom: 10px;
-  width: fit-content;
+  line-height: 1.65;
+  margin: 0;
 }
 
-.partner-link {
+.research-about-page .partner-link {
   font-size: 13.5px;
   font-weight: 600;
   color: #002147;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
   transition: color 0.2s ease;
 }
 
-.partner-link:hover {
-  color: #f15b20;
-  text-decoration: underline;
+.research-about-page .partner-link:hover {
+  color: #b45309;
+  text-decoration: none;
 }
 
-/* =========================================
-   SDG CARDS
-========================================= */
+.research-about-page .research-empty-partners {
+  padding: 22px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  color: #64748b;
+  text-align: center;
+  font-size: 14.5px;
+}
 
-.research-sdg-card {
+/* =========================================================
+   SDG CARDS
+========================================================= */
+
+.research-about-page .research-sdg-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border-left: 4px solid #16a34a;
+  border-radius: 14px;
   padding: 18px 20px;
   display: flex;
   align-items: center;
   gap: 14px;
   height: 100%;
-  transition: all 0.25s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease,
+    background 0.22s ease;
 }
 
-.research-sdg-card:hover {
+.research-about-page .research-sdg-card:hover {
   background: #ffffff;
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.08);
+  box-shadow: 0 8px 22px rgba(0, 33, 71, 0.08);
   transform: translateY(-2px);
 }
 
-.sdg-icon {
-  font-size: 24px;
-  color: #16a34a;
+.research-about-page .sdg-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #dcfce7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
-.research-sdg-card h5 {
+.research-about-page .sdg-icon {
+  font-size: 20px;
+  color: #15803d;
+}
+
+.research-about-page .sdg-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #15803d;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.research-about-page .research-sdg-card h5 {
   font-size: 15.5px;
   font-weight: 700;
   color: #002147;
   margin: 0;
 }
 
-/* =========================================
-   STATUS
-========================================= */
+/* =========================================================
+   LOADING STATUS
+========================================================= */
 
-.research-about-status {
-  min-height: 60vh;
+.research-about-page .research-about-status {
+  min-height: 55vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 14px;
   padding: 40px;
-  color: #64748b;
-  font-size: 17px;
-  text-align: center;
+  color: #002147;
+  font-weight: 600;
   background: #f8fafc;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
+.research-about-page .research-about-status .spinner-border {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #002147;
+  border-width: 0.25rem;
+}
 
-@media (max-width: 850px) {
-  .research-about-content,
-  .research-about-container {
-    width: 94% !important;
-    max-width: 94% !important;
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 992px) {
+  .research-about-page .research-about-hero,
+  .research-about-page .research-about-content {
+    width: 92%;
+    max-width: 92%;
+  }
+
+  .research-about-page .research-about-introduction,
+  .research-about-page .research-about-section {
+    padding: 22px 20px;
   }
 }
 
 @media (max-width: 768px) {
-  .research-about-hero {
-    min-height: 120px;
-    padding: 26px 18px 22px;
+  .research-about-page .research-about-hero {
+    width: 94%;
+    max-width: 94%;
+    margin: 18px auto 20px;
+    padding: 28px 18px;
+    border-radius: 14px;
   }
 
-  .research-about-hero-content h1 {
-    font-size: 24px;
+  .research-about-page .research-about-content {
+    width: 94%;
+    max-width: 94%;
   }
 
-  .research-about-content {
-    padding: 20px 0 30px;
+  .research-about-page .research-about-hero-content h1 {
+    font-size: 1.75rem;
   }
 
-  .research-about-introduction {
-    margin: 0 0 14px 0;
-    padding: 15px 16px;
-  }
-
-  .research-about-introduction p {
-    font-size: 15px;
-    line-height: 1.65;
-    text-align: justify;
-  }
-
-  .research-about-section {
-    margin: 0 0 14px 0;
-    padding: 16px 18px;
-  }
-
-  .research-about-section h2 {
-    font-size: 20px;
-  }
-
-  .research-about-section p,
-  .research-about-text p {
+  .research-about-page .research-about-hero-content p {
     font-size: 14.5px;
-    line-height: 1.7;
-    text-align: justify;
+  }
+
+  .research-about-page .research-about-introduction,
+  .research-about-page .research-about-section {
+    margin-bottom: 18px;
+    padding: 18px 16px;
   }
 }
 
-@media (max-width: 600px) {
-  .research-about-content,
-  .research-about-container {
-    width: calc(100% - 24px) !important;
-    max-width: calc(100% - 24px) !important;
+@media (max-width: 480px) {
+  .research-about-page .research-about-hero,
+  .research-about-page .research-about-content {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .research-about-page .research-grid-card,
+  .research-about-page .research-partner-card,
+  .research-about-page .research-sdg-card,
+  .research-about-page .research-card-icon,
+  .research-about-page .research-partner-filter-btn,
+  .research-about-page .research-retry-btn {
+    transition: none;
+    transform: none;
   }
 }

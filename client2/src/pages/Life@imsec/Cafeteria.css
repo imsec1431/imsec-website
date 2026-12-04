@@ -1,541 +1,483 @@
-/* =========================================================
-   CAFETERIA PUBLIC PAGE
-========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
 .cafeteria-page {
-  width: 100%;
-  overflow: hidden;
-  background: #fff;
+  --caf-navy: #002147;
+  --caf-navy-dark: #001733;
+  --caf-gold: #fdb913;
+  --caf-gold-soft: #fef7e0;
+  --caf-bg: #f8fafc;
+  --caf-surface: #ffffff;
+  --caf-border: #e2e8f0;
+  --caf-text: #1e293b;
+  --caf-muted: #475569;
+
+  font-family: "Poppins", sans-serif;
+  background-color: var(--caf-bg);
+  color: var(--caf-text);
+  min-height: 100vh;
+  padding: 28px 0 64px;
+  overflow-x: hidden;
 }
 
-/* =========================================================
-   CONTAINER
-========================================================= */
-
-.cafeteria-container,
-.cafeteria-page .container {
-  width: 90% !important;
-  max-width: 90% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-@media (max-width: 768px) {
-  .cafeteria-container,
-  .cafeteria-page .container {
-    width: 94% !important;
-    max-width: 94% !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .cafeteria-container,
-  .cafeteria-page .container {
-    width: calc(100% - 24px) !important;
-    max-width: calc(100% - 24px) !important;
-  }
-}
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.cafeteria-hero {
-  position: relative;
-  width: 100%;
-  padding: 38px 20px 42px;
-  margin-bottom: 24px;
-  background: #002147;
-  border-bottom: 2px solid #fdb913;
-  border-radius: 0;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12);
-  color: #ffffff;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  min-height: auto;
-  overflow: hidden;
-}
-
-.cafeteria-hero::before,
-.cafeteria-hero::after,
-.cafeteria-hero-glow,
-.cafeteria-hero-circle {
-  display: none;
-}
-
-.cafeteria-hero-container {
-  width: 100% !important;
-  max-width: 850px !important;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-.cafeteria-hero-content {
-  text-align: center !important;
-  color: #ffffff;
-  padding: 0;
-  width: 100% !important;
-  max-width: 850px !important;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.cafeteria-hero-tag {
-  display: inline-block;
-  margin: 0 auto 8px auto !important;
-  color: #fdb913;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  text-align: center !important;
-}
-
-.cafeteria-hero-content h1 {
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto !important;
-  color: #ffffff;
-  font-size: clamp(26px, 3.5vw, 36px);
-  line-height: 1.2;
-  font-weight: 750;
-  letter-spacing: -0.5px;
-  text-align: center !important;
-}
-
-/* =========================================================
-   ABOUT SECTION
-========================================================= */
-
-.cafeteria-about {
-  position: relative;
-  padding: 24px 0 36px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-}
-
-.cafeteria-about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  align-items: center;
-  gap: 40px;
-}
-
-/* =========================================================
-   ABOUT IMAGE
-========================================================= */
-
-.cafeteria-about-image-wrap {
-  position: relative;
-  padding: 16px;
-}
-
-.cafeteria-image-decoration {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 130px;
-  height: 130px;
-  border-top: 4px solid #f5c242;
-  border-left: 4px solid #f5c242;
-  border-radius: 10px 0 0 0;
-}
-
-.cafeteria-about-image {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: 380px;
-  object-fit: cover;
+/* Loading State */
+.cafeteria-page .caf-status {
+  width: 90%;
+  max-width: 90%;
+  margin: 40px auto;
+  padding: 64px 24px;
+  background: var(--caf-surface);
+  border: 1px solid var(--caf-border);
   border-radius: 16px;
-  box-shadow: 0 16px 40px rgba(15, 35, 60, 0.12);
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.06);
 }
 
-.cafeteria-image-badge {
-  position: absolute;
-  z-index: 4;
-  right: 0;
-  bottom: 0;
-  min-width: 140px;
-  padding: 12px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  border-radius: 12px;
-  background: #002147;
-  color: #fff;
-  font-size: 13px;
+.cafeteria-page .caf-spinner {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--caf-navy);
+  margin-bottom: 16px;
+}
+
+.cafeteria-page .caf-status h2 {
+  font-size: 1.35rem;
   font-weight: 700;
-  box-shadow: 0 10px 25px rgba(0, 33, 71, 0.22);
-}
-
-.cafeteria-image-badge svg {
-  color: #f5c242;
-  font-size: 16px;
-}
-
-/* =========================================================
-   ABOUT CONTENT
-========================================================= */
-
-.cafeteria-about-content {
-  padding: 8px 0;
-}
-
-.cafeteria-section-label {
-  display: inline-block;
-  margin-bottom: 10px;
-  color: #002147;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.cafeteria-about-content h2 {
-  max-width: 600px;
-  margin: 0;
-  color: #002147;
-  font-size: clamp(26px, 3.5vw, 40px);
-  line-height: 1.2;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-}
-
-.cafeteria-heading-line {
-  width: 54px;
-  height: 3px;
-  margin: 14px 0 20px;
-  border-radius: 10px;
-  background: #f5c242;
-}
-
-.cafeteria-about-content > p {
-  max-width: 610px;
-  margin: 0;
-  color: #55687d;
-  font-size: 15.5px;
-  line-height: 1.8;
-}
-
-.cafeteria-about-bottom {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid #e5eaf0;
-  color: #34495e;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.cafeteria-mini-icon {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  background: #eef4fa;
-  color: #002147;
-}
-
-/* =========================================================
-   HIGHLIGHT / CTA
-========================================================= */
-
-.cafeteria-highlight {
-  padding: 0 0 40px;
-  background: #f8fafc;
-}
-
-.cafeteria-highlight-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: 64px 1fr 48px;
-  align-items: center;
-  gap: 22px;
-  padding: 26px 32px;
-  border-radius: 14px;
-  background: #002147;
-  box-shadow: 0 12px 35px rgba(0, 33, 71, 0.16);
-  overflow: hidden;
-}
-
-.cafeteria-highlight-card::after {
-  content: "";
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  right: -100px;
-  top: -120px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 50%;
-}
-
-.cafeteria-highlight-icon {
-  position: relative;
-  z-index: 2;
-  width: 58px;
-  height: 58px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #f5c242;
-  font-size: 22px;
-}
-
-.cafeteria-highlight-card > div:nth-child(2) {
-  position: relative;
-  z-index: 2;
-}
-
-.cafeteria-highlight-card span {
-  display: block;
-  margin-bottom: 6px;
-  color: #f5c242;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.8px;
-}
-
-.cafeteria-highlight-card h3 {
+  color: var(--caf-navy);
   margin: 0 0 8px;
-  color: #fff;
-  font-size: 22px;
-  font-weight: 700;
 }
 
-.cafeteria-highlight-card p {
-  max-width: 720px;
+.cafeteria-page .caf-status p {
+  font-size: 0.95rem;
+  color: var(--caf-muted);
   margin: 0;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 13.5px;
-  line-height: 1.7;
 }
 
-.cafeteria-highlight-arrow {
-  position: relative;
-  z-index: 2;
-  width: 44px;
-  height: 44px;
+/* Hero Banner — 90% Unified Width, Centered Solid #002147 Navy */
+.cafeteria-page .caf-hero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 28px;
+  background-color: var(--caf-navy);
+  background-image: none;
+  color: #ffffff;
+  border-radius: 16px;
+  border-bottom: 3px solid var(--caf-gold);
+  padding: 48px 32px;
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.14);
+}
+
+.cafeteria-page .caf-hero-content {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cafeteria-page .caf-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--caf-gold);
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.4);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.cafeteria-page .caf-hero-content h1 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+.cafeteria-page .caf-hero-content p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  margin: 0 auto 22px;
+  max-width: 720px;
+}
+
+.cafeteria-page .caf-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cafeteria-page .caf-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.cafeteria-page .caf-hero-meta svg {
+  color: var(--caf-gold);
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+/* Main Content Wrapper — 90% Unified Width */
+.cafeteria-page .caf-content {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.cafeteria-page .caf-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Non-Blocking Error Banner */
+.cafeteria-page .caf-error-banner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  font-size: 15px;
+  justify-content: space-between;
+  gap: 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  color: #991b1b;
+  padding: 14px 20px;
+  border-radius: 12px;
 }
 
-/* =========================================================
-   LOADING
-========================================================= */
+.cafeteria-page .caf-error-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
 
-.cafeteria-page-loading {
-  min-height: 500px;
+.cafeteria-page .caf-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cafeteria-page .caf-retry-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* Section Card */
+.cafeteria-page .caf-section-card {
+  background: var(--caf-surface);
+  border: 1px solid var(--caf-border);
+  border-radius: 16px;
+  padding: 28px 30px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.cafeteria-page .caf-section-tint {
+  background: #f1f5f9;
+}
+
+.cafeteria-page .caf-section-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--caf-navy);
+  background: var(--caf-gold-soft);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.cafeteria-page .caf-section-card h2 {
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--caf-navy);
+  margin: 0 0 12px;
+}
+
+.cafeteria-page .caf-text {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--caf-muted);
+  margin: 0 0 18px;
+}
+
+.cafeteria-page .caf-section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 24px;
+}
+
+.cafeteria-page .caf-section-head p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--caf-muted);
+  margin: 0;
+}
+
+.cafeteria-page .caf-intro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cafeteria-page .caf-intro-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--caf-navy);
+  background: #f1f5f9;
+  border: 1px solid var(--caf-border);
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+
+.cafeteria-page .caf-intro-chips svg {
+  color: #d97706;
+  font-size: 0.85rem;
+}
+
+/* Media Frame */
+.cafeteria-page .caf-media-frame {
+  position: relative;
+  height: 340px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--caf-border);
+  box-shadow: 0 10px 26px rgba(0, 33, 71, 0.1);
+}
+
+.cafeteria-page .caf-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cafeteria-page .caf-media-placeholder {
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #637487;
+  gap: 10px;
+  background: linear-gradient(135deg, #002147, #0b3466);
+  color: var(--caf-gold);
+  font-size: 2.5rem;
 }
 
-.cafeteria-loading-spinner {
-  width: 38px;
-  height: 38px;
-  margin-bottom: 15px;
-  border: 3px solid #e3e9ef;
-  border-top-color: #002147;
-  border-radius: 50%;
-  animation: cafeteria-spin 0.8s linear infinite;
+.cafeteria-page .caf-media-placeholder span {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
 }
 
-.cafeteria-page-loading p {
+.cafeteria-page .caf-image-badge {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border-left: 4px solid var(--caf-gold);
+  background: rgba(0, 33, 71, 0.9);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cafeteria-page .caf-image-badge svg {
+  color: var(--caf-gold);
+}
+
+/* Amenity Cards */
+.cafeteria-page .caf-amenity-card {
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid var(--caf-border);
+  border-bottom: 3px solid transparent;
+  border-radius: 14px;
+  padding: 24px 18px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cafeteria-page .caf-amenity-card:hover {
+  transform: translateY(-3px);
+  border-bottom-color: var(--caf-gold);
+  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.08);
+}
+
+.cafeteria-page .caf-amenity-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: var(--caf-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.cafeteria-page .caf-amenity-card:hover .caf-amenity-icon {
+  background: var(--caf-navy);
+  border-color: var(--caf-navy);
+  color: var(--caf-gold);
+}
+
+.cafeteria-page .caf-amenity-card h4 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--caf-navy);
+  margin: 0 0 8px;
+}
+
+.cafeteria-page .caf-amenity-card p {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--caf-muted);
   margin: 0;
-  font-size: 14px;
-  font-weight: 500;
 }
 
-@keyframes cafeteria-spin {
-  to {
-    transform: rotate(360deg);
+/* Bottom CTA Banner */
+.cafeteria-page .caf-cta-banner {
+  background: var(--caf-navy);
+  color: #ffffff;
+  border-radius: 16px;
+  border-bottom: 3px solid var(--caf-gold);
+  padding: 28px 30px;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.12);
+}
+
+.cafeteria-page .caf-cta-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--caf-gold);
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.4);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.cafeteria-page .caf-cta-banner h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.cafeteria-page .caf-cta-banner p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  margin: 0;
+  max-width: 860px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 992px) {
+  .cafeteria-page .caf-status,
+  .cafeteria-page .caf-hero,
+  .cafeteria-page .caf-content {
+    width: 92%;
+    max-width: 92%;
   }
 }
 
-/* =========================================================
-   TABLET
-========================================================= */
-
-@media (max-width: 991px) {
-  .cafeteria-about {
-    padding: 20px 0 30px;
+@media (max-width: 768px) {
+  .cafeteria-page {
+    padding: 20px 0 48px;
   }
 
-  .cafeteria-about-grid {
-    gap: 30px;
+  .cafeteria-page .caf-status,
+  .cafeteria-page .caf-hero,
+  .cafeteria-page .caf-content {
+    width: 94%;
+    max-width: 94%;
   }
 
-  .cafeteria-about-image {
-    height: 320px;
+  .cafeteria-page .caf-hero {
+    padding: 36px 20px;
   }
 
-  .cafeteria-about-content > p {
-    font-size: 15px;
+  .cafeteria-page .caf-section-card,
+  .cafeteria-page .caf-cta-banner {
+    padding: 22px 18px;
   }
 
-  .cafeteria-highlight {
-    padding-bottom: 30px;
-  }
-}
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 767px) {
-  .cafeteria-hero {
-    padding: 30px 0 34px;
-    margin-bottom: 18px;
-  }
-
-  .cafeteria-hero-content h1 {
-    font-size: 26px;
-  }
-
-  .cafeteria-about {
-    padding: 16px 0 24px;
-  }
-
-  .cafeteria-about-grid {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-
-  .cafeteria-about-image-wrap {
-    padding: 10px;
-  }
-
-  .cafeteria-about-image {
+  .cafeteria-page .caf-media-frame {
     height: 260px;
-    border-radius: 14px;
   }
 
-  .cafeteria-image-decoration {
-    width: 80px;
-    height: 80px;
-    border-width: 3px;
-  }
-
-  .cafeteria-image-badge {
-    right: -2px;
-    bottom: -2px;
-    min-width: 120px;
-    padding: 10px 14px;
-    font-size: 12px;
-  }
-
-  .cafeteria-about-content {
-    padding: 0;
-  }
-
-  .cafeteria-about-content h2 {
-    font-size: 26px;
-  }
-
-  .cafeteria-about-content > p {
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .cafeteria-about-bottom {
-    margin-top: 18px;
-    padding-top: 14px;
-    font-size: 13px;
-  }
-
-  .cafeteria-highlight {
-    padding-bottom: 24px;
-  }
-
-  .cafeteria-highlight-card {
-    grid-template-columns: 52px 1fr;
-    gap: 16px;
-    padding: 20px 18px;
-    border-radius: 12px;
-  }
-
-  .cafeteria-highlight-icon {
-    width: 48px;
-    height: 48px;
-    font-size: 18px;
-    border-radius: 10px;
-  }
-
-  .cafeteria-highlight-card h3 {
-    font-size: 18px;
-  }
-
-  .cafeteria-highlight-card p {
-    font-size: 12px;
-  }
-
-  .cafeteria-highlight-arrow {
-    display: none;
+  .cafeteria-page .caf-error-banner {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
 
 @media (max-width: 480px) {
-  .cafeteria-hero {
-    padding: 24px 0 28px;
-    margin-bottom: 14px;
+  .cafeteria-page .caf-status,
+  .cafeteria-page .caf-hero,
+  .cafeteria-page .caf-content {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
   }
 
-  .cafeteria-hero-content h1 {
-    font-size: 22px;
+  .cafeteria-page .caf-hero {
+    padding: 30px 16px;
   }
 
-  .cafeteria-about {
-    padding: 12px 0 20px;
+  .cafeteria-page .caf-section-card,
+  .cafeteria-page .caf-cta-banner {
+    padding: 18px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cafeteria-page * {
+    transition: none !important;
+    animation: none !important;
   }
 
-  .cafeteria-about-image {
-    height: 220px;
-  }
-
-  .cafeteria-about-content h2 {
-    font-size: 22px;
-  }
-
-  .cafeteria-section-label {
-    font-size: 10px;
-  }
-
-  .cafeteria-highlight-card {
-    padding: 16px 14px;
-  }
-
-  .cafeteria-highlight-card h3 {
-    font-size: 16px;
+  .cafeteria-page .caf-amenity-card:hover,
+  .cafeteria-page .caf-retry-btn:hover {
+    transform: none !important;
   }
 }

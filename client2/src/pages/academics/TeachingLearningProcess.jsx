@@ -1,6 +1,14 @@
-import React, { useEffect, useState } from "react";
-
-import { FaBookOpen, FaTimes, FaExpand } from "react-icons/fa";
+import React, { useCallback, useEffect, useState } from "react";
+import { Spinner } from "react-bootstrap";
+import {
+  FaBookOpen,
+  FaChevronLeft,
+  FaChevronRight,
+  FaExpand,
+  FaImages,
+  FaSyncAlt,
+  FaTimes,
+} from "react-icons/fa";
 
 import { getTeachingLearningProcesses } from "../../services/teachingLearningProcessService";
 
@@ -8,25 +16,20 @@ import "./TeachingLearningProcess.css";
 
 const TeachingLearningProcess = () => {
   const [items, setItems] = useState([]);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
-
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
 
   /* =========================================================
      LOAD PUBLIC DATA
   ========================================================= */
 
-  const loadTeachingLearningProcesses = async () => {
+  const loadTeachingLearningProcesses = useCallback(async () => {
     try {
       setLoading(true);
-
       setError("");
 
       const response = await getTeachingLearningProcesses();
-
       const data = Array.isArray(response?.data) ? response.data : [];
 
       const sortedData = [...data].sort(
@@ -36,52 +39,70 @@ const TeachingLearningProcess = () => {
       setItems(sortedData);
     } catch (err) {
       console.error("Teaching Learning Process public loading error:", err);
-
       setError(
         err?.response?.data?.message ||
-        "Unable to load teaching learning process.",
+          "Unable to load teaching learning process.",
       );
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     loadTeachingLearningProcesses();
-  }, []);
+  }, [loadTeachingLearningProcesses]);
 
   /* =========================================================
-     CLOSE MODAL
+     MODAL CONTROLS
   ========================================================= */
 
-  const closePreview = () => {
-    setSelectedImage(null);
-  };
+  const closePreview = useCallback(() => {
+    setSelectedIndex(null);
+  }, []);
+
+  const showPrevImage = useCallback(() => {
+    setSelectedIndex((prev) => {
+      if (prev === null || items.length === 0) return null;
+      return (prev - 1 + items.length) % items.length;
+    });
+  }, [items.length]);
+
+  const showNextImage = useCallback(() => {
+    setSelectedIndex((prev) => {
+      if (prev === null || items.length === 0) return null;
+      return (prev + 1) % items.length;
+    });
+  }, [items.length]);
 
   /* =========================================================
-     ESCAPE KEY
+     KEYBOARD NAVIGATION
   ========================================================= */
 
   useEffect(() => {
+    if (selectedIndex === null) return undefined;
+
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         closePreview();
+      } else if (event.key === "ArrowLeft") {
+        showPrevImage();
+      } else if (event.key === "ArrowRight") {
+        showNextImage();
       }
     };
 
     document.addEventListener("keydown", handleKeyDown);
-
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [selectedIndex, closePreview, showPrevImage, showNextImage]);
 
   /* =========================================================
      BODY SCROLL LOCK
   ========================================================= */
 
   useEffect(() => {
-    if (selectedImage) {
+    if (selectedIndex !== null) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -90,17 +111,20 @@ const TeachingLearningProcess = () => {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [selectedImage]);
+  }, [selectedIndex]);
+
+  const selectedItem =
+    selectedIndex !== null ? items[selectedIndex] || null : null;
 
   return (
     <div className="publicTeachingLearningPage">
       {/* =====================================================
-          HERO (FULL WIDTH)
+          HERO (90% WIDTH)
       ===================================================== */}
 
       <section className="publicTeachingLearningHero">
         <div className="publicTeachingLearningHeroContainer text-center">
-          {/* <span className="publicTeachingLearningEyebrow">ACADEMICS</span> */}
+          <span className="publicTeachingLearningEyebrow">ACADEMICS</span>
 
           <h1 className="text-center">Teaching Learning Process</h1>
 
@@ -108,6 +132,16 @@ const TeachingLearningProcess = () => {
             Explore the teaching and learning practices that support academic
             excellence, innovation and holistic development at IMSEC.
           </p>
+
+          {items.length > 0 && (
+            <div className="publicTeachingLearningHeroMeta">
+              <span>
+                <FaImages aria-hidden="true" />
+                <strong>{items.length}</strong>{" "}
+                {items.length === 1 ? "Highlight" : "Highlights"} Featured
+              </span>
+            </div>
+          )}
         </div>
       </section>
 
@@ -117,37 +151,32 @@ const TeachingLearningProcess = () => {
         ===================================================== */}
 
         <section className="publicTeachingLearningSection">
-          {/* ===================================================
-            LOADING
-        =================================================== */}
-
           {loading && (
             <div className="publicTeachingLearningLoading">
-              <div className="publicTeachingLearningSpinner"></div>
-
+              <Spinner animation="border" />
               <p>Loading teaching learning activities...</p>
             </div>
           )}
 
-          {/* ===================================================
-            ERROR
-        =================================================== */}
-
           {!loading && error && (
             <div className="publicTeachingLearningError">
               <FaBookOpen />
-
               <p>{error}</p>
+              <button
+                type="button"
+                className="publicTeachingLearningRetryBtn"
+                onClick={loadTeachingLearningProcesses}
+              >
+                <FaSyncAlt /> Retry
+              </button>
             </div>
           )}
 
-          {/* ===================================================
-            EMPTY
-        =================================================== */}
-
           {!loading && !error && items.length === 0 && (
             <div className="publicTeachingLearningEmpty">
-              <FaBookOpen />
+              <div className="publicTeachingLearningEmptyIcon">
+                <FaBookOpen />
+              </div>
 
               <h3>No Activities Available</h3>
 
@@ -155,17 +184,21 @@ const TeachingLearningProcess = () => {
             </div>
           )}
 
-          {/* ===================================================
-            GALLERY
-        =================================================== */}
-
           {!loading && !error && items.length > 0 && (
             <div className="publicTeachingLearningGrid">
               {items.map((item, index) => (
                 <article
                   className="publicTeachingLearningCard"
-                  key={item._id}
-                  onClick={() => setSelectedImage(item.image)}
+                  key={item._id || index}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedIndex(index)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedIndex(index);
+                    }
+                  }}
                 >
                   <div className="publicTeachingLearningImage">
                     <img
@@ -179,14 +212,19 @@ const TeachingLearningProcess = () => {
                         <FaExpand />
                       </div>
 
-                      <span>View Image</span>
+                      <span>View Full Image</span>
                     </div>
                   </div>
 
                   <div className="publicTeachingLearningCardBottom">
-                    <span>Academic Activity</span>
+                    <div className="publicTeachingLearningCardTitle">
+                      <span>Academic Activity</span>
+                      <h3>Teaching Learning Process</h3>
+                    </div>
 
-                    <h3>Teaching Learning Process</h3>
+                    <span className="publicTeachingLearningCardIndex">
+                      #{String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
                 </article>
               ))}
@@ -196,12 +234,15 @@ const TeachingLearningProcess = () => {
       </div>
 
       {/* =====================================================
-          FULL IMAGE MODAL
+          FULL IMAGE LIGHTBOX MODAL
       ===================================================== */}
 
-      {selectedImage && (
+      {selectedItem && (
         <div
           className="publicTeachingLearningModal"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Teaching Learning Process image preview"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               closePreview();
@@ -217,8 +258,37 @@ const TeachingLearningProcess = () => {
             <FaTimes />
           </button>
 
+          {items.length > 1 && (
+            <button
+              type="button"
+              className="publicTeachingLearningModalNav prev"
+              onClick={showPrevImage}
+              aria-label="Previous image"
+            >
+              <FaChevronLeft />
+            </button>
+          )}
+
           <div className="publicTeachingLearningModalImage">
-            <img src={selectedImage} alt="Teaching Learning Process" />
+            <img
+              src={selectedItem.image}
+              alt={`Teaching Learning Process ${selectedIndex + 1}`}
+            />
+          </div>
+
+          {items.length > 1 && (
+            <button
+              type="button"
+              className="publicTeachingLearningModalNav next"
+              onClick={showNextImage}
+              aria-label="Next image"
+            >
+              <FaChevronRight />
+            </button>
+          )}
+
+          <div className="publicTeachingLearningModalCounter">
+            Image {selectedIndex + 1} of {items.length}
           </div>
         </div>
       )}

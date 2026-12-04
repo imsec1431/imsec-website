@@ -1,23 +1,79 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Container, Row, Col } from "react-bootstrap";
-import { FaLinkedinIn } from "react-icons/fa6";
+import { FaLinkedinIn, FaUsers, FaGraduationCap } from "react-icons/fa6";
+import {
+  FaCheckCircle,
+  FaQuoteLeft,
+  FaArrowRight,
+  FaUserTie,
+  FaFlask,
+  FaHandshake,
+  FaChalkboardTeacher,
+  FaAward,
+  FaCogs,
+} from "react-icons/fa";
 
 import "./executivecouncil.css";
 import { getMembers } from "../../services/executiveCouncilService";
 
+const councilResponsibilities = [
+  {
+    icon: <FaGraduationCap />,
+    title: "Academic Excellence",
+    description:
+      "Overseeing curriculum innovation, outcome-based education, and continuous academic enhancement across departments.",
+  },
+  {
+    icon: <FaChalkboardTeacher />,
+    title: "Faculty Mentorship",
+    description:
+      "Supporting faculty development programs, pedagogical excellence, and interdisciplinary teaching leadership.",
+  },
+  {
+    icon: <FaFlask />,
+    title: "Research & Innovation",
+    description:
+      "Driving funded research initiatives, patent filings, startup incubation, and technical consultancy projects.",
+  },
+  {
+    icon: <FaHandshake />,
+    title: "Industry Collaborations",
+    description:
+      "Building corporate partnerships, Centres of Excellence, internships, and placement readiness programs.",
+  },
+  {
+    icon: <FaAward />,
+    title: "Quality Assurance",
+    description:
+      "Maintaining high accreditation standards through periodic academic audits and institutional benchmarking.",
+  },
+  {
+    icon: <FaCogs />,
+    title: "Student Development",
+    description:
+      "Creating vibrant co-curricular ecosystems, leadership forums, and global career pathways for students.",
+  },
+];
+
 const ExecutiveCouncil = () => {
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [failedImages, setFailedImages] = useState({});
 
   const fetchMembers = async () => {
     try {
+      setLoading(true);
+      setError("");
       const res = await getMembers();
 
       if (res.data?.data) {
         setMembers(res.data.data);
       }
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      console.error("Executive Council load error:", err);
+      setError("Unable to load Executive Council members right now.");
     } finally {
       setLoading(false);
     }
@@ -27,157 +83,218 @@ const ExecutiveCouncil = () => {
     fetchMembers();
   }, []);
 
+  const getInitials = (name = "") =>
+    name
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join("") || "EC";
+
+  const HeroSection = () => (
+    <section className="executive-hero">
+      <div className="executive-hero-container">
+        <div className="hero-content">
+          <span className="executive-hero-eyebrow">
+            LEADERSHIP &amp; GOVERNANCE
+          </span>
+          <h1>Executive Council</h1>
+          <p>
+            Experienced academicians, mentors, and administrators guiding IMS
+            Engineering College toward academic rigor, research excellence, and
+            holistic student growth.
+          </p>
+          {/* Home / About / Executive Council */}
+        </div>
+
+        <div className="executive-hero-icon">
+          <FaUserTie />
+        </div>
+      </div>
+    </section>
+  );
+
   if (loading) {
     return (
-      <div className="text-center py-5">
-        <h3>Loading...</h3>
+      <div className="executive-page">
+        <HeroSection />
+        <div className="executive-status">
+          <div className="executive-spinner" aria-hidden="true" />
+          <h3>Loading Executive Council...</h3>
+          <p>Please wait while we fetch council leadership details.</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <>
+    <main className="executive-page">
       {/* ================= Hero ================= */}
-      <section className="executive-hero" style={{ textAlign: "center" }}>
-        <Container
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <div
-            className="hero-content text-center"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              textAlign: "center",
-              width: "100%",
-              margin: "0 auto",
-            }}
-          >
-            <h1
-              className="text-center"
-              style={{
-                textAlign: "center",
-                width: "100%",
-                margin: "0 0 10px 0",
-                color: "#ffffff",
-              }}
-            >
-              Executive Council
-            </h1>
-
-            {/* <p
-              className="text-center"
-              style={{
-                color: "white",
-                margin: "0 auto",
-                textAlign: "center",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                flexWrap: "wrap",
-                width: "100%",
-              }}
-            >
-              Home
-              <span style={{ color: "#fdb913", margin: "0 8px" }}>/</span>
-              About
-              <span style={{ color: "#fdb913", margin: "0 8px" }}>/</span>
-              Executive Council
-            </p> */}
-          </div>
-        </Container>
-      </section>
+      <HeroSection />
 
       {/* ================= Introduction ================= */}
       <section className="executive-intro">
         <Container>
-          <Row className="justify-content-center">
-            <Col lg={12} md={12}>
-              <div className="text-center mb-4">
-                <h2 className="section-title text-center">
-                  Executive Council
-                </h2>
-              </div>
+          <div className="executive-intro-card">
+            <div className="executive-section-header text-center">
+              <span className="executive-section-badge">COUNCIL MANDATE</span>
+              <h2 className="section-title centered">Executive Council</h2>
+            </div>
 
-              <p
-                style={{
-                  textAlign: "justify",
-                  textJustify: "inter-word",
-                  margin: "0 auto 14px",
-                }}
-              >
+            <div className="executive-intro-copy">
+              <p>
                 The Executive Council of IMS Engineering College comprises
                 experienced academicians and administrators committed to
                 academic excellence, innovation, institutional growth and
                 student success.
               </p>
 
-              <p
-                style={{
-                  textAlign: "justify",
-                  textJustify: "inter-word",
-                  margin: "0 auto",
-                }}
-              >
+              <p>
                 Their collective vision and leadership guide the institution
                 towards continuous improvement, quality education and global
                 recognition.
               </p>
-            </Col>
-          </Row>
+            </div>
+
+            <div className="executive-mandate-pills">
+              <span>
+                <FaCheckCircle /> Academic Governance
+              </span>
+              <span>
+                <FaCheckCircle /> Institutional Strategy
+              </span>
+              <span>
+                <FaCheckCircle /> Quality &amp; Innovation
+              </span>
+            </div>
+          </div>
         </Container>
       </section>
 
       {/* ================= Members ================= */}
       <section className="executive-members">
         <Container fluid="lg">
-          <div className="text-center mb-4">
-            <h2 className="section-title">
-              Meet Our  Executive Council
-              <span></span>
-            </h2>
-          </div>
-
-          <Row className="g-4">
-            {members.map((member) => (
-              /* lg={3} creates 4 cards per row on desktop (12 / 3 = 4) */
-              <Col lg={3} md={6} sm={12} key={member._id}>
-                <div className="member-card h-100">
-                  <div className="member-image-wrapper">
-                    <img
-                      src={member.imageUrl}
-                      alt={member.name}
-                      className="member-image"
-                    />
-                  </div>
-
-                  <div className="member-body">
-                    <h4>{member.name}</h4>
-
-                    <span>{member.designation}</span>
-
-                    <div className="member-social">
-                      {member.linkedin && (
-                        <a
-                          href={member.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <FaLinkedinIn />
-                        </a>
-                      )}
-                    </div>
-                  </div>
+          <div className="executive-members-card">
+            <div className="executive-section-header text-center">
+              <span className="executive-section-badge">LEADERSHIP TEAM</span>
+              <h2 className="section-title centered">
+                Meet Our Executive Council
+              </h2>
+              {members.length > 0 && (
+                <div className="executive-member-count">
+                  <FaUsers /> {members.length} Council Members
                 </div>
-              </Col>
-            ))}
-          </Row>
+              )}
+            </div>
+
+            {error ? (
+              <div className="executive-empty-state">
+                <p>{error}</p>
+              </div>
+            ) : members.length === 0 ? (
+              <div className="executive-empty-state">
+                <p>No council members are published at the moment.</p>
+              </div>
+            ) : (
+              <Row className="g-4">
+                {members.map((member, index) => {
+                  const hasValidImage =
+                    Boolean(member.imageUrl) && !failedImages[member._id];
+
+                  return (
+                    <Col lg={3} md={6} sm={12} key={member._id || index}>
+                      <article className="member-card">
+                        <div className="member-card-top">
+                          <span className="member-index">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                        </div>
+
+                        <div className="member-image-wrapper">
+                          {hasValidImage ? (
+                            <img
+                              src={member.imageUrl}
+                              alt={member.name}
+                              className="member-image"
+                              onError={() =>
+                                setFailedImages((prev) => ({
+                                  ...prev,
+                                  [member._id]: true,
+                                }))
+                              }
+                            />
+                          ) : (
+                            <div
+                              className="member-image-fallback"
+                              aria-label={member.name}
+                            >
+                              {getInitials(member.name)}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="member-body">
+                          <h4>{member.name}</h4>
+
+                          <span className="member-designation">
+                            {member.designation}
+                          </span>
+
+                          {member.linkedin && (
+                            <div className="member-social">
+                              <a
+                                href={member.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${member.name} on LinkedIn`}
+                                title="Connect on LinkedIn"
+                              >
+                                <FaLinkedinIn />
+                                <span>LinkedIn</span>
+                              </a>
+                            </div>
+                          )}
+                        </div>
+                      </article>
+                    </Col>
+                  );
+                })}
+              </Row>
+            )}
+          </div>
+        </Container>
+      </section>
+
+      {/* ================= Roles & Responsibilities ================= */}
+      <section className="executive-responsibilities">
+        <Container fluid="lg">
+          <div className="executive-responsibilities-card">
+            <div className="executive-section-header text-center">
+              <span className="executive-section-badge">KEY FUNCTIONS</span>
+              <h2 className="section-title centered">
+                Roles &amp; Responsibilities
+              </h2>
+            </div>
+
+            <Row className="g-4">
+              {councilResponsibilities.map((item, index) => (
+                <Col lg={4} md={6} sm={12} key={index}>
+                  <div className="executive-resp-card">
+                    <div className="executive-resp-top">
+                      <div className="executive-resp-icon">{item.icon}</div>
+                      <span className="executive-resp-index">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <h4>{item.title}</h4>
+
+                    <p>{item.description}</p>
+                  </div>
+                </Col>
+              ))}
+            </Row>
+          </div>
         </Container>
       </section>
 
@@ -185,19 +302,37 @@ const ExecutiveCouncil = () => {
       <section className="leadership-quote">
         <Container>
           <div className="quote-box">
-            <span className="quote-icon">"</span>
+            <div className="quote-icon-badge">
+              <FaQuoteLeft />
+            </div>
 
-            <h2 style={{ color: "white" }}>
-              Strong leadership inspires innovation, builds character and
-              creates opportunities for every student to achieve excellence.
+            <span className="quote-eyebrow">VISIONARY LEADERSHIP</span>
+
+            <h2>
+              &ldquo;Strong leadership inspires innovation, builds character and
+              creates opportunities for every student to achieve excellence.&rdquo;
             </h2>
-            <span className="quote-icon">"</span>
 
             {/* <h5>Executive Council</h5> */}
+
+            <div className="executive-quote-actions">
+              <Link
+                to="/about/GoverningBody"
+                className="executive-quote-btn primary"
+              >
+                Governing Body <FaArrowRight />
+              </Link>
+              <Link
+                to="/about/DirectorsMessage"
+                className="executive-quote-btn secondary"
+              >
+                Director&apos;s Message <FaArrowRight />
+              </Link>
+            </div>
           </div>
         </Container>
       </section>
-    </>
+    </main>
   );
 };
 

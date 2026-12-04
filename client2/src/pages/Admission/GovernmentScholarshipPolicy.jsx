@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from "react";
 
 import { Alert, Button, Spinner } from "react-bootstrap";
+import {
+  FaDownload,
+  FaExternalLinkAlt,
+  FaFilePdf,
+  FaInfoCircle,
+  FaSyncAlt,
+} from "react-icons/fa";
 
 import {
   getPublicGovernmentScholarshipPolicy,
@@ -35,12 +42,9 @@ const GovernmentScholarshipPolicy = () => {
   const loadPolicy = async () => {
     try {
       setLoading(true);
-
       setError("");
 
       const response = await getPublicGovernmentScholarshipPolicy();
-
-      // console.log("Public Government Scholarship Policy:", response);
 
       if (!response?.success) {
         throw new Error(
@@ -79,16 +83,8 @@ const GovernmentScholarshipPolicy = () => {
 
     if (!url) {
       setError("Government scholarship policy PDF is not available.");
-
       return;
     }
-
-    /*
-     * Open only after the user clicks.
-     *
-     * Nothing is automatically downloaded
-     * when the page is refreshed.
-     */
 
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -102,29 +98,16 @@ const GovernmentScholarshipPolicy = () => {
 
     if (!url) {
       setError("Government scholarship policy PDF is not available.");
-
       return;
     }
 
-    /*
-     * Download happens ONLY after clicking
-     * the Download button.
-     */
-
     const link = document.createElement("a");
-
     link.href = url;
-
     link.target = "_blank";
-
     link.rel = "noopener noreferrer";
-
     link.download = "Government-Scholarship-Policy.pdf";
-
     document.body.appendChild(link);
-
     link.click();
-
     document.body.removeChild(link);
   };
 
@@ -151,8 +134,15 @@ const GovernmentScholarshipPolicy = () => {
   if (error && !policy) {
     return (
       <div className="government-scholarship-public-page">
-        <div className="government-scholarship-container">
+        <div className="government-scholarship-error">
           <Alert variant="danger">{error}</Alert>
+          <button
+            type="button"
+            className="government-scholarship-retry-btn"
+            onClick={loadPolicy}
+          >
+            <FaSyncAlt /> Retry
+          </button>
         </div>
       </div>
     );
@@ -167,7 +157,11 @@ const GovernmentScholarshipPolicy = () => {
       <div className="government-scholarship-public-page">
         <div className="government-scholarship-container">
           <div className="government-scholarship-empty">
-            <div className="government-scholarship-empty-icon">📄</div>
+            <div className="government-scholarship-empty-icon">
+              <FaFilePdf />
+            </div>
+
+            <span>ADMISSIONS</span>
 
             <h1>Government Scholarship Policies</h1>
 
@@ -194,7 +188,7 @@ const GovernmentScholarshipPolicy = () => {
   return (
     <div className="government-scholarship-public-page">
       {/* =================================================
-          HERO (FULL WIDTH)
+          HERO
       ================================================= */}
 
       <section className="government-scholarship-hero">
@@ -216,7 +210,7 @@ const GovernmentScholarshipPolicy = () => {
                 onClick={handleViewPdf}
                 disabled={!pdfUrl}
               >
-                View PDF
+                <FaExternalLinkAlt /> View PDF
               </Button>
 
               <Button
@@ -225,7 +219,7 @@ const GovernmentScholarshipPolicy = () => {
                 onClick={handleDownloadPdf}
                 disabled={!pdfUrl}
               >
-                Download PDF
+                <FaDownload /> Download PDF
               </Button>
             </div>
           </div>
@@ -235,7 +229,10 @@ const GovernmentScholarshipPolicy = () => {
           ================================================= */}
 
           <div className="government-scholarship-document">
-            <div className="government-scholarship-pdf-icon">PDF</div>
+            <div className="government-scholarship-pdf-icon">
+              <FaFilePdf />
+              <span>PDF</span>
+            </div>
 
             <div className="government-scholarship-document-info">
               <strong>
@@ -270,20 +267,38 @@ const GovernmentScholarshipPolicy = () => {
 
         <section className="government-scholarship-pdf-section">
           <div className="government-scholarship-pdf-header">
-            <div>
-              <span>OFFICIAL DOCUMENT</span>
+            <div className="government-scholarship-pdf-title-group">
+              <div
+                className="government-scholarship-header-icon"
+                aria-hidden="true"
+              >
+                <FaFilePdf />
+              </div>
+              <div>
+                <span>OFFICIAL DOCUMENT</span>
 
-              <h2>Scholarship Policy Document</h2>
+                <h2>Scholarship Policy Document</h2>
+              </div>
             </div>
 
             {pdfUrl && (
-              <Button
-                type="button"
-                className="government-scholarship-header-download"
-                onClick={handleDownloadPdf}
-              >
-                Download PDF
-              </Button>
+              <div className="government-scholarship-pdf-header-actions">
+                <Button
+                  type="button"
+                  className="government-scholarship-header-open"
+                  onClick={handleViewPdf}
+                >
+                  <FaExternalLinkAlt /> Open Fullscreen
+                </Button>
+
+                <Button
+                  type="button"
+                  className="government-scholarship-header-download"
+                  onClick={handleDownloadPdf}
+                >
+                  <FaDownload /> Download PDF
+                </Button>
+              </div>
             )}
           </div>
 
@@ -297,7 +312,9 @@ const GovernmentScholarshipPolicy = () => {
             </div>
           ) : (
             <div className="government-scholarship-pdf-unavailable">
-              <div>📄</div>
+              <div>
+                <FaFilePdf />
+              </div>
 
               <h3>PDF Not Available</h3>
 
@@ -311,7 +328,9 @@ const GovernmentScholarshipPolicy = () => {
         ================================================= */}
 
         <section className="government-scholarship-information">
-          <div className="government-scholarship-information-icon">i</div>
+          <div className="government-scholarship-information-icon">
+            <FaInfoCircle />
+          </div>
 
           <div>
             <h3>Government Scholarship Information</h3>

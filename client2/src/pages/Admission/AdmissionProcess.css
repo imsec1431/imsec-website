@@ -3,12 +3,16 @@
    PUBLIC ADMISSION PROCESS
 ========================================================= */
 
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
 .admissionProcessPage {
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-  background: #ffffff;
+  background: #f8fafc;
   color: #172033;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  padding-bottom: 55px;
 }
 
 /* =========================================================
@@ -16,7 +20,8 @@
 ========================================================= */
 
 .admissionProcessContainer {
-  width: min(1180px, calc(100% - 40px));
+  width: 90%;
+  max-width: 90%;
   margin: 0 auto;
 }
 
@@ -26,30 +31,31 @@
 
 .admissionProcessLoading {
   min-height: 60vh;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   text-align: center;
   padding: 40px 20px;
 }
 
+.admissionProcessLoading .spinner-border {
+  width: 44px;
+  height: 44px;
+  color: #002147;
+}
+
 .admissionProcessLoading h3 {
-  margin: 18px 0 5px;
-
-  font-size: 20px;
+  margin: 18px 0 6px;
+  font-size: 21px;
   font-weight: 700;
-
-  color: #172033;
+  color: #002147;
 }
 
 .admissionProcessLoading p {
   margin: 0;
-
-  color: #6b7280;
-  font-size: 14px;
+  color: #64748b;
+  font-size: 15px;
 }
 
 /* =========================================================
@@ -58,9 +64,12 @@
 
 .admissionProcessError {
   width: min(800px, calc(100% - 40px));
-
   margin: 80px auto;
-
+  padding: 32px 24px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.06);
   text-align: center;
 }
 
@@ -70,25 +79,19 @@
 
 .admissionProcessError button {
   border: 0;
-
-  padding: 10px 22px;
-
-  border-radius: 6px;
-
-  background: #174ea6;
-
+  padding: 11px 24px;
+  border-radius: 8px;
+  background: #002147;
   color: #ffffff;
-
-  font-size: 14px;
-  font-weight: 600;
-
+  font-size: 14.5px;
+  font-weight: 700;
   cursor: pointer;
-
   transition: 0.2s ease;
 }
 
 .admissionProcessError button:hover {
-  background: #123d83;
+  background: #fdb913;
+  color: #002147;
 }
 
 /* =========================================================
@@ -96,120 +99,79 @@
 ========================================================= */
 
 .admissionProcessEmpty {
-  min-height: 65vh;
-
+  width: min(760px, calc(100% - 40px));
+  margin: 70px auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   text-align: center;
-
-  padding: 50px 20px;
+  padding: 55px 28px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.06);
 }
 
 .admissionEmptyIcon {
   width: 70px;
   height: 70px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   margin-bottom: 20px;
-
-  border-radius: 50%;
-
-  background: #edf4ff;
-
-  color: #174ea6;
-
+  border-radius: 16px;
+  background: #eaf3fb;
+  color: #002147;
   font-size: 28px;
 }
 
 .admissionProcessEmpty > span {
   margin-bottom: 8px;
-
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-
   letter-spacing: 2px;
-
-  color: #b2872f;
+  color: #fdb913;
 }
 
 .admissionProcessEmpty h1 {
   margin: 0 0 10px;
-
-  font-size: 36px;
-  font-weight: 750;
-
-  color: #172033;
+  font-size: 34px;
+  font-weight: 800;
+  color: #002147;
 }
 
 .admissionProcessEmpty p {
   max-width: 600px;
-
   margin: 0;
-
-  color: #6b7280;
-
-  line-height: 1.7;
+  color: #64748b;
+  font-size: 15.5px;
+  line-height: 1.75;
 }
 
 /* =========================================================
-   BREADCRUMB
-========================================================= */
-
-.admissionBreadcrumb {
-  min-height: 40px;
-
-  display: flex;
-  align-items: center;
-
-  gap: 10px;
-
-  padding: 6px 0;
-
-  font-size: 13px;
-
-  color: #7b8495;
-}
-
-.admissionBreadcrumb svg {
-  width: 10px;
-  height: 10px;
-
-  color: #b2872f;
-}
-
-.admissionBreadcrumb strong {
-  color: #26344d;
-
-  font-weight: 650;
-}
-
-/* =========================================================
-   HERO
-========================================================= */
-
-/* =========================================================
-   HERO (Solid Footer Theme #002147, Centered)
+   HERO (SOLID FOOTER THEME #002147)
 ========================================================= */
 
 .admissionHero {
   position: relative;
-  min-height: 200px;
+  width: 90% !important;
+  max-width: 90% !important;
+  margin: 28px auto 32px !important;
+  min-height: 220px;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
   overflow: hidden;
-  padding: 40px 15px;
+  padding: 42px 32px;
   background: #002147 !important;
   background-image: none !important;
   color: #ffffff;
-  border-bottom: 2px solid #fdb913;
+  border-radius: 16px;
+  border-bottom: 3px solid #fdb913;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
 }
 
 .admissionHero::before,
@@ -226,7 +188,7 @@
   position: relative;
   z-index: 2;
   width: 100% !important;
-  max-width: 900px !important;
+  max-width: 920px !important;
   margin: 0 auto !important;
   display: flex !important;
   flex-direction: column !important;
@@ -236,13 +198,9 @@
   padding: 0 !important;
 }
 
-/* =========================================================
-   HERO CONTENT
-========================================================= */
-
 .admissionHeroContent {
   width: 100% !important;
-  max-width: 850px !important;
+  max-width: 860px !important;
   margin: 0 auto !important;
   display: flex !important;
   flex-direction: column !important;
@@ -251,25 +209,35 @@
 }
 
 .admissionHeroTag {
-  display: inline-block;
-  margin-bottom: 10px;
-  padding: 4px 14px;
-  border: 1px solid rgba(253, 185, 19, 0.4);
-  border-radius: 20px;
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 6px 16px;
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  border-radius: 999px;
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
   color: #fdb913;
-  background: rgba(0, 33, 71, 0.5);
+  background: rgba(253, 185, 19, 0.14);
+}
+
+.admissionHeroTag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fdb913;
 }
 
 .admissionHero h1 {
-  margin: 0 0 10px 0 !important;
-  font-size: clamp(2rem, 4vw, 2.8rem) !important;
+  margin: 0 0 14px 0 !important;
+  font-size: clamp(28px, 3.8vw, 42px) !important;
   line-height: 1.2 !important;
   font-weight: 800 !important;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
   color: #ffffff !important;
   text-align: center !important;
   width: 100% !important;
@@ -281,13 +249,11 @@
 }
 
 .admissionHeroContent > p {
-  max-width: 780px;
-  margin: 0 auto 18px auto;
-  color: rgba(255, 255, 255, 0.9);
+  max-width: 800px;
+  margin: 0 auto 22px auto;
+  color: rgba(255, 255, 255, 0.92);
   font-size: 16.5px;
   line-height: 1.8;
-  text-align: justify !important;
-  text-justify: inter-word;
 }
 
 /* =========================================================
@@ -300,28 +266,28 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .admissionPrimaryButton,
 .admissionSecondaryButton {
-  min-height: 44px;
+  min-height: 46px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 0 22px;
-  border-radius: 8px;
+  gap: 9px;
+  padding: 0 24px;
+  border-radius: 9px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   transition:
-    transform 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease;
+    transform 0.22s ease,
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
 }
 
 .admissionPrimaryButton {
@@ -332,21 +298,22 @@
 
 .admissionPrimaryButton:hover {
   transform: translateY(-2px);
-  background: #e5a70f;
-  border-color: #e5a70f;
+  background: #ffffff;
+  border-color: #ffffff;
   color: #002147;
 }
 
 .admissionSecondaryButton {
-  border: 2px solid rgba(255, 255, 255, 0.6);
-  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
 }
 
 .admissionSecondaryButton:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.15);
+  background: #ffffff;
   border-color: #ffffff;
+  color: #002147;
 }
 
 /* =========================================================
@@ -354,7 +321,7 @@
 ========================================================= */
 
 .admissionSectionHeading {
-  max-width: 760px;
+  max-width: 800px;
   margin: 0 auto 32px;
   text-align: center;
 }
@@ -372,8 +339,8 @@
 .admissionSectionHeading h2 {
   margin: 0;
   color: #002147;
-  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-  line-height: 1.2;
+  font-size: clamp(27px, 3.4vw, 36px);
+  line-height: 1.25;
   font-weight: 800;
   position: relative;
 }
@@ -381,21 +348,19 @@
 .admissionSectionHeading h2::after {
   content: "";
   display: block;
-  width: 60px;
-  height: 3px;
+  width: 56px;
+  height: 3.5px;
   background: #fdb913;
-  margin: 10px auto 0;
-  border-radius: 20px;
+  margin: 12px auto 0;
+  border-radius: 99px;
 }
 
 .admissionSectionHeading p {
-  max-width: 720px;
+  max-width: 740px;
   margin: 14px auto 0;
-  color: #555;
+  color: #475569;
   font-size: 16.5px;
   line-height: 1.8;
-  text-align: justify !important;
-  text-justify: inter-word;
 }
 
 /* =========================================================
@@ -414,10 +379,6 @@
   margin-right: auto !important;
   box-sizing: border-box !important;
 }
-
-/* =========================================================
-   INNER CONTAINER (FILLS 100% OF 90% SECTION)
-========================================================= */
 
 .admissionJourneySection .admissionProcessContainer,
 .admissionEligibilitySection .admissionProcessContainer,
@@ -438,84 +399,84 @@
 ========================================================= */
 
 .admissionJourneySection {
-  padding: 36px 0 20px !important;
+  padding: 40px 32px !important;
+  margin-bottom: 32px !important;
   background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
-
-/* =========================================================
-   STEPS GRID
-========================================================= */
 
 .admissionStepsGrid {
   display: grid;
-
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 20px;
+  gap: 22px;
 }
-
-/* =========================================================
-   STEP CARD
-========================================================= */
 
 .admissionStepCard {
   position: relative;
   height: 100%;
-  min-height: auto;
   overflow: hidden;
-  padding: 26px 24px;
-  border: 1px solid #edf2f7;
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.08);
-  border-bottom: 3px solid transparent;
+  padding: 28px 24px;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  border-radius: 14px;
+  background: #f8fafc;
+  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.04);
   transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-top-color 0.25s ease,
+    background 0.25s ease;
 }
 
 .admissionStepCard:hover {
-  transform: translateY(-6px);
-  border-bottom: 3px solid #fdb913;
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.14);
+  transform: translateY(-5px);
+  background: #ffffff;
+  border-top-color: #fdb913;
+  box-shadow: 0 14px 30px rgba(0, 33, 71, 0.11);
 }
 
 .admissionStepTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .admissionStepIcon {
-  width: 50px;
-  height: 50px;
+  width: 54px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: #e6eef7;
+  border-radius: 14px;
+  background: #eaf3fb;
   color: #002147;
-  font-size: 20px;
-  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+  font-size: 22px;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 .admissionStepCard:hover .admissionStepIcon {
   background: #002147;
   color: #fdb913;
-  transform: scale(1.08);
+  transform: translateY(-2px);
 }
 
 .admissionStepTop > span {
   display: inline-block;
-  background: #002147;
-  color: #ffffff;
-  padding: 4px 12px;
-  border-radius: 20px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: #002147;
+  padding: 5px 13px;
+  border-radius: 999px;
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
 }
 
 .admissionStepCard h3 {
@@ -523,9 +484,9 @@
   z-index: 2;
   margin: 0 0 10px;
   color: #002147;
-  font-size: 1.25rem;
+  font-size: 20.5px;
   line-height: 1.35;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .admissionStepCard p {
@@ -533,20 +494,18 @@
   z-index: 2;
   max-width: 100%;
   margin: 0;
-  color: #555;
-  font-size: 16px;
+  color: #475569;
+  font-size: 15.5px;
   line-height: 1.75;
-  text-align: justify !important;
-  text-justify: inter-word;
 }
 
 .admissionStepNumber {
   position: absolute;
   right: 14px;
-  bottom: -15px;
+  bottom: -14px;
   color: #002147;
-  opacity: 0.05;
-  font-size: 76px;
+  opacity: 0.045;
+  font-size: 80px;
   line-height: 1;
   font-weight: 800;
   user-select: none;
@@ -559,25 +518,22 @@
 ========================================================= */
 
 .admissionEligibilitySection {
-  padding: 36px 24px !important;
-  background: #f8f9fb !important;
-  border-radius: 14px !important;
-  border: 1px solid #edf2f7 !important;
-  box-shadow: 0 2px 10px rgba(0, 33, 71, 0.04) !important;
-  margin-top: 15px !important;
-  margin-bottom: 25px !important;
+  padding: 40px 32px !important;
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-top: 4px solid #002147 !important;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05) !important;
+  margin-top: 0 !important;
+  margin-bottom: 32px !important;
 }
-
-/* =========================================================
-   ELIGIBILITY TABLE
-========================================================= */
 
 .admissionEligibilityTableWrapper {
   overflow-x: auto;
-  border: 1px solid #edf2f7;
-  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.06);
 }
 
 .admissionEligibilityTable {
@@ -591,22 +547,24 @@
   background: #002147;
   color: #ffffff;
   text-align: left;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
-  border-bottom: 2px solid #fdb913;
+  border-bottom: 3px solid #fdb913;
+}
+
+.admissionEligibilityTable tbody tr:nth-child(even) {
+  background: #f8fafc;
 }
 
 .admissionEligibilityTable td {
   padding: 18px 24px;
-  border-bottom: 1px solid #edf2f7;
-  color: #475569;
-  font-size: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 15.5px;
   line-height: 1.75;
   vertical-align: top;
-  text-align: justify !important;
-  text-justify: inter-word;
 }
 
 .admissionEligibilityTable tbody tr:last-child td {
@@ -614,22 +572,34 @@
 }
 
 .admissionEligibilityTable tbody tr:hover {
-  background: #f8fafc;
+  background: #eff6ff;
 }
 
 .admissionEligibilityTable td strong {
   color: #002147;
   font-size: 16.5px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 /* =========================================================
-   ADMISSION MODES
+   ADMISSION MODES (NAVY SHOWCASE BAND)
 ========================================================= */
 
 .admissionModesSection {
-  padding: 45px 0;
-  background: #ffffff;
+  padding: 42px 32px !important;
+  margin-bottom: 32px !important;
+  background: #002147 !important;
+  border-radius: 16px !important;
+  border-bottom: 3px solid #fdb913 !important;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14) !important;
+}
+
+.admissionModesSection .admissionSectionHeading h2 {
+  color: #ffffff;
+}
+
+.admissionModesSection .admissionSectionHeading p {
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .admissionModesGrid {
@@ -641,72 +611,72 @@
 .admissionModeCard {
   position: relative;
   height: 100%;
-  min-height: auto;
-  padding: 24px 20px;
-  border: 1px solid #edf2f7;
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.08);
-  border-bottom: 3px solid transparent;
+  padding: 26px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
   transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .admissionModeCard:hover {
-  transform: translateY(-6px);
-  border-bottom: 3px solid #fdb913;
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.14);
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(253, 185, 19, 0.65);
 }
 
 .admissionModeIcon {
-  width: 50px;
-  height: 50px;
+  width: 54px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 18px;
-  border-radius: 50%;
-  background: #e6eef7;
-  color: #002147;
-  font-size: 20px;
-  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+  border-radius: 14px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.35);
+  color: #fdb913;
+  font-size: 22px;
+  transition: transform 0.25s ease;
 }
 
 .admissionModeCard:hover .admissionModeIcon {
-  background: #002147;
-  color: #fdb913;
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 .admissionModeCard > span {
   display: inline-block;
-  margin-bottom: 8px;
-  background: #002147;
-  color: #ffffff;
-  padding: 3px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
+  margin-bottom: 10px;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.35);
+  color: #fdb913;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
   letter-spacing: 1px;
 }
 
 .admissionModeCard h3 {
   margin: 0 0 10px;
-  color: #002147;
-  font-size: 1.25rem;
-  line-height: 1.4;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1.35;
   font-weight: 700;
+  transition: color 0.25s ease;
+}
+
+.admissionModeCard:hover h3 {
+  color: #fdb913;
 }
 
 .admissionModeCard p {
   margin: 0;
-  color: #555;
-  font-size: 16px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 15.5px;
   line-height: 1.75;
-  text-align: justify !important;
-  text-justify: inter-word;
 }
 
 /* =========================================================
@@ -714,25 +684,22 @@
 ========================================================= */
 
 .admissionDocumentsSection {
-  padding: 36px 24px !important;
-  background: #f8f9fb !important;
-  border-radius: 14px !important;
-  border: 1px solid #edf2f7 !important;
-  box-shadow: 0 2px 10px rgba(0, 33, 71, 0.04) !important;
-  margin-top: 15px !important;
-  margin-bottom: 25px !important;
+  padding: 40px 32px !important;
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-top: 4px solid #002147 !important;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05) !important;
+  margin-top: 0 !important;
+  margin-bottom: 32px !important;
 }
 
 .admissionDocumentsLayout {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  grid-template-columns: 0.82fr 1.18fr;
   gap: 40px;
   align-items: start;
 }
-
-/* =========================================================
-   DOCUMENT INTRO
-========================================================= */
 
 .admissionDocumentsIntro {
   position: sticky;
@@ -752,8 +719,8 @@
 .admissionDocumentsIntro h2 {
   margin: 0;
   color: #002147;
-  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-  line-height: 1.2;
+  font-size: clamp(27px, 3.4vw, 36px);
+  line-height: 1.25;
   font-weight: 800;
   position: relative;
 }
@@ -761,20 +728,18 @@
 .admissionDocumentsIntro h2::after {
   content: "";
   display: block;
-  width: 60px;
-  height: 3px;
+  width: 56px;
+  height: 3.5px;
   background: #fdb913;
-  margin-top: 10px;
-  border-radius: 20px;
+  margin-top: 12px;
+  border-radius: 99px;
 }
 
 .admissionDocumentsIntro p {
   margin: 16px 0 0;
-  color: #555;
+  color: #475569;
   font-size: 16.5px;
   line-height: 1.8;
-  text-align: justify !important;
-  text-justify: inter-word;
 }
 
 .admissionDocumentsBadge {
@@ -782,24 +747,19 @@
   align-items: center;
   gap: 10px;
   margin-top: 24px;
-  padding: 10px 16px;
-  border: 1px solid #edf2f7;
-  border-radius: 25px;
-  background: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.06);
+  padding: 11px 18px;
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.12);
   color: #002147;
   font-size: 14.5px;
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .admissionDocumentsBadge svg {
   color: #fdb913;
   font-size: 16px;
 }
-
-/* =========================================================
-   DOCUMENT LIST
-========================================================= */
 
 .admissionDocumentsList {
   display: flex;
@@ -811,31 +771,38 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 52px;
-  padding: 14px 18px;
-  border: 1px solid #edf2f7;
-  border-radius: 14px;
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.04);
+  min-height: 56px;
+  padding: 15px 18px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #002147;
+  border-radius: 12px;
+  background: #f8fafc;
+  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.03);
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-left-color 0.22s ease,
+    background 0.22s ease;
 }
 
 .admissionDocumentRow:hover {
   transform: translateX(6px);
-  border-color: #fdb913;
-  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.08);
+  background: #ffffff;
+  border-left-color: #fdb913;
+  box-shadow: 0 8px 20px rgba(0, 33, 71, 0.08);
 }
 
 .admissionDocumentCheck {
-  flex: 0 0 auto;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #dcfce7;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #16a34a;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .admissionDocumentRow span {
@@ -844,8 +811,6 @@
   line-height: 1.6;
   font-weight: 600;
   word-break: break-word;
-  text-align: justify !important;
-  text-justify: inter-word;
 }
 
 /* =========================================================
@@ -853,40 +818,39 @@
 ========================================================= */
 
 .admissionDatesSection {
-  padding: 40px 0;
-  background: #ffffff;
+  padding: 0 0 32px !important;
 }
 
 .admissionDatesCard {
   display: flex;
   align-items: center;
   gap: 22px;
-  padding: 24px 28px;
-  border: 1px solid #edf2f7;
+  padding: 28px 32px;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #fdb913;
   border-radius: 16px;
-  background: #f8fafc;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.06);
-  border-left: 4px solid #fdb913;
+  background: #ffffff;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
 .admissionDatesIcon {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: 14px;
   background: #002147;
   color: #fdb913;
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .admissionDatesCard > div:last-child > span {
   display: inline-block;
   margin-bottom: 4px;
   color: #fdb913;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -895,44 +859,43 @@
 .admissionDatesCard h2 {
   margin: 0;
   color: #002147;
-  font-size: 21px;
-  font-weight: 750;
+  font-size: 22px;
+  font-weight: 800;
 }
 
 .admissionDatesCard p {
   margin: 6px 0 0;
-  color: #555;
+  color: #475569;
   font-size: 16px;
   line-height: 1.75;
-  text-align: justify !important;
-  text-justify: inter-word;
 }
 
 /* =========================================================
-   BOTTOM CTA (Solid Footer Theme #002147)
+   BOTTOM CTA (SOLID FOOTER THEME #002147)
 ========================================================= */
 
 .admissionBottomCTA {
   position: relative;
   overflow: hidden;
-  padding: 38px 24px !important;
-  margin-top: 24px !important;
+  padding: 42px 32px !important;
+  margin-top: 0 !important;
   margin-bottom: 35px !important;
   background: #002147 !important;
   color: #ffffff !important;
   border: none !important;
-  border-radius: 14px !important;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12) !important;
+  border-bottom: 3px solid #fdb913 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14) !important;
 }
 
 .admissionCTAContent .admissionPrimaryButton {
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
 .admissionCTAContent {
   position: relative;
   z-index: 2;
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
   text-align: center;
 }
@@ -941,76 +904,33 @@
   display: inline-block;
   margin-bottom: 8px;
   color: #fdb913;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
 .admissionCTAContent h2 {
-  margin: 0 0 10px 0;
+  margin: 0 0 12px 0;
   color: #ffffff;
-  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  font-size: clamp(26px, 3.4vw, 36px);
   line-height: 1.25;
   font-weight: 800;
 }
 
 .admissionCTAContent p {
-  max-width: 680px;
-  margin: 14px auto 0;
+  max-width: 700px;
+  margin: 0 auto;
   color: rgba(255, 255, 255, 0.92);
   font-size: 16.5px;
   line-height: 1.8;
-  text-align: justify !important;
-  text-justify: inter-word;
-}
-
-.admissionCTAButton {
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-
-  margin-top: 27px;
-
-  min-height: 48px;
-
-  padding: 0 23px;
-
-  border: 1px solid #d4aa4c;
-
-  border-radius: 6px;
-
-  background: #d4aa4c;
-
-  color: #10284b;
-
-  font-size: 14px;
-
-  font-weight: 750;
-
-  text-decoration: none;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
-}
-
-.admissionCTAButton:hover {
-  transform: translateY(-2px);
-
-  background: #e1bb5e;
-
-  color: #10284b;
 }
 
 /* =========================================================
-   TABLET
+   TABLET & RESPONSIVE
 ========================================================= */
 
-@media (max-width: 1050px) {
+@media (max-width: 1120px) {
   .admissionStepsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1020,15 +940,12 @@
   }
 
   .admissionDocumentsLayout {
-    gap: 35px;
+    gap: 32px;
   }
 }
 
-/* =========================================================
-   TABLET / SMALL LAPTOP
-========================================================= */
-
-@media (max-width: 850px) {
+@media (max-width: 900px) {
+  .admissionHero,
   .admissionJourneySection,
   .admissionEligibilitySection,
   .admissionModesSection,
@@ -1038,20 +955,6 @@
     width: 94% !important;
     max-width: 94% !important;
   }
-}
-
-@media (max-width: 800px) {
-  .admissionHero {
-    min-height: 170px;
-    padding: 30px 15px;
-  }
-
-  .admissionJourneySection,
-  .admissionEligibilitySection,
-  .admissionModesSection,
-  .admissionDocumentsSection {
-    padding: 35px 0;
-  }
 
   .admissionDocumentsLayout {
     grid-template-columns: 1fr;
@@ -1060,17 +963,10 @@
   .admissionDocumentsIntro {
     position: static;
   }
-
-  .admissionDocumentsIntro h2 {
-    font-size: 28px;
-  }
 }
 
-/* =========================================================
-   MOBILE
-========================================================= */
-
 @media (max-width: 600px) {
+  .admissionHero,
   .admissionJourneySection,
   .admissionEligibilitySection,
   .admissionModesSection,
@@ -1081,26 +977,22 @@
     max-width: calc(100% - 24px) !important;
   }
 
-  .admissionProcessContainer {
-    width: 100% !important;
-  }
-
   .admissionHero {
-    min-height: 160px;
-    padding: 25px 12px;
+    margin: 18px auto 22px !important;
+    padding: 28px 18px;
   }
 
   .admissionHero h1 {
-    font-size: 1.8rem !important;
-    letter-spacing: -0.5px;
+    font-size: 26px !important;
   }
 
   .admissionHeroContent > p {
-    font-size: 13.5px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.7;
   }
 
   .admissionHeroActions {
+    width: 100%;
     flex-direction: column;
     align-items: stretch;
   }
@@ -1110,111 +1002,76 @@
     width: 100%;
   }
 
+  .admissionJourneySection,
+  .admissionEligibilitySection,
+  .admissionModesSection,
+  .admissionDocumentsSection {
+    padding: 26px 16px !important;
+    margin-bottom: 22px !important;
+  }
+
   .admissionSectionHeading {
     margin-bottom: 24px;
   }
 
-  .admissionSectionHeading h2 {
-    font-size: 1.6rem;
+  .admissionSectionHeading h2,
+  .admissionDocumentsIntro h2 {
+    font-size: 24px;
   }
 
-  .admissionSectionHeading p {
-    font-size: 13.5px;
+  .admissionSectionHeading p,
+  .admissionDocumentsIntro p {
+    font-size: 15.5px;
   }
 
-  .admissionStepsGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .admissionStepCard {
-    min-height: auto;
-    padding: 20px;
-  }
-
+  .admissionStepsGrid,
   .admissionModesGrid {
     grid-template-columns: 1fr;
   }
 
+  .admissionStepCard,
   .admissionModeCard {
-    min-height: auto;
-  }
-
-  .admissionDocumentsIntro h2 {
-    font-size: 1.6rem;
+    padding: 22px 18px;
   }
 
   .admissionDocumentRow {
     align-items: flex-start;
-    padding: 12px;
+    padding: 14px;
+  }
+
+  .admissionDatesSection {
+    padding: 0 0 22px !important;
   }
 
   .admissionDatesCard {
     align-items: flex-start;
-    padding: 18px;
+    padding: 20px 18px;
     gap: 14px;
   }
 
   .admissionDatesIcon {
-    width: 42px;
-    height: 42px;
-    flex-basis: 42px;
-    font-size: 17px;
-  }
-
-  .admissionDatesCard h2 {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
     font-size: 18px;
   }
 
   .admissionBottomCTA {
-    padding: 38px 15px !important;
-    margin-bottom: 30px;
+    padding: 30px 18px !important;
+    margin-bottom: 24px !important;
   }
 
   .admissionCTAContent h2 {
-    font-size: 1.6rem;
+    font-size: 24px;
   }
 }
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
-@media (max-width: 420px) {
-  .admissionHero h1 {
-    font-size: 1.6rem !important;
-  }
-
-  .admissionHeroTag {
-    font-size: 9px;
-    letter-spacing: 1.2px;
-  }
-
-  .admissionStepCard h3 {
-    font-size: 16px;
-  }
-
-  .admissionStepCard p,
-  .admissionModeCard p,
-  .admissionDocumentRow span {
-    font-size: 13px;
-  }
-
-  .admissionCTAContent h2 {
-    font-size: 1.5rem;
-  }
-}
-
-/* =========================================================
-   REDUCE MOTION
-========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .admissionStepCard,
   .admissionModeCard,
   .admissionDocumentRow,
   .admissionPrimaryButton,
-  .admissionSecondaryButton,
-  .admissionCTAButton {
+  .admissionSecondaryButton {
     transition: none;
   }
 }

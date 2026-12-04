@@ -1,77 +1,116 @@
 /* ===========================================
-        Governing Council Page
-        IMS Engineering College
-===========================================*/
+   GOVERNING COUNCIL PAGE
+   IMS Engineering College
+=========================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
-}
-
-body {
+.governing-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #172033;
   overflow-x: hidden;
-  background: #fff;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  padding-bottom: 55px;
 }
 
 /* ===========================================
-        Common
-===========================================*/
+   COMMON HEADINGS & BADGES
+=========================================== */
 
-.section-tag {
+.governing-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.45);
   color: #fdb913;
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 700;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  margin-bottom: 6px;
 }
 
-.section-title {
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
+.governing-hero-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fdb913;
+}
+
+.governing-section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.12);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: #002147;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.governing-section-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fdb913;
+}
+
+.governing-section-header {
+  max-width: 820px;
+  margin: 0 auto 28px;
+}
+
+.governing-page .section-title {
+  font-size: clamp(27px, 3.4vw, 37px);
   font-weight: 800;
   color: #002147;
-  margin-bottom: 12px;
+  line-height: 1.25;
+  margin-bottom: 14px;
 }
 
-.section-title span {
-  color: #fdb913;
-}
-
-.section-title::after {
+.governing-page .section-title::after {
   content: "";
   display: block;
-  width: 60px;
-  height: 3px;
+  width: 56px;
+  height: 3.5px;
   background: #fdb913;
-  margin-top: 10px;
-  border-radius: 20px;
+  margin-top: 12px;
+  border-radius: 99px;
 }
 
-.text-center .section-title::after {
-  margin: 10px auto 0;
+.governing-page .section-title.centered::after {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ===========================================
-        Hero (Solid Footer Theme #002147)
-===========================================*/
+   HERO (SOLID FOOTER THEME #002147)
+=========================================== */
 
 .governing-hero {
   position: relative;
-  min-height: 180px;
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #fff;
-  overflow: hidden;
+  width: 90% !important;
+  max-width: 90% !important;
+  margin: 28px auto 32px !important;
   background: #002147 !important;
   background-image: none !important;
-  border-bottom: 2px solid #fdb913;
-  padding: 30px 15px;
+  border-radius: 14px;
+  border-bottom: 3px solid #fdb913 !important;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  color: #ffffff !important;
+  overflow: hidden;
 }
 
 .governing-hero::before,
@@ -80,37 +119,31 @@ body {
   content: none !important;
 }
 
-.governing-hero .container {
-  width: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+.governing-hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 38px 42px;
 }
 
 .governing-hero .hero-content {
-  width: 100% !important;
-  max-width: 900px !important;
-  margin: 0 auto !important;
-  text-align: center !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  position: relative;
-  z-index: 2;
+  max-width: 820px;
+  text-align: left;
+  color: #ffffff !important;
 }
 
 .governing-hero .hero-content h1 {
-  font-size: clamp(2rem, 4vw, 2.8rem) !important;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #fff;
-  margin: 0 0 8px 0;
-  letter-spacing: -0.5px;
-  text-align: center;
-  width: 100%;
+  font-size: clamp(28px, 3.6vw, 40px) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  color: #ffffff !important;
+  margin: 0 0 12px 0 !important;
+  letter-spacing: -0.4px;
+  text-align: left !important;
 }
 
 .governing-hero .hero-content h1::after {
@@ -118,30 +151,40 @@ body {
 }
 
 .governing-hero .hero-content p {
-  font-size: 14px !important;
-  color: rgba(255, 255, 255, 0.9) !important;
-  margin: 0 auto;
-  line-height: 1.5;
-  text-align: center;
-  width: 100%;
+  max-width: 780px;
+  font-size: 16px !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  margin: 0 !important;
+  line-height: 1.75 !important;
+  text-align: justify !important;
+}
+
+.governing-hero-icon {
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
+  border: 1px solid rgba(253, 185, 19, 0.35);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fdb913;
+  font-size: 34px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: all 0.25s ease;
 }
 
-.governing-hero .hero-content span {
-  color: #fdb913 !important;
-  margin: 0 8px;
+.governing-hero:hover .governing-hero-icon {
+  background: rgba(253, 185, 19, 0.14);
+  border-color: #fdb913;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 /* ===========================================
-        Introduction
-===========================================*/
-
-/* ==========================================
-   ALL SECTIONS EXCEPT HERO (90% WIDTH)
-==========================================*/
+   90% SECTION WIDTH SYSTEM
+=========================================== */
 
 .governing-intro,
 .governing-members,
@@ -154,22 +197,12 @@ body {
   box-sizing: border-box !important;
 }
 
-/* ==========================================
-   INNER CONTAINER (FILLS 100% OF 90% SECTION)
-==========================================*/
-
 .governing-intro .container,
-.governing-intro .container-fluid,
-.governing-intro .container-lg,
-.governing-members .container,
 .governing-members .container-fluid,
 .governing-members .container-lg,
-.governing-responsibilities .container,
 .governing-responsibilities .container-fluid,
 .governing-responsibilities .container-lg,
-.governing-quote .container,
-.governing-quote .container-fluid,
-.governing-quote .container-lg {
+.governing-quote .container {
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 auto !important;
@@ -178,208 +211,404 @@ body {
   box-sizing: border-box !important;
 }
 
+/* ===========================================
+   INTRODUCTION CARD
+=========================================== */
+
 .governing-intro {
-  background: #fff;
-  padding: 36px 0 24px !important;
+  padding: 0 0 32px !important;
 }
 
-.governing-intro .section-title {
-  text-align: center;
+.governing-intro-card {
+  padding: 36px 38px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
-.governing-intro .section-title::after {
-  margin: 10px auto 0;
+.governing-intro-copy {
+  max-width: 960px;
+  margin: 0 auto;
 }
 
-.governing-intro p {
-  color: #555;
-  line-height: 1.8;
-  text-align: justify !important;
+.governing-intro-copy p {
+  color: #334155;
+  font-size: 16.5px;
+  line-height: 1.85;
+  text-align: justify;
   text-justify: inter-word;
-  margin-bottom: 12px;
+  margin: 0 0 14px;
+}
+
+.governing-intro-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.governing-mandate-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.governing-mandate-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #002147;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.governing-mandate-pills svg {
+  color: #fdb913;
+  font-size: 14px;
 }
 
 /* ===========================================
-        Governing Cards
-===========================================*/
+   GOVERNING MEMBERS
+=========================================== */
 
 .governing-members {
-  background: #f8f9fb !important;
-  padding: 36px 24px !important;
-  border-radius: 14px !important;
-  border: 1px solid #edf2f7 !important;
-  box-shadow: 0 2px 10px rgba(0, 33, 71, 0.04) !important;
-  margin-top: 15px !important;
-  margin-bottom: 25px !important;
+  padding: 0 0 32px !important;
+}
+
+.governing-members-card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
+}
+
+.governing-member-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #002147;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.governing-member-count svg {
+  color: #fdb913;
 }
 
 .governing-card {
-  background: #fff;
-  border-radius: 16px;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.08);
-  border: 1px solid #edf2f7;
-  transition: 0.35s;
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 18px 20px 24px;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.05);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-top-color 0.25s ease,
+    background 0.25s ease;
 }
 
 .governing-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.14);
+  background: #ffffff;
+  border-top-color: #fdb913;
+  box-shadow: 0 16px 34px rgba(0, 33, 71, 0.12);
+}
+
+.governing-card-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.governing-index {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
 }
 
 .governing-image-box {
-  max-width: 140px;
-  margin: 20px auto 10px auto;
+  width: 144px;
+  height: 144px;
+  margin: 0 auto 16px;
   overflow: hidden;
   border-radius: 50%;
+  border: 4px solid #eaf3fb;
+  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.12);
+  background: #002147;
+  transition: border-color 0.25s ease;
+}
+
+.governing-card:hover .governing-image-box {
+  border-color: #fdb913;
 }
 
 .governing-photo {
   width: 100%;
-  height: 140px;
+  height: 100%;
   object-fit: cover;
-  transition: 0.5s;
+  display: block;
+  transition: transform 0.45s ease;
 }
 
 .governing-card:hover .governing-photo {
-  transform: scale(1.06);
+  transform: scale(1.07);
+}
+
+.governing-photo-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #002147;
+  color: #fdb913;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
 .governing-body {
-  padding: 10px 18px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: center;
   text-align: center;
 }
 
 .governing-body h4 {
   color: #002147;
-  font-weight: 700;
-  font-size: 1.15rem;
-  margin-bottom: 6px;
+  font-weight: 800;
+  font-size: 19.5px;
+  line-height: 1.35;
+  margin: 0 0 10px;
 }
 
-.designation {
+.governing-page .designation {
   display: inline-block;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #002147;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 14px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.governing-card:hover .designation {
   background: #002147;
-  color: #ffffff;
-  padding: 4px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 12px;
+  border-color: #002147;
+  color: #fdb913;
+}
+
+.nominee-box {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.governing-card:hover .nominee-box {
+  background: #f8fafc;
 }
 
 .nominee {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
-  color: #002147;
+  gap: 6px;
+  color: #64748b;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 11px;
+  letter-spacing: 0.7px;
   margin-bottom: 4px;
 }
 
 .nominee svg {
   color: #fdb913;
+  font-size: 12px;
 }
 
 .nominee-text {
-  color: #666;
+  color: #002147;
   font-size: 13.5px;
-  margin-bottom: 14px;
-  font-weight: 500;
+  line-height: 1.45;
+  margin: 0;
+  font-weight: 600;
 }
 
-.member-social {
+.governing-page .member-social {
+  margin-top: auto;
   display: flex;
   justify-content: center;
-  gap: 12px;
 }
 
-.member-social a {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #002147;
-  color: #fff;
-  display: flex;
-  justify-content: center;
+.governing-page .member-social a {
+  display: inline-flex;
   align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
   text-decoration: none;
-  transition: 0.3s;
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
 }
 
-.member-social a:hover {
-  background: #00152e;
-  color: #fff;
-  transform: translateY(-3px);
+.governing-page .member-social a:hover {
+  background: #fdb913;
+  color: #002147;
+  transform: translateY(-2px);
+}
+
+.governing-empty-state {
+  padding: 36px 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 16px;
 }
 
 /* ===========================================
-        Responsibilities Section
-===========================================*/
+   ROLES & RESPONSIBILITIES SECTION
+=========================================== */
 
 .governing-responsibilities {
+  padding: 0 0 32px !important;
+}
+
+.governing-responsibilities-card {
   background: #ffffff;
-  padding: 38px 0;
+  padding: 40px 30px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
 .responsibility-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 24px 20px;
-  text-align: center;
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 26px 22px;
+  text-align: left;
   height: 100%;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.08);
-  border: 1px solid #edf2f7;
-  border-bottom: 3px solid transparent;
-  transition: 0.35s;
+  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.04);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  transition:
+    transform 0.25s ease,
+    border-top-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
 }
 
 .responsibility-card:hover {
-  transform: translateY(-6px);
-  border-bottom: 3px solid #fdb913;
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.14);
+  transform: translateY(-5px);
+  background: #ffffff;
+  border-top-color: #fdb913;
+  box-shadow: 0 14px 30px rgba(0, 33, 71, 0.11);
+}
+
+.responsibility-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
 }
 
 .responsibility-icon {
-  font-size: 45px;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #eaf3fb;
+  color: #002147;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.responsibility-card:hover .responsibility-icon {
+  background: #002147;
   color: #fdb913;
-  margin-bottom: 12px;
+}
+
+.responsibility-index {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
 }
 
 .responsibility-card h4 {
   color: #002147;
-  font-weight: 700;
-  font-size: 1.15rem;
-  margin-bottom: 8px;
+  font-weight: 800;
+  font-size: 20.5px;
+  margin-bottom: 10px;
 }
 
 .responsibility-card p {
-  color: #666;
-  font-size: 13.5px;
-  line-height: 1.6;
+  color: #475569;
+  font-size: 15.5px;
+  line-height: 1.75;
   margin: 0;
-  text-align: justify !important;
+  text-align: justify;
   text-justify: inter-word;
 }
 
 /* ===========================================
-        Quote Section (Solid Footer Theme #002147)
-===========================================*/
+   QUOTE SECTION (SOLID FOOTER THEME #002147)
+=========================================== */
 
 .governing-quote {
   background: #002147 !important;
   background-image: none !important;
-  color: #fff !important;
-  padding: 38px 24px !important;
+  color: #ffffff !important;
+  padding: 44px 32px !important;
   position: relative;
   overflow: hidden;
   border: none !important;
-  border-radius: 14px !important;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12) !important;
-  margin-top: 24px !important;
+  border-bottom: 3px solid #fdb913 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14) !important;
+  margin-top: 0 !important;
   margin-bottom: 35px !important;
 }
 
@@ -389,34 +618,48 @@ body {
   content: none !important;
 }
 
-.quote-box {
-  max-width: 850px;
+.governing-page .quote-box {
+  max-width: 860px;
   margin: auto;
   text-align: center;
   position: relative;
   z-index: 2;
-  padding: 0 15px;
 }
 
-.quote-icon {
-  display: block;
-  font-size: 48px;
+.quote-icon-badge {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.35);
   color: #fdb913;
-  line-height: 1;
-  margin-bottom: 10px;
-  font-weight: 700;
+  font-size: 22px;
 }
 
-.quote-box h2 {
-  font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+.quote-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #fdb913;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.governing-page .quote-box h2 {
+  font-size: clamp(20px, 2.6vw, 28px);
   font-weight: 600;
   font-style: italic;
-  line-height: 1.5;
-  margin-bottom: 12px;
-  color: #fff !important;
+  line-height: 1.55;
+  margin-bottom: 14px;
+  color: #ffffff !important;
 }
 
-.quote-box h5 {
+.governing-page .quote-box h5 {
   color: #fdb913;
   font-size: 16px;
   font-weight: 700;
@@ -424,25 +667,101 @@ body {
   letter-spacing: 0.5px;
 }
 
+.governing-quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.governing-quote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.governing-quote-btn.primary {
+  background: #fdb913;
+  color: #002147;
+}
+
+.governing-quote-btn.primary:hover {
+  background: #ffffff;
+  color: #002147;
+  transform: translateY(-2px);
+}
+
+.governing-quote-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.governing-quote-btn.secondary:hover {
+  background: #ffffff;
+  color: #002147;
+  transform: translateY(-2px);
+}
+
 /* ===========================================
-        Responsive
-===========================================*/
+   LOADING STATE
+=========================================== */
 
-@media (max-width: 992px) {
-  .governing-hero {
-    min-height: 160px;
-    padding: 25px 15px;
-  }
+.governing-status {
+  min-height: 45vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+}
 
-  .governing-intro,
-  .governing-members,
-  .governing-responsibilities,
-  .governing-quote {
-    padding: 30px 16px !important;
+.governing-spinner {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border: 4px solid #dbeafe;
+  border-top-color: #002147;
+  border-radius: 50%;
+  animation: governingSpin 0.8s linear infinite;
+}
+
+@keyframes governingSpin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-@media (max-width: 850px) {
+.governing-status h3 {
+  margin: 0 0 6px;
+  color: #002147;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.governing-status p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+
+@media (max-width: 900px) {
+  .governing-hero,
   .governing-intro,
   .governing-members,
   .governing-responsibilities,
@@ -450,32 +769,33 @@ body {
     width: 94% !important;
     max-width: 94% !important;
   }
-}
 
-@media (max-width: 768px) {
-  .governing-hero {
-    min-height: 150px;
-    padding: 20px 15px;
+  .governing-hero-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 24px;
+    gap: 20px;
   }
 
-  .hero-content h1 {
-    font-size: 1.8rem;
+  .governing-hero .hero-content {
+    text-align: center;
   }
 
-  .responsibility-card {
-    padding: 20px 16px;
+  .governing-hero .hero-content h1,
+  .governing-hero .hero-content p {
+    text-align: center !important;
   }
 
-  .quote-box h2 {
-    font-size: 1.15rem;
-  }
-
-  .quote-box h5 {
-    font-size: 15px;
+  .governing-hero-icon {
+    width: 68px;
+    height: 68px;
+    flex: 0 0 68px;
+    font-size: 28px;
   }
 }
 
 @media (max-width: 600px) {
+  .governing-hero,
   .governing-intro,
   .governing-members,
   .governing-responsibilities,
@@ -483,10 +803,57 @@ body {
     width: calc(100% - 24px) !important;
     max-width: calc(100% - 24px) !important;
   }
-}
 
-@media (max-width: 576px) {
-  .section-title {
-    font-size: 1.6rem;
+  .governing-hero {
+    margin: 18px auto 22px !important;
+  }
+
+  .governing-hero-container {
+    padding: 24px 18px;
+  }
+
+  .governing-hero .hero-content h1 {
+    font-size: 26px !important;
+  }
+
+  .governing-hero .hero-content p {
+    font-size: 15px !important;
+  }
+
+  .governing-intro,
+  .governing-members,
+  .governing-responsibilities {
+    padding: 0 0 22px !important;
+  }
+
+  .governing-intro-card {
+    padding: 22px 18px;
+  }
+
+  .governing-intro-copy p {
+    font-size: 15.5px;
+  }
+
+  .governing-members-card,
+  .governing-responsibilities-card {
+    padding: 26px 16px;
+  }
+
+  .governing-page .section-title {
+    font-size: 24px;
+  }
+
+  .governing-quote {
+    padding: 30px 18px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .governing-page .quote-box h2 {
+    font-size: 19px;
+  }
+
+  .governing-quote-btn {
+    width: 100%;
+    justify-content: center;
   }
 }

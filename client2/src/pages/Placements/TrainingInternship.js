@@ -1,15 +1,28 @@
-import { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Col, Row, Spinner } from "react-bootstrap";
 import {
-  FaUserGraduate,
+  FaBriefcase,
+  FaCheckCircle,
+  FaClipboardList,
+  FaDownload,
   FaEnvelope,
-  FaPhone,
-  FaFilePdf,
+  FaExclamationCircle,
   FaExternalLinkAlt,
+  FaFilePdf,
+  FaGraduationCap,
+  FaIndustry,
+  FaPhone,
+  FaSearch,
+  FaSyncAlt,
+  FaTimes,
+  FaUserGraduate,
+  FaUsers,
 } from "react-icons/fa";
-
 import trainingInternshipService from "../../services/trainingInternshipService";
-
 import "./trainingInternship.css";
+
+const DEFAULT_DESCRIPTION =
+  "The Training and Internship Cell facilitates structured industrial training, summer internships, live project mentorship, and technical skill-building opportunities to bridge academic concepts with real-world industry practices.";
 
 const TrainingInternship = () => {
   const [data, setData] = useState({
@@ -18,371 +31,475 @@ const TrainingInternship = () => {
       subtitle: "Training and Internship Cell",
       breadcrumb: "Home / Training & Internship",
     },
-
     introduction: {
       heading: "Training & Internship",
-      description:
-        "The Training and Internship Cell facilitates training opportunities, internships and industry exposure for students.",
+      description: DEFAULT_DESCRIPTION,
     },
-
     team: [],
-
     details: [],
-
     documents: [],
   });
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [teamSearch, setTeamSearch] = useState("");
+  const [docSearch, setDocSearch] = useState("");
 
-  /* =========================================================
-     LOAD DATA
-  ========================================================= */
+  const loadData = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        setLoading(true);
-        setError("");
+      const response =
+        await trainingInternshipService.getTrainingInternship();
+      const pageData = response?.data?.data || response?.data || response;
 
-        const response =
-          await trainingInternshipService.getTrainingInternship();
-
-        const pageData = response?.data?.data || response?.data || response;
-
-        setData({
-          hero: {
-            title: pageData?.hero?.title || "Training & Internship",
-
-            subtitle:
-              pageData?.hero?.subtitle || "Training and Internship Cell",
-
-            breadcrumb:
-              pageData?.hero?.breadcrumb || "Home / Training & Internship",
-          },
-
-          introduction: {
-            heading: pageData?.introduction?.heading || "Training & Internship",
-
-            description: pageData?.introduction?.description || "",
-          },
-
-          team: Array.isArray(pageData?.team) ? pageData.team : [],
-
-          details: Array.isArray(pageData?.details) ? pageData.details : [],
-
-          documents: Array.isArray(pageData?.documents)
-            ? pageData.documents
-            : [],
-        });
-      } catch (err) {
-        console.error("Training & Internship Page Error:", err);
-
-        setError(
-          err?.message || "Unable to load Training & Internship information.",
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadData();
+      setData({
+        hero: {
+          title: pageData?.hero?.title || "Training & Internship",
+          subtitle:
+            pageData?.hero?.subtitle || "Training and Internship Cell",
+          breadcrumb:
+            pageData?.hero?.breadcrumb || "Home / Training & Internship",
+        },
+        introduction: {
+          heading: pageData?.introduction?.heading || "Training & Internship",
+          description:
+            pageData?.introduction?.description || DEFAULT_DESCRIPTION,
+        },
+        team: Array.isArray(pageData?.team) ? pageData.team : [],
+        details: Array.isArray(pageData?.details) ? pageData.details : [],
+        documents: Array.isArray(pageData?.documents)
+          ? pageData.documents
+          : [],
+      });
+    } catch (err) {
+      console.error("Training & Internship Page Error:", err);
+      setError(
+        err?.message ||
+          "Unable to load Training & Internship information right now."
+      );
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  /* =========================================================
-     LOADING
-  ========================================================= */
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  const teamMembers = useMemo(() => {
+    return [...(data.team || [])]
+      .filter((member) => member?.published !== false)
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+  }, [data.team]);
+
+  const filteredTeam = useMemo(() => {
+    const query = teamSearch.trim().toLowerCase();
+    if (!query) return teamMembers;
+
+    return teamMembers.filter((member) =>
+      [member.name, member.designation, member.qualification, member.email]
+        .filter(Boolean)
+        .some((val) => String(val).toLowerCase().includes(query))
+    );
+  }, [teamMembers, teamSearch]);
+
+  const detailItems = useMemo(() => {
+    return [...(data.details || [])]
+      .filter((item) => item?.published !== false)
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+  }, [data.details]);
+
+  const documents = useMemo(() => {
+    return [...(data.documents || [])]
+      .filter((doc) => doc?.published !== false && doc?.pdfUrl)
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+  }, [data.documents]);
+
+  const filteredDocuments = useMemo(() => {
+    const query = docSearch.trim().toLowerCase();
+    if (!query) return documents;
+
+    return documents.filter((doc) =>
+      [doc.title, doc.heading]
+        .filter(Boolean)
+        .some((val) => String(val).toLowerCase().includes(query))
+    );
+  }, [documents, docSearch]);
 
   if (loading) {
     return (
-      <div className="training-public-page">
+      <main className="training-public-page">
         <div className="training-public-loading">
-          <div className="training-loading-spinner" />
-
-          <p>Loading Training & Internship...</p>
+          <Spinner animation="border" role="status" />
+          <p>Loading Training &amp; Internship Information...</p>
         </div>
-      </div>
-    );
-  }
-
-  /* =========================================================
-     ERROR
-  ========================================================= */
-
-  if (error) {
-    return (
-      <div className="training-public-page">
-        <section className="training-public-hero">
-          <div className="training-hero-container text-center">
-            <div className="training-hero-content text-center">
-              <h1 className="text-center">{data.hero.title}</h1>
-              <p className="text-center">{data.hero.subtitle}</p>
-            </div>
-          </div>
-        </section>
-
-        <div className="training-public-container">
-          <div className="training-public-error">
-            <h3>Unable to load information</h3>
-
-            <p>{error}</p>
-          </div>
-        </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="training-public-page">
-      {/* =====================================================
-          HERO (FULL WIDTH)
-      ===================================================== */}
-
+    <main className="training-public-page">
+      {/* ================= Hero Banner (90% Width, Centered, Simple Solid Navy) ================= */}
       <section className="training-public-hero">
-        <div className="training-hero-container text-center">
-          <div className="training-hero-content text-center">
-            <h1 className="text-center">{data.hero.title}</h1>
-            <p className="text-center">{data.hero.subtitle}</p>
-          </div>
-        </div>
-      </section>
+        <div className="training-hero-content">
+          <span className="training-hero-eyebrow">
+            CAREER &amp; INDUSTRY READINESS
+          </span>
+          <h1>{data.hero.title}</h1>
+          <p>{data.hero.subtitle}</p>
 
-      {/* =====================================================
-          INTRODUCTION
-      ===================================================== */}
-
-      <section className="training-introduction">
-        <div className="training-public-container">
-          <div className="training-intro-content">
-            <span className="training-section-label">ABOUT</span>
-
-            <h2>{data.introduction.heading}</h2>
-
-            <p>{data.introduction.description}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          TEAM
-      ===================================================== */}
-
-      {data.team.length > 0 && (
-        <section className="training-team-section">
-          <div className="training-public-container">
-            <div className="training-section-heading">
-              <span className="training-section-label">OUR TEAM</span>
-
-              <h2>Training & Internship Team</h2>
-
-              <p>
-                Meet the faculty members responsible for coordinating training
-                and internship activities.
-              </p>
-            </div>
-
-            <div className="training-team-grid">
-              {data.team.map((member, index) => (
-                <article
-                  className="training-team-card"
-                  key={member._id || index}
-                >
-                  {/* ===================================
-                        PHOTO
-                    ==================================== */}
-
-                  <div className="training-team-photo">
-                    {member.photo ? (
-                      <img
-                        src={member.photo}
-                        alt={member.name}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="training-team-placeholder">
-                        <FaUserGraduate />
-                      </div>
-                    )}
-                  </div>
-
-                  {/* ===================================
-                        CONTENT
-                    ==================================== */}
-
-                  <div className="training-team-content">
-                    <span className="training-team-number">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <h3>{member.name}</h3>
-
-                    <div className="training-team-designation">
-                      {member.designation}
-                    </div>
-
-                    {member.qualification && (
-                      <p className="training-team-qualification">
-                        {member.qualification}
-                      </p>
-                    )}
-
-                    {member.details && (
-                      <p className="training-team-details">{member.details}</p>
-                    )}
-
-                    {/* ===============================
-                          CONTACT
-                      ================================= */}
-
-                    {(member.email || member.phone) && (
-                      <div className="training-team-contact">
-                        {member.email && (
-                          <a href={`mailto:${member.email}`}>
-                            <FaEnvelope />
-                            <span>{member.email}</span>
-                          </a>
-                        )}
-
-                        {member.phone && (
-                          <a href={`tel:${member.phone}`}>
-                            <FaPhone />
-                            <span>{member.phone}</span>
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* =====================================================
-          TRAINING / INTERNSHIP DETAILS
-      ===================================================== */}
-
-      {data.details.length > 0 && (
-        <section className="training-details-section">
-          <div className="training-public-container">
-            <div className="training-section-heading">
-              <span className="training-section-label">INFORMATION</span>
-
-              <h2>Training & Internship</h2>
-
-              <p>
-                Information about student training and internship opportunities.
-              </p>
-            </div>
-
-            <div className="training-details-grid">
-              {data.details.map((item, index) => (
-                <article
-                  className="training-detail-card"
-                  key={item._id || index}
-                >
-                  <div className="training-detail-top">
-                    <span className="training-detail-number">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <span className="training-detail-title">{item.title}</span>
-                  </div>
-
-                  <h3>{item.heading}</h3>
-
-                  <p>{item.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* =====================================================
-          DOCUMENTS
-      ===================================================== */}
-
-      {data.documents.length > 0 && (
-        <section className="training-documents-section">
-          <div className="training-public-container">
-            <div className="training-section-heading">
-              <span className="training-section-label">RESOURCES</span>
-
-              <h2>Important Documents</h2>
-
-              <p>Access important training and internship related documents.</p>
-            </div>
-
-            <div className="training-document-grid">
-              {data.documents.map((document, index) => (
-                <article
-                  className="training-document-card"
-                  key={document._id || index}
-                >
-                  <div className="training-document-icon">
-                    <FaFilePdf />
-                  </div>
-
-                  <div className="training-document-content">
-                    <span className="training-document-number">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <h3>{document.title}</h3>
-
-                    <p>{document.heading}</p>
-
-                    {document.pdfUrl && (
-                      <a
-                        href={document.pdfUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="training-document-btn"
-                      >
-                        <FaFilePdf />
-
-                        <span>View Document</span>
-
-                        <FaExternalLinkAlt />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* =====================================================
-          FOOTER INFORMATION
-      ===================================================== */}
-
-      <section className="training-public-info">
-        <div className="training-public-container">
-          <div className="training-info-box">
-            <div className="training-info-icon">
-              <FaUserGraduate />
-            </div>
-
-            <div>
-              <span className="training-info-label">
-                TRAINING & INTERNSHIP CELL
+          <div className="training-hero-meta">
+            <span>
+              <FaIndustry />
+              Corporate &amp; Technical Exposure
+            </span>
+            {teamMembers.length > 0 && (
+              <span>
+                <FaUsers />
+                <strong>{teamMembers.length}</strong> Coordinators
               </span>
-
-              <h3>Building Industry-Ready Professionals</h3>
-
-              <p>
-                The Training and Internship Cell supports students in developing
-                professional skills and gaining practical industry exposure.
-              </p>
-            </div>
+            )}
+            {detailItems.length > 0 && (
+              <span>
+                <FaClipboardList />
+                <strong>{detailItems.length}</strong> Training Programs
+              </span>
+            )}
+            {documents.length > 0 && (
+              <span>
+                <FaFilePdf />
+                <strong>{documents.length}</strong> Resource Guides
+              </span>
+            )}
           </div>
         </div>
       </section>
-    </div>
+
+      {/* ================= Main Content Area (90% Width) ================= */}
+      <div className="training-content">
+        <div className="training-public-container">
+          {error && (
+            <div className="training-error-banner">
+              <div className="training-error-text">
+                <FaExclamationCircle />
+                <span>{error}</span>
+              </div>
+              <button
+                type="button"
+                className="training-retry-btn"
+                onClick={loadData}
+              >
+                <FaSyncAlt /> Retry
+              </button>
+            </div>
+          )}
+
+          {/* ================= Introduction Highlight Box ================= */}
+          <section className="training-section">
+            <Row className="align-items-center g-4">
+              <Col lg={8}>
+                <span className="training-section-label">ABOUT THE CELL</span>
+                <h2>{data.introduction.heading}</h2>
+                <p>
+                  {data.introduction.description || DEFAULT_DESCRIPTION}
+                </p>
+                <div className="training-intro-chips">
+                  <span>
+                    <FaCheckCircle /> Summer &amp; Final-Year Internships
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Skill Certifications
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Industry Mentorship
+                  </span>
+                </div>
+              </Col>
+
+              <Col lg={4}>
+                <div className="training-highlight-box">
+                  <div className="training-highlight-icon">
+                    <FaBriefcase />
+                  </div>
+                  <h3>Hands-On Career Exposure</h3>
+                  <p>
+                    Connecting classroom fundamentals with structured corporate
+                    internships, project training, and domain certification
+                    pipelines across departments.
+                  </p>
+                </div>
+              </Col>
+            </Row>
+          </section>
+
+          {/* ================= Team Coordinators Section ================= */}
+          {teamMembers.length > 0 && (
+            <section className="training-section">
+              <div className="training-head-row">
+                <div className="training-section-heading mb-0">
+                  <span className="training-section-label">OUR TEAM</span>
+                  <h2>Training &amp; Internship Team</h2>
+                  <p>
+                    Meet the faculty coordinators guiding industrial training,
+                    internship approvals, and corporate tie-ups.
+                  </p>
+                </div>
+
+                <div className="training-count-chip">
+                  <FaUsers />
+                  <span>
+                    Showing <strong>{filteredTeam.length}</strong> of{" "}
+                    {teamMembers.length}
+                  </span>
+                </div>
+              </div>
+
+              {teamMembers.length > 3 && (
+                <div className="training-search-box">
+                  <FaSearch className="training-search-icon" />
+                  <input
+                    type="text"
+                    placeholder="Filter team by name, designation, qualification, or email..."
+                    aria-label="Search Training & Internship team members"
+                    value={teamSearch}
+                    onChange={(e) => setTeamSearch(e.target.value)}
+                  />
+                  {teamSearch && (
+                    <button
+                      type="button"
+                      className="training-search-clear-btn"
+                      onClick={() => setTeamSearch("")}
+                      aria-label="Clear team search"
+                    >
+                      <FaTimes />
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {filteredTeam.length > 0 ? (
+                <div className="training-team-grid">
+                  {filteredTeam.map((member, index) => (
+                    <article
+                      className="training-team-card"
+                      key={member._id || `team-${index}`}
+                    >
+                      <div className="training-team-photo">
+                        {member.photo ? (
+                          <img
+                            src={member.photo}
+                            alt={member.name}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="training-team-placeholder">
+                            <FaUserGraduate />
+                          </div>
+                        )}
+                        <span className="training-team-badge">
+                          #{String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      <div className="training-team-content">
+                        <h3>{member.name}</h3>
+
+                        {member.designation && (
+                          <div className="training-team-designation">
+                            {member.designation}
+                          </div>
+                        )}
+
+                        {member.qualification && (
+                          <div className="training-team-qual-chip">
+                            <FaGraduationCap />
+                            <span>{member.qualification}</span>
+                          </div>
+                        )}
+
+                        {member.details && (
+                          <p className="training-team-details">
+                            {member.details}
+                          </p>
+                        )}
+
+                        {(member.email || member.phone) && (
+                          <div className="training-team-contact">
+                            {member.email && (
+                              <a href={`mailto:${member.email}`}>
+                                <FaEnvelope />
+                                <span>{member.email}</span>
+                              </a>
+                            )}
+                            {member.phone && (
+                              <a href={`tel:${member.phone}`}>
+                                <FaPhone />
+                                <span>{member.phone}</span>
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="training-empty-box">
+                  <p>No team coordinators matched your filter.</p>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* ================= Training / Internship Details ================= */}
+          {detailItems.length > 0 && (
+            <section className="training-section">
+              <div className="training-section-heading">
+                <span className="training-section-label">
+                  PROGRAM FRAMEWORK
+                </span>
+                <h2>Training &amp; Internship Opportunities</h2>
+                <p>
+                  Key tracks, industrial training initiatives, and internship
+                  processes supported across academic sessions.
+                </p>
+              </div>
+
+              <div className="training-details-grid">
+                {detailItems.map((item, index) => (
+                  <article
+                    className="training-detail-card"
+                    key={item._id || `detail-${index}`}
+                  >
+                    <div className="training-detail-top">
+                      <span className="training-detail-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {item.title && (
+                        <span className="training-detail-title">
+                          {item.title}
+                        </span>
+                      )}
+                    </div>
+                    <h3>{item.heading}</h3>
+                    {item.description && <p>{item.description}</p>}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* ================= Documents Repository ================= */}
+          {documents.length > 0 && (
+            <section className="training-section">
+              <div className="training-head-row">
+                <div className="training-section-heading mb-0">
+                  <span className="training-section-label">RESOURCES</span>
+                  <h2>Important Documents &amp; Circulars</h2>
+                  <p>
+                    Access internship guidelines, NOC formats, training manuals,
+                    and official policy documents.
+                  </p>
+                </div>
+
+                <div className="training-count-chip">
+                  <FaFilePdf />
+                  <span>
+                    Showing <strong>{filteredDocuments.length}</strong> of{" "}
+                    {documents.length}
+                  </span>
+                </div>
+              </div>
+
+              <div className="training-search-box">
+                <FaSearch className="training-search-icon" />
+                <input
+                  type="text"
+                  placeholder="Search training & internship documents..."
+                  aria-label="Search Training & Internship documents"
+                  value={docSearch}
+                  onChange={(e) => setDocSearch(e.target.value)}
+                />
+                {docSearch && (
+                  <button
+                    type="button"
+                    className="training-search-clear-btn"
+                    onClick={() => setDocSearch("")}
+                    aria-label="Clear document search"
+                  >
+                    <FaTimes />
+                  </button>
+                )}
+              </div>
+
+              {filteredDocuments.length > 0 ? (
+                <div className="training-document-grid">
+                  {filteredDocuments.map((document, index) => (
+                    <article
+                      className="training-document-card"
+                      key={document._id || `doc-${index}`}
+                    >
+                      <div className="training-document-icon">
+                        <FaFilePdf />
+                      </div>
+
+                      <div className="training-document-content">
+                        <span className="training-document-number">
+                          DOCUMENT {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <h3>{document.title}</h3>
+                        {document.heading && <p>{document.heading}</p>}
+
+                        <div className="training-document-actions">
+                          <a
+                            href={document.pdfUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="training-document-btn"
+                          >
+                            <FaFilePdf />
+                            <span>View Document</span>
+                            <FaExternalLinkAlt />
+                          </a>
+                          <a
+                            href={document.pdfUrl}
+                            download
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="training-download-btn"
+                          >
+                            <FaDownload />
+                            <span>Download</span>
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="training-empty-box">
+                  <p>No training documents matched your search.</p>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* ================= Bottom CTA Banner ================= */}
+          <div className="training-info-box">
+            <span className="training-info-label">
+              TRAINING &amp; INTERNSHIP CELL
+            </span>
+            <h3>Building Industry-Ready Professionals</h3>
+            <p>
+              The Training and Internship Cell empowers students with practical
+              workplace exposure, technical proficiency, and career confidence
+              before graduation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
   );
 };
 

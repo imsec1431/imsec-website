@@ -1,871 +1,994 @@
-/* =========================================================
-   IQAC PUBLIC PAGE
-   IMSEC - Institutional Navy & Gold Design
-========================================================= */
-
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
-
-/* =========================================================
-   PAGE SCOPE
-========================================================= */
+/* ==========================================================================
+   IQAC Page Styles — IMSEC Institutional Theme (Navy #002147, Gold #fdb913)
+   ========================================================================== */
 
 .iqac-page {
-  width: 100%;
   min-height: 100vh;
-  background: #ffffff;
-  color: #172033;
-  font-family: "Poppins", sans-serif;
-  overflow: hidden;
-  padding-bottom: 55px;
-}
-
-/* =========================================================
-   CONTAINER (90% FLUID)
-========================================================= */
-
-.iqac-container {
-  width: 90% !important;
-  max-width: 90% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-@media (max-width: 768px) {
-  .iqac-container {
-    width: 94% !important;
-    max-width: 94% !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .iqac-container {
-    width: calc(100% - 24px) !important;
-    max-width: calc(100% - 24px) !important;
-  }
-}
-
-/* =========================================================
-   HERO (FULL WIDTH #002147)
-========================================================= */
-
-.iqac-hero {
-  position: relative;
-  width: 100%;
-  padding: 38px 20px 42px;
-  margin-bottom: 24px;
-  background: #002147;
-  border-bottom: 2px solid #fdb913;
-  border-radius: 0;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12);
-  color: #ffffff;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-.iqac-hero-content {
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  color: #ffffff;
-}
-
-.iqac-hero-tag {
-  display: inline-block;
-  margin: 0 auto 8px auto !important;
-  color: #fdb913;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  text-align: center !important;
-}
-
-.iqac-hero-content h1 {
-  margin: 0 auto;
-  color: #ffffff;
-  font-size: clamp(26px, 3.5vw, 36px);
-  line-height: 1.2;
-  font-weight: 750;
-  letter-spacing: -0.5px;
-  text-align: center !important;
-  width: 100%;
-}
-
-.iqac-hero-content p {
-  margin: 8px auto 0 !important;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 14.5px;
-  line-height: 1.6;
-  max-width: 750px;
-  text-align: center !important;
-}
-
-/* =========================================================
-   SECTIONS
-========================================================= */
-
-.iqac-section {
-  padding: 24px 0 28px;
-  background: #ffffff;
-}
-
-.iqac-light-section {
   background: #f8fafc;
+  color: #1e293b;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  padding-bottom: 56px;
 }
 
-.iqac-section-label {
+/* Loading State */
+.iqac-page .iqac-loading {
+  min-height: 60vh;
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #475569;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.iqac-page .iqac-loading .spinner-border {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #002147;
+  border-width: 0.24em;
+}
+
+/* Hero Banner (90% Unified Width, Centered Content, Simple Navy Background) */
+.iqac-page .iqac-hero {
+  width: 90%;
+  max-width: 90%;
+  margin: 28px auto 28px;
+  background: #002147;
+  background-image: none;
+  color: #ffffff;
+  border-radius: 16px;
+  border-bottom: 3px solid #fdb913;
+  padding: 44px 36px;
+  box-shadow: 0 12px 30px rgba(0, 33, 71, 0.14);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.iqac-page .iqac-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.iqac-page .iqac-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.4);
+  color: #fdb913;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.iqac-page .iqac-hero-content h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.iqac-page .iqac-hero-content p {
+  margin: 0 auto 22px;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 760px;
+}
+
+.iqac-page .iqac-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.iqac-page .iqac-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.iqac-page .iqac-hero-meta span svg {
+  color: #fdb913;
+  flex-shrink: 0;
+}
+
+/* Main Content Area (90% Unified Width) */
+.iqac-page .iqac-content {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.iqac-page .iqac-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Error Banner */
+.iqac-page .iqac-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: #991b1b;
+}
+
+.iqac-page .iqac-error-text {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 16px;
-  color: #002147;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.iqac-page .iqac-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #002147;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.iqac-page .iqac-retry-btn:hover {
+  background: #0b3366;
+  transform: translateY(-1px);
+}
+
+/* Shared Section Card & Headers */
+.iqac-page .iqac-card-section {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 28px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.iqac-page .iqac-section-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: #002147;
+  background: rgba(253, 185, 19, 0.22);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
 }
 
-.iqac-section-label span {
-  width: 30px;
-  height: 3px;
-  border-radius: 2px;
-  background: #fdb913;
+.iqac-page .iqac-section-header {
+  margin-bottom: 20px;
 }
 
-/* =========================================================
-   INTRO
-========================================================= */
+.iqac-page .iqac-section-header h2 {
+  margin: 0 0 6px;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #002147;
+}
 
-.iqac-intro-grid {
+.iqac-page .iqac-section-header p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #475569;
+  line-height: 1.65;
+}
+
+.iqac-page .iqac-section-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.iqac-page .iqac-count-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #002147;
+  color: #fdb913;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.iqac-page .iqac-count-chip span {
+  color: #ffffff;
+}
+
+.iqac-page .iqac-count-chip strong {
+  color: #fdb913;
+}
+
+/* Intro Overview Grid */
+.iqac-page .iqac-intro-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.75fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+  gap: 24px;
   align-items: center;
 }
 
-.iqac-intro-content h2 {
+.iqac-page .iqac-intro-content h2 {
   margin: 0 0 12px;
+  font-size: 1.52rem;
+  font-weight: 700;
   color: #002147;
-  font-size: clamp(22px, 3vw, 28px);
-  line-height: 1.25;
-  font-weight: 750;
+  line-height: 1.3;
 }
 
-.iqac-intro-content p {
+.iqac-page .iqac-intro-content p {
   margin: 0;
-  color: #475467;
-  font-size: 14.5px;
-  line-height: 1.75;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: #334155;
 }
 
-.iqac-intro-card {
-  position: relative;
+.iqac-page .iqac-intro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.iqac-page .iqac-intro-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #002147;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.iqac-page .iqac-intro-chips span svg {
+  color: #d97706;
+}
+
+.iqac-page .iqac-intro-card {
   padding: 26px 24px;
   border-radius: 14px;
-  background: #002147;
-  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.12);
+  background: linear-gradient(135deg, #002147 0%, #0b3366 100%);
+  border-bottom: 3px solid #fdb913;
+  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.14);
   color: #ffffff;
-  overflow: hidden;
 }
 
-.iqac-intro-icon {
-  display: flex;
+.iqac-page .iqac-intro-icon {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 46px;
   height: 46px;
-  margin-bottom: 16px;
-  border-radius: 10px;
+  margin-bottom: 14px;
+  border-radius: 12px;
   background: #fdb913;
   color: #002147;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
-.iqac-intro-card h3 {
+.iqac-page .iqac-intro-card h3 {
   margin: 0 0 8px;
-  color: #ffffff;
-  font-size: 18px;
+  font-size: 1.18rem;
   font-weight: 700;
+  color: #ffffff;
 }
 
-.iqac-intro-card p {
+.iqac-page .iqac-intro-card p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 13px;
+  font-size: 0.9rem;
   line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
 }
 
-/* =========================================================
-   CONTENT CARD
-========================================================= */
-
-.iqac-content-card {
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  gap: 20px;
-  align-items: center;
-  padding: 22px 26px;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  background: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.05);
-}
-
-.iqac-content-number {
+/* About Box */
+.iqac-page .iqac-about-box {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 50px;
-  height: 50px;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #fdb913;
+}
+
+.iqac-page .iqac-content-number {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
   border-radius: 10px;
   background: #002147;
   color: #fdb913;
-  font-size: 13px;
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 700;
 }
 
-.iqac-content-card h2 {
-  margin: 0 0 6px;
-  color: #002147;
-  font-size: 20px;
-  font-weight: 750;
-}
-
-.iqac-content-card p {
+.iqac-page .iqac-about-box p {
   margin: 0;
-  color: #475467;
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: #334155;
 }
 
-/* =========================================================
-   FUNCTIONS
-========================================================= */
+/* Coordinator Card */
+.iqac-page .iqac-coordinator-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
 
-.iqac-function-grid {
+.iqac-page .iqac-coordinator-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.iqac-page .iqac-coordinator-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: #002147;
+  color: #fdb913;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.iqac-page .iqac-coordinator-main h3 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #002147;
+}
+
+.iqac-page .iqac-coordinator-main p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+.iqac-page .iqac-coordinator-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.iqac-page .iqac-coordinator-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #002147;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.iqac-page .iqac-coordinator-contact a:hover {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+}
+
+/* Functions Grid */
+.iqac-page .iqac-function-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 20px;
 }
 
-.iqac-function-card {
+.iqac-page .iqac-function-card {
   display: flex;
   align-items: flex-start;
   gap: 14px;
   padding: 18px 20px;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
+  background: #f8fafc;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.iqac-page .iqac-function-card:hover {
   background: #ffffff;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.04);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 33, 71, 0.08);
+  border-color: #cbd5e1;
 }
 
-.iqac-function-card:hover {
-  transform: translateY(-3px);
-  border-color: #bfdbfe;
-  box-shadow: 0 10px 25px rgba(0, 33, 71, 0.08);
-}
-
-.iqac-function-icon {
+.iqac-page .iqac-function-icon {
   flex-shrink: 0;
-  display: flex;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(0, 33, 71, 0.08);
+  color: #002147;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: #eff6ff;
-  color: #002147;
-  font-size: 16px;
+  font-size: 1rem;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.iqac-function-card span {
+.iqac-page .iqac-function-card:hover .iqac-function-icon {
+  background: #002147;
+  color: #fdb913;
+}
+
+.iqac-page .iqac-function-card span {
   display: block;
   margin-bottom: 4px;
-  color: #b28a16;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  color: #b45309;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
-.iqac-function-card h3 {
+.iqac-page .iqac-function-card h3 {
   margin: 0;
-  color: #1e293b;
-  font-size: 13.5px;
-  font-weight: 650;
+  color: #002147;
+  font-size: 0.94rem;
+  font-weight: 600;
   line-height: 1.45;
 }
 
-/* =========================================================
-   MEMBERS
-========================================================= */
+/* Search Input Box (Shared for Members & Documents) */
+.iqac-page .iqac-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 18px;
+}
 
-.iqac-members-grid {
+.iqac-page .iqac-search-icon {
+  position: absolute;
+  left: 14px;
+  color: #64748b;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.iqac-page .iqac-search-box input {
+  width: 100%;
+  height: 42px;
+  padding: 9px 38px 9px 40px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.iqac-page .iqac-search-box input:focus {
+  background: #ffffff;
+  border-color: #002147;
+  box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
+}
+
+.iqac-page .iqac-search-clear-btn {
+  position: absolute;
+  right: 9px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.iqac-page .iqac-search-clear-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Members Grid */
+.iqac-page .iqac-members-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 20px;
 }
 
-.iqac-member-card {
-  padding: 22px;
+.iqac-page .iqac-member-card {
+  padding: 20px;
   border: 1px solid #e2e8f0;
+  border-top: 3px solid #fdb913;
   border-radius: 14px;
+  background: #f8fafc;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.iqac-page .iqac-member-card:hover {
   background: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.05);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.08);
 }
 
-.iqac-member-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.09);
-}
-
-.iqac-member-top {
+.iqac-page .iqac-member-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
-.iqac-member-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
+.iqac-page .iqac-member-icon {
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
   background: #002147;
   color: #fdb913;
-  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
 }
 
-.iqac-member-top > span {
+.iqac-page .iqac-member-top > span {
   color: #94a3b8;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
-.iqac-member-card h3 {
-  margin: 0 0 5px;
+.iqac-page .iqac-member-card h3 {
+  margin: 0 0 4px;
   color: #002147;
-  font-size: 16px;
+  font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.35;
 }
 
-.iqac-member-card > p {
+.iqac-page .iqac-member-card > p {
   margin: 0;
-  color: #475467;
-  font-size: 12.5px;
+  color: #475569;
+  font-size: 0.85rem;
   line-height: 1.5;
 }
 
-.iqac-member-role,
-.iqac-member-department {
+.iqac-page .iqac-member-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.iqac-page .iqac-member-role,
+.iqac-page .iqac-member-department {
   display: inline-block;
-  margin-top: 10px;
-  margin-right: 6px;
-  padding: 4px 9px;
-  border-radius: 6px;
-  background: #f1f5f9;
-  color: #334155;
-  font-size: 10.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #002147;
+  font-size: 0.74rem;
   font-weight: 600;
 }
 
-/* =========================================================
-   MEETINGS
-========================================================= */
-
-.iqac-meeting-card {
+/* Meetings Highlight Banner */
+.iqac-page .iqac-meeting-card {
   display: flex;
   align-items: center;
   gap: 22px;
   padding: 26px 28px;
-  border-radius: 14px;
-  background: #002147;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #002147 0%, #0b3366 100%);
+  border-bottom: 3px solid #fdb913;
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.12);
+  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.14);
 }
 
-.iqac-meeting-icon {
+.iqac-page .iqac-meeting-icon {
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 10px;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
   background: #fdb913;
   color: #002147;
-  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
 }
 
-.iqac-meeting-card h2 {
+.iqac-page .iqac-meeting-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fdb913;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.iqac-page .iqac-meeting-card h2 {
   margin: 0 0 6px;
   color: #ffffff;
-  font-size: 22px;
-  font-weight: 750;
+  font-size: 1.38rem;
+  font-weight: 700;
 }
 
-.iqac-meeting-card p {
+.iqac-page .iqac-meeting-card p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 13.5px;
-  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.93rem;
+  line-height: 1.68;
 }
 
-/* =========================================================
-   INITIATIVES
-========================================================= */
-
-.iqac-initiatives-grid {
+/* Quality Initiatives Grid */
+.iqac-page .iqac-initiatives-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 20px;
 }
 
-.iqac-initiative-card {
+.iqac-page .iqac-initiative-card {
   position: relative;
-  padding: 24px;
+  padding: 22px;
   border: 1px solid #e2e8f0;
+  border-left: 4px solid #002147;
   border-radius: 14px;
+  background: #f8fafc;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.iqac-page .iqac-initiative-card:hover {
   background: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.05);
-  overflow: hidden;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 33, 71, 0.08);
 }
 
-.iqac-initiative-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.09);
-}
-
-.iqac-initiative-icon {
-  display: flex;
+.iqac-page .iqac-initiative-icon {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
-  margin-bottom: 16px;
-  border-radius: 8px;
-  background: #fef9c3;
-  color: #b28a16;
-  font-size: 18px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: rgba(253, 185, 19, 0.22);
+  color: #002147;
+  font-size: 1.05rem;
 }
 
-.iqac-initiative-card > span {
+.iqac-page .iqac-initiative-card > span {
   position: absolute;
-  top: 20px;
-  right: 22px;
-  color: #e2e8f0;
-  font-size: 24px;
+  top: 18px;
+  right: 20px;
+  color: #cbd5e1;
+  font-size: 1.4rem;
   font-weight: 800;
 }
 
-.iqac-initiative-card h3 {
+.iqac-page .iqac-initiative-card h3 {
   margin: 0 0 8px;
   color: #002147;
-  font-size: 17px;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
-.iqac-initiative-card p {
+.iqac-page .iqac-initiative-card p {
   margin: 0;
-  color: #475467;
-  font-size: 13px;
-  line-height: 1.7;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.65;
 }
 
-/* =========================================================
-   DOCUMENTS
-========================================================= */
-
-.iqac-documents-grid {
+/* Documents List */
+.iqac-page .iqac-documents-grid {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 20px;
 }
 
-.iqac-document-card {
+.iqac-page .iqac-document-card {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 18px;
-  padding: 18px 22px;
+  gap: 16px;
+  padding: 16px 20px;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
+  background: #f8fafc;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.iqac-page .iqac-document-card:hover {
   background: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.05);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.iqac-document-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 33, 71, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 33, 71, 0.08);
 }
 
-.iqac-document-icon {
-  display: flex;
+.iqac-page .iqac-document-icon {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 46px;
   height: 46px;
   border-radius: 10px;
-  background: #fff1f2;
+  background: #fef2f2;
   color: #dc2626;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
-.iqac-document-number {
+.iqac-page .iqac-document-number {
   display: block;
-  margin-bottom: 4px;
-  color: #b28a16;
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
+  margin-bottom: 3px;
+  color: #b45309;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
-.iqac-document-content h3 {
+.iqac-page .iqac-document-content h3 {
   margin: 0;
   color: #002147;
-  font-size: 15.5px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
-.iqac-document-content p {
+.iqac-page .iqac-document-content p {
   margin: 3px 0 0;
   color: #64748b;
-  font-size: 12px;
+  font-size: 0.84rem;
 }
 
-.iqac-document-buttons {
+.iqac-page .iqac-document-buttons {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.iqac-view-btn,
-.iqac-download-btn {
+.iqac-page .iqac-view-btn,
+.iqac-page .iqac-download-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: 0.25s ease;
-}
-
-.iqac-view-btn {
   gap: 6px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #002147;
-}
-
-.iqac-view-btn:hover {
-  background: #dbeafe;
-  color: #002147;
-  transform: translateY(-1px);
-}
-
-.iqac-download-btn {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #15803d;
-}
-
-.iqac-download-btn:hover {
-  background: #dcfce7;
-  color: #15803d;
-  transform: translateY(-1px);
-}
-
-/* =========================================================
-   COORDINATOR
-========================================================= */
-
-.iqac-coordinator-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px 28px;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  background: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.05);
-}
-
-.iqac-coordinator-main {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.iqac-coordinator-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 10px;
-  background: #002147;
-  color: #fdb913;
-  font-size: 20px;
-}
-
-.iqac-coordinator-main h2 {
-  margin: 0 0 4px;
-  color: #002147;
-  font-size: 18px;
-  font-weight: 750;
-}
-
-.iqac-coordinator-main p {
-  margin: 0;
-  color: #64748b;
-  font-size: 12px;
-}
-
-.iqac-coordinator-contact {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.iqac-coordinator-contact a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   min-height: 36px;
   padding: 0 14px;
   border-radius: 8px;
-  background: #f1f5f9;
-  color: #002147;
-  text-decoration: none;
-  font-size: 11px;
-  font-weight: 700;
-  transition: 0.25s ease;
-}
-
-.iqac-coordinator-contact a:hover {
-  background: #e2e8f0;
-}
-
-/* =========================================================
-   LOADING & ERROR
-========================================================= */
-
-.iqac-loading {
-  min-height: 420px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 14px;
-  color: #002147;
-  font-size: 13.5px;
+  font-size: 0.82rem;
   font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.18s ease;
 }
 
-.iqac-loading-spinner {
-  width: 42px;
-  height: 42px;
-  border: 4px solid #e2e8f0;
-  border-top-color: #002147;
-  border-radius: 50%;
-  animation: iqac-public-spin 0.8s linear infinite;
-}
-
-@keyframes iqac-public-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.iqac-error-page {
-  min-height: 420px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  padding: 30px;
-  text-align: center;
-}
-
-.iqac-error-page h2 {
-  margin: 0 0 8px;
+.iqac-page .iqac-view-btn {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
   color: #002147;
 }
 
-.iqac-error-page p {
-  margin: 0;
+.iqac-page .iqac-view-btn:hover {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+}
+
+.iqac-page .iqac-download-btn {
+  background: #fdb913;
+  color: #002147;
+}
+
+.iqac-page .iqac-download-btn:hover {
+  background: #e5a50d;
+  color: #002147;
+}
+
+.iqac-page .iqac-empty-box {
+  padding: 28px 16px;
+  text-align: center;
   color: #64748b;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
 }
 
-/* =========================================================
-   RESPONSIVE — TABLET (1000px)
-========================================================= */
+.iqac-page .iqac-empty-box p {
+  margin: 0;
+  font-size: 0.92rem;
+}
 
-@media (max-width: 1000px) {
-  .iqac-intro-grid {
+/* Bottom CTA Banner */
+.iqac-page .iqac-cta-banner {
+  background: linear-gradient(135deg, #002147 0%, #0b3366 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  border-bottom: 3px solid #fdb913;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  box-shadow: 0 10px 26px rgba(0, 33, 71, 0.14);
+}
+
+.iqac-page .iqac-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.18);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: #fdb913;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.iqac-page .iqac-cta-banner h3 {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.iqac-page .iqac-cta-banner p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 780px;
+  line-height: 1.62;
+}
+
+/* Responsive Breakpoints (Unified 92% / 94% / calc(100% - 24px)) */
+@media (max-width: 992px) {
+  .iqac-page .iqac-hero,
+  .iqac-page .iqac-content,
+  .iqac-page .iqac-loading {
+    width: 92%;
+    max-width: 92%;
+  }
+
+  .iqac-page .iqac-hero {
+    padding: 36px 26px;
+  }
+
+  .iqac-page .iqac-intro-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
   }
 
-  .iqac-intro-card {
-    max-width: 100%;
-  }
-
-  .iqac-function-grid {
+  .iqac-page .iqac-function-grid,
+  .iqac-page .iqac-members-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .iqac-members-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .iqac-coordinator-card {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .iqac-coordinator-contact {
-    flex-wrap: wrap;
-    width: 100%;
   }
 }
-
-/* =========================================================
-   RESPONSIVE — MOBILE (768px)
-========================================================= */
 
 @media (max-width: 768px) {
-  .iqac-hero {
-    padding: 30px 0 34px;
-    margin-bottom: 18px;
+  .iqac-page .iqac-hero,
+  .iqac-page .iqac-content,
+  .iqac-page .iqac-loading {
+    width: 94%;
+    max-width: 94%;
   }
 
-  .iqac-hero-content h1 {
-    font-size: 26px;
+  .iqac-page .iqac-hero {
+    margin: 18px auto 20px;
+    padding: 28px 18px;
+    border-radius: 14px;
   }
 
-  .iqac-section {
-    padding: 20px 0 24px;
+  .iqac-page .iqac-card-section,
+  .iqac-page .iqac-meeting-card,
+  .iqac-page .iqac-cta-banner {
+    padding: 20px 18px;
   }
 
-  .iqac-function-grid,
-  .iqac-members-grid,
-  .iqac-initiatives-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .iqac-content-card {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 20px;
-  }
-
-  .iqac-meeting-card {
-    align-items: flex-start;
+  .iqac-page .iqac-about-box,
+  .iqac-page .iqac-meeting-card {
     flex-direction: column;
-    padding: 22px;
-    gap: 16px;
+    gap: 14px;
   }
 
-  .iqac-document-card {
-    grid-template-columns: 42px minmax(0, 1fr);
-    gap: 14px;
+  .iqac-page .iqac-function-grid,
+  .iqac-page .iqac-members-grid,
+  .iqac-page .iqac-initiatives-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .iqac-page .iqac-document-card {
+    grid-template-columns: 44px minmax(0, 1fr);
     padding: 16px;
   }
 
-  .iqac-document-buttons {
+  .iqac-page .iqac-document-buttons {
     grid-column: 1 / -1;
-    width: 100%;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-top: 6px;
-  }
-
-  .iqac-view-btn,
-  .iqac-download-btn {
     width: 100%;
-    min-height: 36px;
+    margin-top: 6px;
   }
 }
 
-/* =========================================================
-   RESPONSIVE — SMALL MOBILE (480px)
-========================================================= */
-
 @media (max-width: 480px) {
-  .iqac-hero {
-    padding: 24px 0 28px;
-    margin-bottom: 14px;
+  .iqac-page .iqac-hero,
+  .iqac-page .iqac-content,
+  .iqac-page .iqac-loading {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
   }
 
-  .iqac-hero-content h1 {
-    font-size: 22px;
-  }
-
-  .iqac-section {
-    padding: 16px 0 20px;
-  }
-
-  .iqac-intro-content h2 {
-    font-size: 22px;
-  }
-
-  .iqac-content-card {
-    padding: 16px;
-  }
-
-  .iqac-member-card {
-    padding: 18px;
-  }
-
-  .iqac-coordinator-card {
-    padding: 18px;
-  }
-
-  .iqac-coordinator-contact {
+  .iqac-page .iqac-coordinator-contact {
+    width: 100%;
     flex-direction: column;
-    align-items: stretch;
   }
 
-  .iqac-coordinator-contact a {
+  .iqac-page .iqac-coordinator-contact a {
     justify-content: center;
   }
+}
 
-  .iqac-document-card {
-    padding: 14px;
+@media (prefers-reduced-motion: reduce) {
+  .iqac-page * {
+    transition: none !important;
+    animation: none !important;
   }
 }

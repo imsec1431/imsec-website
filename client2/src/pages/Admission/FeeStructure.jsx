@@ -1,6 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import { Alert, Spinner } from "react-bootstrap";
+import {
+  FaAward,
+  FaBuilding,
+  FaCheckCircle,
+  FaCreditCard,
+  FaGraduationCap,
+  FaInfoCircle,
+  FaPrint,
+  FaRupeeSign,
+  FaSyncAlt,
+} from "react-icons/fa";
 
 import { getPublicFeeStructure } from "../../admin/services/feeStructurePublicService.js";
 
@@ -8,6 +19,7 @@ import "./FeeStructure.css";
 
 const FeeStructure = () => {
   const [feeStructure, setFeeStructure] = useState(null);
+  const [selectedCourseIndex, setSelectedCourseIndex] = useState("all");
 
   const [loading, setLoading] = useState(true);
 
@@ -53,6 +65,47 @@ const FeeStructure = () => {
     loadFeeStructure();
   }, []);
 
+  const courses = useMemo(() => feeStructure?.courses || [], [feeStructure]);
+
+  const visibleCourses = useMemo(() => {
+    if (selectedCourseIndex === "all") {
+      return courses.map((course, index) => ({ course, originalIndex: index }));
+    }
+    const chosen = courses[Number(selectedCourseIndex)];
+    if (!chosen) {
+      return courses.map((course, index) => ({ course, originalIndex: index }));
+    }
+    return [{ course: chosen, originalIndex: Number(selectedCourseIndex) }];
+  }, [courses, selectedCourseIndex]);
+
+  const quickNavSections = useMemo(() => {
+    if (!feeStructure) return [];
+    const sections = [{ id: "fee-programmes", label: "Programme Fees" }];
+    if (feeStructure.hostels?.length) {
+      sections.push({ id: "fee-hostel", label: "Hostel Fee" });
+    }
+    if (feeStructure.paymentOptions?.length) {
+      sections.push({ id: "fee-payment", label: "Payment Options" });
+    }
+    if (feeStructure.scholarships?.length) {
+      sections.push({ id: "fee-scholarships", label: "Scholarships" });
+    }
+    if (feeStructure.educationLoans?.length) {
+      sections.push({ id: "fee-loans", label: "Education Loans" });
+    }
+    if (feeStructure.importantNotes?.length) {
+      sections.push({ id: "fee-notes", label: "Important Notes" });
+    }
+    return sections;
+  }, [feeStructure]);
+
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   /* =======================================================
      LOADING
   ======================================================= */
@@ -76,8 +129,15 @@ const FeeStructure = () => {
   if (error && !feeStructure) {
     return (
       <div className="publicFeePage">
-        <div className="publicFeeContainer">
+        <div className="publicFeeError">
           <Alert variant="danger">{error}</Alert>
+          <button
+            type="button"
+            className="publicFeeRetryBtn"
+            onClick={loadFeeStructure}
+          >
+            <FaSyncAlt /> Retry
+          </button>
         </div>
       </div>
     );
@@ -92,7 +152,9 @@ const FeeStructure = () => {
       <div className="publicFeePage">
         <div className="publicFeeContainer">
           <div className="publicFeeEmpty">
-            <div className="publicFeeEmptyIcon">₹</div>
+            <div className="publicFeeEmptyIcon">
+              <FaRupeeSign />
+            </div>
 
             <span>ADMISSIONS</span>
 
@@ -111,7 +173,7 @@ const FeeStructure = () => {
   return (
     <div className="publicFeePage">
       {/* =================================================
-          HERO (FULL WIDTH)
+          HERO
       ================================================= */}
 
       <section className="publicFeeHero">
@@ -139,7 +201,9 @@ const FeeStructure = () => {
           </div>
 
           <div className="publicFeeHeroCard">
-            <div className="publicFeeHeroIcon">₹</div>
+            <div className="publicFeeHeroIcon">
+              <FaRupeeSign />
+            </div>
 
             <span>OFFICIAL</span>
 
@@ -152,12 +216,41 @@ const FeeStructure = () => {
 
       <div className="publicFeeContainer">
         {/* =================================================
+            QUICK NAVIGATION BAR
+        ================================================= */}
+
+        <div className="publicFeeQuickBar" aria-label="Fee sections navigation">
+          <div className="publicFeeQuickLinks">
+            {quickNavSections.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="publicFeeQuickPill"
+                onClick={() => scrollToSection(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="publicFeePrintBtn"
+            onClick={() => window.print()}
+          >
+            <FaPrint /> Print / Save PDF
+          </button>
+        </div>
+
+        {/* =================================================
             GENERAL NOTE
         ================================================= */}
 
         {feeStructure.note && (
           <div className="publicFeeNotice">
-            <div className="publicFeeNoticeIcon">i</div>
+            <div className="publicFeeNoticeIcon">
+              <FaInfoCircle />
+            </div>
 
             <div>
               <strong>Important Information</strong>
@@ -171,32 +264,70 @@ const FeeStructure = () => {
             COURSE FEES
         ================================================= */}
 
-        <section className="publicFeeSection">
-          <div className="publicFeeSectionHeading">
-            <span>01</span>
+        <section id="fee-programmes" className="publicFeeSection">
+          <div className="publicFeeSectionTop">
+            <div className="publicFeeSectionHeading">
+              <span>01</span>
 
-            <div>
-              <small>PROGRAMMES</small>
+              <div>
+                <small>PROGRAMMES</small>
 
-              <h2>Programme Fee Structure</h2>
+                <h2>Programme Fee Structure</h2>
+              </div>
             </div>
+
+            {courses.length > 1 && (
+              <div
+                className="publicCourseFilterBar"
+                role="tablist"
+                aria-label="Filter fee structure by programme"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedCourseIndex === "all"}
+                  className={`publicCourseFilterBtn ${
+                    selectedCourseIndex === "all" ? "is-active" : ""
+                  }`}
+                  onClick={() => setSelectedCourseIndex("all")}
+                >
+                  All Programmes ({courses.length})
+                </button>
+                {courses.map((course, idx) => (
+                  <button
+                    key={course._id || idx}
+                    type="button"
+                    role="tab"
+                    aria-selected={String(selectedCourseIndex) === String(idx)}
+                    className={`publicCourseFilterBtn ${
+                      String(selectedCourseIndex) === String(idx)
+                        ? "is-active"
+                        : ""
+                    }`}
+                    onClick={() => setSelectedCourseIndex(String(idx))}
+                  >
+                    {course.courseName}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="publicCourseList">
-            {(feeStructure.courses || []).map((course, courseIndex) => (
+            {visibleCourses.map(({ course, originalIndex }) => (
               <article
                 className="publicCourseCard"
-                key={course._id || courseIndex}
+                key={course._id || originalIndex}
               >
                 {/* COURSE HEADER */}
 
                 <div className="publicCourseHeader">
                   <div>
                     <span>
-                      PROGRAMME {String(courseIndex + 1).padStart(2, "0")}
+                      PROGRAMME {String(originalIndex + 1).padStart(2, "0")}
                     </span>
 
-                    <h3 style={{ color: "white" }}>{course.courseName}</h3>
+                    <h3>{course.courseName}</h3>
                   </div>
 
                   <div className="publicCourseDuration">
@@ -251,7 +382,7 @@ const FeeStructure = () => {
         ================================================= */}
 
         {feeStructure.hostels && feeStructure.hostels.length > 0 && (
-          <section className="publicFeeSection">
+          <section id="fee-hostel" className="publicFeeSection">
             <div className="publicFeeSectionHeading">
               <span>02</span>
 
@@ -269,7 +400,9 @@ const FeeStructure = () => {
                   key={hostel._id || hostelIndex}
                 >
                   <div className="publicHostelHeader">
-                    <div className="publicHostelIcon">H</div>
+                    <div className="publicHostelIcon">
+                      <FaBuilding />
+                    </div>
 
                     <div>
                       <h3>{hostel.hostelName}</h3>
@@ -302,7 +435,7 @@ const FeeStructure = () => {
 
         {feeStructure.paymentOptions &&
           feeStructure.paymentOptions.length > 0 && (
-            <section className="publicFeeSection">
+            <section id="fee-payment" className="publicFeeSection">
               <div className="publicFeeSectionHeading">
                 <span>03</span>
 
@@ -316,7 +449,10 @@ const FeeStructure = () => {
               <div className="publicPaymentGrid">
                 {feeStructure.paymentOptions.map((option, index) => (
                   <div className="publicPaymentCard" key={option._id || index}>
-                    <div>{String(index + 1).padStart(2, "0")}</div>
+                    <div className="publicPaymentBadge">
+                      <FaCreditCard />
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                    </div>
 
                     <strong>{option.title}</strong>
                   </div>
@@ -330,7 +466,7 @@ const FeeStructure = () => {
         ================================================= */}
 
         {feeStructure.scholarships && feeStructure.scholarships.length > 0 && (
-          <section className="publicFeeSection">
+          <section id="fee-scholarships" className="publicFeeSection">
             <div className="publicFeeSectionHeading">
               <span>04</span>
 
@@ -344,7 +480,12 @@ const FeeStructure = () => {
             <div className="publicContentGrid">
               {feeStructure.scholarships.map((item, index) => (
                 <article className="publicContentCard" key={item._id || index}>
-                  <div className="publicContentNumber">{index + 1}</div>
+                  <div className="publicContentTop">
+                    <div className="publicContentNumber">
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
+                    <FaAward className="publicContentBgIcon" />
+                  </div>
 
                   <h3>{item.title}</h3>
 
@@ -361,7 +502,7 @@ const FeeStructure = () => {
 
         {feeStructure.educationLoans &&
           feeStructure.educationLoans.length > 0 && (
-            <section className="publicFeeSection">
+            <section id="fee-loans" className="publicFeeSection">
               <div className="publicFeeSectionHeading">
                 <span>05</span>
 
@@ -378,7 +519,12 @@ const FeeStructure = () => {
                     className="publicContentCard"
                     key={item._id || index}
                   >
-                    <div className="publicContentNumber">{index + 1}</div>
+                    <div className="publicContentTop">
+                      <div className="publicContentNumber">
+                        {String(index + 1).padStart(2, "0")}
+                      </div>
+                      <FaGraduationCap className="publicContentBgIcon" />
+                    </div>
 
                     <h3>{item.title}</h3>
 
@@ -395,7 +541,7 @@ const FeeStructure = () => {
 
         {feeStructure.importantNotes &&
           feeStructure.importantNotes.length > 0 && (
-            <section className="publicFeeSection">
+            <section id="fee-notes" className="publicFeeSection">
               <div className="publicFeeSectionHeading">
                 <span>06</span>
 
@@ -409,7 +555,9 @@ const FeeStructure = () => {
               <div className="publicNotesCard">
                 {feeStructure.importantNotes.map((note, index) => (
                   <div className="publicNoteRow" key={index}>
-                    <span>{index + 1}</span>
+                    <span>
+                      <FaCheckCircle />
+                    </span>
 
                     <p>{note}</p>
                   </div>

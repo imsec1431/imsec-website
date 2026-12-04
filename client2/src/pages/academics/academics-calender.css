@@ -1,12 +1,17 @@
-/* =========================================
-   ACADEMIC CALENDAR - PUBLIC
-========================================= */
+/* =========================================================
+   IMSEC — ACADEMIC CALENDAR (PUBLIC PAGE)
+========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 .academic-calendar-page {
   width: 100%;
   min-height: 100vh;
-  padding: 0 0 50px;
-  background: #f6f8fb;
+  overflow-x: hidden;
+  padding: 0 0 60px;
+  background: #f8fafc;
+  color: #172033;
+  font-family: "Poppins", "Segoe UI", sans-serif;
   box-sizing: border-box;
 }
 
@@ -16,45 +21,19 @@
   margin: 0 auto;
 }
 
-@media (max-width: 768px) {
-  .academic-calendar-container,
-  .academic-calendar-header-container {
-    width: 94%;
-    max-width: 94%;
-  }
-}
-
-/* =========================================
-   BREADCRUMB
-========================================= */
-
-.academic-calendar-breadcrumb {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 14px;
-  color: #7b8492;
-  font-size: 13px;
-}
-
-.academic-calendar-breadcrumb strong {
-  color: #002147;
-  font-weight: 650;
-}
-
-/* =========================================
-   HEADER (HERO - FULL WIDTH)
-========================================= */
+/* =========================================================
+   HEADER (Rounded Navy #002147 + Gold Accent)
+========================================================= */
 
 .academic-calendar-header {
-  width: 100%;
-  padding: 38px 20px 42px;
-  margin-bottom: 24px;
+  width: 90%;
+  max-width: 90%;
+  margin: 28px auto 28px;
+  padding: 42px 32px;
   background: #002147;
-  border-bottom: 2px solid #fdb913;
-  border-radius: 0;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12);
+  border-bottom: 3px solid #fdb913;
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
   color: #ffffff;
   display: flex !important;
   align-items: center !important;
@@ -64,7 +43,7 @@
 
 .academic-calendar-header-container {
   width: 100%;
-  max-width: 850px;
+  max-width: 860px;
   margin: 0 auto !important;
   display: flex !important;
   flex-direction: column !important;
@@ -76,70 +55,257 @@
 .academic-calendar-eyebrow {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 24px;
-  margin: 0 auto 10px auto !important;
-  padding: 3px 10px;
-  color: #002147;
+  gap: 8px;
+  margin: 0 auto 14px auto !important;
+  padding: 6px 16px;
+  color: #fdb913;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.academic-calendar-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: #fdb913;
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  text-align: center !important;
 }
 
 .academic-calendar-header h1 {
-  margin: 0 auto;
+  margin: 0 auto 10px;
   padding: 0;
   color: #ffffff;
-  font-size: clamp(26px, 3.5vw, 36px);
-  font-weight: 750;
+  font-size: clamp(1.95rem, 3.8vw, 2.7rem);
+  font-weight: 800;
   line-height: 1.2;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
   text-align: center !important;
   width: 100%;
 }
 
 .academic-calendar-header p {
   max-width: 720px;
-  margin: 8px auto 0 !important;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 13.5px;
-  line-height: 1.6;
+  margin: 0 auto !important;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  line-height: 1.75;
   text-align: center !important;
 }
 
-/* =========================================
-   CALENDAR LIST
-========================================= */
+.academic-calendar-hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.academic-calendar-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+}
+
+.academic-calendar-hero-meta strong {
+  color: #fdb913;
+}
+
+/* =========================================================
+   TOOLBAR, SEARCH & FILTERS
+========================================================= */
+
+.academic-calendar-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.04);
+}
+
+.academic-calendar-search {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.academic-calendar-search-icon {
+  position: absolute;
+  left: 14px;
+  color: #64748b;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.academic-calendar-search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 40px 0 40px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #172033;
+  font-size: 14.5px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.academic-calendar-search input:focus {
+  background: #ffffff;
+  border-color: #002147;
+  box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
+}
+
+.academic-calendar-search input::placeholder {
+  color: #94a3b8;
+}
+
+.academic-calendar-clear-btn {
+  position: absolute;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.academic-calendar-clear-btn:hover {
+  background: #002147;
+  color: #ffffff;
+}
+
+.academic-calendar-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.academic-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.academic-filter-label {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.academic-filter-pill {
+  padding: 6px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.academic-filter-pill:hover {
+  border-color: #002147;
+  color: #002147;
+  background: #eaf3fb;
+}
+
+.academic-filter-pill.is-active {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 33, 71, 0.16);
+}
+
+.academic-calendar-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #eaf3fb;
+  border: 1px solid #cfe2f5;
+  color: #002147;
+  font-size: 13.5px;
+}
+
+.academic-calendar-count strong {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.academic-calendar-count span {
+  color: #475569;
+  font-weight: 600;
+}
+
+/* =========================================================
+   CALENDAR LIST & CARD
+========================================================= */
 
 .academic-calendar-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
-/* =========================================
-   CALENDAR CARD
-========================================= */
-
 .academic-calendar-card {
+  overflow: hidden;
   background: #ffffff;
-  border: 1px solid #e2e6eb;
-  border-radius: 12px;
-  padding: 18px 22px;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.04);
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #002147;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
   transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .academic-calendar-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 33, 71, 0.2);
-  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.08);
+  border-color: #cbd5e1;
+  border-left-color: #fdb913;
+  box-shadow: 0 10px 26px rgba(0, 33, 71, 0.09);
+}
+
+.academic-calendar-card.is-preview-open {
+  border-color: #002147;
+  border-left-color: #fdb913;
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.11);
 }
 
 .academic-calendar-card-content {
@@ -147,11 +313,33 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  padding: 20px 24px;
 }
 
-/* =========================================
-   INFO
-========================================= */
+.academic-calendar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.academic-calendar-card-icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #eaf3fb;
+  color: #002147;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* =========================================================
+   INFO & BADGES
+========================================================= */
 
 .academic-calendar-info {
   flex: 1;
@@ -163,237 +351,373 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .academic-calendar-title-row h2 {
   margin: 0;
-  font-size: 18.5px;
+  font-size: 19px;
   font-weight: 700;
   color: #002147;
 }
-
-/* =========================================
-   SEMESTER BADGE
-========================================= */
 
 .academic-semester-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 50px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 750;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
   letter-spacing: 0.3px;
 }
 
 .academic-semester-badge.even {
-  background: rgba(0, 33, 71, 0.08);
+  background: #eaf3fb;
+  border: 1px solid #cfe2f5;
   color: #002147;
 }
 
 .academic-semester-badge.odd {
-  background: rgba(253, 185, 19, 0.2);
-  color: #925805;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
 }
 
-/* =========================================
-   SESSION
-========================================= */
-
 .academic-calendar-session {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  color: #64748b;
+  font-size: 13.5px;
+}
+
+.academic-calendar-session svg {
+  color: #b45309;
+  font-size: 13px;
 }
 
 .session-label {
-  font-size: 12.5px;
-  color: #7b8492;
+  color: #64748b;
+  font-weight: 500;
 }
 
 .session-value {
-  font-size: 13.5px;
-  font-weight: 650;
+  font-weight: 700;
   color: #002147;
 }
 
-/* =========================================
-   PDF BUTTON
-========================================= */
+/* =========================================================
+   ACTIONS & INLINE PDF PREVIEW
+========================================================= */
+
+.academic-calendar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.academic-calendar-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #002147;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.academic-calendar-preview-btn:hover,
+.academic-calendar-preview-btn.is-open {
+  background: #eaf3fb;
+  border-color: #002147;
+  color: #002147;
+}
 
 .academic-calendar-pdf-button {
-  flex-shrink: 0;
-  min-width: 105px;
-  min-height: 38px;
-  padding: 8px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 124px;
+  min-height: 42px;
+  padding: 9px 18px;
   border: 1px solid #002147;
-  border-radius: 7px;
+  border-radius: 10px;
   background: #002147;
   color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 650;
+  font-size: 13.5px;
+  font-weight: 700;
   cursor: pointer;
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
+    color 0.2s ease,
     transform 0.15s ease;
 }
 
 .academic-calendar-pdf-button:hover {
-  background: #f15b20;
-  border-color: #f15b20;
+  background: #fdb913;
+  border-color: #fdb913;
+  color: #002147;
   transform: translateY(-1px);
 }
 
-.academic-calendar-pdf-button:disabled {
-  background: #d1d5db;
-  border-color: #d1d5db;
+.academic-calendar-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #002147;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.academic-calendar-download-btn:hover {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.academic-calendar-pdf-button:disabled,
+.academic-calendar-download-btn:disabled {
+  background: #e2e8f0;
+  border-color: #e2e8f0;
+  color: #94a3b8;
   cursor: not-allowed;
   transform: none;
 }
 
-/* =========================================
-   EMPTY STATE
-========================================= */
-
-.academic-calendar-empty {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 40px 20px;
-  text-align: center;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.04);
+.academic-calendar-preview-frame {
+  border-top: 1px solid #e2e8f0;
+  background: #e2e8f0;
+  height: 620px;
 }
 
-.academic-calendar-empty h3 {
-  margin: 0 0 8px;
-  font-size: 18px;
+.academic-calendar-preview-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+}
+
+/* =========================================================
+   LOADING / ERROR / EMPTY
+========================================================= */
+
+.academic-calendar-loading {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #64748b;
+}
+
+.academic-calendar-loading .spinner-border {
+  width: 42px;
+  height: 42px;
   color: #002147;
 }
 
-.academic-calendar-empty p {
+.academic-calendar-loading p {
   margin: 0;
-  color: #6b7280;
-  font-size: 13.5px;
-}
-
-/* =========================================
-   LOADING
-========================================= */
-
-.academic-calendar-loading {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 40px 20px;
-  text-align: center;
-}
-
-.academic-calendar-loading h3 {
-  margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
-  color: #6b7280;
 }
-
-/* =========================================
-   ERROR
-========================================= */
 
 .academic-calendar-error {
+  margin: 72px auto;
+  max-width: 760px;
   background: #ffffff;
   border: 1px solid #fecaca;
-  border-radius: 12px;
-  padding: 35px 20px;
+  border-top: 4px solid #dc2626;
+  border-radius: 16px;
+  padding: 36px 24px;
   text-align: center;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
 .academic-calendar-error h3 {
   margin: 0 0 8px;
   color: #b91c1c;
-  font-size: 17px;
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .academic-calendar-error p {
-  margin: 0;
-  color: #6b7280;
-  font-size: 13.5px;
+  margin: 0 0 20px;
+  color: #64748b;
+  font-size: 14.5px;
 }
 
-/* =========================================
+.academic-calendar-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 10px 22px;
+  border-radius: 9px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.academic-calendar-retry-btn:hover {
+  background: #fdb913;
+  color: #002147;
+}
+
+.academic-calendar-empty {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
+}
+
+.academic-calendar-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: #eaf3fb;
+  color: #002147;
+  font-size: 26px;
+}
+
+.academic-calendar-empty h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #002147;
+}
+
+.academic-calendar-empty p {
+  margin: 0 0 18px;
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* =========================================================
    RESPONSIVE
-========================================= */
+========================================================= */
+
+@media (max-width: 900px) {
+  .academic-calendar-card-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .academic-calendar-actions {
+    width: 100%;
+  }
+}
 
 @media (max-width: 768px) {
   .academic-calendar-page {
-    padding: 0 0 40px;
+    padding: 0 0 42px;
   }
 
   .academic-calendar-header {
-    padding: 24px 0 28px;
-    margin-bottom: 20px;
+    width: calc(100% - 24px);
+    margin: 18px auto 20px;
+    padding: 28px 18px;
+    border-radius: 14px;
+  }
+
+  .academic-calendar-container {
+    width: calc(100% - 24px);
   }
 
   .academic-calendar-header h1 {
-    font-size: 26px;
+    font-size: 1.75rem;
   }
 
-  .academic-calendar-card {
-    padding: 16px 18px;
+  .academic-calendar-header p {
+    font-size: 14px;
+  }
+
+  .academic-calendar-card-content {
+    padding: 18px;
   }
 
   .academic-calendar-title-row h2 {
     font-size: 17.5px;
   }
+
+  .academic-calendar-preview-frame {
+    height: 480px;
+  }
 }
 
 @media (max-width: 576px) {
-  .academic-calendar-page {
-    padding: 0 0 35px;
+  .academic-calendar-toolbar {
+    padding: 14px;
   }
 
-  .academic-calendar-container,
-  .academic-calendar-header-container {
-    width: calc(100% - 24px);
-    max-width: calc(100% - 24px);
+  .academic-calendar-count {
+    width: 100%;
+    justify-content: center;
   }
 
-  .academic-calendar-breadcrumb {
-    margin-bottom: 12px;
-    font-size: 11px;
-  }
-
-  .academic-calendar-header {
-    padding: 20px 0 24px;
-    margin-bottom: 16px;
-  }
-
-  .academic-calendar-header h1 {
-    font-size: 24px;
-  }
-
-  .academic-calendar-header p {
-    font-size: 13px;
-  }
-
-  .academic-calendar-card-content {
-    flex-direction: column;
+  .academic-calendar-left {
     align-items: flex-start;
-    gap: 14px;
   }
 
-  .academic-calendar-info {
-    width: 100%;
+  .academic-calendar-card-icon {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
   }
 
+  .academic-calendar-preview-btn,
   .academic-calendar-pdf-button {
-    width: 100%;
+    flex: 1;
   }
+}
 
-  .academic-calendar-session {
-    flex-wrap: wrap;
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-calendar-card,
+  .academic-filter-pill,
+  .academic-calendar-preview-btn,
+  .academic-calendar-pdf-button,
+  .academic-calendar-download-btn,
+  .academic-calendar-retry-btn,
+  .academic-calendar-search input,
+  .academic-calendar-clear-btn {
+    transition: none;
+    transform: none;
   }
 }

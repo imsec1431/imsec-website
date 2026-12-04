@@ -1,5 +1,17 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import axios from "axios";
+import {
+  FaSearch,
+  FaFilePdf,
+  FaExternalLinkAlt,
+  FaUniversity,
+  FaCalendarAlt,
+  FaShieldAlt,
+  FaArrowRight,
+  FaTimes,
+  FaFolderOpen,
+} from "react-icons/fa";
 import "./approvals.css";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
@@ -7,6 +19,7 @@ const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 const Approvals = () => {
   const [documents, setDocuments] = useState([]);
   const [activeFilter, setActiveFilter] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -43,13 +56,25 @@ const Approvals = () => {
     "Other",
   ];
 
-  const filteredDocuments = useMemo(() => {
-    if (activeFilter === "All") {
-      return documents;
-    }
+  const typeCounts = useMemo(() => {
+    const counts = {
+      All: documents.length,
+      Approval: 0,
+      Affiliation: 0,
+      Certificate: 0,
+      Other: 0,
+    };
 
-    return documents.filter((item) => item.documentType === activeFilter);
-  }, [documents, activeFilter]);
+    documents.forEach((item) => {
+      if (counts[item.documentType] !== undefined) {
+        counts[item.documentType] += 1;
+      } else {
+        counts.Other += 1;
+      }
+    });
+
+    return counts;
+  }, [documents]);
 
   const getDocumentTypeName = (item) => {
     if (item.documentType === "Other") {
@@ -59,290 +84,247 @@ const Approvals = () => {
     return item.documentType;
   };
 
-  return (
-    <>
-      {/* Page Header (Solid Footer Theme #002147) */}
-      <section
-        style={{
-          background: "#002147",
-          borderBottom: "2px solid #fdb913",
-          padding: "35px 20px",
-          minHeight: "180px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          flexDirection: "column",
-          color: "#fff",
-          textAlign: "center",
-        }}
-      >
-        <div className="container">
-          <h1
-            style={{
-              fontSize: "clamp(2rem, 4vw, 2.8rem)",
-              fontWeight: "800",
-              marginBottom: "8px",
-              color: "#fff",
-              lineHeight: 1.2,
-            }}
-          >
-            Approvals & Affiliations
-          </h1>
+  const filteredDocuments = useMemo(() => {
+    const keyword = searchQuery.trim().toLowerCase();
 
-          <p
-            style={{
-              fontSize: "14.5px",
-              marginBottom: 0,
-              color: "rgba(255, 255, 255, 0.9)",
-              maxWidth: "800px",
-              margin: "0 auto",
-              lineHeight: 1.5,
-            }}
-          >
-            Approvals, affiliations, certificates and official institutional
-            documents
-          </p>
+    return documents.filter((item) => {
+      const matchesCategory =
+        activeFilter === "All" || item.documentType === activeFilter;
+
+      if (!matchesCategory) return false;
+      if (!keyword) return true;
+
+      const haystack = [
+        item.title,
+        item.description,
+        item.issuingAuthority,
+        item.session,
+        item.documentType,
+        item.otherDocumentType,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+      return haystack.includes(keyword);
+    });
+  }, [documents, activeFilter, searchQuery]);
+
+  return (
+    <main className="approvals-page">
+      {/* ================= HERO ================= */}
+      <section className="approvals-hero">
+        <div className="approvals-hero-container">
+          <div className="approvals-hero-content">
+            <span className="approvals-hero-eyebrow">
+              STATUTORY RECOGNITION
+            </span>
+            <h1>Approvals &amp; Affiliations</h1>
+            <p>
+              Official institutional approvals, university affiliations,
+              accreditation certificates, and statutory compliance records of
+              IMS Engineering College, Ghaziabad.
+            </p>
+          </div>
+
+          <div className="approvals-hero-icon">
+            <FaShieldAlt />
+          </div>
         </div>
       </section>
 
-      {/* Main Content */}
-      <section
-        className="approvals-content-section"
-        style={{
-          padding: "38px 20px 50px",
-          background: "#f7f9fc",
-        }}
-      >
-        <div
-          className="container approvals-container"
-          style={{
-            width: "90%",
-            maxWidth: "90%",
-            margin: "0 auto",
-          }}
-        >
-          {/* Filter Buttons */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              flexWrap: "wrap",
-              gap: "10px",
-              marginBottom: "30px",
-            }}
-          >
-            {documentTypes.map((type) => {
-              const isActive = activeFilter === type;
-
-              return (
+      {/* ================= CONTROLS & DOCUMENTS ================= */}
+      <section className="approvals-content-section">
+        <div className="approvals-container">
+          {/* Search & Category Filter Card */}
+          <div className="approvals-controls-card">
+            <div className="approvals-search-box">
+              <FaSearch className="approvals-search-icon" />
+              <input
+                type="text"
+                placeholder="Search by document title, issuing authority, or session..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search approvals and affiliations"
+              />
+              {searchQuery && (
                 <button
-                  key={type}
                   type="button"
-                  onClick={() => setActiveFilter(type)}
-                  style={{
-                    border: isActive
-                      ? "1px solid #002147"
-                      : "1px solid #d7dce5",
-                    background: isActive ? "#002147" : "#fff",
-                    color: isActive ? "#fff" : "#333",
-                    padding: "8px 20px",
-                    borderRadius: "25px",
-                    fontWeight: "600",
-                    cursor: "pointer",
-                    transition: "all 0.2s ease",
-                  }}
+                  className="approvals-search-clear"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
                 >
-                  {type}
+                  <FaTimes />
                 </button>
-              );
-            })}
+              )}
+            </div>
+
+            <div className="approvals-filters">
+              {documentTypes.map((type) => {
+                const isActive = activeFilter === type;
+
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => setActiveFilter(type)}
+                    className={`approvals-filter-btn ${
+                      isActive ? "active" : ""
+                    }`}
+                  >
+                    <span>{type}</span>
+                    <span className="approvals-filter-count">
+                      {typeCounts[type] ?? 0}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Loading */}
           {loading && (
-            <div
-              style={{
-                textAlign: "center",
-                padding: "50px 20px",
-              }}
-            >
-              <div
-                className="spinner-border"
-                role="status"
-                style={{ color: "#002147" }}
-              >
-                <span className="visually-hidden">Loading...</span>
-              </div>
-
-              <p
-                style={{
-                  marginTop: "15px",
-                  color: "#666",
-                }}
-              >
-                Loading documents...
-              </p>
+            <div className="approvals-status-card">
+              <div className="approvals-spinner" aria-hidden="true" />
+              <h3>Loading Official Documents...</h3>
+              <p>Please wait while we fetch approvals and affiliations.</p>
             </div>
           )}
 
           {/* Error */}
           {!loading && error && (
-            <div className="alert alert-danger text-center" role="alert">
+            <div className="approvals-error-banner" role="alert">
               {error}
             </div>
           )}
 
           {/* Empty */}
           {!loading && !error && filteredDocuments.length === 0 && (
-            <div
-              style={{
-                background: "#fff",
-                borderRadius: "12px",
-                padding: "50px 20px",
-                textAlign: "center",
-                boxShadow: "0 4px 18px rgba(0,0,0,0.06)",
-              }}
-            >
-              <h4
-                style={{
-                  color: "#002147",
-                  fontWeight: "600",
-                }}
-              >
-                No Documents Available
-              </h4>
-
-              <p
-                style={{
-                  color: "#777",
-                  marginBottom: 0,
-                }}
-              >
-                No published documents are available in this category.
+            <div className="approvals-status-card">
+              <div className="approvals-empty-icon">
+                <FaFolderOpen />
+              </div>
+              <h3>No Documents Found</h3>
+              <p>
+                {searchQuery
+                  ? `No documents matched "${searchQuery}". Try adjusting your search or filter.`
+                  : "No published documents are available in this category."}
               </p>
+              {(activeFilter !== "All" || searchQuery) && (
+                <button
+                  type="button"
+                  className="approvals-reset-btn"
+                  onClick={() => {
+                    setActiveFilter("All");
+                    setSearchQuery("");
+                  }}
+                >
+                  Reset Filters
+                </button>
+              )}
             </div>
           )}
 
-          {/* Documents */}
+          {/* Documents Grid */}
           {!loading && !error && filteredDocuments.length > 0 && (
-            <div className="row g-4">
-              {filteredDocuments.map((item) => (
-                <div className="col-lg-6 col-md-6" key={item._id}>
-                  <div
-                    style={{
-                      height: "100%",
-                      background: "#fff",
-                      borderRadius: "12px",
-                      padding: "25px",
-                      boxShadow: "0 4px 18px rgba(0,0,0,0.07)",
-                      border: "1px solid #edf0f5",
-                      transition: "transform 0.2s ease, box-shadow 0.2s ease",
-                    }}
-                  >
-                    {/* Type */}
-                    <div
-                      style={{
-                        display: "inline-block",
-                        background: "#002147",
-                        color: "#fff",
-                        padding: "4px 14px",
-                        borderRadius: "20px",
-                        fontSize: "12px",
-                        fontWeight: "700",
-                        marginBottom: "15px",
-                      }}
-                    >
+            <div className="approvals-grid">
+              {filteredDocuments.map((item, index) => (
+                <article
+                  className="approval-doc-card"
+                  key={item._id || index}
+                >
+                  <div className="approval-doc-top">
+                    <span className="approval-doc-badge">
                       {getDocumentTypeName(item)}
-                    </div>
+                    </span>
 
-                    {/* Title */}
-                    <h3
-                      style={{
-                        fontSize: "20px",
-                        fontWeight: "700",
-                        color: "#002147",
-                        marginBottom: "10px",
-                      }}
-                    >
-                      {item.title}
-                    </h3>
+                    <span className="approval-doc-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
 
-                    {/* Description */}
-                    {item.description && (
-                      <p
-                        style={{
-                          color: "#666",
-                          fontSize: "14px",
-                          lineHeight: "1.7",
-                          marginBottom: "15px",
-                        }}
-                      >
-                        {item.description}
-                      </p>
-                    )}
+                  <h3>{item.title}</h3>
 
-                    {/* Details */}
-                    <div
-                      style={{
-                        marginBottom: "20px",
-                      }}
-                    >
+                  {item.description && (
+                    <p className="approval-doc-desc">{item.description}</p>
+                  )}
+
+                  {(item.issuingAuthority || item.session) && (
+                    <div className="approval-doc-meta">
                       {item.issuingAuthority && (
-                        <div
-                          style={{
-                            fontSize: "14px",
-                            marginBottom: "7px",
-                            color: "#555",
-                          }}
-                        >
-                          <strong>Issuing Authority:</strong>{" "}
-                          {item.issuingAuthority}
+                        <div className="approval-meta-row">
+                          <FaUniversity />
+                          <div>
+                            <small>ISSUING AUTHORITY</small>
+                            <span>{item.issuingAuthority}</span>
+                          </div>
                         </div>
                       )}
 
                       {item.session && (
-                        <div
-                          style={{
-                            fontSize: "14px",
-                            color: "#555",
-                          }}
-                        >
-                          <strong>Session:</strong> {item.session}
+                        <div className="approval-meta-row">
+                          <FaCalendarAlt />
+                          <div>
+                            <small>ACADEMIC SESSION</small>
+                            <span>{item.session}</span>
+                          </div>
                         </div>
                       )}
                     </div>
+                  )}
 
-                    {/* Button */}
-                    {item.pdfLink && (
+                  {item.pdfLink && (
+                    <div className="approval-doc-footer">
                       <a
                         href={item.pdfLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "8px",
-                          background: "#002147",
-                          color: "#fff",
-                          padding: "10px 18px",
-                          borderRadius: "6px",
-                          textDecoration: "none",
-                          fontSize: "14px",
-                          fontWeight: "600",
-                        }}
+                        className="approval-pdf-btn"
                       >
-                        <i className="bi bi-file-earmark-pdf"></i>
-                        View PDF
+                        <FaFilePdf />
+                        <span>View Official PDF</span>
+                        <FaExternalLinkAlt className="pdf-ext-icon" />
                       </a>
-                    )}
-                  </div>
-                </div>
+                    </div>
+                  )}
+                </article>
               ))}
             </div>
           )}
         </div>
       </section>
-    </>
+
+      {/* ================= CTA ================= */}
+      <section className="approvals-cta">
+        <div className="approvals-cta-inner">
+          <div className="approvals-cta-icon">
+            <FaUniversity />
+          </div>
+
+          <span className="approvals-cta-badge">VERIFIED CREDENTIALS</span>
+
+          <h2>Commitment to Quality &amp; Transparency</h2>
+
+          <p>
+            IMSEC adheres strictly to statutory standards laid down by AICTE,
+            AKTU Lucknow, and national accreditation bodies to ensure holistic
+            academic quality.
+          </p>
+
+          <div className="approvals-cta-actions">
+            <Link to="/about/aboutimsec" className="approvals-cta-btn primary">
+              About IMSEC <FaArrowRight />
+            </Link>
+            <Link
+              to="/Academics/courses"
+              className="approvals-cta-btn secondary"
+            >
+              Explore Courses <FaArrowRight />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 };
 

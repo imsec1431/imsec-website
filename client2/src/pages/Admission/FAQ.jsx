@@ -1,5 +1,15 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Alert, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
+import {
+  FaArrowRight,
+  FaMinus,
+  FaPlus,
+  FaQuestionCircle,
+  FaSearch,
+  FaSyncAlt,
+  FaTimes,
+} from "react-icons/fa";
 
 import { getPublicFAQ } from "../../services/faqPublicService.js";
 
@@ -29,12 +39,9 @@ const FAQ = () => {
   const loadFAQ = async () => {
     try {
       setLoading(true);
-
       setError("");
 
       const response = await getPublicFAQ();
-
-      // console.log("Public FAQ response:", response);
 
       if (!response?.success) {
         throw new Error(response?.message || "Unable to load FAQ.");
@@ -46,8 +53,8 @@ const FAQ = () => {
 
       setError(
         err?.response?.data?.message ||
-        err?.message ||
-        "Unable to load frequently asked questions.",
+          err?.message ||
+          "Unable to load frequently asked questions.",
       );
     } finally {
       setLoading(false);
@@ -63,8 +70,18 @@ const FAQ = () => {
   }, []);
 
   /* =========================================================
-     FILTER FAQS
+     CATEGORY COUNTS & FILTERED FAQS
   ========================================================= */
+
+  const categoryCounts = useMemo(() => {
+    const counts = { All: faqData?.faqs?.length || 0 };
+    for (const item of faqData?.faqs || []) {
+      if (item.category) {
+        counts[item.category] = (counts[item.category] || 0) + 1;
+      }
+    }
+    return counts;
+  }, [faqData]);
 
   const filteredFAQs = useMemo(() => {
     if (!faqData?.faqs) {
@@ -100,7 +117,6 @@ const FAQ = () => {
 
   const handleCategoryChange = (category) => {
     setActiveCategory(category);
-
     setActiveIndex(null);
   };
 
@@ -127,8 +143,15 @@ const FAQ = () => {
   if (error) {
     return (
       <div className="publicFaqPage">
-        <div className="publicFaqContainer">
+        <div className="publicFaqError">
           <Alert variant="danger">{error}</Alert>
+          <button
+            type="button"
+            className="publicFaqRetryBtn"
+            onClick={loadFAQ}
+          >
+            <FaSyncAlt /> Retry
+          </button>
         </div>
       </div>
     );
@@ -143,7 +166,11 @@ const FAQ = () => {
       <div className="publicFaqPage">
         <div className="publicFaqContainer">
           <div className="publicFaqEmpty">
-            <div className="publicFaqEmptyIcon">?</div>
+            <div className="publicFaqEmptyIcon">
+              <FaQuestionCircle />
+            </div>
+
+            <span>ADMISSIONS</span>
 
             <h2>Frequently Asked Questions</h2>
 
@@ -172,14 +199,6 @@ const FAQ = () => {
 
       <section className="publicFaqHero">
         <div className="publicFaqContainer text-center">
-          {/* <div className="publicFaqBreadcrumb">
-            <span>Admissions</span>
-
-            <span>/</span>
-
-            <strong>FAQ</strong>
-          </div> */}
-
           <div className="publicFaqHeroContent text-center">
             <span className="publicFaqEyebrow text-center">
               {faqData.heroLabel || "ADMISSIONS"}
@@ -211,12 +230,17 @@ const FAQ = () => {
           ================================================= */}
 
           <div className="publicFaqSearch">
-            <div className="publicFaqSearchIcon">⌕</div>
+            <div className="publicFaqSearchIcon" aria-hidden="true">
+              <FaSearch />
+            </div>
 
             <input
               type="text"
               value={searchText}
-              onChange={(event) => setSearchText(event.target.value)}
+              onChange={(event) => {
+                setSearchText(event.target.value);
+                setActiveIndex(null);
+              }}
               placeholder="Search frequently asked questions..."
               aria-label="Search FAQ"
             />
@@ -225,10 +249,13 @@ const FAQ = () => {
               <button
                 type="button"
                 className="publicFaqSearchClear"
-                onClick={() => setSearchText("")}
+                onClick={() => {
+                  setSearchText("");
+                  setActiveIndex(null);
+                }}
                 aria-label="Clear search"
               >
-                ×
+                <FaTimes />
               </button>
             )}
           </div>
@@ -249,7 +276,12 @@ const FAQ = () => {
                 }
                 onClick={() => handleCategoryChange(category)}
               >
-                {category}
+                <span>{category}</span>
+                {typeof categoryCounts[category] === "number" && (
+                  <span className="publicFaqCategoryCount">
+                    {categoryCounts[category]}
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -267,7 +299,6 @@ const FAQ = () => {
 
             <div className="publicFaqCount">
               {filteredFAQs.length}
-
               <span>
                 {filteredFAQs.length === 1 ? " Question" : " Questions"}
               </span>
@@ -312,8 +343,8 @@ const FAQ = () => {
                         </span>
                       )}
 
-                      <span className="publicFaqToggle">
-                        {isOpen ? "−" : "+"}
+                      <span className="publicFaqToggle" aria-hidden="true">
+                        {isOpen ? <FaMinus /> : <FaPlus />}
                       </span>
                     </button>
 
@@ -321,18 +352,15 @@ const FAQ = () => {
                           ANSWER
                       =================================== */}
 
-                    <div
-                      className="publicFaqAnswerWrapper"
-                      style={{
-                        display: isOpen ? "block" : "none",
-                      }}
-                    >
-                      <div className="publicFaqAnswer">
-                        <div className="publicFaqAnswerLine" />
+                    {isOpen && (
+                      <div className="publicFaqAnswerWrapper">
+                        <div className="publicFaqAnswer">
+                          <div className="publicFaqAnswerLine" />
 
-                        <p>{item.answer}</p>
+                          <p>{item.answer}</p>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </article>
                 );
               })}
@@ -343,7 +371,9 @@ const FAQ = () => {
             ============================================= */
 
             <div className="publicFaqNoResults">
-              <div className="publicFaqNoResultsIcon">?</div>
+              <div className="publicFaqNoResultsIcon">
+                <FaQuestionCircle />
+              </div>
 
               <h3>No questions found</h3>
 
@@ -358,9 +388,7 @@ const FAQ = () => {
                   type="button"
                   onClick={() => {
                     setSearchText("");
-
                     setActiveCategory("All");
-
                     setActiveIndex(null);
                   }}
                 >
@@ -375,16 +403,24 @@ const FAQ = () => {
           ================================================= */}
 
           <section className="publicFaqHelp">
-            <div className="publicFaqHelpIcon">?</div>
+            <div className="publicFaqHelpLeft">
+              <div className="publicFaqHelpIcon" aria-hidden="true">
+                <FaQuestionCircle />
+              </div>
 
-            <div>
-              <h3>Still have a question?</h3>
+              <div>
+                <h3>Still have a question?</h3>
 
-              <p>
-                If you cannot find the information you are looking for, please
-                contact the college for further assistance.
-              </p>
+                <p>
+                  If you cannot find the information you are looking for, please
+                  contact the college for further assistance.
+                </p>
+              </div>
             </div>
+
+            <Link to="/about/ContactUs" className="publicFaqHelpBtn">
+              Contact Us <FaArrowRight />
+            </Link>
           </section>
         </div>
       </main>

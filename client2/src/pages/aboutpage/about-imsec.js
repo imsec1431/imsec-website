@@ -1,6 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { Container, Row, Col, Card, Spinner } from "react-bootstrap";
-import { FaEye, FaBullseye } from "react-icons/fa6";
+import { Link } from "react-router-dom";
+import { Container, Row, Col, Card } from "react-bootstrap";
+import {
+  FaGraduationCap,
+  FaArrowRight,
+  FaUniversity,
+  FaCheckCircle,
+  FaExpandAlt,
+  FaTimes,
+} from "react-icons/fa";
 
 import { getAboutImsec } from "../../services/aboutImsecService";
 
@@ -10,6 +18,7 @@ const AboutImsec = () => {
   const [about, setAbout] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedFacility, setSelectedFacility] = useState(null);
 
   /* =========================================================
      LOAD ABOUT IMSEC
@@ -33,8 +42,8 @@ const AboutImsec = () => {
 
         setError(
           err?.response?.data?.message ||
-          err.message ||
-          "Failed to load About IMSEC.",
+            err.message ||
+            "Failed to load About IMSEC.",
         );
       } finally {
         setLoading(false);
@@ -45,24 +54,50 @@ const AboutImsec = () => {
   }, []);
 
   /* =========================================================
+     CLOSE LIGHTBOX ON ESCAPE
+  ========================================================= */
+
+  useEffect(() => {
+    if (!selectedFacility) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedFacility(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedFacility]);
+
+  /* =========================================================
      LOADING
   ========================================================= */
 
   if (loading) {
     return (
-      <div
-        className="about-imsec-loading"
-        style={{
-          minHeight: "400px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          flexDirection: "column",
-        }}
-      >
-        <Spinner animation="border" />
+      <div className="about-imsec-page">
+        <section className="overview-hero">
+          <div className="overview-hero-container">
+            <div className="hero-content">
+              <span className="about-hero-eyebrow">ABOUT THE INSTITUTION</span>
+              <h1>About IMSEC</h1>
+              <p>
+                Discover our legacy of engineering excellence, industry
+                partnerships, innovation ecosystem, and modern campus life.
+              </p>
+            </div>
+            <div className="overview-hero-icon">
+              <FaUniversity />
+            </div>
+          </div>
+        </section>
 
-        <p className="mt-3">Loading About IMSEC...</p>
+        <div className="about-imsec-loading">
+          <div className="about-imsec-spinner" aria-hidden="true" />
+          <h3>Loading About IMSEC...</h3>
+          <p>Please wait while we fetch institutional details.</p>
+        </div>
       </div>
     );
   }
@@ -73,17 +108,7 @@ const AboutImsec = () => {
 
   if (error || !about) {
     return (
-      <div
-        className="about-imsec-error"
-        style={{
-          minHeight: "400px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          textAlign: "center",
-          padding: "40px",
-        }}
-      >
+      <div className="about-imsec-error">
         <div>
           <h3>Unable to load About IMSEC</h3>
 
@@ -98,10 +123,6 @@ const AboutImsec = () => {
   ========================================================= */
 
   const highlights = [...(about.highlights || [])].sort(
-    (a, b) => (a.displayOrder || 0) - (b.displayOrder || 0),
-  );
-
-  const missionItems = [...(about.missionItems || [])].sort(
     (a, b) => (a.displayOrder || 0) - (b.displayOrder || 0),
   );
 
@@ -120,9 +141,15 @@ const AboutImsec = () => {
       ===================================================== */}
 
       <section className="overview-hero">
-        <Container>
-          <div className="hero-content text-center">
-            <h1 className="text-center">{about.heroTitle}</h1>
+        <div className="overview-hero-container">
+          <div className="hero-content">
+            <span className="about-hero-eyebrow">ABOUT THE INSTITUTION</span>
+            <h1>{about.heroTitle}</h1>
+            <p>
+              Nurturing technically competent leaders, innovators, and
+              entrepreneurs since 2002 with quality education and strong
+              industry collaborations.
+            </p>
             {/* <p
               className="text-center"
               style={{
@@ -140,7 +167,11 @@ const AboutImsec = () => {
               ))}
             </p> */}
           </div>
-        </Container>
+
+          <div className="overview-hero-icon">
+            <FaUniversity />
+          </div>
+        </div>
       </section>
 
       {/* =====================================================
@@ -149,25 +180,48 @@ const AboutImsec = () => {
 
       <section className="about-section">
         <Container>
-          <Row className="align-items-center g-4">
-            <Col lg={6}>
-              <img
-                src={about.aboutImage}
-                alt="IMSEC Campus"
-                className="img-fluid rounded-4 shadow"
-              />
-            </Col>
+          <div className="about-intro-card">
+            <Row className="align-items-center g-4 g-lg-5">
+              <Col lg={6}>
+                <div className="about-image-frame">
+                  <img
+                    src={about.aboutImage}
+                    alt="IMSEC Campus"
+                    className="img-fluid"
+                  />
+                  <div className="about-image-badge">
+                    <span>EST. 2002</span>
+                    <strong>NAAC Accredited • AKTU Affiliated</strong>
+                  </div>
+                </div>
+              </Col>
 
-            <Col lg={6}>
-              {/* <h6 className="section-tag">{about.aboutTag}</h6> */}
+              <Col lg={6}>
+                {/* <h6 className="section-tag">{about.aboutTag}</h6> */}
+                <span className="about-section-badge">
+                  {about.aboutTag || "INSTITUTIONAL OVERVIEW"}
+                </span>
 
-              <h2 className="section-title">{about.aboutTitle}</h2>
+                <h2 className="section-title">{about.aboutTitle}</h2>
 
-              <p className="section-text" style={{ textAlign: "justify" }}>{about.aboutDescription1}</p>
+                <p className="section-text">{about.aboutDescription1}</p>
 
-              <p className="section-text" style={{ textAlign: "justify" }}>{about.aboutDescription2}</p>
-            </Col>
-          </Row>
+                <p className="section-text">{about.aboutDescription2}</p>
+
+                <div className="about-trust-pills">
+                  <span>
+                    <FaCheckCircle /> AICTE Approved
+                  </span>
+                  <span>
+                    <FaCheckCircle /> AKTU Affiliated
+                  </span>
+                  <span>
+                    <FaCheckCircle /> 250+ Recruiters
+                  </span>
+                </div>
+              </Col>
+            </Row>
+          </div>
         </Container>
       </section>
 
@@ -175,65 +229,36 @@ const AboutImsec = () => {
           OVERVIEW HIGHLIGHTS
       ===================================================== */}
 
-      <section className="highlight-section">
-        <Container>
-          <Row className="g-4">
-            {highlights.map((item, index) => (
-              <Col lg={4} md={6} key={item._id || index}>
-                <Card className="highlight-card border-0">
-                  <Card.Body>
-                    <h4>{item.title}</h4>
+      {highlights.length > 0 && (
+        <section className="highlight-section">
+          <Container>
+            <div className="about-section-header text-center mb-4">
+              <span className="about-hero-eyebrow">KEY PILLARS</span>
+              <h2 className="section-title light centered">
+                Institutional Highlights
+              </h2>
+            </div>
 
-                    <p>{item.description}</p>
-                  </Card.Body>
-                </Card>
-              </Col>
-            ))}
-          </Row>
-        </Container>
-      </section>
+            <Row className="g-4">
+              {highlights.map((item, index) => (
+                <Col lg={4} md={6} key={item._id || index}>
+                  <Card className="highlight-card border-0">
+                    <Card.Body>
+                      <div className="highlight-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </div>
 
-      {/* =====================================================
-          VISION & MISSION
-      ===================================================== */}
+                      <h4>{item.title}</h4>
 
-      <section className="vision-section">
-        <Container>
-          <Row className="g-4">
-            {/* VISION */}
-
-            <Col lg={6}>
-              <div className="vision-card">
-                <div className="icon-box">
-                  <FaEye />
-                </div>
-
-                <h3>{about.visionTitle}</h3>
-
-                <p>{about.visionDescription}</p>
-              </div>
-            </Col>
-
-            {/* MISSION */}
-
-            <Col lg={6}>
-              <div className="vision-card">
-                <div className="icon-box">
-                  <FaBullseye />
-                </div>
-
-                <h3>{about.missionTitle}</h3>
-
-                <ul>
-                  {missionItems.map((item, index) => (
-                    <li key={item._id || index}>{item.text}</li>
-                  ))}
-                </ul>
-              </div>
-            </Col>
-          </Row>
-        </Container>
-      </section>
+                      <p>{item.description}</p>
+                    </Card.Body>
+                  </Card>
+                </Col>
+              ))}
+            </Row>
+          </Container>
+        </section>
+      )}
 
       {/* =====================================================
           WHY CHOOSE IMSEC
@@ -241,15 +266,13 @@ const AboutImsec = () => {
 
       <section className="why-imsec">
         <Container>
-          <div className="text-center mb-4">
-            <h2 className="section-title">{about.whyChooseTitle}</h2>
+          <div className="about-section-header text-center mb-4">
+            <span className="about-section-badge">
+              {about.whyChooseTag || "WHY CHOOSE US"}
+            </span>
+            <h2 className="section-title centered">{about.whyChooseTitle}</h2>
 
-            <p
-              className="section-text mx-auto"
-              style={{
-                maxWidth: "750px",
-              }}
-            >
+            <p className="section-subtitle mx-auto">
               {about.whyChooseDescription}
             </p>
           </div>
@@ -258,7 +281,12 @@ const AboutImsec = () => {
             {whyChooseItems.map((item, index) => (
               <Col lg={4} md={6} key={item._id || index}>
                 <div className="feature-card">
-                  <div className="feature-icon">{item.icon}</div>
+                  <div className="feature-card-top">
+                    <div className="feature-icon">{item.icon}</div>
+                    <span className="feature-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
 
                   <h4>{item.title}</h4>
 
@@ -276,15 +304,13 @@ const AboutImsec = () => {
 
       <section className="facility-section">
         <Container>
-          <div className="text-center mb-4">
-            <h2 className="section-title">{about.facilityTitle}</h2>
+          <div className="about-section-header text-center mb-4">
+            <span className="about-section-badge">
+              {about.facilityTag || "CAMPUS INFRASTRUCTURE"}
+            </span>
+            <h2 className="section-title centered">{about.facilityTitle}</h2>
 
-            <p
-              className="section-text mx-auto"
-              style={{
-                maxWidth: "750px",
-              }}
-            >
+            <p className="section-subtitle mx-auto">
               {about.facilityDescription}
             </p>
           </div>
@@ -292,23 +318,27 @@ const AboutImsec = () => {
           <Row className="g-4">
             {facilities.map((item, index) => (
               <Col lg={4} md={6} key={item._id || index}>
-                <div className="facility-card">
+                <button
+                  type="button"
+                  className="facility-card"
+                  onClick={() => setSelectedFacility(item)}
+                  aria-label={`View ${item.title}`}
+                >
                   <img
                     src={item.image}
                     alt={item.title}
                     className="facility-img"
                   />
 
+                  <span className="facility-expand-chip" aria-hidden="true">
+                    <FaExpandAlt />
+                  </span>
+
                   <div className="facility-overlay">
-                    <h4
-                      style={{
-                        color: "white",
-                      }}
-                    >
-                      {item.title}
-                    </h4>
+                    <h4>{item.title}</h4>
+                    <span className="facility-caption">Click to preview</span>
                   </div>
-                </div>
+                </button>
               </Col>
             ))}
           </Row>
@@ -323,13 +353,66 @@ const AboutImsec = () => {
         <Container>
           <Row className="justify-content-center text-center">
             <Col lg={10} md={12} className="text-center">
+              <div className="about-cta-icon">
+                <FaGraduationCap />
+              </div>
+
+              <span className="about-cta-badge">DISCOVER IMSEC</span>
+
               <h2>{about.ctaTitle}</h2>
 
               <p>{about.ctaDescription}</p>
+
+              <div className="about-cta-actions">
+                <Link to="/Academics/courses" className="about-cta-btn primary">
+                  Explore Courses <FaArrowRight />
+                </Link>
+                <Link to="/about/Campus" className="about-cta-btn secondary">
+                  Campus Life <FaArrowRight />
+                </Link>
+                <Link to="/about/ContactUs" className="about-cta-btn secondary">
+                  Contact Us <FaArrowRight />
+                </Link>
+              </div>
             </Col>
           </Row>
         </Container>
       </section>
+
+      {/* =====================================================
+          FACILITY LIGHTBOX MODAL
+      ===================================================== */}
+
+      {selectedFacility && (
+        <div
+          className="facility-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedFacility.title}
+          onClick={() => setSelectedFacility(null)}
+        >
+          <div
+            className="facility-modal-dialog"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="facility-modal-close"
+              aria-label="Close facility preview"
+              onClick={() => setSelectedFacility(null)}
+            >
+              <FaTimes />
+            </button>
+
+            <img src={selectedFacility.image} alt={selectedFacility.title} />
+
+            <div className="facility-modal-caption">
+              <span>CAMPUS FACILITY</span>
+              <h3>{selectedFacility.title}</h3>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

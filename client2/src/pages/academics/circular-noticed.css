@@ -1,21 +1,17 @@
 /* =========================================================
-   CIRCULARS & NOTICES PAGE
-   INSTITUTIONAL THEME REDESIGN
+   IMSEC — CIRCULARS & NOTICES (PUBLIC PAGE)
 ========================================================= */
 
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
-/* =========================================================
-   PAGE SCOPE & CONTAINER
-========================================================= */
-
 .circularNoticePage {
   width: 100%;
   min-height: 100vh;
-  padding: 0 0 50px;
-  background: #f6f8fb;
-  font-family: "Poppins", sans-serif;
-  color: #263238;
+  overflow-x: hidden;
+  padding: 0 0 60px;
+  background: #f8fafc;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  color: #172033;
   box-sizing: border-box;
 }
 
@@ -23,51 +19,25 @@
   box-sizing: border-box;
 }
 
-.circularNoticeContainer {
+.circularNoticePage .circularNoticeContainer {
   width: 90%;
   max-width: 90%;
   margin: 0 auto;
 }
 
-@media (max-width: 768px) {
-  .circularNoticeContainer,
-  .noticeHeroContainer {
-    width: 94%;
-    max-width: 94%;
-  }
-}
-
 /* =========================================================
-   BREADCRUMB
+   HERO (Rounded Navy #002147 + Gold Accent, 90% Width)
 ========================================================= */
 
-.circularNoticeBreadcrumb {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 14px;
-  color: #7b8492;
-  font-size: 13px;
-}
-
-.circularNoticeBreadcrumb strong {
-  color: #002147;
-  font-weight: 650;
-}
-
-/* =========================================================
-   HERO (FULL WIDTH)
-========================================================= */
-
-.notice-hero {
-  width: 100%;
-  padding: 38px 20px 42px;
-  margin-bottom: 24px;
+.circularNoticePage .notice-hero {
+  width: 90%;
+  max-width: 90%;
+  margin: 28px auto 28px;
+  padding: 42px 32px;
   background: #002147;
-  border-bottom: 2px solid #fdb913;
-  border-radius: 0;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12);
+  border-bottom: 3px solid #fdb913;
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
   color: #ffffff;
   display: flex !important;
   align-items: center !important;
@@ -75,9 +45,9 @@
   text-align: center !important;
 }
 
-.noticeHeroContainer {
+.circularNoticePage .noticeHeroContainer {
   width: 100%;
-  max-width: 850px;
+  max-width: 860px;
   margin: 0 auto !important;
   display: flex !important;
   flex-direction: column !important;
@@ -86,132 +56,279 @@
   text-align: center !important;
 }
 
-.noticeEyebrow {
+.circularNoticePage .noticeEyebrow {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 24px;
-  margin: 0 auto 10px auto !important;
-  padding: 3px 10px;
-  color: #002147;
-  background: #fdb913;
-  border-radius: 4px;
+  gap: 8px;
+  margin: 0 auto 14px auto !important;
+  padding: 6px 16px;
+  color: #fdb913;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  border-radius: 999px;
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  text-align: center !important;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
 }
 
-.notice-hero h1 {
-  margin: 0 auto;
+.circularNoticePage .noticeEyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fdb913;
+}
+
+.circularNoticePage .notice-hero h1 {
+  margin: 0 auto 10px;
   padding: 0;
   color: #ffffff;
-  font-size: clamp(26px, 3.5vw, 36px);
-  font-weight: 750;
+  font-size: clamp(1.95rem, 3.8vw, 2.7rem);
+  font-weight: 800;
   line-height: 1.2;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
   text-align: center !important;
   width: 100%;
 }
 
-.notice-hero p {
+.circularNoticePage .notice-hero p {
   max-width: 720px;
-  margin: 8px auto 0 !important;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 16.5px;
-  line-height: 1.8;
+  margin: 0 auto !important;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  line-height: 1.75;
   text-align: center !important;
 }
 
-/* =========================================================
-   SEARCH SECTION
-========================================================= */
-
-.search-section {
-  background: transparent;
-}
-
-.search-box {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+.circularNoticePage .noticeHeroMeta {
   display: flex;
   align-items: center;
-  padding: 0 16px;
-  height: 46px;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.04);
-  transition: border-color 0.2s ease;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
 }
 
-.search-box:focus-within {
-  border-color: #002147;
+.circularNoticePage .noticeHeroMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
 }
 
-.search-box svg {
-  color: #002147;
-  font-size: 16px;
-  margin-right: 12px;
-  flex-shrink: 0;
-}
-
-.search-box input {
-  border: none !important;
-  box-shadow: none !important;
-  font-size: 15px;
-  font-family: inherit;
-  color: #263238;
-  width: 100%;
-  padding: 0;
-}
-
-.search-box input:focus {
-  outline: none;
-}
-
-.search-section .form-select {
-  height: 46px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 14.5px;
-  border: 1px solid #e2e8f0;
-  background-color: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.04);
-  color: #002147;
-  transition: border-color 0.2s ease;
-}
-
-.search-section .form-select:focus {
-  border-color: #002147;
-  box-shadow: none;
-}
-
-/* =========================================================
-   NOTICE SECTION
-========================================================= */
-
-.notice-section {
-  background: transparent;
-}
-
-.section-title {
-  font-size: clamp(22px, 3.2vw, 26px);
-  font-weight: 750;
-  color: #002147;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.section-title span {
+.circularNoticePage .noticeHeroMeta svg,
+.circularNoticePage .noticeHeroMeta strong {
   color: #fdb913;
 }
 
-.section-title::after {
+/* =========================================================
+   SEARCH & FILTER TOOLBAR
+========================================================= */
+
+.circularNoticePage .search-section {
+  margin-bottom: 26px;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.04);
+}
+
+.circularNoticePage .search-box {
+  position: relative;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 0 38px 0 15px;
+  height: 46px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.circularNoticePage .search-box:focus-within {
+  background: #ffffff;
+  border-color: #002147;
+  box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
+}
+
+.circularNoticePage .search-box-icon {
+  color: #64748b;
+  font-size: 14px;
+  margin-right: 11px;
+  flex-shrink: 0;
+}
+
+.circularNoticePage .search-box input {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-size: 14.5px;
+  font-family: inherit;
+  color: #172033;
+  width: 100%;
+  padding: 0;
+}
+
+.circularNoticePage .search-box input::placeholder {
+  color: #94a3b8;
+}
+
+.circularNoticePage .search-clear-btn {
+  position: absolute;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.circularNoticePage .search-section .form-select {
+  height: 46px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #002147;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.circularNoticePage .search-section .form-select:focus {
+  background-color: #ffffff;
+  border-color: #002147;
+  box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
+}
+
+.circularNoticePage .notice-count-chip {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #eaf3fb;
+  border: 1px solid #cfe2f5;
+  color: #002147;
+  font-size: 14px;
+}
+
+.circularNoticePage .notice-count-chip strong {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.circularNoticePage .notice-count-chip span {
+  color: #475569;
+  font-weight: 600;
+}
+
+.circularNoticePage .notice-category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #edf2f7;
+}
+
+.circularNoticePage .notice-category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.circularNoticePage .notice-category-pill small {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #002147;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.circularNoticePage .notice-category-pill:hover {
+  border-color: #002147;
+  color: #002147;
+  background: #eaf3fb;
+}
+
+.circularNoticePage .notice-category-pill.is-active {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+}
+
+.circularNoticePage .notice-category-pill.is-active small {
+  background: rgba(253, 185, 19, 0.22);
+  color: #fdb913;
+}
+
+/* =========================================================
+   NOTICE SECTION HEADING
+========================================================= */
+
+.circularNoticePage .notice-section {
+  padding-bottom: 34px;
+}
+
+.circularNoticePage .notice-section-head {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.circularNoticePage .notice-section-tag {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: #b45309;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.circularNoticePage .section-title {
+  font-size: clamp(22px, 3vw, 27px);
+  font-weight: 700;
+  color: #002147;
+  margin: 0;
+  text-align: center;
+}
+
+.circularNoticePage .section-title span {
+  color: #fdb913;
+}
+
+.circularNoticePage .section-title::after {
   content: "";
   display: block;
-  width: 44px;
+  width: 52px;
   height: 3px;
   background: #fdb913;
-  border-radius: 10px;
+  border-radius: 999px;
   margin: 8px auto 0;
 }
 
@@ -219,244 +336,507 @@
    NOTICE CARD
 ========================================================= */
 
-.notice-card {
+.circularNoticePage .notice-card {
   position: relative;
   display: flex;
-  gap: 16px;
+  gap: 18px;
   background: #ffffff;
-  padding: 22px 20px;
-  border-radius: 12px;
+  padding: 22px 24px;
+  border-radius: 16px;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.04);
+  border-top: 3px solid #002147;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
   height: 100%;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.notice-card:hover {
-  transform: translateY(-3px);
-  border-color: #cbd5e1;
-  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.08);
+.circularNoticePage .notice-card.is-important {
+  border-top-color: #fdb913;
+  background: linear-gradient(180deg, #fffdf7 0%, #ffffff 42%);
 }
 
-.notice-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: rgba(0, 33, 71, 0.06);
+.circularNoticePage .notice-card:hover {
+  transform: translateY(-3px);
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.1);
+}
+
+.circularNoticePage .notice-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #eaf3fb;
   color: #002147;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 18px;
+  font-size: 19px;
   flex-shrink: 0;
 }
 
-.notice-content {
+.circularNoticePage .notice-card.is-important .notice-icon {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
+}
+
+.circularNoticePage .notice-content {
   width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
-.notice-category {
+.circularNoticePage .notice-card-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.circularNoticePage .notice-category {
   display: inline-block;
-  align-self: flex-start;
   background: #002147;
   color: #fdb913;
-  padding: 3px 9px;
-  border-radius: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  margin-bottom: 8px;
 }
 
-.notice-content h4 {
+.circularNoticePage .important-tag {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.circularNoticePage .notice-content h4 {
   color: #002147;
   font-weight: 700;
-  font-size: 17px;
-  margin-bottom: 6px;
+  font-size: 18px;
+  margin-bottom: 8px;
   line-height: 1.4;
   word-break: break-word;
 }
 
-.notice-content p {
-  color: #555;
-  font-size: 15.5px;
+.circularNoticePage .notice-content p {
+  color: #475569;
+  font-size: 15px;
   line-height: 1.75;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   word-break: break-word;
   text-align: justify !important;
   text-justify: inter-word;
 }
 
-.notice-date {
-  color: #7b8492;
+.circularNoticePage .notice-date {
+  color: #64748b;
   font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  margin-bottom: 14px;
-}
-
-.notice-buttons {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: auto;
-}
-
-.notice-buttons .btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
+  gap: 7px;
   font-weight: 600;
-  padding: 7px 16px;
-  border-radius: 6px !important;
+  margin-bottom: 16px;
+}
+
+.circularNoticePage .notice-date svg {
+  color: #b45309;
+}
+
+.circularNoticePage .notice-buttons {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #edf2f7;
+}
+
+.circularNoticePage .notice-buttons .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 15px;
+  border-radius: 9px !important;
   text-decoration: none;
   transition: all 0.2s ease;
 }
 
-.notice-buttons .btn-outline-primary {
+.circularNoticePage .notice-preview-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #002147;
+}
+
+.circularNoticePage .notice-preview-btn:hover {
+  background: #eaf3fb;
+  border-color: #002147;
+  color: #002147;
+}
+
+.circularNoticePage .notice-buttons .btn-outline-primary {
   border: 1px solid #002147;
   background: #002147;
   color: #ffffff;
 }
 
-.notice-buttons .btn-outline-primary:hover {
-  background: #f15b20;
-  border-color: #f15b20;
-  color: #ffffff;
+.circularNoticePage .notice-buttons .btn-outline-primary:hover {
+  background: #fdb913;
+  border-color: #fdb913;
+  color: #002147;
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(241, 91, 32, 0.2);
+  box-shadow: 0 4px 12px rgba(253, 185, 19, 0.28);
 }
 
-.notice-buttons .btn-warning {
+.circularNoticePage .notice-buttons .btn-warning {
   border: 1px solid #cbd5e1;
   background: #ffffff;
   color: #002147;
 }
 
-.notice-buttons .btn-warning:hover {
+.circularNoticePage .notice-buttons .btn-warning:hover {
   background: #002147;
   border-color: #002147;
   color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(0, 33, 71, 0.15);
-}
-
-/* =========================================================
-   IMPORTANT TAG
-========================================================= */
-
-.important-tag {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: #dc2626;
-  color: #ffffff;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 4px;
 }
 
 /* =========================================================
    CTA SECTION
 ========================================================= */
 
-.notice-cta {
+.circularNoticePage .notice-cta {
   background: #002147;
   color: #ffffff;
-  padding: 28px 32px;
-  border-radius: 14px;
-  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.18);
+  padding: 30px 32px;
+  border-bottom: 3px solid #fdb913;
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
   text-align: left;
-  margin-top: 8px;
 }
 
-.notice-cta h2 {
+.circularNoticePage .notice-cta h2 {
   font-size: clamp(20px, 3vw, 24px);
-  font-weight: 750;
+  font-weight: 700;
   margin-bottom: 6px;
   color: #ffffff;
 }
 
-.notice-cta p {
+.circularNoticePage .notice-cta p {
   color: rgba(255, 255, 255, 0.88);
-  font-size: 16px;
+  font-size: 15.5px;
   line-height: 1.75;
   margin: 0;
-  text-align: justify !important;
-  text-justify: inter-word;
+}
+
+/* =========================================================
+   LOADING / ERROR / EMPTY
+========================================================= */
+
+.circularNoticePage .noticeLoadingState {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #64748b;
+}
+
+.circularNoticePage .noticeLoadingState .spinner-border {
+  width: 42px;
+  height: 42px;
+  color: #002147;
+}
+
+.circularNoticePage .noticeLoadingState p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.circularNoticePage .noticeErrorCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.circularNoticePage .noticeErrorCard p {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.circularNoticePage .noticeRetryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 10px 20px;
+  border-radius: 9px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.circularNoticePage .noticeRetryBtn:hover {
+  background: #fdb913;
+  color: #002147;
+}
+
+.circularNoticePage .noticeEmptyState {
+  padding: 48px 24px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
+}
+
+.circularNoticePage .noticeEmptyIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: #eaf3fb;
+  color: #002147;
+  font-size: 26px;
+}
+
+.circularNoticePage .noticeEmptyState h3 {
+  margin: 0 0 8px;
+  color: #002147;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.circularNoticePage .noticeEmptyState p {
+  margin: 0 0 18px;
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* =========================================================
+   PDF PREVIEW MODAL
+========================================================= */
+
+.notice-pdf-modal .modal-content {
+  border: none !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 24px 65px rgba(0, 33, 71, 0.25);
+}
+
+.notice-pdf-modal .modal-header.notice-pdf-modal-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px;
+  padding: 16px 22px !important;
+  background: #002147 !important;
+  border-bottom: 3px solid #fdb913 !important;
+  color: #ffffff !important;
+}
+
+.notice-pdf-modal .modal-header.notice-pdf-modal-header .modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff !important;
+  font-size: 17.5px !important;
+  font-weight: 700 !important;
+}
+
+.notice-pdf-modal .modal-header.notice-pdf-modal-header .modal-title svg {
+  color: #fdb913;
+  flex-shrink: 0;
+}
+
+.notice-pdf-modal .notice-pdf-modal-close {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 2px solid #fdb913;
+  border-radius: 50%;
+  color: #002147;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.notice-pdf-modal .notice-pdf-modal-close:hover {
+  background: #fdb913;
+  border-color: #ffffff;
+  transform: scale(1.06);
+}
+
+.notice-pdf-modal .notice-pdf-modal-body {
+  padding: 0 !important;
+  height: 70vh;
+  background: #e2e8f0;
+}
+
+.notice-pdf-modal .notice-pdf-modal-body iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+}
+
+.notice-pdf-modal .notice-pdf-modal-footer {
+  padding: 14px 22px !important;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0 !important;
+  display: flex;
+  gap: 10px;
+}
+
+.notice-modal-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #002147 !important;
+  border-color: #002147 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  border-radius: 9px !important;
+}
+
+.notice-modal-download-btn:hover {
+  background: #fdb913 !important;
+  border-color: #fdb913 !important;
+  color: #002147 !important;
+}
+
+.notice-modal-close-btn {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #002147 !important;
+  font-weight: 700;
+  border-radius: 9px !important;
 }
 
 /* =========================================================
    RESPONSIVE
 ========================================================= */
 
+@media (max-width: 992px) {
+  .circularNoticePage .notice-hero,
+  .circularNoticePage .circularNoticeContainer {
+    width: 92%;
+    max-width: 92%;
+  }
+}
+
 @media (max-width: 768px) {
-  .notice-hero {
-    padding: 24px 0 28px;
-    margin-bottom: 20px;
+  .circularNoticePage .notice-hero {
+    width: 94%;
+    max-width: 94%;
+    margin: 18px auto 20px;
+    padding: 28px 18px;
+    border-radius: 14px;
   }
 
-  .notice-hero h1 {
-    font-size: 24px;
+  .circularNoticePage .circularNoticeContainer {
+    width: 94%;
+    max-width: 94%;
   }
 
-  .notice-card {
-    padding: 16px;
-    gap: 12px;
+  .circularNoticePage .notice-hero h1 {
+    font-size: 1.75rem;
   }
 
-  .notice-icon {
+  .circularNoticePage .notice-hero p {
+    font-size: 14px;
+  }
+
+  .circularNoticePage .search-section {
+    padding: 14px;
+  }
+
+  .circularNoticePage .notice-card {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .circularNoticePage .notice-icon {
     width: 40px;
     height: 40px;
     font-size: 16px;
   }
 
-  .notice-content h4 {
-    font-size: 14.5px;
+  .circularNoticePage .notice-content h4 {
+    font-size: 16px;
   }
 
-  .notice-buttons .btn {
-    min-height: 36px;
+  .circularNoticePage .notice-buttons .btn {
+    flex: 1;
   }
 
-  .notice-cta {
-    padding: 22px 18px;
-    text-align: center;
+  .circularNoticePage .notice-cta {
+    padding: 24px 20px;
   }
 }
 
 @media (max-width: 480px) {
-  .circularNoticeContainer,
-  .noticeHeroContainer {
+  .circularNoticePage .circularNoticeContainer,
+  .circularNoticePage .notice-hero {
     width: calc(100% - 24px);
     max-width: calc(100% - 24px);
   }
 
-  .notice-hero {
-    padding: 20px 0 24px;
-    margin-bottom: 16px;
-  }
-
-  .notice-hero h1 {
-    font-size: 22px;
-  }
-
-  .notice-card {
+  .circularNoticePage .notice-card {
     flex-direction: column;
   }
+}
 
-  .notice-icon {
-    display: none;
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .circularNoticePage .notice-card,
+  .circularNoticePage .notice-category-pill,
+  .circularNoticePage .notice-buttons .btn,
+  .circularNoticePage .noticeRetryBtn,
+  .circularNoticePage .search-box,
+  .notice-pdf-modal .notice-pdf-modal-close {
+    transition: none;
+    transform: none;
   }
 }

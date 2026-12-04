@@ -1,13 +1,18 @@
 /* =========================================================
-   PUBLIC FEE STRUCTURE PAGE
+   IMSEC — PUBLIC FEE STRUCTURE PAGE
 ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 .publicFeePage {
   width: 100%;
   min-height: 100vh;
-  background: #f6f7f9;
-  color: #202938;
+  overflow-x: hidden;
+  background: #f8fafc;
+  color: #172033;
+  font-family: "Poppins", "Segoe UI", sans-serif;
   box-sizing: border-box;
+  padding-bottom: 56px;
 }
 
 .publicFeePage *,
@@ -24,54 +29,33 @@
   width: 90%;
   max-width: 90%;
   margin: 0 auto;
-  padding: 16px 0 45px;
-}
-
-.publicFeeBreadcrumb {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+  padding: 0 0 24px;
 }
 
 /* =========================================================
-   BREADCRUMB
-========================================================= */
-
-.publicFeeBreadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-  color: #7b8494;
-  font-size: 13px;
-}
-
-.publicFeeBreadcrumb strong {
-  color: #202938;
-  font-weight: 650;
-}
-
-/* =========================================================
-   HERO
+   HERO (Rounded Navy #002147 + Gold Border Accent)
 ========================================================= */
 
 .publicFeeHero {
   position: relative;
-  width: 100%;
+  width: 90%;
+  max-width: 90%;
+  margin: 28px auto 28px;
   overflow: hidden;
   color: #ffffff;
   background: #002147;
-  padding: 38px 0 42px;
-  margin-bottom: 24px;
+  border-radius: 16px;
+  border-bottom: 3px solid #fdb913;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  padding: 42px 38px;
 }
 
 .publicFeeHeroContainer {
-  width: 90%;
-  max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.7fr);
-  gap: 30px;
+  grid-template-columns: minmax(0, 1.75fr) minmax(260px, 0.72fr);
+  gap: 32px;
   align-items: center;
 }
 
@@ -87,55 +71,65 @@
 .publicFeeEyebrow {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  margin-bottom: 10px;
-  padding: 4px 10px;
-  color: #002147;
-  background: #fdb913;
-  border-radius: 4px;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 6px 15px;
+  color: #fdb913;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  border-radius: 999px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.publicFeeEyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fdb913;
 }
 
 .publicFeeHero h1 {
-  max-width: 750px;
+  max-width: 760px;
   margin: 0;
   color: #ffffff;
-  font-size: clamp(30px, 4.2vw, 48px);
-  font-weight: 750;
-  line-height: 1.1;
-  letter-spacing: -1px;
+  font-size: clamp(1.95rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
 }
 
 .publicFeeHeroContent > p {
-  max-width: 680px;
-  margin: 10px 0 0;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 16.5px;
-  line-height: 1.8;
+  max-width: 690px;
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 .publicFeeSession {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 14px;
-  padding: 6px 12px;
+  margin-top: 16px;
+  padding: 7px 14px;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
 }
 
 .publicFeeSession span {
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
 }
 
 .publicFeeSession strong {
-  color: #ffffff;
+  color: #fdb913;
   font-size: 15px;
   font-weight: 700;
 }
@@ -148,49 +142,113 @@
   position: relative;
   z-index: 2;
   display: flex;
-  min-height: 150px;
+  min-height: 165px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  padding: 22px 18px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
 }
 
 .publicFeeHeroIcon {
   display: flex;
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   align-items: center;
   justify-content: center;
-  margin-bottom: 10px;
+  margin-bottom: 11px;
   color: #002147;
   background: #fdb913;
   border-radius: 50%;
   font-size: 20px;
-  font-weight: 750;
+  box-shadow: 0 4px 14px rgba(253, 185, 19, 0.35);
 }
 
 .publicFeeHeroCard > span {
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   color: #fdb913;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
 
 .publicFeeHeroCard > strong {
   color: #ffffff;
-  font-size: 17px;
+  font-size: 17.5px;
   font-weight: 700;
 }
 
 .publicFeeHeroCard > small {
   margin-top: 4px;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 13px;
+}
+
+/* =========================================================
+   QUICK NAVIGATION BAR
+========================================================= */
+
+.publicFeeQuickBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.04);
+}
+
+.publicFeeQuickLinks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.publicFeeQuickPill {
+  padding: 7px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.publicFeeQuickPill:hover {
+  border-color: #002147;
+  background: #eaf3fb;
+  color: #002147;
+}
+
+.publicFeePrintBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #002147;
+  border-radius: 9px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.publicFeePrintBtn:hover {
+  background: #fdb913;
+  border-color: #fdb913;
+  color: #002147;
 }
 
 /* =========================================================
@@ -201,108 +259,152 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  margin-bottom: 24px;
-  padding: 16px 20px;
+  margin-bottom: 26px;
+  padding: 18px 22px;
   background: #ffffff;
-  border: 1px solid #e6e9ee;
-  border-left: 4px solid #002147;
-  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #fdb913;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.04);
 }
 
 .publicFeeNoticeIcon {
   display: flex;
-  flex: 0 0 28px;
-  width: 28px;
-  height: 28px;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
-  background: #002147;
-  border-radius: 50%;
-  font-size: 13px;
-  font-weight: 800;
+  color: #002147;
+  background: #eaf3fb;
+  border-radius: 10px;
+  font-size: 16px;
 }
 
 .publicFeeNotice strong {
   display: block;
-  margin-bottom: 4px;
-  color: #202938;
+  margin-bottom: 3px;
+  color: #002147;
   font-size: 16px;
+  font-weight: 700;
 }
 
 .publicFeeNotice p {
   margin: 0;
-  color: #555;
-  font-size: 15.5px;
+  color: #475569;
+  font-size: 15px;
   line-height: 1.75;
 }
 
 /* =========================================================
-   SECTION
+   SECTION HEADING & FILTER
 ========================================================= */
 
 .publicFeeSection {
-  margin-bottom: 30px;
+  scroll-margin-top: 90px;
+  margin-bottom: 34px;
+}
+
+.publicFeeSectionTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.publicFeeSectionTop .publicFeeSectionHeading {
+  margin-bottom: 0;
 }
 
 .publicFeeSectionHeading {
   display: flex;
-  align-items: flex-start;
-  gap: 15px;
-  margin-bottom: 15px;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
 .publicFeeSectionHeading > span {
   display: flex;
-  flex: 0 0 38px;
-  width: 38px;
-  height: 38px;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
   align-items: center;
   justify-content: center;
   color: #ffffff;
   background: #002147;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 750;
+  border-bottom: 3px solid #fdb913;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .publicFeeSectionHeading small {
   display: block;
-  margin-bottom: 3px;
-  color: #8a94a6;
-  font-size: 12px;
+  margin-bottom: 2px;
+  color: #b45309;
+  font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 .publicFeeSectionHeading h2 {
   margin: 0;
-  color: #202938;
+  color: #002147;
   font-size: 24px;
-  font-weight: 750;
-  letter-spacing: -0.5px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.publicCourseFilterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.publicCourseFilterBtn {
+  padding: 7px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.publicCourseFilterBtn:hover {
+  border-color: #002147;
+  color: #002147;
+}
+
+.publicCourseFilterBtn.is-active {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 33, 71, 0.16);
 }
 
 /* =========================================================
-   COURSE LIST
+   COURSE CARD & FEE TABLE
 ========================================================= */
 
 .publicCourseList {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
-
-/* =========================================================
-   COURSE CARD
-========================================================= */
 
 .publicCourseCard {
   overflow: hidden;
   background: #ffffff;
-  border: 1px solid #e3e7ed;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(25, 35, 50, 0.04);
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #002147;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
 .publicCourseHeader {
@@ -310,51 +412,51 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 16px 20px;
-  border-bottom: 1px solid #edf0f4;
+  padding: 18px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .publicCourseHeader > div:first-child span {
   display: block;
-  margin-bottom: 5px;
-  color: #8a94a6;
-  font-size: 12px;
+  margin-bottom: 3px;
+  color: #b45309;
+  font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
 }
 
 .publicCourseHeader h3 {
   margin: 0;
-  color: #202938;
-  font-size: 21px;
-  font-weight: 750;
+  color: #002147;
+  font-size: 20.5px;
+  font-weight: 700;
 }
 
 .publicCourseDuration {
-  min-width: 120px;
-  padding: 9px 13px;
-  text-align: right;
-  background: #f5f6f8;
-  border-radius: 7px;
+  min-width: 124px;
+  padding: 9px 14px;
+  text-align: center;
+  background: #eaf3fb;
+  border: 1px solid #cfe2f5;
+  border-radius: 10px;
 }
 
 .publicCourseDuration small {
   display: block;
-  margin-bottom: 3px;
-  color: #8a94a6;
-  font-size: 11px;
+  margin-bottom: 2px;
+  color: #64748b;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 1px;
 }
 
 .publicCourseDuration strong {
-  color: #202938;
+  color: #002147;
   font-size: 15px;
+  font-weight: 700;
 }
-
-/* =========================================================
-   FEE TABLE
-========================================================= */
 
 .publicFeeTableWrapper {
   width: 100%;
@@ -371,8 +473,8 @@
 
 .publicFeeTable th,
 .publicFeeTable td {
-  padding: 16px 20px;
-  border-bottom: 1px solid #edf0f4;
+  padding: 15px 22px;
+  border-bottom: 1px solid #edf2f7;
   text-align: left;
   vertical-align: middle;
 }
@@ -380,9 +482,10 @@
 .publicFeeTable th {
   color: #ffffff;
   background: #002147;
-  font-size: 14px;
-  font-weight: 750;
-  letter-spacing: 0.5px;
+  border-bottom: 2px solid #fdb913;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
 }
 
 .publicFeeTable th:not(:first-child),
@@ -391,31 +494,31 @@
 }
 
 .publicFeeTable td {
-  color: #475569;
-  font-size: 15.5px;
-  line-height: 1.7;
+  color: #334155;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
 .publicFeeTable td:first-child {
-  color: #202938;
-  font-weight: 650;
+  color: #002147;
+  font-weight: 600;
+}
+
+.publicFeeTable tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.publicFeeTable tbody tr:hover {
+  background: #eaf3fb;
 }
 
 .publicFeeTable tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.publicFeeTable tbody tr:hover {
-  background: #fafbfc;
-}
-
-/* =========================================================
-   NO DATA
-========================================================= */
-
 .publicFeeNoData {
-  padding: 30px;
-  color: #7b8494;
+  padding: 32px;
+  color: #64748b;
   text-align: center;
   font-size: 15px;
 }
@@ -431,11 +534,12 @@
 }
 
 .publicHostelCard {
-  padding: 20px;
+  padding: 22px;
   background: #ffffff;
-  border: 1px solid #e3e7ed;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(25, 35, 50, 0.04);
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #002147;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
 .publicHostelHeader {
@@ -443,32 +547,31 @@
   align-items: center;
   gap: 14px;
   padding-bottom: 14px;
-  border-bottom: 1px solid #edf0f4;
+  border-bottom: 1px solid #edf2f7;
 }
 
 .publicHostelIcon {
   display: flex;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
-  background: #002147;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 800;
+  color: #002147;
+  background: #eaf3fb;
+  border-radius: 12px;
+  font-size: 17px;
 }
 
 .publicHostelHeader h3 {
-  margin: 0 0 4px;
-  color: #202938;
-  font-size: 19px;
+  margin: 0 0 3px;
+  color: #002147;
+  font-size: 18.5px;
   font-weight: 700;
 }
 
 .publicHostelHeader span {
-  color: #8a94a6;
+  color: #64748b;
   font-size: 13.5px;
 }
 
@@ -481,78 +584,92 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  padding: 15px 0;
-  border-bottom: 1px solid #f0f2f5;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid #f1f5f9;
 }
 
 .publicHostelRow:last-child {
   border-bottom: 0;
+  padding-bottom: 4px;
 }
 
 .publicHostelRow span {
-  color: #555;
-  font-size: 15.5px;
+  color: #475569;
+  font-size: 15px;
 }
 
 .publicHostelRow strong {
-  color: #202938;
+  color: #002147;
   font-size: 16px;
-  font-weight: 750;
+  font-weight: 700;
   text-align: right;
 }
 
 /* =========================================================
-   PAYMENT
+   PAYMENT OPTIONS
 ========================================================= */
 
 .publicPaymentGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
+  gap: 16px;
 }
 
 .publicPaymentCard {
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 85px;
-  padding: 16px 18px;
+  min-height: 86px;
+  padding: 16px 20px;
   background: #ffffff;
-  border: 1px solid #e3e7ed;
-  border-radius: 11px;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #fdb913;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.04);
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .publicPaymentCard:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(25, 35, 50, 0.07);
+  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.08);
+  border-color: #cbd5e1;
 }
 
-.publicPaymentCard > div {
+.publicPaymentBadge {
   display: flex;
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 2px;
   color: #ffffff;
   background: #002147;
-  border-radius: 7px;
-  font-size: 11px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.publicPaymentBadge span {
+  font-size: 10px;
   font-weight: 800;
+  color: #fdb913;
+  line-height: 1;
 }
 
 .publicPaymentCard strong {
-  color: #303947;
-  font-size: 16px;
-  font-weight: 700;
+  color: #002147;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 /* =========================================================
-   SCHOLARSHIP / LOAN
+   SCHOLARSHIP / LOAN CARDS
 ========================================================= */
 
 .publicContentGrid {
@@ -563,11 +680,25 @@
 
 .publicContentCard {
   position: relative;
-  padding: 25px;
+  padding: 24px;
   background: #ffffff;
-  border: 1px solid #e3e7ed;
-  border-radius: 14px;
-  box-shadow: 0 5px 20px rgba(25, 35, 50, 0.04);
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #002147;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.publicContentCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.08);
+}
+
+.publicContentTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
 }
 
 .publicContentNumber {
@@ -576,25 +707,30 @@
   height: 38px;
   align-items: center;
   justify-content: center;
-  margin-bottom: 18px;
   color: #ffffff;
   background: #002147;
-  border-radius: 8px;
-  font-size: 12px;
+  border-bottom: 2px solid #fdb913;
+  border-radius: 9px;
+  font-size: 12.5px;
   font-weight: 800;
 }
 
+.publicContentBgIcon {
+  color: #cbd5e1;
+  font-size: 22px;
+}
+
 .publicContentCard h3 {
-  margin: 0 0 9px;
-  color: #202938;
-  font-size: 19px;
+  margin: 0 0 8px;
+  color: #002147;
+  font-size: 18.5px;
   font-weight: 700;
 }
 
 .publicContentCard p {
   margin: 0;
-  color: #555;
-  font-size: 16px;
+  color: #475569;
+  font-size: 15px;
   line-height: 1.75;
 }
 
@@ -603,19 +739,20 @@
 ========================================================= */
 
 .publicNotesCard {
-  padding: 8px 22px;
+  padding: 10px 24px;
   background: #ffffff;
-  border: 1px solid #e3e7ed;
-  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
 .publicNoteRow {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: 30px minmax(0, 1fr);
   align-items: start;
-  gap: 13px;
+  gap: 14px;
   padding: 16px 0;
-  border-bottom: 1px solid #edf0f4;
+  border-bottom: 1px solid #edf2f7;
 }
 
 .publicNoteRow:last-child {
@@ -624,118 +761,165 @@
 
 .publicNoteRow > span {
   display: flex;
-  width: 29px;
-  height: 29px;
+  width: 28px;
+  height: 28px;
   align-items: center;
   justify-content: center;
-  color: #5c6675;
-  background: #f0f2f5;
-  border-radius: 50%;
-  font-size: 12px;
-  font-weight: 800;
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 2px;
 }
 
 .publicNoteRow p {
-  margin: 3px 0 0;
-  color: #555;
-  font-size: 16px;
+  margin: 0;
+  color: #334155;
+  font-size: 15px;
   line-height: 1.75;
 }
 
 /* =========================================================
-   FOOTER
+   FOOTER BANNER
 ========================================================= */
 
 .publicFeeFooter {
-  margin-top: 15px;
-  padding: 25px;
+  margin-top: 12px;
+  padding: 26px 24px;
   text-align: center;
-  background: #ffffff;
-  border: 1px solid #e3e7ed;
-  border-radius: 12px;
+  background: #002147;
+  color: #ffffff;
+  border-bottom: 3px solid #fdb913;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.12);
 }
 
 .publicFeeFooter strong {
   display: block;
-  margin-bottom: 5px;
-  color: #202938;
-  font-size: 16px;
+  margin-bottom: 4px;
+  color: #fdb913;
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .publicFeeFooter p {
   margin: 0;
-  color: #667080;
+  color: rgba(255, 255, 255, 0.88);
   font-size: 14.5px;
 }
 
 /* =========================================================
-   LOADING
+   LOADING / ERROR / EMPTY
 ========================================================= */
 
 .publicFeeLoading {
   display: flex;
-  min-height: 70vh;
+  min-height: 65vh;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  color: #697383;
+  color: #64748b;
+}
+
+.publicFeeLoading .spinner-border {
+  width: 42px;
+  height: 42px;
+  color: #002147;
 }
 
 .publicFeeLoading p {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
 }
 
-/* =========================================================
-   EMPTY
-========================================================= */
+.publicFeeError {
+  width: min(760px, calc(100% - 40px));
+  margin: 72px auto;
+  padding: 32px 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.06);
+  text-align: center;
+}
+
+.publicFeeError .alert {
+  margin-bottom: 18px;
+}
+
+.publicFeeRetryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 11px 24px;
+  border-radius: 9px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.publicFeeRetryBtn:hover {
+  background: #fdb913;
+  color: #002147;
+}
 
 .publicFeeEmpty {
   display: flex;
-  min-height: 60vh;
+  min-height: 55vh;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  margin-top: 40px;
+  padding: 48px 28px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
   text-align: center;
 }
 
 .publicFeeEmptyIcon {
   display: flex;
-  width: 75px;
-  height: 75px;
+  width: 72px;
+  height: 72px;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
-  color: #ffffff;
-  background: #002147;
-  border-radius: 50%;
-  font-size: 27px;
-  font-weight: 750;
+  margin-bottom: 18px;
+  color: #002147;
+  background: #eaf3fb;
+  border-radius: 18px;
+  font-size: 26px;
 }
 
 .publicFeeEmpty > span {
-  margin-bottom: 8px;
-  color: #8a94a6;
-  font-size: 10px;
+  margin-bottom: 6px;
+  color: #b45309;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.8px;
 }
 
 .publicFeeEmpty h1 {
   margin: 0;
-  color: #202938;
-  font-size: 30px;
-  font-weight: 750;
+  color: #002147;
+  font-size: 32px;
+  font-weight: 800;
 }
 
 .publicFeeEmpty p {
-  max-width: 500px;
-  margin: 12px 0 0;
-  color: #697383;
-  font-size: 14px;
-  line-height: 1.7;
+  max-width: 520px;
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.75;
 }
 
 /* =========================================================
@@ -743,21 +927,26 @@
 ========================================================= */
 
 @media (max-width: 992px) {
+  .publicFeeHero {
+    width: calc(100% - 32px);
+    padding: 34px 28px;
+  }
+
   .publicFeeContainer {
-    width: 92%;
-    max-width: 92%;
+    width: calc(100% - 32px);
   }
 
   .publicFeeHeroContainer {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 22px;
   }
 
   .publicFeeHeroCard {
-    min-height: 170px;
+    min-height: 145px;
   }
 
-  .publicHostelGrid {
+  .publicHostelGrid,
+  .publicContentGrid {
     grid-template-columns: 1fr;
   }
 
@@ -771,76 +960,46 @@
 ========================================================= */
 
 @media (max-width: 768px) {
-  .publicFeeContainer {
-    width: 94%;
-    max-width: 94%;
-    padding-top: 18px;
-    padding-bottom: 45px;
-  }
-
-  .publicFeeBreadcrumb {
-    margin-bottom: 17px;
-    font-size: 12px;
-  }
-
   .publicFeeHero {
-    min-height: auto;
-    padding: 26px 0 30px;
+    width: calc(100% - 24px);
+    margin: 18px auto 22px;
+    padding: 28px 20px;
+    border-radius: 14px;
   }
 
-  .publicFeeHeroContainer {
-    width: 94%;
-    gap: 20px;
+  .publicFeeContainer {
+    width: calc(100% - 24px);
   }
 
   .publicFeeHero h1 {
-    font-size: 28px;
-    letter-spacing: -0.5px;
+    font-size: 1.75rem;
   }
 
   .publicFeeHeroContent > p {
-    font-size: 14px;
+    font-size: 14.5px;
   }
 
-  .publicFeeHeroCard {
-    min-height: 150px;
+  .publicFeeQuickBar {
+    padding: 14px;
   }
 
-  .publicFeeHeroIcon {
-    width: 55px;
-    height: 55px;
-    margin-bottom: 12px;
-    font-size: 23px;
-  }
-
-  .publicFeeNotice {
-    margin-bottom: 35px;
-    padding: 15px;
+  .publicFeePrintBtn {
+    width: 100%;
+    justify-content: center;
   }
 
   .publicFeeSection {
-    margin-bottom: 40px;
-  }
-
-  .publicFeeSectionHeading {
-    gap: 12px;
-    margin-bottom: 17px;
-  }
-
-  .publicFeeSectionHeading > span {
-    flex-basis: 36px;
-    width: 36px;
-    height: 36px;
+    margin-bottom: 28px;
   }
 
   .publicFeeSectionHeading h2 {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .publicCourseHeader {
     align-items: flex-start;
     flex-direction: column;
-    padding: 18px;
+    padding: 16px 18px;
   }
 
   .publicCourseDuration {
@@ -854,24 +1013,21 @@
 
   .publicFeeTable th,
   .publicFeeTable td {
-    padding: 12px 13px;
-    font-size: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
   }
 
   .publicPaymentGrid {
     grid-template-columns: 1fr;
   }
 
-  .publicContentGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .publicHostelCard {
+  .publicHostelCard,
+  .publicContentCard {
     padding: 18px;
   }
 
   .publicNotesCard {
-    padding: 5px 16px;
+    padding: 6px 18px;
   }
 }
 
@@ -880,27 +1036,6 @@
 ========================================================= */
 
 @media (max-width: 480px) {
-  .publicFeeContainer {
-    width: calc(100% - 18px);
-  }
-
-  .publicFeeHero {
-    padding: 24px 0 28px;
-  }
-
-  .publicFeeHeroContainer {
-    width: calc(100% - 24px);
-  }
-
-  .publicFeeHero h1 {
-    font-size: 31px;
-  }
-
-  .publicFeeHeroContent > p {
-    font-size: 13px;
-    line-height: 1.65;
-  }
-
   .publicFeeSession {
     align-items: flex-start;
     flex-direction: column;
@@ -908,17 +1043,12 @@
   }
 
   .publicFeeNotice {
-    gap: 10px;
-  }
-
-  .publicFeeNoticeIcon {
-    flex-basis: 27px;
-    width: 27px;
-    height: 27px;
+    padding: 16px;
+    gap: 12px;
   }
 
   .publicFeeSectionHeading h2 {
-    font-size: 19px;
+    font-size: 18.5px;
   }
 
   .publicCourseHeader h3 {
@@ -928,18 +1058,55 @@
   .publicHostelRow {
     align-items: flex-start;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
   }
 
   .publicHostelRow strong {
     text-align: left;
   }
 
-  .publicContentCard {
-    padding: 19px;
+  .publicFeeFooter {
+    padding: 20px 16px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION & PRINT
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .publicFeeQuickPill,
+  .publicFeePrintBtn,
+  .publicCourseFilterBtn,
+  .publicPaymentCard,
+  .publicContentCard,
+  .publicFeeRetryBtn {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media print {
+  .publicFeePage {
+    background: #ffffff;
+    padding-bottom: 0;
   }
 
-  .publicFeeFooter {
-    padding: 20px 15px;
+  .publicFeeHero,
+  .publicFeeContainer {
+    width: 100% !important;
+  }
+
+  .publicFeeQuickBar,
+  .publicCourseFilterBar {
+    display: none !important;
+  }
+
+  .publicCourseCard,
+  .publicHostelCard,
+  .publicContentCard,
+  .publicNotesCard {
+    box-shadow: none;
+    break-inside: avoid;
   }
 }

@@ -1,434 +1,728 @@
-import React, { useEffect, useState } from "react";
-
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  Alert,
   Button,
   Card,
   Col,
+  Form,
   Modal,
+  Pagination,
   Row,
   Spinner,
 } from "react-bootstrap";
-
 import {
+  FaBriefcase,
+  FaBuilding,
   FaCalendarAlt,
+  FaCheckCircle,
+  FaChevronLeft,
+  FaChevronRight,
+  FaExclamationCircle,
   FaFacebookF,
+  FaImages,
   FaInstagram,
   FaLinkedinIn,
   FaMapMarkerAlt,
-  FaBuilding,
-  FaImages,
-  FaYoutube,
-  FaTwitter,
+  FaSearch,
+  FaSyncAlt,
   FaTimes,
+  FaTwitter,
+  FaYoutube,
 } from "react-icons/fa";
 
 import { fetchTPActivities } from "../../services/tpActivityService";
-
-// import "./";
 import "./TPActivity.css";
 
-/* =========================================================
-   COMPONENT
-========================================================= */
+const ACTIVITIES_PER_PAGE = 9;
+
+const CATEGORY_ORDER = [
+  "placement-drive",
+  "pre-placement-talk",
+  "training",
+  "workshop",
+  "seminar",
+  "internship",
+  "career-guidance",
+  "industry-interaction",
+  "other",
+];
+
+const CATEGORY_LABELS = {
+  "placement-drive": "Placement Drive",
+  "pre-placement-talk": "Pre-Placement Talk",
+  training: "Training",
+  workshop: "Workshop",
+  seminar: "Seminar",
+  internship: "Internship",
+  "career-guidance": "Career Guidance",
+  "industry-interaction": "Industry Interaction",
+  other: "Other",
+};
+
+const safeHref = (url) => {
+  if (!url || typeof url !== "string") {
+    return "";
+  }
+
+  const trimmed = url.trim();
+  if (!trimmed) {
+    return "";
+  }
+
+  if (
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("/")
+  ) {
+    return trimmed;
+  }
+
+  return `https://${trimmed}`;
+};
+
+const getCategorySlug = (category) => {
+  if (!category || typeof category !== "string") {
+    return "other";
+  }
+
+  const normalized = category.trim().toLowerCase();
+  return CATEGORY_LABELS[normalized] ? normalized : "other";
+};
+
+const getCategoryLabel = (category) => {
+  if (!category || typeof category !== "string") {
+    return "T&P Activity";
+  }
+
+  const normalized = category.trim().toLowerCase();
+  if (CATEGORY_LABELS[normalized]) {
+    return CATEGORY_LABELS[normalized];
+  }
+
+  return category
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+};
+
+const formatDate = (date) => {
+  if (!date) {
+    return "Date to be announced";
+  }
+
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) {
+    return "Date to be announced";
+  }
+
+  return parsed.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+};
+
+const getDay = (date) => {
+  if (!date) {
+    return "--";
+  }
+
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) {
+    return "--";
+  }
+
+  return parsed.toLocaleDateString("en-IN", {
+    day: "2-digit",
+  });
+};
+
+const getMonth = (date) => {
+  if (!date) {
+    return "---";
+  }
+
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) {
+    return "---";
+  }
+
+  return parsed.toLocaleDateString("en-IN", {
+    month: "short",
+  });
+};
 
 const TrainingPlacementActivity = () => {
   const [activities, setActivities] = useState([]);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [selectedActivity, setSelectedActivity] = useState(null);
-
   const [showModal, setShowModal] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
-  const [selectedGalleryImage, setSelectedGalleryImage] = useState(null);
+  const loadActivities = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-  /* =========================================================
-     LOAD ACTIVITIES
-  ========================================================= */
+      const result = await fetchTPActivities();
+      const rawList = Array.isArray(result?.data) ? result.data : [];
 
-  useEffect(() => {
-    const loadActivities = async () => {
-      try {
-        setLoading(true);
-        setError("");
+      const publishedSorted = rawList
+        .filter((item) => item && item.isPublished !== false)
+        .sort((a, b) => {
+          const orderDiff = (Number(a.order) || 0) - (Number(b.order) || 0);
+          if (orderDiff !== 0) {
+            return orderDiff;
+          }
 
-        const result = await fetchTPActivities();
+          const timeA = a.activityDate ? new Date(a.activityDate).getTime() : 0;
+          const timeB = b.activityDate ? new Date(b.activityDate).getTime() : 0;
+          return timeB - timeA;
+        });
 
-        setActivities(result?.data || []);
-      } catch (err) {
-        console.error("Public T&P activities error:", err);
-
-        setError(
-          err?.response?.data?.message ||
-            err?.message ||
-            "Unable to load T&P activities.",
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadActivities();
+      setActivities(publishedSorted);
+    } catch (err) {
+      console.error("Public T&P activities error:", err);
+      setError(
+        err?.response?.data?.message ||
+          err?.message ||
+          "Unable to load T&P activities right now. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  /* =========================================================
-     FORMAT DATE
-  ========================================================= */
+  useEffect(() => {
+    loadActivities();
+  }, [loadActivities]);
 
-  const formatDate = (date) => {
-    if (!date) {
-      return "";
-    }
-
-    return new Date(date).toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "long",
-      year: "numeric",
+  const categoryCounts = useMemo(() => {
+    const counts = { all: activities.length };
+    CATEGORY_ORDER.forEach((cat) => {
+      counts[cat] = 0;
     });
-  };
 
-  /* =========================================================
-     SHORT DATE
-  ========================================================= */
-
-  const getDay = (date) => {
-    if (!date) {
-      return "";
-    }
-
-    return new Date(date).toLocaleDateString("en-IN", {
-      day: "2-digit",
+    activities.forEach((item) => {
+      const slug = getCategorySlug(item.category);
+      counts[slug] = (counts[slug] || 0) + 1;
     });
-  };
 
-  const getMonth = (date) => {
-    if (!date) {
-      return "";
-    }
+    return counts;
+  }, [activities]);
 
-    return new Date(date).toLocaleDateString("en-IN", {
-      month: "short",
+  const activeCategories = useMemo(
+    () => CATEGORY_ORDER.filter((cat) => (categoryCounts[cat] || 0) > 0),
+    [categoryCounts]
+  );
+
+  const filteredActivities = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase();
+
+    return activities.filter((item) => {
+      const catSlug = getCategorySlug(item.category);
+      const matchesCategory =
+        selectedCategory === "all" || catSlug === selectedCategory;
+
+      if (!matchesCategory) {
+        return false;
+      }
+
+      if (!query) {
+        return true;
+      }
+
+      const haystack = [
+        item.title,
+        item.description,
+        item.organization,
+        item.venue,
+        getCategoryLabel(item.category),
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+      return haystack.includes(query);
     });
-  };
+  }, [activities, searchTerm, selectedCategory]);
 
-  /* =========================================================
-     CATEGORY
-  ========================================================= */
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredActivities.length / ACTIVITIES_PER_PAGE)
+  );
 
-  const categoryLabel = (category) => {
-    if (!category) {
-      return "T&P Activity";
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, selectedCategory]);
+
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
+
+  const paginatedActivities = useMemo(() => {
+    const startIndex = (currentPage - 1) * ACTIVITIES_PER_PAGE;
+    return filteredActivities.slice(startIndex, startIndex + ACTIVITIES_PER_PAGE);
+  }, [filteredActivities, currentPage]);
+
+  const activeGallery = useMemo(() => {
+    if (!selectedActivity || !Array.isArray(selectedActivity.gallery)) {
+      return [];
     }
 
-    return category
-      .split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
-  };
+    return selectedActivity.gallery.filter((item) => item && item.url);
+  }, [selectedActivity]);
 
-  /* =========================================================
-     OPEN ACTIVITY
-  ========================================================= */
+  const handleResetFilters = () => {
+    setSearchTerm("");
+    setSelectedCategory("all");
+    setCurrentPage(1);
+  };
 
   const openActivity = (activity) => {
     setSelectedActivity(activity);
-
+    setLightboxIndex(null);
     setShowModal(true);
   };
 
-  /* =========================================================
-     CLOSE MODAL
-  ========================================================= */
-
   const closeModal = () => {
     setShowModal(false);
-
     setSelectedActivity(null);
-
-    setSelectedGalleryImage(null);
+    setLightboxIndex(null);
   };
 
-  /* =========================================================
-     LOADING
-  ========================================================= */
+  const handlePrevImage = (event) => {
+    event.stopPropagation();
+    if (!activeGallery.length) {
+      return;
+    }
+
+    setLightboxIndex((prev) =>
+      prev <= 0 ? activeGallery.length - 1 : prev - 1
+    );
+  };
+
+  const handleNextImage = (event) => {
+    event.stopPropagation();
+    if (!activeGallery.length) {
+      return;
+    }
+
+    setLightboxIndex((prev) =>
+      prev >= activeGallery.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const renderSocialLinks = (socialMedia, className) => {
+    if (!socialMedia) {
+      return null;
+    }
+
+    const links = [
+      { key: "facebook", url: socialMedia.facebook, icon: <FaFacebookF />, label: "Facebook" },
+      { key: "instagram", url: socialMedia.instagram, icon: <FaInstagram />, label: "Instagram" },
+      { key: "linkedin", url: socialMedia.linkedin, icon: <FaLinkedinIn />, label: "LinkedIn" },
+      { key: "youtube", url: socialMedia.youtube, icon: <FaYoutube />, label: "YouTube" },
+      { key: "twitter", url: socialMedia.twitter, icon: <FaTwitter />, label: "X" },
+    ].filter((item) => Boolean(safeHref(item.url)));
+
+    if (!links.length) {
+      return null;
+    }
+
+    return (
+      <div className={className}>
+        {links.map((item) => (
+          <a
+            key={item.key}
+            href={safeHref(item.url)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.label}
+          >
+            {item.icon}
+          </a>
+        ))}
+      </div>
+    );
+  };
+
+  const renderHero = () => (
+    <section className="tp-public-hero">
+      <div className="tp-public-hero-content">
+        <span className="tp-hero-eyebrow">Career Development Centre</span>
+        <h1>Training &amp; Placement Activities</h1>
+        <p>
+          Explore industry interactions, campus placement drives, pre-placement
+          talks, technical workshops, and career readiness initiatives organized
+          at IMSEC.
+        </p>
+
+        <div className="tp-hero-meta">
+          <span>
+            <FaBriefcase /> {activities.length} Published Activit
+            {activities.length === 1 ? "y" : "ies"}
+          </span>
+          <span>
+            <FaBuilding /> Industry &amp; Corporate Engagement
+          </span>
+          <span>
+            <FaCheckCircle /> Holistic Career Readiness
+          </span>
+        </div>
+      </div>
+    </section>
+  );
 
   if (loading) {
     return (
       <div className="tp-public-page">
-        <section className="tp-public-hero">
-          <div className="tp-public-hero-container text-center">
-            <div className="tp-public-hero-content text-center">
-              <h1 className="text-center">T&amp;P Activities</h1>
-              <p className="text-center">
-                Training, industry interaction, career development and placement
-                activities at IMSEC.
-              </p>
-            </div>
-          </div>
-        </section>
+        {renderHero()}
 
         <div className="tp-public-status">
           <Spinner animation="border" className="tp-public-spinner" />
-
           <h2>Loading T&amp;P Activities</h2>
-
-          <p>Please wait while we load the latest activities.</p>
+          <p>
+            Please wait while we fetch the latest training and placement events.
+          </p>
         </div>
       </div>
     );
   }
 
-  /* =========================================================
-     ERROR
-  ========================================================= */
-
-  if (error) {
-    return (
-      <div className="tp-public-page">
-        <section className="tp-public-hero">
-          <div className="tp-public-hero-container text-center">
-            <div className="tp-public-hero-content text-center">
-              <h1 className="text-center">T&amp;P Activities</h1>
-              <p className="text-center">
-                Training, industry interaction, career development and placement
-                activities at IMSEC.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <div className="tp-public-status">
-          <Alert variant="danger">{error}</Alert>
-        </div>
-      </div>
-    );
-  }
-
-  /* =========================================================
-     EMPTY
-  ========================================================= */
-
-  if (!activities.length) {
-    return (
-      <div className="tp-public-page">
-        <section className="tp-public-hero">
-          <div className="tp-public-hero-container">
-            <div className="tp-public-hero-content">
-              <h1>T&amp;P Activities</h1>
-
-              <p>
-                Training, industry interaction, career development and placement
-                activities at IMSEC.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <div className="tp-public-container">
-          <div className="tp-public-empty">
-            <FaImages />
-
-            <h2>No Activities Available</h2>
-
-            <p>T&amp;P activities will be published here soon.</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  /* =========================================================
-     PAGE
-  ========================================================= */
+  const hasActiveFilters =
+    Boolean(searchTerm.trim()) || selectedCategory !== "all";
 
   return (
     <div className="tp-public-page">
-      {/* =====================================================
-          HERO (FULL WIDTH)
-      ===================================================== */}
+      {renderHero()}
 
-      <section className="tp-public-hero">
-        <div className="tp-public-hero-container text-center">
-          <div className="tp-public-hero-content text-center">
-            <h1 className="text-center">T&amp;P Activities</h1>
-            <p className="text-center">
-              Training, industry interaction, career development and placement
-              activities at IMSEC.
+      <section className="tp-public-content">
+        <div className="tp-public-container">
+          {error && (
+            <div className="tp-error-banner" role="alert">
+              <div className="tp-error-text">
+                <FaExclamationCircle />
+                <span>{error}</span>
+              </div>
+              <button
+                type="button"
+                className="tp-retry-btn"
+                onClick={loadActivities}
+              >
+                <FaSyncAlt /> Retry
+              </button>
+            </div>
+          )}
+
+          {/* Overview Section Card */}
+          <div className="tp-section-card">
+            <span className="tp-section-eyebrow">CDC Engagement Overview</span>
+            <h2>Bridging Campus Talent with Industry Excellence</h2>
+            <p>
+              The Career Development Centre (CDC) regularly conducts structured
+              training workshops, expert talks, corporate sessions, and campus
+              recruitment drives so students build strong technical depth,
+              communication fluency, and workplace confidence.
+            </p>
+
+            <div className="tp-intro-chips">
+              <span>
+                <FaCheckCircle /> Campus Placement Drives
+              </span>
+              <span>
+                <FaCheckCircle /> Pre-Placement Talks
+              </span>
+              <span>
+                <FaCheckCircle /> Domain Workshops &amp; Seminars
+              </span>
+              <span>
+                <FaCheckCircle /> Industry Mentorship Sessions
+              </span>
+            </div>
+          </div>
+
+          {/* Activities Directory Card */}
+          <div className="tp-section-card">
+            <div className="tp-board-head">
+              <div>
+                <span className="tp-section-eyebrow">Activity Showcase</span>
+                <h2>All Training &amp; Placement Events</h2>
+                <p>
+                  Browse recent events, filter by category, or open any card for
+                  complete details and photo galleries.
+                </p>
+              </div>
+
+              <div className="tp-count-chip">
+                <span>Showing</span>
+                <strong>
+                  {filteredActivities.length} of {activities.length}
+                </strong>
+              </div>
+            </div>
+
+            {activities.length > 0 && (
+              <>
+                <Row className="g-3 tp-filter-bar">
+                  <Col lg={8} md={7}>
+                    <div className="tp-search-box">
+                      <FaSearch className="tp-search-icon" />
+                      <input
+                        type="text"
+                        placeholder="Search by event title, company, venue, or description..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        aria-label="Search T&P activities"
+                      />
+                      {searchTerm && (
+                        <button
+                          type="button"
+                          className="tp-search-clear-btn"
+                          onClick={() => setSearchTerm("")}
+                          aria-label="Clear search"
+                        >
+                          <FaTimes />
+                        </button>
+                      )}
+                    </div>
+                  </Col>
+
+                  <Col lg={4} md={5}>
+                    <Form.Select
+                      value={selectedCategory}
+                      onChange={(e) => setSelectedCategory(e.target.value)}
+                      aria-label="Filter activities by category"
+                    >
+                      <option value="all">
+                        All Categories ({categoryCounts.all || 0})
+                      </option>
+                      {activeCategories.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {getCategoryLabel(cat)} ({categoryCounts[cat] || 0})
+                        </option>
+                      ))}
+                    </Form.Select>
+                  </Col>
+                </Row>
+
+                <div className="tp-cat-pills">
+                  <button
+                    type="button"
+                    className={`tp-cat-pill ${
+                      selectedCategory === "all" ? "is-active" : ""
+                    }`}
+                    onClick={() => setSelectedCategory("all")}
+                  >
+                    All Activities <span>{categoryCounts.all || 0}</span>
+                  </button>
+
+                  {activeCategories.map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      className={`tp-cat-pill ${
+                        selectedCategory === cat ? "is-active" : ""
+                      }`}
+                      onClick={() => setSelectedCategory(cat)}
+                    >
+                      {getCategoryLabel(cat)}{" "}
+                      <span>{categoryCounts[cat] || 0}</span>
+                    </button>
+                  ))}
+
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      className="tp-reset-btn"
+                      onClick={handleResetFilters}
+                    >
+                      <FaTimes /> Clear All
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+
+            {!paginatedActivities.length ? (
+              <div className="tp-public-empty">
+                <FaImages />
+                <h3>
+                  {activities.length === 0
+                    ? "No Activities Published Yet"
+                    : "No Matching Activities Found"}
+                </h3>
+                <p>
+                  {activities.length === 0
+                    ? "Training and placement activities will appear here as soon as they are published by CDC."
+                    : "Try adjusting your search keywords or selecting another activity category."}
+                </p>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    className="tp-reset-btn"
+                    onClick={handleResetFilters}
+                  >
+                    <FaTimes /> Reset Filters
+                  </button>
+                )}
+              </div>
+            ) : (
+              <>
+                <Row className="g-4">
+                  {paginatedActivities.map((activity) => {
+                    const catSlug = getCategorySlug(activity.category);
+                    const galleryCount = Array.isArray(activity.gallery)
+                      ? activity.gallery.filter((item) => item && item.url)
+                          .length
+                      : 0;
+
+                    return (
+                      <Col key={activity._id} lg={4} md={6}>
+                        <Card className="tp-activity-public-card">
+                          <div className="tp-activity-public-image">
+                            {activity.image ? (
+                              <img
+                                src={activity.image}
+                                alt={activity.imageAlt || activity.title}
+                              />
+                            ) : (
+                              <div className="tp-activity-no-image">
+                                <FaImages />
+                              </div>
+                            )}
+
+                            <div className="tp-activity-date-badge">
+                              <strong>{getDay(activity.activityDate)}</strong>
+                              <span>{getMonth(activity.activityDate)}</span>
+                            </div>
+
+                            <div
+                              className={`tp-activity-category-badge ${catSlug}`}
+                            >
+                              {getCategoryLabel(activity.category)}
+                            </div>
+
+                            {galleryCount > 0 && (
+                              <div className="tp-activity-gallery-pill">
+                                <FaImages /> {galleryCount}
+                              </div>
+                            )}
+                          </div>
+
+                          <Card.Body>
+                            <div className="tp-activity-card-meta">
+                              <span>
+                                <FaCalendarAlt />
+                                {formatDate(activity.activityDate)}
+                              </span>
+                            </div>
+
+                            <h3>{activity.title}</h3>
+
+                            {activity.description && (
+                              <p className="tp-activity-description">
+                                {activity.description.length > 145
+                                  ? `${activity.description.slice(0, 145)}...`
+                                  : activity.description}
+                              </p>
+                            )}
+
+                            {(activity.organization || activity.venue) && (
+                              <div className="tp-activity-info-row">
+                                {activity.organization && (
+                                  <span>
+                                    <FaBuilding />
+                                    {activity.organization}
+                                  </span>
+                                )}
+                                {activity.venue && (
+                                  <span>
+                                    <FaMapMarkerAlt />
+                                    {activity.venue}
+                                  </span>
+                                )}
+                              </div>
+                            )}
+
+                            <div className="tp-activity-card-footer">
+                              <Button
+                                type="button"
+                                className="tp-view-activity-button"
+                                onClick={() => openActivity(activity)}
+                              >
+                                View Activity
+                              </Button>
+
+                              {renderSocialLinks(
+                                activity.socialMedia,
+                                "tp-activity-social"
+                              )}
+                            </div>
+                          </Card.Body>
+                        </Card>
+                      </Col>
+                    );
+                  })}
+                </Row>
+
+                {totalPages > 1 && (
+                  <div className="tp-pagination-wrapper">
+                    <Pagination>
+                      <Pagination.Prev
+                        disabled={currentPage === 1}
+                        onClick={() =>
+                          setCurrentPage((prev) => Math.max(1, prev - 1))
+                        }
+                      />
+                      {Array.from({ length: totalPages }, (_, index) => {
+                        const pageNumber = index + 1;
+                        return (
+                          <Pagination.Item
+                            key={pageNumber}
+                            active={pageNumber === currentPage}
+                            onClick={() => setCurrentPage(pageNumber)}
+                          >
+                            {pageNumber}
+                          </Pagination.Item>
+                        );
+                      })}
+                      <Pagination.Next
+                        disabled={currentPage === totalPages}
+                        onClick={() =>
+                          setCurrentPage((prev) =>
+                            Math.min(totalPages, prev + 1)
+                          )
+                        }
+                      />
+                    </Pagination>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Bottom Institutional Banner */}
+          <div className="tp-cta-banner">
+            <span className="tp-cta-badge">Career Readiness Focus</span>
+            <h3>Consistent Industry Exposure Across Every Semester</h3>
+            <p>
+              Students are encouraged to actively participate in CDC technical
+              sessions, aptitude bootcamps, and recruiter interactions to
+              strengthen employability and stay ahead in campus recruitment
+              processes.
             </p>
           </div>
         </div>
       </section>
 
-      {/* =====================================================
-          ACTIVITIES
-      ===================================================== */}
-
-      <section className="tp-public-content">
-        <div className="tp-public-container">
-          <div className="tp-public-section-heading">
-            <div>
-              <span>Corporate Development Cell</span>
-
-              <h2>Training &amp; Placement Activities</h2>
-            </div>
-          </div>
-
-          <Row className="g-4">
-            {activities.map((activity) => (
-              <Col key={activity._id} lg={4} md={6}>
-                <Card className="tp-activity-public-card">
-                  {/* IMAGE */}
-
-                  <div className="tp-activity-public-image">
-                    {activity.image ? (
-                      <img
-                        src={activity.image}
-                        alt={activity.imageAlt || activity.title}
-                      />
-                    ) : (
-                      <div className="tp-activity-no-image">
-                        <FaImages />
-                      </div>
-                    )}
-
-                    {/* DATE */}
-
-                    <div className="tp-activity-date-badge">
-                      <strong>{getDay(activity.activityDate)}</strong>
-
-                      <span>{getMonth(activity.activityDate)}</span>
-                    </div>
-
-                    {/* CATEGORY */}
-
-                    <div className="tp-activity-category-badge">
-                      {categoryLabel(activity.category)}
-                    </div>
-                  </div>
-
-                  {/* BODY */}
-
-                  <Card.Body>
-                    <div className="tp-activity-card-meta">
-                      <span>
-                        <FaCalendarAlt />
-
-                        {formatDate(activity.activityDate)}
-                      </span>
-                    </div>
-
-                    <h3>{activity.title}</h3>
-
-                    {activity.description && (
-                      <p className="tp-activity-description">
-                        {activity.description.length > 150
-                          ? `${activity.description.slice(0, 150)}...`
-                          : activity.description}
-                      </p>
-                    )}
-
-                    <div className="tp-activity-info-row">
-                      {activity.organization && (
-                        <span>
-                          <FaBuilding />
-
-                          {activity.organization}
-                        </span>
-                      )}
-
-                      {activity.venue && (
-                        <span>
-                          <FaMapMarkerAlt />
-
-                          {activity.venue}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* FOOTER */}
-
-                    <div className="tp-activity-card-footer">
-                      <Button
-                        className="tp-view-activity-button"
-                        onClick={() => openActivity(activity)}
-                      >
-                        View Activity
-                      </Button>
-
-                      {/* SOCIAL */}
-
-                      <div className="tp-activity-social">
-                        {activity.socialMedia?.facebook && (
-                          <a
-                            href={activity.socialMedia.facebook}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Facebook"
-                          >
-                            <FaFacebookF />
-                          </a>
-                        )}
-
-                        {activity.socialMedia?.instagram && (
-                          <a
-                            href={activity.socialMedia.instagram}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Instagram"
-                          >
-                            <FaInstagram />
-                          </a>
-                        )}
-
-                        {activity.socialMedia?.linkedin && (
-                          <a
-                            href={activity.socialMedia.linkedin}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="LinkedIn"
-                          >
-                            <FaLinkedinIn />
-                          </a>
-                        )}
-
-                        {activity.socialMedia?.youtube && (
-                          <a
-                            href={activity.socialMedia.youtube}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="YouTube"
-                          >
-                            <FaYoutube />
-                          </a>
-                        )}
-
-                        {activity.socialMedia?.twitter && (
-                          <a
-                            href={activity.socialMedia.twitter}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="X"
-                          >
-                            <FaTwitter />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </Card.Body>
-                </Card>
-              </Col>
-            ))}
-          </Row>
-        </div>
-      </section>
-
-      {/* =====================================================
-          DETAIL MODAL
-      ===================================================== */}
-
+      {/* Activity Detail Modal */}
       <Modal
         show={showModal}
         onHide={closeModal}
@@ -441,8 +735,7 @@ const TrainingPlacementActivity = () => {
           <>
             <Modal.Header closeButton>
               <div>
-                <small>Training &amp; Placement</small>
-
+                <small>Training &amp; Placement Activity</small>
                 <Modal.Title>{selectedActivity.title}</Modal.Title>
               </div>
             </Modal.Header>
@@ -465,8 +758,12 @@ const TrainingPlacementActivity = () => {
 
                 <Col lg={6}>
                   <div className="tp-detail-content">
-                    <span className="tp-detail-category">
-                      {categoryLabel(selectedActivity.category)}
+                    <span
+                      className={`tp-detail-category ${getCategorySlug(
+                        selectedActivity.category
+                      )}`}
+                    >
+                      {getCategoryLabel(selectedActivity.category)}
                     </span>
 
                     <h2>{selectedActivity.title}</h2>
@@ -474,10 +771,8 @@ const TrainingPlacementActivity = () => {
                     <div className="tp-detail-meta">
                       <div>
                         <FaCalendarAlt />
-
                         <div>
                           <strong>Date</strong>
-
                           <span>
                             {formatDate(selectedActivity.activityDate)}
                           </span>
@@ -487,10 +782,8 @@ const TrainingPlacementActivity = () => {
                       {selectedActivity.venue && (
                         <div>
                           <FaMapMarkerAlt />
-
                           <div>
                             <strong>Venue</strong>
-
                             <span>{selectedActivity.venue}</span>
                           </div>
                         </div>
@@ -499,10 +792,8 @@ const TrainingPlacementActivity = () => {
                       {selectedActivity.organization && (
                         <div>
                           <FaBuilding />
-
                           <div>
                             <strong>Organization</strong>
-
                             <span>{selectedActivity.organization}</span>
                           </div>
                         </div>
@@ -512,102 +803,48 @@ const TrainingPlacementActivity = () => {
                     {selectedActivity.description && (
                       <div className="tp-detail-description">
                         <h4>About the Activity</h4>
-
                         <p>{selectedActivity.description}</p>
                       </div>
                     )}
 
-                    <div className="tp-detail-social">
-                      {selectedActivity.socialMedia?.facebook && (
-                        <a
-                          href={selectedActivity.socialMedia.facebook}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <FaFacebookF />
-                        </a>
-                      )}
-
-                      {selectedActivity.socialMedia?.instagram && (
-                        <a
-                          href={selectedActivity.socialMedia.instagram}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <FaInstagram />
-                        </a>
-                      )}
-
-                      {selectedActivity.socialMedia?.linkedin && (
-                        <a
-                          href={selectedActivity.socialMedia.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <FaLinkedinIn />
-                        </a>
-                      )}
-
-                      {selectedActivity.socialMedia?.youtube && (
-                        <a
-                          href={selectedActivity.socialMedia.youtube}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <FaYoutube />
-                        </a>
-                      )}
-
-                      {selectedActivity.socialMedia?.twitter && (
-                        <a
-                          href={selectedActivity.socialMedia.twitter}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <FaTwitter />
-                        </a>
-                      )}
-                    </div>
+                    {renderSocialLinks(
+                      selectedActivity.socialMedia,
+                      "tp-detail-social"
+                    )}
                   </div>
                 </Col>
               </Row>
 
-              {/* =================================================
-                  GALLERY
-              ================================================= */}
-
-              {Array.isArray(selectedActivity.gallery) &&
-                selectedActivity.gallery.length > 0 && (
-                  <div className="tp-detail-gallery">
-                    <div className="tp-detail-gallery-heading">
-                      <div>
-                        <span>Activity Photos</span>
-
-                        <h3>Gallery</h3>
-                      </div>
-
-                      <FaImages />
+              {activeGallery.length > 0 && (
+                <div className="tp-detail-gallery">
+                  <div className="tp-detail-gallery-heading">
+                    <div>
+                      <span>Activity Photos ({activeGallery.length})</span>
+                      <h3>Event Gallery</h3>
                     </div>
-
-                    <div className="tp-detail-gallery-grid">
-                      {selectedActivity.gallery.map((item, index) => (
-                        <button
-                          type="button"
-                          key={item.publicId || `${item.url}-${index}`}
-                          onClick={() => setSelectedGalleryImage(item.url)}
-                        >
-                          <img
-                            src={item.url}
-                            alt={
-                              item.alt ||
-                              `${selectedActivity.title} ${index + 1}`
-                            }
-                          />
-                        </button>
-                      ))}
-                    </div>
+                    <FaImages />
                   </div>
-                )}
+
+                  <div className="tp-detail-gallery-grid">
+                    {activeGallery.map((item, index) => (
+                      <button
+                        type="button"
+                        key={item.publicId || `${item.url}-${index}`}
+                        onClick={() => setLightboxIndex(index)}
+                        aria-label={`Open gallery image ${index + 1}`}
+                      >
+                        <img
+                          src={item.url}
+                          alt={
+                            item.alt ||
+                            `${selectedActivity.title} ${index + 1}`
+                          }
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </Modal.Body>
 
             <Modal.Footer>
@@ -619,28 +856,52 @@ const TrainingPlacementActivity = () => {
         )}
       </Modal>
 
-      {/* =====================================================
-          GALLERY IMAGE VIEWER
-      ===================================================== */}
-
-      {selectedGalleryImage && (
+      {/* Gallery Image Lightbox */}
+      {lightboxIndex !== null && activeGallery[lightboxIndex] && (
         <div
           className="tp-gallery-lightbox"
-          onClick={() => setSelectedGalleryImage(null)}
+          onClick={() => setLightboxIndex(null)}
         >
           <button
             type="button"
             className="tp-gallery-lightbox-close"
-            onClick={() => setSelectedGalleryImage(null)}
+            onClick={() => setLightboxIndex(null)}
+            aria-label="Close gallery viewer"
           >
             <FaTimes />
           </button>
 
+          {activeGallery.length > 1 && (
+            <button
+              type="button"
+              className="tp-gallery-lightbox-nav is-prev"
+              onClick={handlePrevImage}
+              aria-label="Previous image"
+            >
+              <FaChevronLeft />
+            </button>
+          )}
+
           <img
-            src={selectedGalleryImage}
-            alt="Activity gallery"
+            src={activeGallery[lightboxIndex].url}
+            alt={
+              activeGallery[lightboxIndex].alt ||
+              selectedActivity?.title ||
+              "Activity gallery"
+            }
             onClick={(event) => event.stopPropagation()}
           />
+
+          {activeGallery.length > 1 && (
+            <button
+              type="button"
+              className="tp-gallery-lightbox-nav is-next"
+              onClick={handleNextImage}
+              aria-label="Next image"
+            >
+              <FaChevronRight />
+            </button>
+          )}
         </div>
       )}
     </div>

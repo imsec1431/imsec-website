@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   Alert,
   Button,
@@ -10,6 +10,22 @@ import {
   Spinner,
 } from "react-bootstrap";
 import axios from "axios";
+import {
+  FaAward,
+  FaBook,
+  FaCheckCircle,
+  FaClipboardList,
+  FaExclamationTriangle,
+  FaFileSignature,
+  FaGraduationCap,
+  FaInfoCircle,
+  FaMapMarkerAlt,
+  FaPaperPlane,
+  FaTimes,
+  FaUniversity,
+  FaUser,
+  FaUsers,
+} from "react-icons/fa";
 import "./ApplyAdmission.css";
 
 /* =========================================================
@@ -175,6 +191,184 @@ const ApplyAdmission = () => {
   const [success, setSuccess] = useState("");
   const [applicationNo, setApplicationNo] = useState("");
   const [showInfoModal, setShowInfoModal] = useState(true);
+
+  const progressStats = useMemo(() => {
+    const hasVal = (key) => String(formData[key] || "").trim().length > 0;
+
+    const requiredKeys = [
+      "firstName",
+      "email",
+      "mobile",
+      "gender",
+      "category",
+      "fatherName",
+      "board10",
+      "school10",
+      "roll10",
+      "year10",
+      "marks10",
+      "medium10",
+      "board12",
+      "school12",
+      "roll12",
+      "year12",
+      "marks12",
+      "stream12",
+      "programme",
+      "branch",
+      ...(formData.branch === "Other" ? ["branchOther"] : []),
+    ];
+
+    const filledCount =
+      requiredKeys.filter(hasVal).length +
+      (formData.declarationAccepted ? 1 : 0);
+    const totalCount = requiredKeys.length + 1;
+    const percent = Math.round((filledCount / totalCount) * 100);
+
+    const steps = [
+      {
+        id: "step-1",
+        shortLabel: "01 Personal",
+        required: true,
+        complete:
+          hasVal("firstName") &&
+          hasVal("email") &&
+          hasVal("mobile") &&
+          hasVal("gender") &&
+          hasVal("category"),
+      },
+      {
+        id: "step-2",
+        shortLabel: "02 Family",
+        required: true,
+        complete: hasVal("fatherName"),
+      },
+      {
+        id: "step-3",
+        shortLabel: "03 Address",
+        required: false,
+        complete:
+          hasVal("address") ||
+          hasVal("state") ||
+          hasVal("city") ||
+          hasVal("pinCode"),
+      },
+      {
+        id: "step-4",
+        shortLabel: "04 Class 10th",
+        required: true,
+        complete:
+          hasVal("board10") &&
+          hasVal("school10") &&
+          hasVal("roll10") &&
+          hasVal("year10") &&
+          hasVal("marks10") &&
+          hasVal("medium10"),
+      },
+      {
+        id: "step-5",
+        shortLabel: "05 Class 12th",
+        required: true,
+        complete:
+          hasVal("board12") &&
+          hasVal("school12") &&
+          hasVal("roll12") &&
+          hasVal("year12") &&
+          hasVal("marks12") &&
+          hasVal("stream12"),
+      },
+      {
+        id: "step-6",
+        shortLabel: "06 Graduation",
+        required: false,
+        complete:
+          hasVal("graduationUniversity") &&
+          hasVal("graduationCollege") &&
+          hasVal("graduationProgramme") &&
+          hasVal("graduationBranch") &&
+          hasVal("graduationYear") &&
+          hasVal("graduationMarks"),
+      },
+      {
+        id: "step-7",
+        shortLabel: "07 Entrance",
+        required: false,
+        complete:
+          hasVal("entranceExam") &&
+          (hasVal("entranceAppNo") || hasVal("entranceRollNo")),
+      },
+      {
+        id: "step-8",
+        shortLabel: "08 Programme",
+        required: true,
+        complete:
+          hasVal("programme") &&
+          hasVal("branch") &&
+          (formData.branch !== "Other" || hasVal("branchOther")),
+      },
+      {
+        id: "step-9",
+        shortLabel: "Declaration",
+        required: true,
+        complete: Boolean(formData.declarationAccepted),
+      },
+    ];
+
+    const stepStatusById = Object.fromEntries(
+      steps.map((step) => [step.id, step]),
+    );
+
+    return {
+      filledCount,
+      totalCount,
+      percent,
+      steps,
+      stepStatusById,
+    };
+  }, [formData]);
+
+  const scrollToStep = (stepId) => {
+    const target = document.getElementById(stepId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const renderCardHeader = (stepId, tagText, titleText, IconComponent) => {
+    const status = progressStats.stepStatusById[stepId];
+    return (
+      <Card.Header>
+        <div className="apply-step-header-left">
+          <div className="apply-step-icon" aria-hidden="true">
+            <IconComponent />
+          </div>
+          <div>
+            <span>{tagText}</span>
+            <h2>{titleText}</h2>
+          </div>
+        </div>
+        <span
+          className={`apply-step-status ${
+            status?.complete
+              ? "is-complete"
+              : status?.required
+                ? "is-required"
+                : "is-optional"
+          }`}
+        >
+          {status?.complete ? (
+            <>
+              <FaCheckCircle /> Completed
+            </>
+          ) : status?.required ? (
+            "Required"
+          ) : (
+            "Optional"
+          )}
+        </span>
+      </Card.Header>
+    );
+  };
 
   /* =======================================================
      HANDLE CHANGE
@@ -513,25 +707,31 @@ const ApplyAdmission = () => {
         onHide={() => setShowInfoModal(false)}
         centered
         size="lg"
+        className="apply-info-modal"
       >
         <Modal.Header className="admission-info-modal-header">
-          <Modal.Title>Important Information Before Applying</Modal.Title>
+          <Modal.Title>
+            <FaInfoCircle /> Important Information Before Applying
+          </Modal.Title>
           <button
             type="button"
             className="admission-info-modal-close"
             onClick={() => setShowInfoModal(false)}
             aria-label="Close"
           >
-            ✕
+            <FaTimes />
           </button>
         </Modal.Header>
 
         <Modal.Body>
           <div className="alert alert-warning admission-info-alert">
-            <strong>Please read carefully before submitting.</strong>
+            <FaExclamationTriangle className="admission-info-alert-icon" />
             <div>
-              Enter accurate information. The application will be validated
-              before it is submitted.
+              <strong>Please read carefully before submitting.</strong>
+              <div>
+                Enter accurate information. The application will be validated
+                before it is submitted.
+              </div>
             </div>
           </div>
 
@@ -601,7 +801,7 @@ const ApplyAdmission = () => {
         ================================================= */}
         <section className="apply-admission-hero">
           <div className="apply-admission-hero-content">
-            {/* <span className="apply-admission-hero-tag">ADMISSIONS</span> */}
+            <span className="apply-admission-hero-tag">ADMISSIONS</span>
             <h1>Apply for Admission</h1>
             <p>
               Please complete all required information carefully before
@@ -611,13 +811,68 @@ const ApplyAdmission = () => {
         </section>
 
         <div className="apply-admission-container">
+          {/* =================================================
+              APPLICATION PROGRESS & STEP NAVIGATOR
+          ================================================= */}
+          <section
+            className="apply-progress-card"
+            aria-label="Application progress and section navigation"
+          >
+            <div className="apply-progress-top">
+              <div>
+                <h3>Application Progress</h3>
+                <p>
+                  {progressStats.filledCount} of {progressStats.totalCount}{" "}
+                  required fields completed ({progressStats.percent}%)
+                </p>
+              </div>
+              <button
+                type="button"
+                className="apply-instructions-btn"
+                onClick={() => setShowInfoModal(true)}
+              >
+                <FaInfoCircle /> Important Instructions
+              </button>
+            </div>
+
+            <div className="apply-progress-track" role="progressbar" aria-valuenow={progressStats.percent} aria-valuemin={0} aria-valuemax={100}>
+              <div
+                className={`apply-progress-fill ${
+                  progressStats.percent === 100 ? "is-complete" : ""
+                }`}
+                style={{ width: `${progressStats.percent}%` }}
+              />
+            </div>
+
+            <div className="apply-step-pills">
+              {progressStats.steps.map((step) => (
+                <button
+                  key={step.id}
+                  type="button"
+                  onClick={() => scrollToStep(step.id)}
+                  className={`apply-step-pill ${
+                    step.complete
+                      ? "is-complete"
+                      : step.required
+                        ? "is-pending"
+                        : "is-optional"
+                  }`}
+                >
+                  {step.complete && <FaCheckCircle />}
+                  <span>{step.shortLabel}</span>
+                </button>
+              ))}
+            </div>
+          </section>
 
           {/* =================================================
               SUCCESS
           ================================================= */}
           {success && (
             <Alert variant="success" className="application-success-alert">
-              <strong>Application Submitted Successfully</strong>
+              <strong>
+                <FaCheckCircle /> Application Submitted Successfully
+              </strong>
               <div>{success}</div>
               {applicationNo && (
                 <div className="application-number-box">
@@ -632,7 +887,13 @@ const ApplyAdmission = () => {
               ERROR
           ================================================= */}
           {error && (
-            <Alert variant="danger" dismissible onClose={() => setError("")}>
+            <Alert
+              variant="danger"
+              className="apply-error-alert"
+              dismissible
+              onClose={() => setError("")}
+            >
+              <FaExclamationTriangle className="me-2" />
               {error}
             </Alert>
           )}
@@ -641,11 +902,8 @@ const ApplyAdmission = () => {
             {/* =================================================
                 PERSONAL DETAILS
             ================================================= */}
-            <Card className="apply-admission-card">
-              <Card.Header>
-                <span>STEP 01</span>
-                <h2>Personal Details</h2>
-              </Card.Header>
+            <Card id="step-1" className="apply-admission-card">
+              {renderCardHeader("step-1", "STEP 01", "Personal Details", FaUser)}
 
               <Card.Body>
                 <Row className="g-3">
@@ -837,11 +1095,13 @@ const ApplyAdmission = () => {
             {/* =================================================
                 PARENT DETAILS
             ================================================= */}
-            <Card className="apply-admission-card">
-              <Card.Header>
-                <span>STEP 02</span>
-                <h2>Parent / Family Details</h2>
-              </Card.Header>
+            <Card id="step-2" className="apply-admission-card">
+              {renderCardHeader(
+                "step-2",
+                "STEP 02",
+                "Parent / Family Details",
+                FaUsers,
+              )}
 
               <Card.Body>
                 <Row className="g-3">
@@ -912,11 +1172,13 @@ const ApplyAdmission = () => {
             {/* =================================================
                 ADDRESS
             ================================================= */}
-            <Card className="apply-admission-card">
-              <Card.Header>
-                <span>STEP 03</span>
-                <h2>Address Details</h2>
-              </Card.Header>
+            <Card id="step-3" className="apply-admission-card">
+              {renderCardHeader(
+                "step-3",
+                "STEP 03",
+                "Address Details",
+                FaMapMarkerAlt,
+              )}
 
               <Card.Body>
                 <Row className="g-3">
@@ -990,11 +1252,13 @@ const ApplyAdmission = () => {
             {/* =================================================
                 10TH DETAILS
             ================================================= */}
-            <Card className="apply-admission-card">
-              <Card.Header>
-                <span>STEP 04</span>
-                <h2>Class 10th Details</h2>
-              </Card.Header>
+            <Card id="step-4" className="apply-admission-card">
+              {renderCardHeader(
+                "step-4",
+                "STEP 04",
+                "Class 10th Details",
+                FaBook,
+              )}
 
               <Card.Body>
                 <Row className="g-3">
@@ -1082,11 +1346,13 @@ const ApplyAdmission = () => {
             {/* =================================================
                 12TH DETAILS
             ================================================= */}
-            <Card className="apply-admission-card">
-              <Card.Header>
-                <span>STEP 05</span>
-                <h2>Class 12th Details</h2>
-              </Card.Header>
+            <Card id="step-5" className="apply-admission-card">
+              {renderCardHeader(
+                "step-5",
+                "STEP 05",
+                "Class 12th Details",
+                FaGraduationCap,
+              )}
 
               <Card.Body>
                 <Row className="g-3">
@@ -1174,11 +1440,13 @@ const ApplyAdmission = () => {
             {/* =================================================
                 GRADUATION
             ================================================= */}
-            <Card className="apply-admission-card">
-              <Card.Header>
-                <span>STEP 06</span>
-                <h2>Graduation Details</h2>
-              </Card.Header>
+            <Card id="step-6" className="apply-admission-card">
+              {renderCardHeader(
+                "step-6",
+                "STEP 06",
+                "Graduation Details",
+                FaUniversity,
+              )}
 
               <Card.Body>
                 <Row className="g-3">
@@ -1260,11 +1528,13 @@ const ApplyAdmission = () => {
             {/* =================================================
                 ENTRANCE
             ================================================= */}
-            <Card className="apply-admission-card">
-              <Card.Header>
-                <span>STEP 07</span>
-                <h2>Entrance Examination</h2>
-              </Card.Header>
+            <Card id="step-7" className="apply-admission-card">
+              {renderCardHeader(
+                "step-7",
+                "STEP 07",
+                "Entrance Examination",
+                FaAward,
+              )}
 
               <Card.Body>
                 <Row className="g-3">
@@ -1359,11 +1629,13 @@ const ApplyAdmission = () => {
             {/* =================================================
                 COURSE / ADMISSION
             ================================================= */}
-            <Card className="apply-admission-card">
-              <Card.Header>
-                <span>STEP 08</span>
-                <h2>Course & Admission Preference</h2>
-              </Card.Header>
+            <Card id="step-8" className="apply-admission-card">
+              {renderCardHeader(
+                "step-8",
+                "STEP 08",
+                "Course & Admission Preference",
+                FaClipboardList,
+              )}
 
               <Card.Body>
                 <Row className="g-3">
@@ -1481,23 +1753,32 @@ const ApplyAdmission = () => {
             {/* =================================================
                 DECLARATION
             ================================================= */}
-            <Card className="apply-admission-card">
-              <Card.Header>
-                <span>FINAL STEP</span>
-                <h2>Declaration</h2>
-              </Card.Header>
+            <Card id="step-9" className="apply-admission-card apply-declaration-card">
+              {renderCardHeader(
+                "step-9",
+                "FINAL STEP",
+                "Declaration",
+                FaFileSignature,
+              )}
 
               <Card.Body>
-                <Form.Check
-                  type="checkbox"
-                  name="declarationAccepted"
-                  checked={formData.declarationAccepted}
-                  onChange={handleChange}
-                  required
-                  label="I declare that the information provided by me in this application is true and correct to the best of my knowledge."
-                />
+                <div className="apply-declaration-box">
+                  <Form.Check
+                    type="checkbox"
+                    id="declarationAccepted"
+                    name="declarationAccepted"
+                    checked={formData.declarationAccepted}
+                    onChange={handleChange}
+                    required
+                    label="I declare that the information provided by me in this application is true and correct to the best of my knowledge."
+                  />
+                </div>
 
                 <div className="apply-admission-submit mt-3">
+                  <span className="apply-submit-note">
+                    {progressStats.filledCount} of {progressStats.totalCount}{" "}
+                    required fields completed
+                  </span>
                   <Button type="submit" disabled={submitting}>
                     {submitting ? (
                       <>
@@ -1509,7 +1790,9 @@ const ApplyAdmission = () => {
                         Submitting...
                       </>
                     ) : (
-                      "Submit Application"
+                      <>
+                        <FaPaperPlane /> Submit Application
+                      </>
                     )}
                   </Button>
                 </div>

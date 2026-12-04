@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    PAGE
 ========================================================= */
 
@@ -475,5 +475,50 @@
     min-height: 36px;
     padding: 6px 4px;
     font-size: 10px;
+  }
+}
+
+/* =========================================================
+   90% HERO UNIFICATION
+   ========================================================= */
+
+.publicAllCommitteePage {
+  overflow-x: hidden;
+}
+
+.publicCommitteeHero {
+  width: 90% !important;
+  max-width: 90% !important;
+  margin: 28px auto 28px !important;
+  padding-left: 28px !important;
+  padding-right: 28px !important;
+  border-radius: 16px !important;
+  border-bottom: 3px solid #fdb913 !important;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14) !important;
+  overflow: hidden !important;
+}
+
+@media (max-width: 992px) {
+  .publicCommitteeHero {
+    width: 92% !important;
+    max-width: 92% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .publicCommitteeHero {
+    width: 94% !important;
+    max-width: 94% !important;
+    margin: 18px auto 20px !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    border-radius: 14px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .publicCommitteeHero {
+    width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
   }
 }

@@ -1,515 +1,659 @@
-/* =========================================
-   CDC PUBLIC PAGE
-========================================= */
+/* ==========================================================================
+   CDC Structure Page Styles — IMSEC Theme (Navy #002147, Gold #fdb913)
+   ========================================================================== */
 
 .cdc-public-page {
-  width: 100%;
   min-height: 100vh;
-  padding: 0 0 45px;
-  background: #f6f8fb;
-  color: #172033;
-  box-sizing: border-box;
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  padding-bottom: 56px;
 }
 
-.cdc-structure-container {
+/* Loading State */
+.cdc-public-page .cdc-public-status {
+  min-height: 60vh;
   width: 90%;
   max-width: 90%;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #475569;
+  text-align: center;
+}
+
+.cdc-public-page .cdc-public-status .spinner-border {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #002147;
+  border-width: 0.24em;
+}
+
+.cdc-public-page .cdc-public-status h2 {
+  margin: 0;
+  color: #002147;
+  font-size: 1.28rem;
+  font-weight: 700;
+}
+
+.cdc-public-page .cdc-public-status p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #64748b;
+}
+
+/* Hero Banner (90% Unified Width, Centered Content, Simple Solid Navy) */
+.cdc-public-page .cdc-public-hero {
+  width: 90%;
+  max-width: 90%;
+  margin: 28px auto 28px;
+  background: #002147;
+  background-image: none;
+  color: #ffffff;
+  border-radius: 16px;
+  border-bottom: 3px solid #fdb913;
+  padding: 44px 36px;
+  box-shadow: 0 12px 30px rgba(0, 33, 71, 0.14);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cdc-public-page .cdc-public-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cdc-public-page .cdc-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.4);
+  color: #fdb913;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.cdc-public-page .cdc-public-hero-content h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.cdc-public-page .cdc-public-hero-content p {
+  margin: 0 auto 22px;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 760px;
+}
+
+.cdc-public-page .cdc-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cdc-public-page .cdc-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.cdc-public-page .cdc-hero-meta span svg {
+  color: #fdb913;
+  flex-shrink: 0;
+}
+
+/* Main Content Area (90% Unified Width) */
+.cdc-public-page .cdc-public-content {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.cdc-public-page .cdc-structure-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Error Banner */
+.cdc-public-page .cdc-struct-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: #991b1b;
+}
+
+.cdc-public-page .cdc-struct-error-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.cdc-public-page .cdc-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #002147;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cdc-public-page .cdc-retry-btn:hover {
+  background: #0b3366;
+  transform: translateY(-1px);
+}
+
+/* Shared Section Card & Typography */
+.cdc-public-page .cdc-struct-section {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 28px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.cdc-public-page .cdc-struct-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #002147;
+  background: rgba(253, 185, 19, 0.22);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.cdc-public-page .cdc-struct-section h2 {
+  margin: 0 0 10px;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #002147;
+}
+
+.cdc-public-page .cdc-struct-section p {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: #334155;
+}
+
+.cdc-public-page .cdc-section-head {
+  margin-bottom: 20px;
+}
+
+.cdc-public-page .cdc-section-head p {
+  margin-bottom: 0;
+  color: #475569;
+}
+
+.cdc-public-page .cdc-intro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cdc-public-page .cdc-intro-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #002147;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.cdc-public-page .cdc-intro-chips span svg {
+  color: #d97706;
+}
+
+.cdc-public-page .cdc-highlight-box {
+  height: 100%;
+  padding: 26px 24px;
+  border-radius: 14px;
+  background: #002147;
+  border-bottom: 3px solid #fdb913;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.14);
+}
+
+.cdc-public-page .cdc-highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #fdb913;
+  color: #002147;
+  font-size: 1.25rem;
+}
+
+.cdc-public-page .cdc-highlight-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cdc-public-page .cdc-highlight-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.66;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Official Chart Card Header & Action Buttons */
+.cdc-public-page .cdc-public-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.cdc-public-page .cdc-updated-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #002147;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cdc-public-page .cdc-chart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cdc-public-page .cdc-expand-button,
+.cdc-public-page .cdc-open-link-btn,
+.cdc-public-page .cdc-download-img-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.cdc-public-page .cdc-expand-button {
+  background: #002147;
+  border: 1px solid #002147;
+  color: #ffffff;
+}
+
+.cdc-public-page .cdc-expand-button:hover {
+  background: #0b3366;
+}
+
+.cdc-public-page .cdc-open-link-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #002147;
+}
+
+.cdc-public-page .cdc-open-link-btn:hover {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+}
+
+.cdc-public-page .cdc-download-img-btn {
+  background: #fdb913;
+  border: 1px solid #fdb913;
+  color: #002147;
+}
+
+.cdc-public-page .cdc-download-img-btn:hover {
+  background: #e5a50d;
+  border-color: #e5a50d;
+  color: #002147;
+}
+
+/* Org Chart Image Viewer (Full Image Preserved — object-fit: contain) */
+.cdc-public-page .cdc-public-image-wrapper {
+  width: 100%;
+  padding: 24px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cdc-public-page .cdc-public-image-wrapper:hover {
+  border-color: #cbd5e1;
+  box-shadow: inset 0 0 0 1px rgba(0, 33, 71, 0.08);
+}
+
+.cdc-public-page .cdc-public-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 640px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.cdc-public-page .cdc-empty-chart-box {
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 40px 24px;
+}
+
+.cdc-public-page .cdc-empty-chart-box svg {
+  color: #94a3b8;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.cdc-public-page .cdc-empty-chart-box h3 {
+  margin: 0 0 6px;
+  color: #002147;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.cdc-public-page .cdc-empty-chart-box p {
+  margin: 0 auto;
+  color: #64748b;
+  font-size: 0.92rem;
+  max-width: 520px;
+}
+
+/* Functional Verticals Grid */
+.cdc-public-page .cdc-vertical-card {
+  height: 100%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #002147;
+  border-radius: 14px;
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cdc-public-page .cdc-vertical-card:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 33, 71, 0.08);
+  border-top-color: #fdb913;
+}
+
+.cdc-public-page .cdc-vertical-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cdc-public-page .cdc-vertical-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(0, 33, 71, 0.08);
+  color: #002147;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cdc-public-page .cdc-vertical-card:hover .cdc-vertical-icon {
+  background: #002147;
+  color: #fdb913;
+}
+
+.cdc-public-page .cdc-vertical-code {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #b45309;
+  background: rgba(253, 185, 19, 0.2);
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cdc-public-page .cdc-vertical-card h4 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #002147;
+}
+
+.cdc-public-page .cdc-vertical-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: #475569;
+}
+
+/* Bottom CTA Banner */
+.cdc-public-page .cdc-cta-banner {
+  background: #002147;
+  color: #ffffff;
+  border-radius: 16px;
+  border-bottom: 3px solid #fdb913;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  box-shadow: 0 10px 26px rgba(0, 33, 71, 0.14);
+}
+
+.cdc-public-page .cdc-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.18);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: #fdb913;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cdc-public-page .cdc-cta-banner h3 {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cdc-public-page .cdc-cta-banner p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 780px;
+  line-height: 1.62;
+}
+
+/* Full Image Lightbox Modal */
+.cdc-public-page .cdc-image-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 12, 27, 0.92);
+  overflow: auto;
+}
+
+.cdc-public-page .cdc-modal-image-container {
+  width: 100%;
+  max-width: 1500px;
+  max-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cdc-public-page .cdc-modal-image-container img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.cdc-public-page .cdc-modal-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 10000;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(0, 33, 71, 0.85);
+  color: #ffffff;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.cdc-public-page .cdc-modal-close:hover {
+  background: #fdb913;
+  color: #002147;
+  transform: scale(1.05);
+}
+
+/* Responsive Breakpoints (Unified 92% / 94% / calc(100% - 24px)) */
+@media (max-width: 992px) {
+  .cdc-public-page .cdc-public-hero,
+  .cdc-public-page .cdc-public-content,
+  .cdc-public-page .cdc-public-status {
+    width: 92%;
+    max-width: 92%;
+  }
+
+  .cdc-public-page .cdc-public-hero {
+    padding: 36px 26px;
+  }
 }
 
 @media (max-width: 768px) {
-  .cdc-structure-container,
-  .cdc-hero-container {
+  .cdc-public-page .cdc-public-hero,
+  .cdc-public-page .cdc-public-content,
+  .cdc-public-page .cdc-public-status {
     width: 94%;
     max-width: 94%;
+  }
+
+  .cdc-public-page .cdc-public-hero {
+    margin: 18px auto 20px;
+    padding: 28px 18px;
+    border-radius: 14px;
+  }
+
+  .cdc-public-page .cdc-struct-section,
+  .cdc-public-page .cdc-cta-banner {
+    padding: 20px 18px;
+  }
+
+  .cdc-public-page .cdc-public-image-wrapper {
+    padding: 14px;
+  }
+
+  .cdc-public-page .cdc-public-image {
+    max-height: 440px;
   }
 }
 
 @media (max-width: 480px) {
-  .cdc-structure-container,
-  .cdc-hero-container {
+  .cdc-public-page .cdc-public-hero,
+  .cdc-public-page .cdc-public-content,
+  .cdc-public-page .cdc-public-status {
     width: calc(100% - 24px);
     max-width: calc(100% - 24px);
   }
 }
 
-/* =========================================
-   HERO
-========================================= */
-
-.cdc-public-hero {
-  position: relative;
-  width: 100%;
-  padding: 38px 20px 42px;
-  margin-bottom: 20px;
-  background: #002147;
-  border-bottom: 2px solid #fdb913;
-  border-radius: 0;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12);
-  color: #ffffff;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-.cdc-hero-container {
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-.cdc-public-hero-overlay {
-  display: none;
-}
-
-.cdc-public-hero-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-.cdc-public-hero-content span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 0 auto 10px auto !important;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  text-align: center !important;
-}
-
-.cdc-public-hero-content h1 {
-  margin: 0 auto;
-  color: #ffffff;
-  font-size: clamp(26px, 3.5vw, 36px);
-  line-height: 1.2;
-  font-weight: 750;
-  letter-spacing: -0.5px;
-  text-align: center !important;
-  width: 100%;
-}
-
-.cdc-public-hero-content p {
-  max-width: 750px;
-  margin: 8px auto 0 !important;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 13.5px;
-  line-height: 1.6;
-  text-align: center !important;
-}
-
-/* =========================================
-   CONTENT
-========================================= */
-
-.cdc-public-content {
-  padding: 10px 0 35px;
-  background: transparent;
-}
-
-/* =========================================
-   CARD
-========================================= */
-
-.cdc-public-card {
-  overflow: hidden;
-
-  border: 1px solid #e0e6ee;
-
-  border-radius: 14px;
-
-  background: #ffffff;
-
-  box-shadow: 0 10px 35px rgba(20, 43, 75, 0.07);
-}
-
-/* =========================================
-   CARD HEADER
-========================================= */
-
-.cdc-public-card-header {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  gap: 20px;
-
-  padding: 25px 28px;
-
-  border-bottom: 1px solid #e6eaf0;
-
-  background: #ffffff;
-}
-
-.cdc-public-card-header span {
-  display: block;
-
-  margin-bottom: 5px;
-
-  color: #1764aa;
-
-  font-size: 11px;
-
-  font-weight: 800;
-
-  letter-spacing: 1px;
-
-  text-transform: uppercase;
-}
-
-.cdc-public-card-header h2 {
-  margin: 0;
-
-  color: #102d57;
-
-  font-size: 24px;
-
-  line-height: 1.3;
-
-  font-weight: 800;
-}
-
-/* =========================================
-   VIEW BUTTON
-========================================= */
-
-.cdc-expand-button {
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 8px;
-
-  flex-shrink: 0;
-
-  padding: 11px 16px;
-
-  border: none;
-
-  border-radius: 7px;
-
-  background: #1764aa;
-
-  color: #ffffff;
-
-  font-family: inherit;
-
-  font-size: 12px;
-
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-}
-
-.cdc-expand-button:hover {
-  background: #0e4e8c;
-
-  transform: translateY(-1px);
-}
-
-/* =========================================
-   IMAGE WRAPPER
-========================================= */
-
-.cdc-public-image-wrapper {
-  width: 100%;
-
-  padding: 30px;
-
-  box-sizing: border-box;
-
-  background: #f7f9fc;
-
-  text-align: center;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-
-  overflow: hidden;
-}
-
-/* =========================================
-   PUBLIC IMAGE
-   FULL IMAGE - NO CROPPING
-========================================= */
-
-.cdc-public-image {
-  display: block;
-
-  width: auto;
-
-  height: auto;
-
-  max-width: 75%;
-
-  max-height: 550px;
-
-  margin: 0 auto;
-
-  object-fit: contain;
-
-  border-radius: 6px;
-}
-
-/* =========================================
-   FULL IMAGE MODAL
-========================================= */
-
-.cdc-image-modal {
-  position: fixed;
-
-  inset: 0;
-
-  z-index: 9999;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  padding: 25px;
-
-  background: rgba(5, 15, 30, 0.92);
-
-  overflow: auto;
-}
-
-.cdc-modal-image-container {
-  width: 100%;
-
-  max-width: 1500px;
-
-  max-height: 95vh;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-}
-
-.cdc-modal-image-container img {
-  display: block;
-
-  width: auto;
-
-  height: auto;
-
-  max-width: 100%;
-
-  max-height: 92vh;
-
-  object-fit: contain;
-}
-
-/* =========================================
-   CLOSE BUTTON
-========================================= */
-
-.cdc-modal-close {
-  position: fixed;
-
-  top: 20px;
-
-  right: 25px;
-
-  z-index: 10000;
-
-  width: 42px;
-
-  height: 42px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  border: none;
-
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.15);
-
-  color: #ffffff;
-
-  font-size: 18px;
-
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-}
-
-.cdc-modal-close:hover {
-  background: rgba(255, 255, 255, 0.25);
-
-  transform: scale(1.05);
-}
-
-/* =========================================
-   STATUS
-========================================= */
-
-.cdc-public-status {
-  min-height: 65vh;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  justify-content: center;
-
-  padding: 40px;
-
-  text-align: center;
-
-  color: #667085;
-}
-
-.cdc-public-status svg {
-  margin-bottom: 18px;
-
-  color: #1764aa;
-
-  font-size: 42px;
-}
-
-.cdc-public-status h2 {
-  margin: 0;
-
-  color: #102d57;
-
-  font-size: 24px;
-
-  font-weight: 800;
-}
-
-.cdc-public-status p {
-  margin: 9px 0 0;
-
-  font-size: 14px;
-}
-
-/* =========================================
-   SPINNER
-========================================= */
-
-.cdc-spinner {
-  margin-bottom: 15px;
-
-  color: #1764aa;
-}
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media (max-width: 768px) {
-  .cdc-public-hero {
-    min-height: auto;
-    padding: 24px 0 28px;
-    margin-bottom: 16px;
-  }
-
-  .cdc-public-hero-content h1 {
-    font-size: 24px;
-  }
-
-  .cdc-public-hero-content p {
-    font-size: 13px;
-  }
-
-  .cdc-public-content {
-    padding: 10px 0 25px;
-  }
-
-  .cdc-public-card-header {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 20px;
-  }
-
-  .cdc-expand-button {
-    width: 100%;
-  }
-
-  .cdc-public-image-wrapper {
-    padding: 20px 12px;
-  }
-
-  .cdc-public-image {
-    max-width: 90%;
-    max-height: 450px;
-  }
-}
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 480px) {
-  .cdc-public-hero {
-    min-height: auto;
-    padding: 20px 0 24px;
-    margin-bottom: 16px;
-  }
-
-  .cdc-public-hero-content h1 {
-    font-size: 22px;
-  }
-
-  .cdc-public-card-header h2 {
-    font-size: 21px;
-  }
-
-  .cdc-public-image-wrapper {
-    padding: 15px 8px;
-  }
-
-  .cdc-public-image {
-    max-width: 100%;
-    max-height: 400px;
-  }
-
-  .cdc-image-modal {
-    padding: 10px;
-  }
-
-  .cdc-modal-close {
-    top: 10px;
-    right: 10px;
+@media (prefers-reduced-motion: reduce) {
+  .cdc-public-page * {
+    transition: none !important;
+    animation: none !important;
   }
 }

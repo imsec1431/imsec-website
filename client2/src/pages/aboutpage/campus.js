@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Container, Row, Col, Button, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
+import { Container, Row, Col, Button } from "react-bootstrap";
 
 import {
   FaBookOpen,
@@ -11,7 +12,9 @@ import {
   FaPlay,
   FaArrowRight,
   FaLeaf,
+  FaGraduationCap,
 } from "react-icons/fa6";
+import { FaExpandAlt, FaTimes, FaUniversity, FaCompass } from "react-icons/fa";
 
 import { getCampus } from "../../services/campusService";
 
@@ -21,6 +24,7 @@ const Campus = () => {
   const [campus, setCampus] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedGalleryItem, setSelectedGalleryItem] = useState(null);
 
   /* =====================================================
      LOAD PUBLIC CAMPUS
@@ -54,6 +58,23 @@ const Campus = () => {
   }, []);
 
   /* =====================================================
+     CLOSE GALLERY LIGHTBOX ON ESCAPE
+  ===================================================== */
+
+  useEffect(() => {
+    if (!selectedGalleryItem) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedGalleryItem(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedGalleryItem]);
+
+  /* =====================================================
      FACILITY ICON
   ===================================================== */
 
@@ -82,15 +103,39 @@ const Campus = () => {
     }
   };
 
+  const HeroSection = () => (
+    <section className="campus-hero-section">
+      <div className="campus-hero-container">
+        <div className="campus-hero-content">
+          <span className="campus-hero-eyebrow">LIFE AT IMSEC</span>
+          <h1>Campus &amp; Infrastructure</h1>
+          <p>
+            Discover a vibrant, technology-enabled campus designed to inspire
+            learning, interdisciplinary research, innovation, and an enriching
+            student experience.
+          </p>
+        </div>
+
+        <div className="campus-hero-icon">
+          <FaUniversity />
+        </div>
+      </div>
+    </section>
+  );
+
   /* =====================================================
      LOADING
   ===================================================== */
 
   if (loading) {
     return (
-      <div className="campus-page-loading">
-        <Spinner animation="border" />
-        <p>Loading Campus...</p>
+      <div className="campus-public-page">
+        <HeroSection />
+        <div className="campus-page-loading">
+          <div className="campus-spinner" aria-hidden="true" />
+          <h3>Loading Campus...</h3>
+          <p>Please wait while we load campus details.</p>
+        </div>
       </div>
     );
   }
@@ -101,12 +146,14 @@ const Campus = () => {
 
   if (error || !campus) {
     return (
-      <div className="campus-page-error">
-        <Container>
-          <h3>Campus information unavailable</h3>
-
-          <p>{error || "Unable to load campus information."}</p>
-        </Container>
+      <div className="campus-public-page">
+        <HeroSection />
+        <div className="campus-page-error">
+          <Container>
+            <h3>Campus information unavailable</h3>
+            <p>{error || "Unable to load campus information."}</p>
+          </Container>
+        </div>
       </div>
     );
   }
@@ -117,26 +164,7 @@ const Campus = () => {
           CAMPUS HERO
       ================================================= */}
 
-      <section className="campus-hero-section">
-        <div className="campus-hero-overlay">
-          <Container>
-            <div className="campus-hero-content">
-
-
-              <h1>
-                CAMPUS & INFRASTRUCTURE
-                <span> </span>
-              </h1>
-
-              {/* <p style={{ color: "white" }}>
-                Discover a vibrant, technology-enabled campus designed to
-                inspire learning, innovation and an enriching student
-                experience.
-              </p> */}
-            </div>
-          </Container>
-        </div>
-      </section>
+      <HeroSection />
 
       {/* =================================================
           CAMPUS OVERVIEW
@@ -144,55 +172,51 @@ const Campus = () => {
 
       <section id="campus-overview" className="campus-overview-section">
         <Container>
-          <Row className="align-items-center g-4">
-            {/* IMAGE */}
-
-            <Col lg={6} className="campus-overview-image-col">
+          <div className="campus-card-shell">
+            <Row className="align-items-center g-4 g-lg-5">
               {campus.overviewImage && (
-                <div className="campus-overview-image-wrapper">
-                  <img
-                    src={campus.overviewImage}
-                    alt={campus.overviewTitle || "IMSEC Campus"}
-                    className="campus-overview-image"
-                  />
-                </div>
+                <Col lg={6} className="campus-overview-image-col">
+                  <div className="campus-overview-image-wrapper">
+                    <img
+                      src={campus.overviewImage}
+                      alt={campus.overviewTitle || "IMSEC Campus"}
+                      className="campus-overview-image"
+                    />
+                  </div>
+                </Col>
               )}
-            </Col>
 
-            {/* CONTENT */}
+              <Col lg={campus.overviewImage ? 6 : 12}>
+                <div className="campus-section-content">
+                  <span className="campus-section-tag">CAMPUS OVERVIEW</span>
 
-            <Col lg={6}>
-              <div className="campus-section-content">
-                <span className="campus-section-tag"></span>
+                  <h2>{campus.overviewTitle}</h2>
 
-                <h1>{campus.overviewTitle}</h1>
+                  <p className="campus-section-description">
+                    {campus.overviewDescription}
+                  </p>
 
-                <p className="campus-section-description" style={{ textAlign: "justify", textJustify: "inter-word" }}>
-                  {campus.overviewDescription}
-                </p>
-
-                {/* STATS */}
-
-                {campus.overviewStats?.length > 0 && (
-                  <Row className="campus-stats-row">
-                    {[...campus.overviewStats]
-                      .sort(
-                        (a, b) => (a.displayOrder || 0) - (b.displayOrder || 0),
-                      )
-                      .map((stat, index) => (
-                        <Col xs={4} key={`${stat.label}-${index}`}>
-                          <div className="campus-stat">
-                            <strong>{stat.value}</strong>
-
-                            <span>{stat.label}</span>
-                          </div>
-                        </Col>
-                      ))}
-                  </Row>
-                )}
-              </div>
-            </Col>
-          </Row>
+                  {campus.overviewStats?.length > 0 && (
+                    <Row className="campus-stats-row g-3">
+                      {[...campus.overviewStats]
+                        .sort(
+                          (a, b) =>
+                            (a.displayOrder || 0) - (b.displayOrder || 0),
+                        )
+                        .map((stat, index) => (
+                          <Col xs={4} key={`${stat.label}-${index}`}>
+                            <div className="campus-stat">
+                              <strong>{stat.value}</strong>
+                              <span>{stat.label}</span>
+                            </div>
+                          </Col>
+                        ))}
+                    </Row>
+                  )}
+                </div>
+              </Col>
+            </Row>
+          </div>
         </Container>
       </section>
 
@@ -203,56 +227,72 @@ const Campus = () => {
       {campus.gallery?.length > 0 && (
         <section className="campus-gallery-section">
           <Container>
-            <div className="campus-section-heading text-center">
-              {/* <span className="campus-section-tag">CAMPUS GALLERY</span> */}
+            <div className="campus-card-shell">
+              <div className="campus-section-heading text-center">
+                <span className="campus-section-tag">CAMPUS GALLERY</span>
 
-              <h2>Explore Our Campus</h2>
+                <h2>Explore Our Campus</h2>
 
-              <p>
-                Take a glimpse at the vibrant learning environment at IMSEC.
-              </p>
-            </div>
+                <p>
+                  Take a glimpse at the vibrant learning environment at IMSEC.
+                </p>
+              </div>
 
-            <Row className="g-4">
-              {[...campus.gallery]
-                .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0))
-                .map((item, index) => (
-                  <Col md={6} lg={4} key={`${item.title}-${index}`}>
-                    <div className="campus-gallery-card">
-                      {item.image && (
-                        <div className="campus-gallery-image-wrapper">
-                          <img
-                            src={item.image}
-                            alt={item.title || "IMSEC Campus"}
-                            className="campus-gallery-image"
-                          />
+              <Row className="g-4">
+                {[...campus.gallery]
+                  .sort(
+                    (a, b) => (a.displayOrder || 0) - (b.displayOrder || 0),
+                  )
+                  .map((item, index) => (
+                    <Col md={6} lg={4} key={`${item.title}-${index}`}>
+                      <button
+                        type="button"
+                        className="campus-gallery-card"
+                        onClick={() => setSelectedGalleryItem(item)}
+                        aria-label={`View ${item.title || "campus image"}`}
+                      >
+                        {item.image && (
+                          <div className="campus-gallery-image-wrapper">
+                            <img
+                              src={item.image}
+                              alt={item.title || "IMSEC Campus"}
+                              className="campus-gallery-image"
+                            />
+                            <span
+                              className="campus-gallery-expand"
+                              aria-hidden="true"
+                            >
+                              <FaExpandAlt />
+                            </span>
+                          </div>
+                        )}
+
+                        <div className="campus-gallery-content">
+                          <h4>{item.title}</h4>
+                          <span>Click to enlarge</span>
                         </div>
-                      )}
-
-                      <div className="campus-gallery-content">
-                        <h4>{item.title}</h4>
-                      </div>
-                    </div>
-                  </Col>
-                ))}
-            </Row>
+                      </button>
+                    </Col>
+                  ))}
+              </Row>
+            </div>
           </Container>
         </section>
       )}
 
       {/* =================================================
-          FACILITIES
+          FACILITIES (NAVY SHOWCASE BAND)
       ================================================= */}
 
       {campus.facilities?.length > 0 && (
         <section className="campus-facilities-section">
           <Container>
             <div className="campus-section-heading text-center">
-              {/* <span className="campus-section-tag">CAMPUS FACILITIES</span> */}
+              <span className="campus-hero-eyebrow">CAMPUS FACILITIES</span>
 
-              <h2>Everything You Need to Learn</h2>
+              <h2 className="light">Everything You Need to Learn</h2>
 
-              <p>
+              <p className="light">
                 Modern facilities designed to support academic excellence and
                 student life.
               </p>
@@ -283,56 +323,59 @@ const Campus = () => {
 
       <section className="campus-tour-section">
         <Container>
-          <Row className="align-items-center g-4">
-            <Col lg={6}>
+          <div className="campus-card-shell">
+            <Row className="align-items-center g-4 g-lg-5">
               {campus.tourImage && (
-                <div className="campus-tour-image-wrapper">
-                  <img
-                    src={campus.tourImage}
-                    alt={campus.tourTitle || "Virtual Campus Tour"}
-                    className="campus-tour-image"
-                  />
+                <Col lg={6}>
+                  <div className="campus-tour-image-wrapper">
+                    <img
+                      src={campus.tourImage}
+                      alt={campus.tourTitle || "Virtual Campus Tour"}
+                      className="campus-tour-image"
+                    />
+
+                    {campus.tourVideoLink && (
+                      <a
+                        href={campus.tourVideoLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="campus-tour-play-button"
+                        aria-label="Watch Virtual Campus Tour"
+                      >
+                        <FaPlay />
+                      </a>
+                    )}
+                  </div>
+                </Col>
+              )}
+
+              <Col lg={campus.tourImage ? 6 : 12}>
+                <div className="campus-section-content">
+                  <span className="campus-section-tag">
+                    {campus.tourTag || "VIRTUAL TOUR"}
+                  </span>
+
+                  <h2>{campus.tourTitle}</h2>
+
+                  <p className="campus-section-description">
+                    {campus.tourDescription}
+                  </p>
 
                   {campus.tourVideoLink && (
-                    <a
+                    <Button
                       href={campus.tourVideoLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="campus-tour-play-button"
-                      aria-label="Watch Virtual Campus Tour"
+                      className="campus-primary-button"
                     >
-                      <FaPlay />
-                    </a>
+                      {campus.tourButtonText || "Watch Tour"}
+                      <FaArrowRight />
+                    </Button>
                   )}
                 </div>
-              )}
-            </Col>
-
-            <Col lg={6}>
-              <div className="campus-section-content">
-                {/* <span className="campus-section-tag">{campus.tourTag}</span> */}
-
-                <h2>{campus.tourTitle}</h2>
-
-                <p className="campus-section-description" style={{ textAlign: "justify", textJustify: "inter-word" }}>
-                  {campus.tourDescription}
-                </p>
-
-                {campus.tourVideoLink && (
-                  <Button
-                    href={campus.tourVideoLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="campus-primary-button"
-                  >
-                    {campus.tourButtonText || "Watch Tour"}
-
-                    <FaArrowRight />
-                  </Button>
-                )}
-              </div>
-            </Col>
-          </Row>
+              </Col>
+            </Row>
+          </div>
         </Container>
       </section>
 
@@ -342,27 +385,31 @@ const Campus = () => {
 
       <section className="campus-green-section">
         <Container>
-          <Row className="justify-content-center">
-            <Col lg={10} xl={9}>
-              <div className="campus-green-content text-center">
-                <div className="campus-green-icon">
-                  <FaLeaf />
+          <div className="campus-green-shell">
+            <Row className="justify-content-center">
+              <Col lg={10} xl={9}>
+                <div className="campus-green-content text-center">
+                  <div className="campus-green-icon">
+                    <FaLeaf />
+                  </div>
+
+                  <span className="campus-green-badge">
+                    {campus.greenTag || "ECO-FRIENDLY CAMPUS"}
+                  </span>
+
+                  <h2>{campus.greenTitle}</h2>
+
+                  <p>{campus.greenDescription}</p>
+
+                  <div className="campus-green-card">
+                    <h3>{campus.greenCardTitle}</h3>
+
+                    <p>{campus.greenCardDescription}</p>
+                  </div>
                 </div>
-
-                {/* <span className="campus-section-tag">{campus.greenTag}</span> */}
-
-                <h2>{campus.greenTitle}</h2>
-
-                <p style={{ textAlign: "justify", textJustify: "inter-word" }}>{campus.greenDescription}</p>
-
-                <div className="campus-green-card">
-                  <h3>{campus.greenCardTitle}</h3>
-
-                  <p style={{ textAlign: "justify", textJustify: "inter-word" }}>{campus.greenCardDescription}</p>
-                </div>
-              </div>
-            </Col>
-          </Row>
+              </Col>
+            </Row>
+          </div>
         </Container>
       </section>
 
@@ -373,27 +420,29 @@ const Campus = () => {
       {campus.studentLife?.length > 0 && (
         <section className="campus-student-life-section">
           <Container>
-            <div className="campus-section-heading text-center">
-              <span className="campus-section-tag">
-                {/* {campus.studentLifeTag} */}
-              </span>
+            <div className="campus-card-shell">
+              <div className="campus-section-heading text-center">
+                <span className="campus-section-tag">
+                  {campus.studentLifeTag || "VIBRANT COMMUNITY"}
+                </span>
 
-              <h2>{campus.studentLifeTitle}</h2>
+                <h2>{campus.studentLifeTitle}</h2>
+              </div>
+
+              <Row className="g-4 justify-content-center">
+                {[...campus.studentLife]
+                  .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0))
+                  .map((activity, index) => (
+                    <Col sm={6} md={4} key={`${activity.title}-${index}`}>
+                      <div className="campus-student-life-card">
+                        <span>{String(index + 1).padStart(2, "0")}</span>
+
+                        <h4>{activity.title}</h4>
+                      </div>
+                    </Col>
+                  ))}
+              </Row>
             </div>
-
-            <Row className="g-4 justify-content-center">
-              {[...campus.studentLife]
-                .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0))
-                .map((activity, index) => (
-                  <Col sm={6} md={4} key={`${activity.title}-${index}`}>
-                    <div className="campus-student-life-card">
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-
-                      <h4>{activity.title}</h4>
-                    </div>
-                  </Col>
-                ))}
-            </Row>
           </Container>
         </section>
       )}
@@ -405,12 +454,67 @@ const Campus = () => {
       <section className="campus-cta-section">
         <Container>
           <div className="campus-cta-content text-center">
+            <div className="campus-cta-icon">
+              <FaGraduationCap />
+            </div>
+
+            <span className="campus-cta-badge">EXPERIENCE IMSEC</span>
+
             <h2>{campus.ctaTitle}</h2>
 
             <p>{campus.ctaDescription}</p>
+
+            <div className="campus-cta-actions">
+              <Link to="/about/Location" className="campus-cta-btn primary">
+                <FaCompass /> Location &amp; Directions
+              </Link>
+              <Link to="/about/ContactUs" className="campus-cta-btn secondary">
+                Contact Us <FaArrowRight />
+              </Link>
+            </div>
           </div>
         </Container>
       </section>
+
+      {/* =================================================
+          GALLERY LIGHTBOX MODAL
+      ================================================= */}
+
+      {selectedGalleryItem && (
+        <div
+          className="campus-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedGalleryItem.title || "Campus gallery preview"}
+          onClick={() => setSelectedGalleryItem(null)}
+        >
+          <div
+            className="campus-modal-dialog"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="campus-modal-close"
+              aria-label="Close image preview"
+              onClick={() => setSelectedGalleryItem(null)}
+            >
+              <FaTimes />
+            </button>
+
+            <img
+              src={selectedGalleryItem.image}
+              alt={selectedGalleryItem.title || "IMSEC Campus"}
+            />
+
+            {selectedGalleryItem.title && (
+              <div className="campus-modal-caption">
+                <span>CAMPUS GALLERY</span>
+                <h3>{selectedGalleryItem.title}</h3>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </main>
   );
 };

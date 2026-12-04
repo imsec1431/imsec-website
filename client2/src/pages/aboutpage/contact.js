@@ -1,54 +1,25 @@
 import React, { useState } from "react";
-import { Container, Row, Col, Form, Accordion } from "react-bootstrap";
+import { Link } from "react-router-dom";
+import { Container, Row, Col, Form } from "react-bootstrap";
 import {
   FaLocationDot,
   FaPhone,
   FaEnvelope,
   FaClock,
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaYoutube,
-  FaXTwitter,
+  FaPaperPlane,
+  FaArrowRight,
+  FaCircleCheck,
+  FaCircleExclamation,
+  FaHeadset,
 } from "react-icons/fa6";
+import { FaUniversity, FaCompass } from "react-icons/fa";
 
 import "./contact.css";
 import { sendMessage } from "../../services/contactService";
 
-/* ===================================================
-          Static Data
-          Later From Admin Panel
-=================================================== */
-
-const departments = [
-  {
-    id: 1,
-    title: "Admissions",
-    phone: "+91-120-4940001",
-    email: "admission@imsec.ac.in",
-  },
-  {
-    id: 2,
-    title: "Training & Placement",
-    phone: "+91-120-4940002",
-    email: "placement@imsec.ac.in",
-  },
-  {
-    id: 3,
-    title: "Accounts",
-    phone: "+91-120-4940003",
-    email: "accounts@imsec.ac.in",
-  },
-  {
-    id: 4,
-    title: "Examination Cell",
-    phone: "+91-120-4940004",
-    email: "exam@imsec.ac.in",
-  },
-];
-
 const ContactUs = () => {
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState({ type: "", text: "" });
 
   const [formData, setFormData] = useState({
     name: "",
@@ -57,41 +28,56 @@ const ContactUs = () => {
     subject: "",
     message: "",
   });
+
   const handleChange = (e) => {
+    if (status.text) {
+      setStatus({ type: "", text: "" });
+    }
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!formData.name.trim()) {
-      return alert("Please enter your name");
+      return setStatus({ type: "error", text: "Please enter your full name." });
     }
 
     if (!formData.email.trim()) {
-      return alert("Please enter your email");
+      return setStatus({
+        type: "error",
+        text: "Please enter a valid email address.",
+      });
     }
 
     if (!formData.phone.trim()) {
-      return alert("Please enter your phone number");
+      return setStatus({
+        type: "error",
+        text: "Please enter your phone number.",
+      });
     }
 
     if (!formData.subject.trim()) {
-      return alert("Please enter subject");
+      return setStatus({ type: "error", text: "Please enter a subject." });
     }
 
     if (!formData.message.trim()) {
-      return alert("Please enter message");
+      return setStatus({ type: "error", text: "Please write your message." });
     }
 
     try {
       setLoading(true);
+      setStatus({ type: "", text: "" });
 
       await sendMessage(formData);
 
-      alert("Message sent successfully.");
+      setStatus({
+        type: "success",
+        text: "Thank you! Your message has been sent successfully. Our team will reach out shortly.",
+      });
 
       setFormData({
         name: "",
@@ -101,83 +87,96 @@ const ContactUs = () => {
         message: "",
       });
     } catch (error) {
-      console.error(error);
+      console.error("Contact form error:", error);
 
-      alert("Something went wrong.");
+      setStatus({
+        type: "error",
+        text:
+          error?.response?.data?.message ||
+          "Something went wrong while sending your message. Please try again.",
+      });
     } finally {
       setLoading(false);
     }
   };
+
   return (
-    <>
+    <main className="contact-page">
       {/* ================= HERO ================= */}
       <section className="contact-hero">
-        <Container>
-          <div className="hero-content text-center">
-            <h1 className="text-center" style={{ textAlign: "center" }}>
-              Contact Us
-            </h1>
-
-            {/* <p
-              className="text-center"
-              style={{
-                color: "white",
-                margin: "0 auto",
-                textAlign: "center",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              Home
-              <span style={{ color: "#fdb913", margin: "0 8px" }}>/</span>
-              Contact Us
-            </p> */}
+        <div className="contact-hero-container">
+          <div className="hero-content">
+            <span className="contact-hero-eyebrow">WE&apos;RE HERE TO HELP</span>
+            <h1>Contact Us</h1>
+            <p>
+              Have questions about admissions, academic programmes, placements,
+              or campus visits? Reach out to our team at IMS Engineering
+              College, Ghaziabad.
+            </p>
+            {/* Home / Contact Us */}
           </div>
-        </Container>
+
+          <div className="contact-hero-icon">
+            <FaHeadset />
+          </div>
+        </div>
       </section>
-      {/* ================= CONTACT INFO ================= */}
+
+      {/* ================= CONTACT INFO CARDS ================= */}
       <section className="contact-info">
         <Container>
           <Row className="g-4">
             <Col lg={3} md={6}>
-              <div className="info-card">
-                <FaLocationDot className="info-icon" />
+              <a
+                href="https://maps.google.com/?q=IMS+Engineering+College+Ghaziabad"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="info-card"
+              >
+                <div className="info-icon">
+                  <FaLocationDot />
+                </div>
 
-                <h4>Address</h4>
+                <h4>Campus Address</h4>
 
-                <p>NH-09, Adhyatmik Nagar, Ghaziabad, Uttar Pradesh</p>
-              </div>
+                <p>NH-09, Adhyatmik Nagar, Ghaziabad, Uttar Pradesh - 201015</p>
+              </a>
             </Col>
 
             <Col lg={3} md={6}>
-              <div className="info-card">
-                <FaPhone className="info-icon" />
+              <a href="tel:01204940000" className="info-card">
+                <div className="info-icon">
+                  <FaPhone />
+                </div>
 
                 <h4>Phone</h4>
 
                 <p>0120-4940000</p>
-              </div>
+              </a>
             </Col>
 
             <Col lg={3} md={6}>
-              <div className="info-card">
-                <FaEnvelope className="info-icon" />
+              <a href="mailto:imsec@imsec.ac.in" className="info-card">
+                <div className="info-icon">
+                  <FaEnvelope />
+                </div>
 
                 <h4>Email</h4>
 
-                <p> imsec@imsec.ac.in</p>
-              </div>
+                <p>imsec@imsec.ac.in</p>
+              </a>
             </Col>
 
             <Col lg={3} md={6}>
               <div className="info-card">
-                <FaClock className="info-icon" />
+                <div className="info-icon">
+                  <FaClock />
+                </div>
 
                 <h4>Office Hours</h4>
 
                 <p>
-                  Mon - Sat
+                  Monday - Saturday
                   <br />
                   08:40 AM - 04:40 PM
                 </p>
@@ -186,159 +185,173 @@ const ContactUs = () => {
           </Row>
         </Container>
       </section>
-      {/* ================= CONTACT FORM ================= */}
+
+      {/* ================= CONTACT FORM & MAP ================= */}
       <section className="contact-form-section">
         <Container>
-          <Row className="g-4">
-            <Col lg={6}>
-              <h6 className="section-tag"></h6>
+          <div className="contact-form-shell">
+            <Row className="g-4 align-items-stretch">
+              <Col lg={6}>
+                <div className="contact-form-panel">
+                  <span className="contact-section-badge">GET IN TOUCH</span>
 
-              <h2 className="section-title">
-                Contact Us
-                {/* <span> Hear From You</span> */}
-              </h2>
+                  <h2 className="section-title">Send Us a Message</h2>
 
-              <Form onSubmit={handleSubmit}>
-                <Row>
-                  <Col md={6}>
-                    <Form.Group className="mb-3">
-                      <Form.Control
-                        type="text"
-                        name="name"
-                        placeholder="Your Name"
-                        value={formData.name}
-                        onChange={handleChange}
-                      />
-                    </Form.Group>
-                  </Col>
+                  <p className="contact-form-lead">
+                    Fill out the inquiry form below and our campus desk will get
+                    back to you promptly.
+                  </p>
 
-                  <Col md={6}>
-                    <Form.Group className="mb-3">
-                      <Form.Control
-                        type="email"
-                        name="email"
-                        placeholder="Email Address"
-                        value={formData.email}
-                        onChange={handleChange}
-                      />
-                    </Form.Group>
-                  </Col>
-                </Row>
+                  {status.text && (
+                    <div
+                      className={`contact-status-banner ${status.type}`}
+                      role="alert"
+                    >
+                      {status.type === "success" ? (
+                        <FaCircleCheck />
+                      ) : (
+                        <FaCircleExclamation />
+                      )}
+                      <span>{status.text}</span>
+                    </div>
+                  )}
 
-                <Row>
-                  <Col md={6}>
-                    <Form.Group className="mb-3">
-                      <Form.Control
-                        type="text"
-                        name="phone"
-                        placeholder="Phone Number"
-                        value={formData.phone}
-                        onChange={handleChange}
-                      />
-                    </Form.Group>
-                  </Col>
+                  <Form onSubmit={handleSubmit}>
+                    <Row className="g-3">
+                      <Col md={6}>
+                        <Form.Group>
+                          <Form.Label className="contact-input-label">
+                            Full Name
+                          </Form.Label>
+                          <Form.Control
+                            type="text"
+                            name="name"
+                            placeholder="Enter your name"
+                            value={formData.name}
+                            onChange={handleChange}
+                          />
+                        </Form.Group>
+                      </Col>
 
-                  <Col md={6}>
-                    <Form.Group className="mb-3">
-                      <Form.Control
-                        type="text"
-                        name="subject"
-                        placeholder="Subject"
-                        value={formData.subject}
-                        onChange={handleChange}
-                      />
-                    </Form.Group>
-                  </Col>
-                </Row>
+                      <Col md={6}>
+                        <Form.Group>
+                          <Form.Label className="contact-input-label">
+                            Email Address
+                          </Form.Label>
+                          <Form.Control
+                            type="email"
+                            name="email"
+                            placeholder="Enter email address"
+                            value={formData.email}
+                            onChange={handleChange}
+                          />
+                        </Form.Group>
+                      </Col>
 
-                <Form.Group className="mb-4">
-                  <Form.Control
-                    as="textarea"
-                    rows={4}
-                    name="message"
-                    placeholder="Write Your Message..."
-                    value={formData.message}
-                    onChange={handleChange}
-                  />
-                </Form.Group>
+                      <Col md={6}>
+                        <Form.Group>
+                          <Form.Label className="contact-input-label">
+                            Phone Number
+                          </Form.Label>
+                          <Form.Control
+                            type="text"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            value={formData.phone}
+                            onChange={handleChange}
+                          />
+                        </Form.Group>
+                      </Col>
 
-                <button
-                  type="submit"
-                  className="btn btn-warning rounded-pill px-4"
-                  disabled={loading}
-                >
-                  {loading ? "Sending..." : "Send Message"}
-                </button>
-              </Form>
-            </Col>
+                      <Col md={6}>
+                        <Form.Group>
+                          <Form.Label className="contact-input-label">
+                            Subject
+                          </Form.Label>
+                          <Form.Control
+                            type="text"
+                            name="subject"
+                            placeholder="Inquiry subject"
+                            value={formData.subject}
+                            onChange={handleChange}
+                          />
+                        </Form.Group>
+                      </Col>
 
-            <Col lg={6}>
-              <div className="map-box">
-                <iframe
-                  title="IMSEC"
-                  src="https://www.google.com/maps?q=IMS+Engineering+College+Ghaziabad&output=embed"
-                  loading="lazy"
-                  allowFullScreen
-                />
-              </div>
-            </Col>
-          </Row>
-        </Container>
-      </section>
-      {/* ================= Department Contacts ================= */}
-      {/* <section className="department-section py-5">
-        <Container>
-          <div className="text-center mb-5">
-            <h6 className="section-tag">DEPARTMENT DIRECTORY</h6>
+                      <Col xs={12}>
+                        <Form.Group>
+                          <Form.Label className="contact-input-label">
+                            Message
+                          </Form.Label>
+                          <Form.Control
+                            as="textarea"
+                            rows={4}
+                            name="message"
+                            placeholder="Write your message here..."
+                            value={formData.message}
+                            onChange={handleChange}
+                          />
+                        </Form.Group>
+                      </Col>
+                    </Row>
 
-            <h2 className="section-title">
-              Contact
-              <span> Departments</span>
-            </h2>
-          </div>
-
-          <Row className="g-4">
-            {departments.map((dept) => (
-              <Col lg={3} md={6} key={dept.id}>
-                <div className="department-card">
-                  <h4>{dept.title}</h4>
-
-                  <div className="dept-item">
-                    <FaPhone />
-
-                    <span>{dept.phone}</span>
-                  </div>
-
-                  <div className="dept-item">
-                    <FaEnvelope />
-
-                    <span>{dept.email}</span>
-                  </div>
+                    <button
+                      type="submit"
+                      className="contact-submit-btn"
+                      disabled={loading}
+                    >
+                      <FaPaperPlane />
+                      {loading ? "Sending Message..." : "Send Message"}
+                    </button>
+                  </Form>
                 </div>
               </Col>
-            ))}
-          </Row>
+
+              <Col lg={6}>
+                <div className="map-box">
+                  <iframe
+                    title="IMSEC Location Map"
+                    src="https://www.google.com/maps?q=IMS+Engineering+College+Ghaziabad&output=embed"
+                    loading="lazy"
+                    allowFullScreen
+                  />
+                </div>
+              </Col>
+            </Row>
+          </div>
         </Container>
-      </section> */}
+      </section>
+
       {/* ================= CTA ================= */}
       <section className="contact-cta">
         <Container>
-          <Row className="align-items-center">
-            <Col lg={8}>
-              <h2 style={{ color: "white" }}>Visit Our Campus Today</h2>
+          <div className="contact-cta-inner">
+            <div className="contact-cta-icon">
+              <FaUniversity />
+            </div>
 
-              <p style={{ color: "white" }}>
-                We'd love to welcome you to IMSEC. Schedule a campus visit and
-                experience our world-class infrastructure, faculty and vibrant
-                student life.
-              </p>
-            </Col>
+            <span className="contact-cta-badge">CAMPUS VISIT</span>
 
-            <Col lg={4} className="text-center text-lg-end mt-4 mt-lg-0"></Col>
-          </Row>
+            <h2>Visit Our Campus Today</h2>
+
+            <p>
+              We&apos;d love to welcome you to IMSEC. Schedule a campus visit and
+              experience our world-class infrastructure, faculty, and vibrant
+              student life.
+            </p>
+
+            <div className="contact-cta-actions">
+              <Link to="/about/Location" className="contact-cta-btn primary">
+                <FaCompass /> Location &amp; Directions
+              </Link>
+              <Link to="/about/Campus" className="contact-cta-btn secondary">
+                Explore Campus <FaArrowRight />
+              </Link>
+            </div>
+          </div>
         </Container>
       </section>
-    </>
+    </main>
   );
 };
 

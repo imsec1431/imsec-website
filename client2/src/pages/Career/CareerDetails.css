@@ -4,28 +4,30 @@
 
 .careerDetailsPage {
   min-height: 100vh;
-
+  overflow-x: hidden;
   background: #f8fafc;
-
   color: #172033;
 }
 
 /* =========================================================
-   HERO
+   HERO (90% WIDTH)
 ========================================================= */
 
 .careerDetailsHero {
-  background: linear-gradient(135deg, #082c57, #0c3f78);
-
+  width: 90%;
+  max-width: 90%;
+  margin: 28px auto 0;
+  border-radius: 16px;
+  border-bottom: 3px solid #fdb913;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  background: #002147;
   color: #ffffff;
 }
 
 .careerDetailsHeroInner {
-  width: min(1180px, calc(100% - 40px));
-
+  width: 100%;
   margin: 0 auto;
-
-  padding: 35px 0 70px;
+  padding: 36px 32px 44px;
 }
 
 .careerBackButton {
@@ -99,8 +101,8 @@
 }
 
 .careerDetailsContainer {
-  width: min(1180px, calc(100% - 40px));
-
+  width: 90%;
+  max-width: 90%;
   margin: 0 auto;
 }
 
@@ -479,13 +481,19 @@
 }
 
 @media (max-width: 600px) {
-  .careerDetailsHeroInner,
+  .careerDetailsHero,
   .careerDetailsContainer {
-    width: calc(100% - 32px);
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+  }
+
+  .careerDetailsHero {
+    margin: 18px auto 0;
+    border-radius: 14px;
   }
 
   .careerDetailsHeroInner {
-    padding: 25px 0 55px;
+    padding: 25px 18px 36px;
   }
 
   .careerBackButton {

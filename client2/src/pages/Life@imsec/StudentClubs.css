@@ -1,791 +1,1001 @@
-/* =========================================================
-   STUDENT CLUBS - PUBLIC PAGE
-   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
-.student-clubs-public-page {
+.sc-page {
+  --sc-navy: #002147;
+  --sc-navy-dark: #001733;
+  --sc-gold: #fdb913;
+  --sc-gold-soft: #fef7e0;
+  --sc-bg: #f8fafc;
+  --sc-surface: #ffffff;
+  --sc-border: #e2e8f0;
+  --sc-text: #1e293b;
+  --sc-muted: #475569;
+
+  font-family: "Poppins", sans-serif;
+  background-color: var(--sc-bg);
+  color: var(--sc-text);
   min-height: 100vh;
-  background: #f6f8fb;
-  color: #172033;
+  padding: 28px 0 64px;
+  overflow-x: hidden;
 }
 
-/* =========================================================
-   HERO
-   ========================================================= */
+/* Loading State */
+.sc-page .sc-status {
+  width: 90%;
+  max-width: 90%;
+  margin: 40px auto;
+  padding: 64px 24px;
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.06);
+}
 
-.student-clubs-public-hero {
-  position: relative;
-  width: 100%;
-  padding: 38px 20px 42px;
-  margin-bottom: 24px;
-  background: #002147;
-  border-bottom: 2px solid #fdb913;
-  border-radius: 0;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12);
+.sc-page .sc-spinner {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--sc-navy);
+  margin-bottom: 16px;
+}
+
+.sc-page .sc-status h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--sc-navy);
+  margin: 0 0 8px;
+}
+
+.sc-page .sc-status p {
+  font-size: 0.95rem;
+  color: var(--sc-muted);
+  margin: 0;
+}
+
+/* Hero Banner — 90% Unified Width, Centered Solid #002147 Navy */
+.sc-page .sc-hero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 28px;
+  background-color: var(--sc-navy);
+  background-image: none;
   color: #ffffff;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+  border-radius: 16px;
+  border-bottom: 3px solid var(--sc-gold);
+  padding: 48px 32px;
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.14);
 }
 
-.student-clubs-public-hero::before,
-.student-clubs-public-hero::after {
-  display: none;
+.sc-page .sc-hero-content {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
 }
 
-.student-clubs-public-hero-container {
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+.sc-page .sc-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-gold);
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.4);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
 }
 
-.student-clubs-public-hero-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-.student-clubs-public-hero-icon {
-  display: none;
-}
-
-.student-clubs-public-hero h1 {
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto 8px auto !important;
-  font-size: clamp(26px, 3.5vw, 36px);
-  font-weight: 750;
+.sc-page .sc-hero-content h1 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 12px;
   line-height: 1.2;
-  letter-spacing: -0.5px;
-  color: #ffffff;
-  text-align: center !important;
 }
 
-.student-clubs-public-hero-line {
-  display: none;
+.sc-page .sc-hero-content p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  margin: 0 auto 22px;
+  max-width: 720px;
 }
 
-.student-clubs-public-hero-subtitle {
-  max-width: 750px;
-  margin: 0 auto !important;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 13.5px;
-  line-height: 1.6;
-  text-align: center !important;
+.sc-page .sc-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
-.student-clubs-public-breadcrumb {
-  display: none;
+.sc-page .sc-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 7px 14px;
+  border-radius: 999px;
 }
 
-/* =========================================================
-   MAIN CONTENT
-   ========================================================= */
+.sc-page .sc-hero-meta svg {
+  color: var(--sc-gold);
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
 
-.student-clubs-public-content {
+/* Main Content Wrapper — 90% Unified Width */
+.sc-page .sc-content {
   width: 90%;
   max-width: 90%;
   margin: 0 auto;
-  padding: 0 0 50px;
 }
 
-.student-clubs-public-heading {
-  margin-bottom: 20px;
-}
-
-.student-clubs-public-heading h2 {
-  margin: 0 0 8px;
-  color: #002147;
-  font-size: 26px;
-  font-weight: 800;
-}
-
-.student-clubs-public-heading p {
-  max-width: 850px;
-  margin: 0;
-  color: #6b7280;
-  font-size: 14.5px;
-  line-height: 1.6;
-}
-
-/* =========================================================
-   TABLE CARD
-   ========================================================= */
-
-.student-clubs-public-table-card {
-  overflow: hidden;
-  background: #ffffff;
-  border: 1px solid #e5e9f0;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 33, 71, 0.06);
-}
-
-.student-clubs-public-table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.student-clubs-public-table {
-  width: 100%;
-  min-width: 850px;
-  border-collapse: collapse;
-}
-
-.student-clubs-public-table thead {
-  background: #002147 !important;
-}
-
-.student-clubs-public-table thead tr {
-  background: #002147 !important;
-}
-
-.student-clubs-public-table th,
-.student-clubs-public-table thead th {
-  padding: 14px 18px;
-  background-color: #002147 !important;
-  background: #002147 !important;
-  color: #ffffff !important;
-  border: none !important;
-  font-size: 13.5px;
-  font-weight: 700;
-  text-align: left;
-  white-space: nowrap;
-  vertical-align: middle;
-}
-
-.student-clubs-public-table th:first-child,
-.student-clubs-public-table td:first-child {
-  text-align: center;
-}
-
-.student-clubs-public-table tbody tr {
-  border-bottom: 1px solid #edf0f4;
-  transition: background 0.2s ease;
-}
-
-.student-clubs-public-table tbody tr:last-child {
-  border-bottom: none;
-}
-
-.student-clubs-public-table tbody tr:hover {
-  background: #f8fafc;
-}
-
-.student-clubs-public-table td {
-  padding: 14px 18px;
-  color: #354052;
-  font-size: 14px;
-  vertical-align: middle;
-}
-
-.student-clubs-public-sr {
-  width: 70px;
-  color: #002147 !important;
-  font-weight: 700;
-}
-
-.student-clubs-public-club-name {
-  min-width: 250px;
-  color: #002147 !important;
-  font-size: 15px !important;
-  font-weight: 700;
-}
-
-/* =========================================================
-   COORDINATOR - TABLE
-   ========================================================= */
-
-.student-clubs-public-coordinator {
+.sc-page .sc-container {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 230px;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.student-clubs-public-coordinator-image {
-  flex: 0 0 auto;
-  width: 48px;
-  height: 48px;
-  display: block;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid #e7ebf0;
-  background: #f8fafc;
-}
-
-.student-clubs-public-coordinator-no-image {
-  flex: 0 0 auto;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: #eef2f7;
-  border: 2px solid #e1e6ed;
-  color: #8b95a5;
-  font-size: 17px;
-}
-
-.student-clubs-public-coordinator-info {
-  min-width: 0;
-}
-
-.student-clubs-public-coordinator-name {
-  margin-bottom: 5px;
-  color: #243b5a;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.student-clubs-public-coordinator-mobile {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #788394;
-  font-size: 12px;
-}
-
-.student-clubs-public-coordinator-mobile svg {
-  font-size: 10px;
-}
-
-/* =========================================================
-   VIEW DETAILS BUTTON
-   ========================================================= */
-
-.student-clubs-public-details-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border: 1px solid #002147;
-  border-radius: 6px;
-  background: #002147;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.student-clubs-public-details-btn:hover {
-  background: #093266;
-  border-color: #093266;
-  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.2);
-  transform: translateY(-1px);
-}
-
-.student-clubs-public-details-btn svg {
-  font-size: 13px;
-}
-
-/* =========================================================
-   LOADING
-   ========================================================= */
-
-.student-clubs-public-loading {
-  min-height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px;
-}
-
-.student-clubs-public-loading-inner {
-  text-align: center;
-  color: #6b7280;
-}
-
-.student-clubs-public-spinner {
-  width: 42px;
-  height: 42px;
-  margin: 0 auto 15px;
-  border: 4px solid #e5e9f0;
-  border-top-color: #123f7a;
-  border-radius: 50%;
-  animation: studentClubsSpin 0.8s linear infinite;
-}
-
-@keyframes studentClubsSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* =========================================================
-   ERROR
-   ========================================================= */
-
-.student-clubs-public-error {
-  max-width: 700px;
-  margin: 40px auto;
-  padding: 18px 20px;
-  border: 1px solid #f1caca;
-  border-radius: 10px;
-  background: #fff5f5;
-  color: #b42318;
-  font-size: 14px;
-  text-align: center;
-}
-
-/* =========================================================
-   EMPTY STATE
-   ========================================================= */
-
-.student-clubs-public-empty {
-  padding: 60px 20px;
-  text-align: center;
-}
-
-.student-clubs-public-empty-icon {
-  margin-bottom: 15px;
-  color: #a0a8b5;
-  font-size: 45px;
-}
-
-.student-clubs-public-empty h3 {
-  margin: 0 0 8px;
-  color: #25344d;
-  font-size: 21px;
-}
-
-.student-clubs-public-empty p {
-  margin: 0;
-  color: #7b8492;
-  font-size: 14px;
-}
-
-/* =========================================================
-   MODAL OVERLAY
-   ========================================================= */
-
-.student-clubs-public-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  background: rgba(5, 18, 35, 0.72);
-  backdrop-filter: blur(4px);
-}
-
-/* =========================================================
-   MODAL
-   ========================================================= */
-
-.student-clubs-public-modal {
-  position: relative;
-  width: 100%;
-  max-width: 850px;
-  max-height: 90vh;
-  overflow-y: auto;
-  background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.28);
-  animation: studentClubsModalIn 0.22s ease;
-}
-
-@keyframes studentClubsModalIn {
-  from {
-    opacity: 0;
-    transform: translateY(15px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* =========================================================
-   MODAL HEADER
-   ========================================================= */
-
-.student-clubs-public-modal-header {
-  position: sticky;
-  top: 0;
-  z-index: 2;
+/* Error Banner */
+.sc-page .sc-error-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 22px;
-  background: #ffffff;
-  border-bottom: 1px solid #e8ebf0;
-}
-
-.student-clubs-public-modal-header h3 {
-  margin: 0;
-  padding-right: 40px;
-  color: #102f57;
-  font-size: 21px;
-  font-weight: 800;
-}
-
-.student-clubs-public-modal-close {
-  width: 38px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  border: none;
-  border-radius: 50%;
-  background: #f1f3f6;
-  color: #475467;
-  font-size: 18px;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.student-clubs-public-modal-close:hover {
-  background: #e7ebf0;
-  color: #102f57;
-}
-
-/* =========================================================
-   MODAL BODY
-   ========================================================= */
-
-.student-clubs-public-modal-body {
-  padding: 25px;
-}
-
-.student-clubs-public-modal-section {
-  margin-bottom: 28px;
-}
-
-.student-clubs-public-modal-section:last-child {
-  margin-bottom: 0;
-}
-
-.student-clubs-public-modal-section-title {
-  margin: 0 0 13px;
-  color: #102f57;
-  font-size: 16px;
-  font-weight: 800;
-}
-
-/* =========================================================
-   MAIN CLUB IMAGE
-   FULL IMAGE - NO CROPPING
-   ========================================================= */
-
-.student-clubs-public-main-image {
-  width: 100%;
-  height: 360px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 25px;
-  border: 1px solid #e3e7ed;
-  border-radius: 14px;
-  background: #f8fafc;
-}
-
-.student-clubs-public-main-image img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-  background: #f8fafc;
-  padding: 10px;
-  box-sizing: border-box;
-}
-
-.student-clubs-public-main-image-empty {
-  flex-direction: column;
-  gap: 10px;
-  color: #9aa3b2;
-  font-size: 14px;
-}
-
-.student-clubs-public-main-image-empty svg {
-  font-size: 42px;
-}
-
-/* =========================================================
-   CLUB INFORMATION
-   ========================================================= */
-
-.student-clubs-public-info-box {
-  padding: 18px;
-  border: 1px solid #e6eaf0;
+  gap: 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  color: #991b1b;
+  padding: 14px 20px;
   border-radius: 12px;
-  background: #f9fafc;
 }
 
-.student-clubs-public-info-label {
-  margin-bottom: 7px;
-  color: #6b7280;
-  font-size: 12px;
+.sc-page .sc-error-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.sc-page .sc-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sc-page .sc-retry-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* Section Card */
+.sc-page .sc-section-card {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 16px;
+  padding: 28px 30px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.sc-page .sc-section-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.08em;
+  color: var(--sc-navy);
+  background: var(--sc-gold-soft);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
 }
 
-.student-clubs-public-info-value {
-  color: #25344d;
-  font-size: 15px;
-  line-height: 1.7;
+.sc-page .sc-section-card h2 {
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--sc-navy);
+  margin: 0 0 10px;
 }
 
-.student-clubs-public-info-value + .student-clubs-public-info-label {
-  margin-top: 18px;
+.sc-page .sc-intro-text {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--sc-muted);
+  margin: 0 0 18px;
 }
 
-.student-clubs-public-muted {
-  color: #8a94a4;
+.sc-page .sc-intro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-/* =========================================================
-   MODAL COORDINATOR
-   ========================================================= */
+.sc-page .sc-intro-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--sc-navy);
+  background: #f1f5f9;
+  border: 1px solid var(--sc-border);
+  padding: 6px 13px;
+  border-radius: 999px;
+}
 
-.student-clubs-public-modal-coordinator {
+.sc-page .sc-intro-chips svg {
+  color: #d97706;
+  font-size: 0.85rem;
+}
+
+/* Directory Header & Toolbar */
+.sc-page .sc-board-head {
   display: flex;
   align-items: flex-start;
-  gap: 18px;
-  padding: 20px;
-  border: 1px solid #e5e9ef;
-  border-radius: 13px;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sc-page .sc-board-head p {
+  font-size: 0.92rem;
+  color: var(--sc-muted);
+  margin: 0;
+}
+
+.sc-page .sc-count-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: var(--sc-navy);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.sc-page .sc-count-chip strong {
+  font-weight: 700;
+  color: var(--sc-navy);
+}
+
+.sc-page .sc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--sc-border);
+}
+
+.sc-page .sc-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 260px;
+}
+
+.sc-page .sc-search-icon {
+  position: absolute;
+  left: 14px;
+  color: #64748b;
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.sc-page .sc-search-box input {
+  width: 100%;
+  padding: 10px 38px 10px 40px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  color: var(--sc-text);
   background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.student-clubs-public-modal-coordinator-image {
-  flex: 0 0 auto;
-  width: 105px;
-  height: 105px;
-  overflow: hidden;
+.sc-page .sc-search-box input:focus {
+  outline: none;
+  border-color: var(--sc-navy);
+  box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
+}
+
+.sc-page .sc-search-clear-btn {
+  position: absolute;
+  right: 10px;
+  background: #e2e8f0;
+  border: none;
+  color: #334155;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 3px solid #edf0f4;
-  background: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.student-clubs-public-modal-coordinator-image img {
+.sc-page .sc-search-clear-btn:hover {
+  background: #cbd5e1;
+}
+
+.sc-page .sc-view-toggle {
+  display: inline-flex;
+  background: #f1f5f9;
+  border: 1px solid var(--sc-border);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.sc-page .sc-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  color: var(--sc-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sc-page .sc-view-btn:hover {
+  color: var(--sc-navy);
+}
+
+.sc-page .sc-view-btn.is-active {
+  background: var(--sc-navy);
+  color: #ffffff;
+}
+
+/* Grid Club Cards */
+.sc-page .sc-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--sc-border);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sc-page .sc-card:hover {
+  transform: translateY(-4px);
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.12);
+}
+
+.sc-page .sc-card-media {
+  position: relative;
+  height: 205px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.sc-page .sc-card-media img {
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
 }
 
-.student-clubs-public-modal-coordinator-no-image {
-  flex: 0 0 auto;
-  width: 105px;
-  height: 105px;
+.sc-page .sc-card:hover .sc-card-media img {
+  transform: scale(1.04);
+}
+
+.sc-page .sc-card-placeholder {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  border: 3px solid #edf0f4;
-  background: #f1f4f8;
-  color: #98a2b3;
-  font-size: 32px;
+  background: var(--sc-navy);
+  color: var(--sc-gold);
+  font-size: 2.6rem;
 }
 
-.student-clubs-public-modal-coordinator-details {
+.sc-page .sc-card-number {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(0, 33, 71, 0.9);
+  color: var(--sc-gold);
+  border: 1px solid rgba(253, 185, 19, 0.55);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.sc-page .sc-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
   flex: 1;
 }
 
-.student-clubs-public-modal-coordinator-name {
+.sc-page .sc-card-body h3 {
   margin: 0 0 8px;
-  color: #102f57;
-  font-size: 19px;
-  font-weight: 800;
+  color: var(--sc-navy);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.38;
 }
 
-.student-clubs-public-modal-coordinator-mobile {
+.sc-page .sc-card-desc {
+  margin: 0 0 16px;
+  color: var(--sc-muted);
+  font-size: 0.89rem;
+  line-height: 1.62;
+}
+
+.sc-page .sc-coordinator-box {
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-bottom: 12px;
-  color: #667085;
-  font-size: 13px;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--sc-border);
+  border-radius: 11px;
+  margin-bottom: 16px;
 }
 
-.student-clubs-public-modal-coordinator-mobile svg {
-  font-size: 11px;
+.sc-page .sc-coordinator-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #cbd5e1;
+  flex-shrink: 0;
 }
 
-.student-clubs-public-modal-coordinator-description {
-  margin: 0;
-  color: #4b5563;
-  font-size: 14px;
-  line-height: 1.75;
-}
-
-/* =========================================================
-   MODAL FOOTER
-   ========================================================= */
-
-.student-clubs-public-modal-footer {
+.sc-page .sc-coordinator-avatar-fallback {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #eff6ff;
+  border: 2px solid #dbeafe;
+  color: var(--sc-navy);
   display: flex;
-  justify-content: flex-end;
-  padding: 17px 22px;
-  border-top: 1px solid #e8ebf0;
-  background: #fafbfc;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
 }
 
-.student-clubs-public-modal-footer button {
-  min-width: 90px;
-  padding: 9px 18px;
-  border: 1px solid #d8dde5;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #344054;
-  font-size: 13px;
+.sc-page .sc-coordinator-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sc-page .sc-coordinator-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.sc-page .sc-coordinator-meta strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sc-navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-page .sc-coordinator-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--sc-muted);
+  text-decoration: none;
+}
+
+.sc-page .sc-coordinator-phone:hover {
+  color: var(--sc-navy);
+  text-decoration: underline;
+}
+
+.sc-page .sc-details-btn {
+  width: 100%;
+  margin-top: auto;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--sc-navy);
+  border-radius: 9px;
+  background: var(--sc-navy);
+  color: #ffffff;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.student-clubs-public-modal-footer button:hover {
-  background: #f3f5f7;
-  border-color: #c7ced8;
+.sc-page .sc-details-btn:hover {
+  background: var(--sc-navy-dark);
+  border-color: var(--sc-navy-dark);
+  color: var(--sc-gold);
+  transform: translateY(-1px);
+}
+
+.sc-page .sc-details-btn-sm {
+  width: auto;
+  padding: 8px 14px;
+}
+
+/* Table View */
+.sc-page .sc-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--sc-border);
+  border-radius: 12px;
+}
+
+.sc-page .sc-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.sc-page .sc-table thead th {
+  padding: 14px 18px;
+  background: var(--sc-navy);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sc-page .sc-table tbody tr {
+  border-bottom: 1px solid var(--sc-border);
+  transition: background-color 0.2s ease;
+}
+
+.sc-page .sc-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.sc-page .sc-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.sc-page .sc-table td {
+  padding: 14px 18px;
+  vertical-align: middle;
+  font-size: 0.9rem;
+  color: var(--sc-text);
+}
+
+.sc-page .sc-sr {
+  width: 68px;
+  text-align: center !important;
+  font-weight: 700;
+  color: var(--sc-navy);
+}
+
+.sc-page .sc-table-club-name strong {
+  display: block;
+  color: var(--sc-navy);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.sc-page .sc-table-club-name p {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--sc-muted);
+}
+
+.sc-page .sc-table-coordinator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-page .sc-table-coord-name {
+  font-weight: 600;
+  color: var(--sc-navy);
+  margin-bottom: 2px;
+}
+
+/* Empty State */
+.sc-page .sc-empty {
+  text-align: center;
+  padding: 52px 24px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+}
+
+.sc-page .sc-empty svg {
+  font-size: 2.2rem;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.sc-page .sc-empty h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--sc-navy);
+  margin: 0 0 8px;
+}
+
+.sc-page .sc-empty p {
+  font-size: 0.92rem;
+  color: var(--sc-muted);
+  max-width: 500px;
+  margin: 0 auto 16px;
+}
+
+.sc-page .sc-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--sc-navy);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sc-page .sc-reset-btn:hover {
+  background: var(--sc-navy-dark);
+  color: var(--sc-gold);
+}
+
+/* Bottom CTA Banner */
+.sc-page .sc-cta-banner {
+  background: var(--sc-navy);
+  color: #ffffff;
+  border-radius: 16px;
+  border-bottom: 3px solid var(--sc-gold);
+  padding: 28px 30px;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.12);
+}
+
+.sc-page .sc-cta-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sc-gold);
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.4);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.sc-page .sc-cta-banner h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.sc-page .sc-cta-banner p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  margin: 0;
+  max-width: 860px;
 }
 
 /* =========================================================
-   RESPONSIVE
-   ========================================================= */
+   DETAIL MODAL (Portal-Safe: Scoped directly to .sc-modal)
+========================================================= */
 
-@media (max-width: 900px) {
-  .student-clubs-public-content,
-  .student-clubs-public-hero-container {
+.sc-modal .modal-content {
+  font-family: "Poppins", sans-serif;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 33, 71, 0.25);
+}
+
+.sc-modal .modal-header {
+  background: #002147;
+  color: #ffffff;
+  border-bottom: 3px solid #fdb913;
+  padding: 18px 24px;
+}
+
+.sc-modal .modal-header small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fdb913;
+  margin-bottom: 4px;
+}
+
+.sc-modal .modal-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.sc-modal .modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.sc-modal .modal-body {
+  padding: 24px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sc-modal .sc-modal-banner {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.sc-modal .sc-modal-banner img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.sc-modal .sc-modal-banner-empty {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 2.4rem;
+}
+
+.sc-modal .sc-modal-banner-empty span {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.sc-modal .sc-modal-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.sc-modal .sc-modal-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #002147;
+  background: #fef7e0;
+  border: 1px solid rgba(253, 185, 19, 0.5);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.sc-modal .sc-modal-section h3 {
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #002147;
+  margin: 0 0 8px;
+}
+
+.sc-modal .sc-modal-desc {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.sc-modal .sc-modal-coordinator {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.sc-modal .sc-modal-coord-photo img {
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid #e2e8f0;
+}
+
+.sc-modal .sc-modal-coord-placeholder {
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 2px solid #dbeafe;
+  color: #002147;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  flex-shrink: 0;
+}
+
+.sc-modal .sc-modal-coord-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sc-modal .sc-modal-coord-info h4 {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #002147;
+  margin: 0 0 6px;
+}
+
+.sc-modal .sc-modal-coord-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #002147;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.sc-modal .sc-modal-coord-phone:hover {
+  background: #002147;
+  color: #fdb913;
+}
+
+.sc-modal .sc-modal-coord-info p {
+  font-size: 0.89rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+}
+
+.sc-modal .modal-footer {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 14px 24px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 992px) {
+  .sc-page .sc-status,
+  .sc-page .sc-hero,
+  .sc-page .sc-content {
+    width: 92%;
+    max-width: 92%;
+  }
+}
+
+@media (max-width: 768px) {
+  .sc-page {
+    padding: 20px 0 48px;
+  }
+
+  .sc-page .sc-status,
+  .sc-page .sc-hero,
+  .sc-page .sc-content {
     width: 94%;
     max-width: 94%;
   }
 
-  .student-clubs-public-hero {
-    padding: 30px 0 34px;
-    margin-bottom: 20px;
+  .sc-page .sc-hero {
+    padding: 36px 20px;
   }
 
-  .student-clubs-public-hero h1 {
-    font-size: 28px;
+  .sc-page .sc-section-card,
+  .sc-page .sc-cta-banner {
+    padding: 22px 18px;
   }
 
-  .student-clubs-public-content {
-    padding: 0 0 40px;
-  }
-
-  .student-clubs-public-main-image {
-    height: 300px;
-  }
-}
-
-@media (max-width: 650px) {
-  .student-clubs-public-hero {
-    padding: 26px 0 30px;
-  }
-
-  .student-clubs-public-hero h1 {
-    font-size: 24px;
-  }
-
-  .student-clubs-public-hero-subtitle {
-    font-size: 13.5px;
-  }
-
-  .student-clubs-public-heading h2 {
-    font-size: 22px;
-  }
-
-  .student-clubs-public-modal-overlay {
-    padding: 10px;
-  }
-
-  .student-clubs-public-modal {
-    max-height: 94vh;
-    border-radius: 14px;
-  }
-
-  .student-clubs-public-modal-body {
-    padding: 18px;
-  }
-
-  .student-clubs-public-modal-header {
-    padding: 15px 17px;
-  }
-
-  .student-clubs-public-main-image {
-    height: 240px;
-  }
-
-  .student-clubs-public-modal-coordinator {
+  .sc-page .sc-error-banner {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
   }
 
-  .student-clubs-public-modal-coordinator-details {
-    width: 100%;
-  }
-
-  .student-clubs-public-modal-coordinator-image,
-  .student-clubs-public-modal-coordinator-no-image {
-    width: 95px;
-    height: 95px;
-  }
-
-  .student-clubs-public-modal-coordinator-mobile {
-    justify-content: center;
+  .sc-modal .sc-modal-coordinator {
+    flex-direction: column;
   }
 }
 
 @media (max-width: 480px) {
-  .student-clubs-public-content,
-  .student-clubs-public-hero-container {
+  .sc-page .sc-status,
+  .sc-page .sc-hero,
+  .sc-page .sc-content {
     width: calc(100% - 24px);
     max-width: calc(100% - 24px);
   }
 
-  .student-clubs-public-hero {
-    padding: 22px 0 26px;
+  .sc-page .sc-hero {
+    padding: 30px 16px;
   }
 
-  .student-clubs-public-hero h1 {
-    font-size: 22px;
+  .sc-page .sc-section-card,
+  .sc-page .sc-cta-banner {
+    padding: 18px 14px;
   }
 
-  .student-clubs-public-content {
-    padding: 0 0 30px;
+  .sc-page .sc-view-toggle {
+    width: 100%;
+    justify-content: center;
   }
 
-  .student-clubs-public-main-image {
-    height: 200px;
+  .sc-page .sc-view-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-page *,
+  .sc-modal * {
+    transition: none !important;
+    animation: none !important;
   }
 
-  .student-clubs-public-coordinator-image,
-  .student-clubs-public-coordinator-no-image {
-    width: 42px;
-    height: 42px;
-  }
-
-  .student-clubs-public-modal-header h3 {
-    font-size: 18px;
+  .sc-page .sc-card:hover,
+  .sc-page .sc-card:hover .sc-card-media img,
+  .sc-page .sc-details-btn:hover,
+  .sc-page .sc-retry-btn:hover {
+    transform: none !important;
   }
 }

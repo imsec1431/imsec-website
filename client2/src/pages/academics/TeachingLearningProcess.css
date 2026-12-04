@@ -1,13 +1,8 @@
 /* =========================================================
-   PUBLIC TEACHING LEARNING PROCESS
-   INSTITUTIONAL THEME REDESIGN
+   IMSEC — PUBLIC TEACHING LEARNING PROCESS
 ========================================================= */
 
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
-
-/* =========================================================
-   RESET & BASE
-========================================================= */
 
 .publicTeachingLearningPage,
 .publicTeachingLearningPage * {
@@ -17,16 +12,12 @@
 .publicTeachingLearningPage {
   width: 100%;
   min-height: 100vh;
-  padding: 0 0 50px;
-  background: #f6f8fb;
-  font-family: "Poppins", sans-serif;
-  color: #263238;
-  box-sizing: border-box;
+  overflow-x: hidden;
+  padding: 0 0 60px;
+  background: #f8fafc;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  color: #172033;
 }
-
-/* =========================================================
-   CONTAINER
-========================================================= */
 
 .publicTeachingLearningContainer {
   width: 90%;
@@ -34,45 +25,19 @@
   margin: 0 auto;
 }
 
-@media (max-width: 768px) {
-  .publicTeachingLearningContainer,
-  .publicTeachingLearningHeroContainer {
-    width: 94%;
-    max-width: 94%;
-  }
-}
-
 /* =========================================================
-   BREADCRUMB
-========================================================= */
-
-.publicTeachingLearningBreadcrumb {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 14px;
-  color: #7b8492;
-  font-size: 13px;
-}
-
-.publicTeachingLearningBreadcrumb strong {
-  color: #002147;
-  font-weight: 650;
-}
-
-/* =========================================================
-   HERO (FULL WIDTH)
+   HERO (Rounded Navy #002147 + Gold Accent, 90% Width)
 ========================================================= */
 
 .publicTeachingLearningHero {
-  width: 100%;
-  padding: 38px 20px 42px;
-  margin-bottom: 24px;
+  width: 90%;
+  max-width: 90%;
+  margin: 28px auto 28px;
+  padding: 42px 32px;
   background: #002147;
-  border-bottom: 2px solid #fdb913;
-  border-radius: 0;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12);
+  border-bottom: 3px solid #fdb913;
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
   color: #ffffff;
   display: flex !important;
   align-items: center !important;
@@ -82,7 +47,7 @@
 
 .publicTeachingLearningHeroContainer {
   width: 100%;
-  max-width: 850px;
+  max-width: 860px;
   margin: 0 auto !important;
   display: flex !important;
   flex-direction: column !important;
@@ -94,42 +59,76 @@
 .publicTeachingLearningEyebrow {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 24px;
-  margin: 0 auto 10px auto !important;
-  padding: 3px 10px;
-  color: #002147;
+  gap: 8px;
+  margin: 0 auto 14px auto !important;
+  padding: 6px 16px;
+  color: #fdb913;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.publicTeachingLearningEyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: #fdb913;
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  text-align: center !important;
 }
 
 .publicTeachingLearningHero h1 {
-  margin: 0 auto;
+  margin: 0 auto 10px;
   padding: 0;
   color: #ffffff;
-  font-size: clamp(26px, 3.5vw, 36px);
-  font-weight: 750;
+  font-size: clamp(1.95rem, 3.8vw, 2.7rem);
+  font-weight: 800;
   line-height: 1.2;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
   text-align: center !important;
   width: 100%;
 }
 
 .publicTeachingLearningHero p {
   max-width: 720px;
-  margin: 8px auto 0 !important;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 13.5px;
-  line-height: 1.6;
+  margin: 0 auto !important;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  line-height: 1.75;
   text-align: center !important;
 }
 
+.publicTeachingLearningHeroMeta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.publicTeachingLearningHeroMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+}
+
+.publicTeachingLearningHeroMeta svg,
+.publicTeachingLearningHeroMeta strong {
+  color: #fdb913;
+}
+
 /* =========================================================
-   MAIN SECTION
+   MAIN SECTION & GALLERY GRID
 ========================================================= */
 
 .publicTeachingLearningSection {
@@ -137,15 +136,11 @@
   padding: 0;
 }
 
-/* =========================================================
-   GALLERY GRID
-========================================================= */
-
 .publicTeachingLearningGrid {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 /* =========================================================
@@ -158,20 +153,20 @@
   overflow: hidden;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.04);
+  border-top: 3px solid #002147;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.publicTeachingLearningCard:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.09);
+.publicTeachingLearningCard:hover,
+.publicTeachingLearningCard:focus-visible {
+  transform: translateY(-3px);
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 30px rgba(0, 33, 71, 0.11);
+  outline: none;
 }
-
-/* =========================================================
-   IMAGE CONTAINER
-========================================================= */
 
 .publicTeachingLearningImage {
   position: relative;
@@ -193,16 +188,12 @@
   object-fit: contain;
   object-position: center;
   background: #f8fafc;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s ease;
 }
 
 .publicTeachingLearningCard:hover .publicTeachingLearningImage img {
-  transform: scale(1.01);
+  transform: scale(1.015);
 }
-
-/* =========================================================
-   IMAGE OVERLAY
-========================================================= */
 
 .publicTeachingLearningImageOverlay {
   position: absolute;
@@ -211,44 +202,45 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 8px;
-  background: rgba(0, 33, 71, 0.52);
+  gap: 10px;
+  background: rgba(0, 33, 71, 0.54);
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
-.publicTeachingLearningCard:hover .publicTeachingLearningImageOverlay {
+.publicTeachingLearningCard:hover .publicTeachingLearningImageOverlay,
+.publicTeachingLearningCard:focus-visible .publicTeachingLearningImageOverlay {
   opacity: 1;
 }
 
-/* =========================================================
-   EXPAND BUTTON
-========================================================= */
-
 .publicTeachingLearningExpand {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: #ffffff;
   color: #002147;
-  font-size: 16px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  font-size: 17px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
   transition: all 0.2s ease;
 }
 
 .publicTeachingLearningCard:hover .publicTeachingLearningExpand {
   background: #fdb913;
   color: #002147;
+  transform: scale(1.06);
 }
 
 .publicTeachingLearningImageOverlay span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 33, 71, 0.72);
   color: #ffffff;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
 }
 
 /* =========================================================
@@ -257,142 +249,170 @@
 
 .publicTeachingLearningCardBottom {
   width: 100%;
-  padding: 14px 20px;
+  padding: 16px 24px;
   background: #ffffff;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 14px;
+}
+
+.publicTeachingLearningCardTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
-.publicTeachingLearningCardBottom span {
+.publicTeachingLearningCardTitle span {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: rgba(0, 33, 71, 0.06);
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #eaf3fb;
+  border: 1px solid #cfe2f5;
   color: #002147;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
 }
 
-.publicTeachingLearningCardBottom h3 {
+.publicTeachingLearningCardTitle h3 {
   margin: 0;
   color: #002147;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.publicTeachingLearningCardIndex {
+  font-size: 13px;
+  font-weight: 800;
+  color: #b45309;
+  letter-spacing: 0.8px;
 }
 
 /* =========================================================
-   LOADING
+   LOADING / ERROR / EMPTY
 ========================================================= */
 
 .publicTeachingLearningLoading {
   width: 100%;
-  min-height: 240px;
+  min-height: 45vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: #64748b;
-  gap: 12px;
+  gap: 14px;
 }
 
-.publicTeachingLearningSpinner {
-  width: 38px;
-  height: 38px;
-  border: 3px solid #e2e8f0;
-  border-top-color: #002147;
-  border-radius: 50%;
-  animation: publicTeachingLearningSpin 0.8s linear infinite;
-}
-
-@keyframes publicTeachingLearningSpin {
-  to {
-    transform: rotate(360deg);
-  }
+.publicTeachingLearningLoading .spinner-border {
+  width: 42px;
+  height: 42px;
+  color: #002147;
 }
 
 .publicTeachingLearningLoading p {
   margin: 0;
   color: #64748b;
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 500;
 }
 
-/* =========================================================
-   ERROR
-========================================================= */
-
 .publicTeachingLearningError {
-  max-width: 700px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 14px 18px;
-  border: 1px solid #fecdd3;
-  border-radius: 8px;
-  background: #fff1f2;
-  color: #be123c;
-  font-size: 13px;
+  padding: 32px 24px;
+  border: 1px solid #fecaca;
+  border-top: 4px solid #dc2626;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #b91c1c;
+  font-size: 14.5px;
   font-weight: 600;
   text-align: center;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 14px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
-.publicTeachingLearningError svg {
-  font-size: 18px;
+.publicTeachingLearningError > svg {
+  font-size: 28px;
 }
 
 .publicTeachingLearningError p {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
 }
 
-/* =========================================================
-   EMPTY
-========================================================= */
+.publicTeachingLearningRetryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 10px 22px;
+  border-radius: 9px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.publicTeachingLearningRetryBtn:hover {
+  background: #fdb913;
+  color: #002147;
+}
 
 .publicTeachingLearningEmpty {
-  max-width: 600px;
-  min-height: 240px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  padding: 35px 25px;
+  padding: 48px 24px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border-top: 4px solid #002147;
+  border-radius: 16px;
   text-align: center;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.04);
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
-.publicTeachingLearningEmpty svg {
-  margin-bottom: 12px;
+.publicTeachingLearningEmptyIcon {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: #eaf3fb;
   color: #002147;
-  font-size: 30px;
+  font-size: 26px;
 }
 
 .publicTeachingLearningEmpty h3 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   color: #002147;
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
 }
 
 .publicTeachingLearningEmpty p {
   margin: 0;
   color: #64748b;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 /* =========================================================
-   FULL IMAGE MODAL
+   FULL IMAGE LIGHTBOX MODAL
 ========================================================= */
 
 .publicTeachingLearningModal {
@@ -404,10 +424,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 24px 72px 54px;
   background: rgba(2, 12, 25, 0.92);
   backdrop-filter: blur(6px);
-  overflow: auto;
+  overflow: hidden;
 }
 
 .publicTeachingLearningModalImage {
@@ -416,78 +436,142 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
 }
 
 .publicTeachingLearningModalImage img {
   width: auto;
   height: auto;
-  max-width: 96vw;
-  max-height: 94vh;
+  max-width: 100%;
+  max-height: 100%;
   display: block;
   object-fit: contain;
   object-position: center;
-  border-radius: 8px;
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
 }
 
 .publicTeachingLearningModalClose {
   position: absolute;
-  z-index: 5;
+  z-index: 6;
   top: 20px;
-  right: 25px;
+  right: 24px;
   width: 44px;
   height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: none;
+  border: 2px solid rgba(253, 185, 19, 0.65);
   border-radius: 50%;
   background: #ffffff;
   color: #002147;
   font-size: 18px;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
 
 .publicTeachingLearningModalClose:hover {
   transform: rotate(90deg);
-  background: #f15b20;
+  background: #fdb913;
+  border-color: #fdb913;
+  color: #002147;
+}
+
+.publicTeachingLearningModalNav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(0, 33, 71, 0.82);
   color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.publicTeachingLearningModalNav.prev {
+  left: 20px;
+}
+
+.publicTeachingLearningModalNav.next {
+  right: 20px;
+}
+
+.publicTeachingLearningModalNav:hover {
+  background: #fdb913;
+  border-color: #fdb913;
+  color: #002147;
+}
+
+.publicTeachingLearningModalCounter {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(0, 33, 71, 0.85);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: #fdb913;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 /* =========================================================
    RESPONSIVE
 ========================================================= */
 
+@media (max-width: 992px) {
+  .publicTeachingLearningHero,
+  .publicTeachingLearningContainer {
+    width: 92%;
+    max-width: 92%;
+  }
+}
+
 @media (max-width: 768px) {
   .publicTeachingLearningHero {
-    padding: 24px 0 28px;
-    margin-bottom: 20px;
+    width: 94%;
+    max-width: 94%;
+    margin: 18px auto 20px;
+    padding: 28px 18px;
+    border-radius: 14px;
+  }
+
+  .publicTeachingLearningContainer {
+    width: 94%;
+    max-width: 94%;
   }
 
   .publicTeachingLearningHero h1 {
-    font-size: 24px;
+    font-size: 1.75rem;
   }
 
-  .publicTeachingLearningGrid {
-    gap: 16px;
-  }
-
-  .publicTeachingLearningCardBottom {
-    padding: 12px 16px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .publicTeachingLearningCardBottom h3 {
+  .publicTeachingLearningHero p {
     font-size: 14px;
   }
 
+  .publicTeachingLearningGrid {
+    gap: 18px;
+  }
+
+  .publicTeachingLearningCardBottom {
+    padding: 14px 18px;
+  }
+
+  .publicTeachingLearningCardTitle h3 {
+    font-size: 15.5px;
+  }
+
   .publicTeachingLearningModal {
-    padding: 10px;
+    padding: 16px 14px 54px;
   }
 
   .publicTeachingLearningModalClose {
@@ -497,21 +581,51 @@
     height: 38px;
     font-size: 15px;
   }
+
+  .publicTeachingLearningModalNav {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .publicTeachingLearningModalNav.prev {
+    left: 10px;
+  }
+
+  .publicTeachingLearningModalNav.next {
+    right: 10px;
+  }
 }
 
 @media (max-width: 480px) {
   .publicTeachingLearningContainer,
-  .publicTeachingLearningHeroContainer {
+  .publicTeachingLearningHero {
     width: calc(100% - 24px);
     max-width: calc(100% - 24px);
   }
 
-  .publicTeachingLearningHero {
-    padding: 20px 0 24px;
-    margin-bottom: 16px;
+  .publicTeachingLearningCardBottom {
+    padding: 13px 15px;
   }
 
-  .publicTeachingLearningHero h1 {
-    font-size: 22px;
+  .publicTeachingLearningCardTitle {
+    gap: 8px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .publicTeachingLearningCard,
+  .publicTeachingLearningImage img,
+  .publicTeachingLearningImageOverlay,
+  .publicTeachingLearningExpand,
+  .publicTeachingLearningModalClose,
+  .publicTeachingLearningModalNav,
+  .publicTeachingLearningRetryBtn {
+    transition: none;
+    transform: none;
   }
 }

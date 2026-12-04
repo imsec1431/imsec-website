@@ -1,12 +1,15 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import { Spinner } from "react-bootstrap";
 import {
   FaArrowRight,
   FaBookOpen,
   FaChalkboardTeacher,
   FaCheckCircle,
+  FaExclamationCircle,
   FaFlask,
   FaLaptopCode,
   FaLightbulb,
+  FaSyncAlt,
   FaUsers,
 } from "react-icons/fa";
 
@@ -177,6 +180,14 @@ const DEFAULT_DATA = {
   },
 };
 
+const FACILITY_FILTERS = [
+  { key: "all", label: "All Facilities" },
+  { key: "classrooms", label: "Classrooms" },
+  { key: "laboratories", label: "Laboratories" },
+  { key: "technology", label: "ICT & Digital" },
+  { key: "environment", label: "Learning Environment" },
+];
+
 /* =========================================================
    NORMALIZE DATA
 ========================================================= */
@@ -298,7 +309,7 @@ const FeatureSection = ({ section, type, reverse = false }) => {
 
           <h2>{section?.title}</h2>
 
-          <div className="classroom-lab-heading-line"></div>
+          <div className="classroom-lab-heading-line" />
 
           <p>{section?.description}</p>
         </div>
@@ -311,8 +322,13 @@ const FeatureSection = ({ section, type, reverse = false }) => {
                   {getFeatureIcon(index, type)}
                 </div>
 
-                <div>
-                  <h3>{feature?.title}</h3>
+                <div className="classroom-lab-feature-body">
+                  <div className="classroom-lab-feature-top">
+                    <h3>{feature?.title}</h3>
+                    <span className="classroom-lab-feature-num">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
 
                   <p>{feature?.description}</p>
                 </div>
@@ -331,293 +347,368 @@ const FeatureSection = ({ section, type, reverse = false }) => {
 
 const ClassroomLabs = () => {
   const [data, setData] = useState(DEFAULT_DATA);
-
   const [loading, setLoading] = useState(true);
+  const [errorNotice, setErrorNotice] = useState("");
+  const [activeFilter, setActiveFilter] = useState("all");
 
-  /* =======================================================
-     LOAD DATA
-  ======================================================= */
+  const loadData = useCallback(async () => {
+    try {
+      setLoading(true);
+      setErrorNotice("");
 
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        const response = await getClassroomLab();
+      const response = await getClassroomLab();
+      const classroomData =
+        response?.data || response?.classroomLab || response;
 
-        const classroomData =
-          response?.data || response?.classroomLab || response;
-
-        setData(normalizeData(classroomData));
-      } catch (error) {
-        console.error("Failed to load Class Rooms & Labs:", error);
-
-        setData(DEFAULT_DATA);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadData();
+      setData(normalizeData(classroomData));
+    } catch (error) {
+      console.error("Failed to load Class Rooms & Labs:", error);
+      setData(DEFAULT_DATA);
+      setErrorNotice(
+        "Showing standard institutional facility overview while live data is temporarily unavailable."
+      );
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  /* =======================================================
-     LOADING
-  ======================================================= */
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
 
   if (loading) {
     return (
-      <div className="classroom-lab-loading">
-        <div className="classroom-lab-loader"></div>
-
-        <p>Loading Class Rooms & Labs...</p>
-      </div>
+      <main className="classroom-lab-page">
+        <div className="classroom-lab-loading">
+          <Spinner animation="border" />
+          <p>Loading Class Rooms &amp; Labs...</p>
+        </div>
+      </main>
     );
   }
 
-  const heroImage = data.hero?.image?.url;
-
   const aboutImage = data.about?.image?.url;
+
+  const classroomCount = data.classrooms?.features?.length || 0;
+  const labCount = data.laboratories?.features?.length || 0;
+  const techCount = data.technology?.features?.length || 0;
+
+  const showSection = (key) => activeFilter === "all" || activeFilter === key;
 
   return (
     <main className="classroom-lab-page">
       {/* ===================================================
-          HERO (FULL WIDTH)
+          HERO (90% WIDTH)
       =================================================== */}
-
       <section className="classroom-lab-hero">
-        <div className="classroomLabsHeroContainer text-center">
-          {/* <span className="classroomLabsEyebrow">ACADEMICS</span> */}
+        <div className="classroomLabsHeroContainer">
+          <span className="classroomLabsEyebrow">ACADEMICS</span>
 
-          <h1 className="text-center">{data.hero.title}</h1>
+          <h1>{data.hero.title}</h1>
 
-          <p className="text-center">{data.hero.subtitle}</p>
+          <p>{data.hero.subtitle}</p>
+
+          <div className="classroomLabsHeroMeta">
+            <span>
+              <FaChalkboardTeacher />
+              <strong>{classroomCount}</strong> Classroom Standards
+            </span>
+            <span>
+              <FaFlask />
+              <strong>{labCount}</strong> Practical Lab Pillars
+            </span>
+            <span>
+              <FaLaptopCode />
+              <strong>{techCount}</strong> ICT Modules
+            </span>
+          </div>
         </div>
       </section>
 
       <div className="classroomLabsContainer">
+        {errorNotice && (
+          <div className="classroom-lab-sync-banner">
+            <div className="classroom-lab-sync-text">
+              <FaExclamationCircle />
+              <span>{errorNotice}</span>
+            </div>
+            <button
+              type="button"
+              className="classroom-lab-retry-btn"
+              onClick={loadData}
+            >
+              <FaSyncAlt /> Retry
+            </button>
+          </div>
+        )}
+
         {/* ===================================================
-            ABOUT
+            FACILITY FILTER BAR
         =================================================== */}
-
-      <section className="classroom-lab-about">
-        <div className="container">
-          <div className="row align-items-center g-5">
-            <div className="col-lg-6">
-              <div className="classroom-lab-about-content">
-                <span className="classroom-lab-eyebrow">
-                  ACADEMIC FACILITIES
-                </span>
-
-                <h2>{data.about.title}</h2>
-
-                <div className="classroom-lab-heading-line"></div>
-
-                <p>{data.about.description}</p>
-
-                <p>{data.about.additionalDescription}</p>
-
-                <div className="classroom-lab-about-points">
-                  <div>
-                    <FaCheckCircle />
-                    <span>Comfortable learning spaces</span>
-                  </div>
-
-                  <div>
-                    <FaCheckCircle />
-                    <span>Practical learning facilities</span>
-                  </div>
-
-                  <div>
-                    <FaCheckCircle />
-                    <span>Technology-supported teaching</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-6">
-              <div className="classroom-lab-about-image-wrap">
-                {aboutImage ? (
-                  <img
-                    src={aboutImage}
-                    alt="Class Rooms and Laboratories at IMSEC"
-                    className="classroom-lab-about-image"
-                  />
-                ) : (
-                  <div className="classroom-lab-image-placeholder">
-                    <FaChalkboardTeacher />
-                    <span>Class Rooms & Labs</span>
-                  </div>
-                )}
-
-                <div className="classroom-lab-image-badge">
-                  <FaBookOpen />
-
-                  <div>
-                    <strong>Academic</strong>
-
-                    <span>Learning Facilities</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================
-          CLASSROOMS
-      =================================================== */}
-
-      <FeatureSection section={data.classrooms} type="classroom" />
-
-      {/* ===================================================
-          LABORATORIES
-      =================================================== */}
-
-      <FeatureSection section={data.laboratories} type="laboratory" reverse />
-
-      {/* ===================================================
-          TECHNOLOGY
-      =================================================== */}
-
-      <section className="classroom-lab-technology">
-        <div className="classroom-lab-technology-overlay"></div>
-
-        <div className="container">
-          <div className="classroom-lab-technology-content">
-            <span className="classroom-lab-eyebrow light">
-              TECHNOLOGY & INNOVATION
-            </span>
-
-            <h2>{data.technology.title}</h2>
-
-            <div className="classroom-lab-heading-line light-line"></div>
-
-            <p>{data.technology.description}</p>
-          </div>
-
-          <div className="row g-4 classroom-lab-tech-grid">
-            {data.technology.features.map((feature, index) => (
-              <div className="col-lg-4 col-md-6" key={`technology-${index}`}>
-                <div className="classroom-lab-tech-card">
-                  <div className="classroom-lab-tech-icon">
-                    {getFeatureIcon(index, "technology")}
-                  </div>
-
-                  <h3>{feature.title}</h3>
-
-                  <p>{feature.description}</p>
-                </div>
-              </div>
+        <section className="classroom-lab-filter-bar">
+          <div className="classroom-lab-filter-pills">
+            {FACILITY_FILTERS.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                className={`classroom-lab-filter-pill ${
+                  activeFilter === item.key ? "is-active" : ""
+                }`}
+                onClick={() => setActiveFilter(item.key)}
+              >
+                {item.label}
+              </button>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ===================================================
-          LEARNING ENVIRONMENT
-      =================================================== */}
+        {/* ===================================================
+            ABOUT (Shown in All view)
+        =================================================== */}
+        {activeFilter === "all" && (
+          <section className="classroom-lab-about">
+            <div className="container">
+              <div className="row align-items-center g-4 g-lg-5">
+                <div className="col-lg-6">
+                  <div className="classroom-lab-about-content">
+                    <span className="classroom-lab-eyebrow">
+                      ACADEMIC FACILITIES
+                    </span>
 
-      <FeatureSection section={data.learningEnvironment} type="environment" />
+                    <h2>{data.about.title}</h2>
 
-      {/* ===================================================
-          HIGHLIGHTS
-      =================================================== */}
+                    <div className="classroom-lab-heading-line" />
 
-      <section className="classroom-lab-highlights">
-        <div className="container">
-          <div className="classroom-lab-section-heading">
-            <span className="classroom-lab-eyebrow">OUR STRENGTHS</span>
+                    <p>{data.about.description}</p>
 
-            <h2>Learning Facilities at a Glance</h2>
+                    {data.about.additionalDescription && (
+                      <p>{data.about.additionalDescription}</p>
+                    )}
 
-            <div className="classroom-lab-heading-line centered"></div>
+                    <div className="classroom-lab-about-points">
+                      <div>
+                        <FaCheckCircle />
+                        <span>Comfortable, well-ventilated learning spaces</span>
+                      </div>
 
-            <p>
-              Academic facilities at IMSEC are designed to support classroom
-              learning, practical understanding and overall student development.
-            </p>
-          </div>
+                      <div>
+                        <FaCheckCircle />
+                        <span>Hands-on practical laboratory infrastructure</span>
+                      </div>
 
-          <div className="row g-4">
-            <HighlightCard
-              icon={<FaChalkboardTeacher />}
-              title={data.highlights.classroomTitle}
-              description={data.highlights.classroomDescription}
-            />
+                      <div>
+                        <FaCheckCircle />
+                        <span>ICT &amp; audio-visual supported classrooms</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-            <HighlightCard
-              icon={<FaFlask />}
-              title={data.highlights.laboratoryTitle}
-              description={data.highlights.laboratoryDescription}
-            />
+                <div className="col-lg-6">
+                  <div className="classroom-lab-about-image-wrap">
+                    {aboutImage ? (
+                      <img
+                        src={aboutImage}
+                        alt="Class Rooms and Laboratories at IMSEC"
+                        className="classroom-lab-about-image"
+                      />
+                    ) : (
+                      <div className="classroom-lab-image-placeholder">
+                        <FaChalkboardTeacher />
+                        <span>Class Rooms &amp; Labs</span>
+                      </div>
+                    )}
 
-            <HighlightCard
-              icon={<FaLaptopCode />}
-              title={data.highlights.technologyTitle}
-              description={data.highlights.technologyDescription}
-            />
+                    <div className="classroom-lab-image-badge">
+                      <FaBookOpen />
 
-            <HighlightCard
-              icon={<FaLightbulb />}
-              title={data.highlights.environmentTitle}
-              description={data.highlights.environmentDescription}
-            />
-          </div>
-        </div>
-      </section>
+                      <div>
+                        <strong>Academic</strong>
+                        <span>Learning Facilities</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
-      {/* ===================================================
-          ACADEMIC EXPERIENCE
-      =================================================== */}
+        {/* ===================================================
+            CLASSROOMS
+        =================================================== */}
+        {showSection("classrooms") && (
+          <FeatureSection section={data.classrooms} type="classroom" />
+        )}
 
-      <section className="classroom-lab-academic">
-        <div className="container">
-          <div className="row align-items-center g-5">
-            <div className="col-lg-5">
-              <div className="classroom-lab-academic-icon">
-                <FaBookOpen />
+        {/* ===================================================
+            LABORATORIES
+        =================================================== */}
+        {showSection("laboratories") && (
+          <FeatureSection
+            section={data.laboratories}
+            type="laboratory"
+            reverse
+          />
+        )}
+
+        {/* ===================================================
+            TECHNOLOGY
+        =================================================== */}
+        {showSection("technology") && (
+          <section className="classroom-lab-technology">
+            <div className="container">
+              <div className="classroom-lab-technology-content">
+                <span className="classroom-lab-eyebrow light">
+                  TECHNOLOGY &amp; INNOVATION
+                </span>
+
+                <h2>{data.technology.title}</h2>
+
+                <div className="classroom-lab-heading-line light-line centered" />
+
+                <p>{data.technology.description}</p>
               </div>
 
-              <span className="classroom-lab-eyebrow">ACADEMIC EXPERIENCE</span>
+              <div className="row g-4 classroom-lab-tech-grid">
+                {(data.technology?.features || []).map((feature, index) => (
+                  <div
+                    className="col-lg-4 col-md-6"
+                    key={`technology-${index}`}
+                  >
+                    <div className="classroom-lab-tech-card">
+                      <div className="classroom-lab-tech-top">
+                        <div className="classroom-lab-tech-icon">
+                          {getFeatureIcon(index, "technology")}
+                        </div>
+                        <span className="classroom-lab-tech-num">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
 
-              <h2>{data.academicExperience.title}</h2>
+                      <h3>{feature.title}</h3>
 
-              <div className="classroom-lab-heading-line"></div>
+                      <p>{feature.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
+          </section>
+        )}
 
-            <div className="col-lg-7">
-              <p className="classroom-lab-academic-text">
-                {data.academicExperience.description}
-              </p>
+        {/* ===================================================
+            LEARNING ENVIRONMENT
+        =================================================== */}
+        {showSection("environment") && (
+          <FeatureSection
+            section={data.learningEnvironment}
+            type="environment"
+          />
+        )}
+
+        {/* ===================================================
+            HIGHLIGHTS
+        =================================================== */}
+        {activeFilter === "all" && (
+          <section className="classroom-lab-highlights">
+            <div className="container">
+              <div className="classroom-lab-section-heading">
+                <span className="classroom-lab-eyebrow">OUR STRENGTHS</span>
+
+                <h2>Learning Facilities at a Glance</h2>
+
+                <div className="classroom-lab-heading-line centered" />
+
+                <p>
+                  Academic facilities at IMSEC are designed to support classroom
+                  learning, practical understanding and overall student
+                  development.
+                </p>
+              </div>
+
+              <div className="row g-4">
+                <HighlightCard
+                  icon={<FaChalkboardTeacher />}
+                  title={data.highlights.classroomTitle}
+                  description={data.highlights.classroomDescription}
+                />
+
+                <HighlightCard
+                  icon={<FaFlask />}
+                  title={data.highlights.laboratoryTitle}
+                  description={data.highlights.laboratoryDescription}
+                />
+
+                <HighlightCard
+                  icon={<FaLaptopCode />}
+                  title={data.highlights.technologyTitle}
+                  description={data.highlights.technologyDescription}
+                />
+
+                <HighlightCard
+                  icon={<FaLightbulb />}
+                  title={data.highlights.environmentTitle}
+                  description={data.highlights.environmentDescription}
+                />
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ===================================================
+            ACADEMIC EXPERIENCE
+        =================================================== */}
+        {activeFilter === "all" && (
+          <section className="classroom-lab-academic">
+            <div className="container">
+              <div className="row align-items-center g-4 g-lg-5">
+                <div className="col-lg-5">
+                  <div className="classroom-lab-academic-icon">
+                    <FaBookOpen />
+                  </div>
+
+                  <span className="classroom-lab-eyebrow">
+                    ACADEMIC EXPERIENCE
+                  </span>
+
+                  <h2>{data.academicExperience.title}</h2>
+
+                  <div className="classroom-lab-heading-line" />
+                </div>
+
+                <div className="col-lg-7">
+                  <p className="classroom-lab-academic-text">
+                    {data.academicExperience.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ===================================================
+            CTA
+        =================================================== */}
+        <section className="classroom-lab-cta">
+          <div className="container">
+            <div className="classroom-lab-cta-box">
+              <div className="classroom-lab-cta-content">
+                <span className="classroom-lab-eyebrow light">
+                  LEARN • EXPLORE • APPLY
+                </span>
+
+                <h2>{data.cta.title}</h2>
+
+                <p>{data.cta.description}</p>
+              </div>
+
+              <div className="classroom-lab-cta-icon">
+                <FaArrowRight />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ===================================================
-          CTA
-      =================================================== */}
-
-      <section className="classroom-lab-cta">
-        <div className="container">
-          <div className="classroom-lab-cta-box">
-            <div className="classroom-lab-cta-content">
-              <span className="classroom-lab-eyebrow light">
-                LEARN • EXPLORE • APPLY
-              </span>
-
-              <h2>{data.cta.title}</h2>
-
-              <p>{data.cta.description}</p>
-            </div>
-
-            <div className="classroom-lab-cta-icon">
-              <FaArrowRight />
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
       </div>
     </main>
   );

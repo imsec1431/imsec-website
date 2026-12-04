@@ -1,22 +1,35 @@
-import React, { useEffect, useState } from "react";
-import { Container, Row, Col, Form, Accordion } from "react-bootstrap";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  FaSearch,
+  Accordion,
+  Col,
+  Container,
+  Form,
+  Modal,
+  Row,
+  Spinner,
+} from "react-bootstrap";
+import {
+  FaBalanceScale,
   FaBook,
+  FaCheckCircle,
   FaDownload,
   FaExclamationCircle,
+  FaExternalLinkAlt,
+  FaEye,
+  FaFilePdf,
+  FaFolderOpen,
+  FaQuestionCircle,
+  FaSearch,
+  FaShieldAlt,
+  FaSyncAlt,
+  FaTimes,
+  FaUserShield,
 } from "react-icons/fa";
 
 import { getRules } from "../../services/ruleService";
 import "./RulesRegulations.css";
 
-/* ===================================================
-      Static Data
-      Later Fetch from Admin Panel
-=================================================== */
-
-const categories = [
-  "All",
+const DEFAULT_CATEGORIES = [
   "Attendance Rules",
   "Examination",
   "Library",
@@ -24,297 +37,592 @@ const categories = [
   "Anti Ragging",
 ];
 
+const GENERAL_GUIDELINES = [
+  {
+    icon: FaBook,
+    title: "Academic Discipline",
+    description:
+      "Attend classes regularly, complete lab and assignment milestones on schedule, and follow the academic calendar prescribed by the institute.",
+  },
+  {
+    icon: FaUserShield,
+    title: "Code of Conduct",
+    description:
+      "Maintain discipline, mutual respect, and professional decorum toward faculty, staff, and fellow students across the campus.",
+  },
+  {
+    icon: FaFolderOpen,
+    title: "Important Documents",
+    description:
+      "Carry your valid institute identity card on campus and preserve fee receipts, admit cards, and official academic records safely.",
+  },
+];
+
+const FAQ_ITEMS = [
+  {
+    question: "What is the minimum attendance required?",
+    answer:
+      "Students must maintain at least 75% attendance across theory and practical sessions as per institute and affiliating university regulations.",
+  },
+  {
+    question: "Where can I download official rule documents?",
+    answer:
+      "Each regulation listed in the directory above provides inline preview and downloadable PDF links whenever an official circular or policy document is attached.",
+  },
+  {
+    question: "What happens if institute rules are violated?",
+    answer:
+      "Any violation of institute policies, examination norms, or code of conduct is reviewed by the Disciplinary Committee and may attract action under applicable regulations.",
+  },
+];
+
 const RulesRegulations = () => {
   const [rulesData, setRulesData] = useState([]);
   const [loading, setLoading] = useState(true);
-
+  const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-  useEffect(() => {
-    fetchRules();
-  }, []);
+  const [previewRule, setPreviewRule] = useState(null);
 
-  const fetchRules = async () => {
+  const fetchRules = useCallback(async () => {
     try {
-      const res = await getRules();
+      setLoading(true);
+      setError("");
 
-      if (res.data.success) {
+      const res = await getRules();
+      if (res.data?.success && Array.isArray(res.data?.data)) {
         setRulesData(res.data.data.filter((rule) => rule.active));
+      } else if (Array.isArray(res.data?.data)) {
+        setRulesData(res.data.data.filter((rule) => rule.active));
+      } else {
+        setRulesData([]);
       }
-    } catch (error) {
-      // console.log(error);
+    } catch (err) {
+      console.error("Failed to fetch rules & regulations:", err);
+      setError(
+        err?.response?.data?.message ||
+          "Unable to load rules and regulations right now."
+      );
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  const filteredRules = rulesData.filter((item) => {
-    const searchMatch = item.title.toLowerCase().includes(search.toLowerCase());
+  useEffect(() => {
+    fetchRules();
+  }, [fetchRules]);
 
-    const categoryMatch = category === "All" || item.category === category;
+  const categoryCounts = useMemo(() => {
+    const counts = { All: rulesData.length };
+    for (const rule of rulesData) {
+      if (rule.category) {
+        counts[rule.category] = (counts[rule.category] || 0) + 1;
+      }
+    }
+    return counts;
+  }, [rulesData]);
 
-    return searchMatch && categoryMatch;
-  });
+  const categories = useMemo(() => {
+    const dynamicCategories = rulesData
+      .map((rule) => rule.category)
+      .filter(Boolean);
+    const orderedDefaults = DEFAULT_CATEGORIES.filter((cat) =>
+      dynamicCategories.includes(cat)
+    );
+    const extras = dynamicCategories.filter(
+      (cat) => !DEFAULT_CATEGORIES.includes(cat)
+    );
+    const combined =
+      dynamicCategories.length > 0
+        ? [...new Set([...orderedDefaults, ...extras])]
+        : DEFAULT_CATEGORIES;
+
+    return ["All", ...combined];
+  }, [rulesData]);
+
+  const importantCount = useMemo(
+    () => rulesData.filter((rule) => rule.important).length,
+    [rulesData]
+  );
+
+  const filteredRules = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    return rulesData
+      .filter((item) => {
+        const searchMatch =
+          !query ||
+          String(item.title || "")
+            .toLowerCase()
+            .includes(query) ||
+          String(item.description || "")
+            .toLowerCase()
+            .includes(query) ||
+          String(item.category || "")
+            .toLowerCase()
+            .includes(query);
+
+        const categoryMatch = category === "All" || item.category === category;
+        return searchMatch && categoryMatch;
+      })
+      .sort((a, b) => {
+        if (Boolean(a.important) !== Boolean(b.important)) {
+          return Number(Boolean(b.important)) - Number(Boolean(a.important));
+        }
+
+        return Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
+      });
+  }, [rulesData, search, category]);
 
   if (loading) {
     return (
-      <div className="text-center py-5">
-        <h3>Loading...</h3>
+      <div className="rulesRegulationsPage">
+        <div className="rulesLoadingState">
+          <Spinner animation="border" />
+          <p>Loading institute rules &amp; regulations...</p>
+        </div>
       </div>
     );
   }
+
   return (
     <div className="rulesRegulationsPage">
-      {/* ================= Hero (FULL WIDTH) ================= */}
-
+      {/* ================= Hero (90% Width) ================= */}
       <section className="rules-hero">
-        <div className="rulesHeroContainer text-center">
-          {/* <span className="rulesEyebrow">ACADEMICS</span> */}
-
-          <h1 className="text-center">Rules & Regulations</h1>
-
-          <p className="text-center">
-            Comprehensive policies, code of conduct, academic guidelines, and regulations of IMSEC.
+        <div className="rulesHeroContainer">
+          <span className="rulesEyebrow">ACADEMICS</span>
+          <h1>Rules &amp; Regulations</h1>
+          <p>
+            Comprehensive policies, code of conduct, academic guidelines, and
+            institutional regulations of IMSEC.
           </p>
+
+          <div className="rulesHeroMeta">
+            <span>
+              <FaBalanceScale />
+              <strong>{rulesData.length}</strong> Active Policies
+            </span>
+            {importantCount > 0 && (
+              <span>
+                <FaExclamationCircle />
+                <strong>{importantCount}</strong> Priority Directives
+              </span>
+            )}
+            <span>
+              <FaShieldAlt />
+              <strong>{Math.max(categories.length - 1, 0)}</strong> Policy
+              Categories
+            </span>
+          </div>
         </div>
       </section>
 
       <div className="rulesContainer">
-        {/* ================= About ================= */}
+        {/* ================= Error Banner ================= */}
+        {error ? (
+          <div className="rulesErrorCard">
+            <FaExclamationCircle className="rulesErrorIcon" />
+            <h3>Couldn&apos;t Load Regulations</h3>
+            <p>{error}</p>
+            <button
+              type="button"
+              className="rulesRetryBtn"
+              onClick={fetchRules}
+            >
+              <FaSyncAlt /> Retry
+            </button>
+          </div>
+        ) : (
+          <>
+            {/* ================= About / Policy Overview ================= */}
+            <section className="rules-about">
+              <Container fluid className="px-0">
+                <Row className="align-items-center g-4">
+                  <Col lg={5}>
+                    <div className="rules-image-frame">
+                      <img
+                        src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80"
+                        alt="Students collaborating in academic environment"
+                        className="img-fluid rules-image"
+                      />
+                    </div>
+                  </Col>
 
-        <section className="rules-about py-4">
-          <Container fluid className="px-0">
-            <Row className="align-items-center g-4">
-              <Col lg={6}>
-                <img
-                  src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80"
-                  alt="Person using laptop on desk"
-                  className="img-fluid rules-image"
-                />
-              </Col>
+                  <Col lg={7}>
+                    <span className="section-tag">POLICY OVERVIEW</span>
+                    <h2 className="section-title">
+                      Institute Rules &amp; Regulations
+                    </h2>
 
-              <Col lg={6}>
-                {/* <h6 className="section-tag">
-                  STUDENT HANDBOOK
-                </h6> */}
+                    <p>
+                      The Rules &amp; Regulations at IMSEC are established to
+                      uphold academic integrity, campus discipline, mutual
+                      respect, and a safe, productive learning ecosystem for all
+                      students.
+                    </p>
 
-                <h4 className="section-title">
-                  Institute Rules & Regulations
-                  <span> </span>
-                </h4>
+                    <p>
+                      Every student is expected to stay informed about
+                      attendance mandates, examination conduct, library usage,
+                      and anti-ragging norms throughout each academic session.
+                    </p>
 
-                <p>
-                  The Rules & Regulations are designed to maintain discipline,
-                  academic excellence, professional ethics and a healthy learning
-                  environment for every student.
-                </p>
+                    <div className="rules-highlights">
+                      <span>
+                        <FaCheckCircle /> 75% Attendance Norm
+                      </span>
+                      <span>
+                        <FaCheckCircle /> Zero-Tolerance Anti-Ragging
+                      </span>
+                      <span>
+                        <FaCheckCircle /> Exam &amp; Lab Integrity
+                      </span>
+                    </div>
+                  </Col>
+                </Row>
+              </Container>
+            </section>
 
-                <p>
-                  Every student is expected to read and strictly follow the
-                  institute policies throughout the academic session.
-                </p>
-              </Col>
-            </Row>
-          </Container>
-        </section>
-
-        {/* ================= Search ================= */}
-
-        <section className="rules-search mb-4">
-          <Container fluid className="px-0">
-            <Row className="g-3">
-              <Col lg={8}>
-                <div className="search-box">
-                  <FaSearch />
-
-                  <Form.Control
-                    type="text"
-                    placeholder="Search Rules..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                </div>
-              </Col>
-
-              <Col lg={4}>
-                <Form.Select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                >
-                  {categories.map((item, index) => (
-                    <option key={index} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </Form.Select>
-              </Col>
-            </Row>
-          </Container>
-        </section>
-
-        {/* ================= Rules Accordion ================= */}
-
-        <section className="rules-section pb-4">
-          <Container fluid className="px-0">
-            <div className="text-center mb-4">
-              <h6 className="section-tag">
-
-              </h6>
-
-              <h3 className="section-title">
-                STUDENT GUIDELINES Rules & Regulations<span> </span>
-              </h3>
-            </div>
-
-            <Accordion flush>
-              {filteredRules.map((rule, index) => (
-                <Accordion.Item
-                  eventKey={index.toString()}
-                  key={rule._id}
-                  className="rule-item"
-                >
-                  <Accordion.Header>
-                    <div className="rule-header">
-                      <FaBook className="me-3" />
-
-                      <strong>{rule.title}</strong>
-
-                      {rule.important && (
-                        <span className="important-badge">
-                          <FaExclamationCircle />
-                          Important
-                        </span>
+            {/* ================= Search & Filter ================= */}
+            <section className="rules-search">
+              <Container fluid className="px-0">
+                <Row className="g-3 align-items-center">
+                  <Col lg={6} md={12}>
+                    <div className="search-box">
+                      <FaSearch className="search-box-icon" />
+                      <Form.Control
+                        type="text"
+                        placeholder="Search by policy title, keyword, or category..."
+                        aria-label="Search rules and regulations"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                      />
+                      {search && (
+                        <button
+                          type="button"
+                          className="search-clear-btn"
+                          onClick={() => setSearch("")}
+                          aria-label="Clear search"
+                        >
+                          <FaTimes />
+                        </button>
                       )}
                     </div>
-                  </Accordion.Header>
+                  </Col>
 
-                  <Accordion.Body>
-                    <span className="rule-category">{rule.category}</span>
-
-                    <p className="mt-3">{rule.description}</p>
-
-                    <a
-                      href={rule.pdfLink}
-                      className="btn btn-warning rounded-pill mt-3"
+                  <Col lg={3} md={6}>
+                    <Form.Select
+                      aria-label="Filter regulations by category"
+                      value={category}
+                      onChange={(e) => setCategory(e.target.value)}
                     >
-                      <FaDownload className="me-2" />
-                      Download PDF
-                    </a>
-                  </Accordion.Body>
-                </Accordion.Item>
-              ))}
-            </Accordion>
-          </Container>
-        </section>
+                      {categories.map((item) => (
+                        <option key={item} value={item}>
+                          {item === "All"
+                            ? `All Categories (${categoryCounts.All || 0})`
+                            : `${item} (${categoryCounts[item] || 0})`}
+                        </option>
+                      ))}
+                    </Form.Select>
+                  </Col>
 
-        {/* ================= Important Guidelines ================= */}
+                  <Col lg={3} md={6}>
+                    <div className="rules-count-chip">
+                      <FaBook />
+                      <span>
+                        Showing <strong>{filteredRules.length}</strong> of{" "}
+                        {rulesData.length}
+                      </span>
+                    </div>
+                  </Col>
+                </Row>
 
-        <section className="guidelines-section pb-4">
+                {categories.length > 2 && (
+                  <div className="rules-category-pills">
+                    {categories.map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        className={`rules-category-pill ${
+                          category === cat ? "is-active" : ""
+                        }`}
+                        onClick={() => setCategory(cat)}
+                      >
+                        {cat}
+                        <span>{categoryCounts[cat] || 0}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </Container>
+            </section>
+
+            {/* ================= Rules Accordion Directory ================= */}
+            <section className="rules-section">
+              <Container fluid className="px-0">
+                <div className="rules-section-header text-center">
+                  <span className="section-tag">REGULATION DIRECTORY</span>
+                  <h3 className="section-title">
+                    Student Guidelines &amp; Regulations
+                  </h3>
+                </div>
+
+                {filteredRules.length === 0 ? (
+                  <div className="rulesEmptyState">
+                    <div className="rulesEmptyIcon">
+                      <FaBalanceScale />
+                    </div>
+                    <h4>
+                      {rulesData.length === 0
+                        ? "No Active Regulations Published Yet"
+                        : "No Matching Regulations Found"}
+                    </h4>
+                    <p>
+                      {rulesData.length === 0
+                        ? "Official rules and policy circulars will appear here once published by the Academic Office."
+                        : "Try clearing your search term or switching to another policy category."}
+                    </p>
+                    {(search || category !== "All") && (
+                      <button
+                        type="button"
+                        className="rulesRetryBtn"
+                        onClick={() => {
+                          setSearch("");
+                          setCategory("All");
+                        }}
+                      >
+                        Clear Filters
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <Accordion defaultActiveKey="0" flush>
+                    {filteredRules.map((rule, index) => {
+                      const hasPdf = Boolean(
+                        rule.pdfLink && rule.pdfLink.trim()
+                      );
+
+                      return (
+                        <Accordion.Item
+                          eventKey={index.toString()}
+                          key={rule._id || index}
+                          className={`rule-item ${
+                            rule.important ? "is-important" : ""
+                          }`}
+                        >
+                          <Accordion.Header>
+                            <div className="rule-header">
+                              <span className="rule-index-badge">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>
+                              <FaBook className="rule-book-icon" />
+                              <strong className="rule-title-text">
+                                {rule.title}
+                              </strong>
+
+                              <div className="rule-header-badges">
+                                {rule.category && (
+                                  <span className="rule-header-cat">
+                                    {rule.category}
+                                  </span>
+                                )}
+                                {rule.important && (
+                                  <span className="important-badge">
+                                    <FaExclamationCircle />
+                                    Important
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </Accordion.Header>
+
+                          <Accordion.Body>
+                            <div className="rule-body-meta">
+                              <span className="rule-category">
+                                {rule.category || "General Policy"}
+                              </span>
+                              {rule.important && (
+                                <span className="rule-priority-note">
+                                  <FaExclamationCircle /> Mandatory Compliance
+                                </span>
+                              )}
+                            </div>
+
+                            <p className="rule-description">
+                              {rule.description}
+                            </p>
+
+                            {hasPdf && (
+                              <div className="rule-actions">
+                                <button
+                                  type="button"
+                                  className="rule-btn-preview"
+                                  onClick={() => setPreviewRule(rule)}
+                                >
+                                  <FaEye />
+                                  Preview PDF
+                                </button>
+
+                                <a
+                                  href={rule.pdfLink}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rule-btn-open"
+                                >
+                                  <FaExternalLinkAlt />
+                                  Open PDF
+                                </a>
+
+                                <a
+                                  href={rule.pdfLink}
+                                  download
+                                  className="rule-btn-download"
+                                >
+                                  <FaDownload />
+                                  Download PDF
+                                </a>
+                              </div>
+                            )}
+                          </Accordion.Body>
+                        </Accordion.Item>
+                      );
+                    })}
+                  </Accordion>
+                )}
+              </Container>
+            </section>
+          </>
+        )}
+
+        {/* ================= Important General Guidelines ================= */}
+        <section className="guidelines-section">
           <Container fluid className="px-0">
-            <div className="text-center mb-4">
-              <h6 className="section-tag">
-
-              </h6>
-
-              <h2 className="section-title">
-                Important General Guidelines
-                <span> </span>
-              </h2>
+            <div className="rules-section-header text-center">
+              <span className="section-tag">CORE STANDARDS</span>
+              <h2 className="section-title">Important General Guidelines</h2>
             </div>
 
             <Row className="g-4">
-              <Col lg={4} md={6}>
-                <div className="guide-card">
-                  <FaBook className="guide-icon" />
-
-                  <h4>Academic Discipline</h4>
-
-                  <p>
-                    Attend classes regularly and follow the academic schedule
-                    prescribed by the institute.
-                  </p>
-                </div>
-              </Col>
-
-              <Col lg={4} md={6}>
-                <div className="guide-card">
-                  <FaExclamationCircle className="guide-icon" />
-
-                  <h4>Code of Conduct</h4>
-
-                  <p>
-                    Maintain discipline, respect faculty, staff and fellow
-                    students at all times within the campus.
-                  </p>
-                </div>
-              </Col>
-
-              <Col lg={4} md={6}>
-                <div className="guide-card">
-                  <FaDownload className="guide-icon" />
-
-                  <h4>Important Documents</h4>
-
-                  <p>
-                    Keep your identity card, fee receipts and academic documents
-                    safely for future reference.
-                  </p>
-                </div>
-              </Col>
+              {GENERAL_GUIDELINES.map((guide, index) => {
+                const IconComponent = guide.icon;
+                return (
+                  <Col lg={4} md={6} key={index}>
+                    <div className="guide-card">
+                      <div className="guide-icon-box">
+                        <IconComponent className="guide-icon" />
+                      </div>
+                      <h4>{guide.title}</h4>
+                      <p>{guide.description}</p>
+                    </div>
+                  </Col>
+                );
+              })}
             </Row>
           </Container>
         </section>
 
-        {/* ================= FAQ ================= */}
-
-        <section className="faq-section pb-4">
+        {/* ================= FAQ Section ================= */}
+        <section className="faq-section">
           <Container fluid className="px-0">
+            <div className="rules-section-header text-center">
+              <span className="section-tag">FREQUENTLY ASKED QUESTIONS</span>
+              <h2 className="section-title">Key Policy Clarifications</h2>
+            </div>
+
             <div className="faq-card">
-              <h5>What is the minimum attendance required?</h5>
-
-              <p>
-                Students must maintain at least 75% attendance as per institute
-                and university regulations.
-              </p>
-
-              <hr />
-
-              <h5>Where can I download the Rule Book?</h5>
-
-              <p>
-                The latest Rule Book can be downloaded from the Download section
-                available on this page.
-              </p>
-
-              <hr />
-
-              <h5>What happens if institute rules are violated?</h5>
-
-              <p>
-                Any violation of institute rules may result in disciplinary action
-                according to the applicable regulations.
-              </p>
+              {FAQ_ITEMS.map((item, idx) => (
+                <div key={idx} className="faq-item">
+                  <div className="faq-question-row">
+                    <span className="faq-number">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <h5>
+                      <FaQuestionCircle className="faq-q-icon" />
+                      {item.question}
+                    </h5>
+                  </div>
+                  <p>{item.answer}</p>
+                </div>
+              ))}
             </div>
           </Container>
         </section>
 
         {/* ================= CTA ================= */}
-
         <section className="rules-cta">
           <Container fluid className="px-0">
             <Row className="align-items-center">
               <Col lg={12} className="text-center">
+                <span className="rules-cta-badge">ACADEMIC OFFICE SUPPORT</span>
                 <h2>Need More Information?</h2>
-
                 <p>
-                  For clarification regarding institute rules and regulations,
-                  please contact the Academic Office.
+                  For official clarifications, policy interpretations, or
+                  compliance queries regarding institute rules and regulations,
+                  please reach out to the Academic Office or Dean Student
+                  Welfare.
                 </p>
               </Col>
             </Row>
           </Container>
         </section>
       </div>
+
+      {/* ================= PDF Preview Modal ================= */}
+      <Modal
+        show={Boolean(previewRule)}
+        onHide={() => setPreviewRule(null)}
+        size="xl"
+        centered
+        dialogClassName="rules-pdf-modal"
+      >
+        <Modal.Header closeButton className="rules-pdf-modal-header">
+          <Modal.Title className="rules-pdf-modal-title">
+            <FaFilePdf />
+            <span>{previewRule?.title || "Regulation Document"}</span>
+          </Modal.Title>
+        </Modal.Header>
+
+        <Modal.Body className="rules-pdf-modal-body">
+          {previewRule?.pdfLink && (
+            <iframe
+              src={previewRule.pdfLink}
+              title={previewRule.title || "Regulation PDF Preview"}
+              className="rules-pdf-frame"
+            />
+          )}
+        </Modal.Body>
+
+        <Modal.Footer className="rules-pdf-modal-footer">
+          {previewRule?.pdfLink && (
+            <>
+              <a
+                href={previewRule.pdfLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rule-btn-open"
+              >
+                <FaExternalLinkAlt />
+                Open in New Tab
+              </a>
+              <a
+                href={previewRule.pdfLink}
+                download
+                className="rule-btn-download"
+              >
+                <FaDownload />
+                Download PDF
+              </a>
+            </>
+          )}
+          <button
+            type="button"
+            className="rules-modal-close-btn"
+            onClick={() => setPreviewRule(null)}
+          >
+            Close
+          </button>
+        </Modal.Footer>
+      </Modal>
     </div>
   );
 };

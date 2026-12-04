@@ -1,1067 +1,813 @@
-/* ============================================================
-   IMSEC - AUDITORIUM PAGE
-   Premium Public Website Design
-============================================================ */
-
-/* ============================================================
-   GLOBAL & CONTAINER
-============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
 .auditorium-page {
-  width: 100%;
+  --aud-navy: #002147;
+  --aud-navy-dark: #001733;
+  --aud-gold: #fdb913;
+  --aud-gold-soft: #fef7e0;
+  --aud-bg: #f8fafc;
+  --aud-surface: #ffffff;
+  --aud-border: #e2e8f0;
+  --aud-text: #1e293b;
+  --aud-muted: #475569;
+
+  font-family: "Poppins", sans-serif;
+  background-color: var(--aud-bg);
+  color: var(--aud-text);
   min-height: 100vh;
-  padding: 0 0 50px;
-  background: #f6f8fb;
-  color: #172033;
-  box-sizing: border-box;
+  padding: 28px 0 64px;
+  overflow-x: hidden;
 }
 
-/* =========================================================
-   ALL SECTIONS EXCEPT HERO (90% WIDTH)
-========================================================= */
-
-.auditorium-introduction,
-.auditorium-features,
-.auditorium-statistics,
-.auditorium-facilities,
-.auditorium-uses,
-.auditorium-gallery,
-.auditorium-rules,
-.auditorium-faq,
-.auditorium-cta {
-  width: 90% !important;
-  max-width: 90% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  box-sizing: border-box !important;
-}
-
-@media (max-width: 850px) {
-  .auditorium-introduction,
-  .auditorium-features,
-  .auditorium-statistics,
-  .auditorium-facilities,
-  .auditorium-uses,
-  .auditorium-gallery,
-  .auditorium-rules,
-  .auditorium-faq,
-  .auditorium-cta {
-    width: 94% !important;
-    max-width: 94% !important;
-  }
-}
-
-@media (max-width: 600px) {
-  .auditorium-introduction,
-  .auditorium-features,
-  .auditorium-statistics,
-  .auditorium-facilities,
-  .auditorium-uses,
-  .auditorium-gallery,
-  .auditorium-rules,
-  .auditorium-faq,
-  .auditorium-cta {
-    width: calc(100% - 24px) !important;
-    max-width: calc(100% - 24px) !important;
-  }
-}
-
-/* =========================================================
-   INNER CONTAINER (FILLS 100% OF 90% SECTION)
-========================================================= */
-
-.auditorium-introduction .container,
-.auditorium-features .container,
-.auditorium-statistics .container,
-.auditorium-facilities .container,
-.auditorium-uses .container,
-.auditorium-gallery .container,
-.auditorium-rules .container,
-.auditorium-faq .container,
-.auditorium-cta .container {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  box-sizing: border-box !important;
-}
-
-.auditorium-hero-container {
-  width: 100% !important;
-  max-width: 850px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-.auditorium-loading {
-  min-height: 60vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  color: #173f6b;
-}
-
-.auditorium-loading-spinner {
-  width: 42px;
-  height: 42px;
-  border: 4px solid #e8edf3;
-  border-top-color: #d5a100;
-  border-radius: 50%;
-  animation: auditoriumSpin 0.8s linear infinite;
-}
-
-@keyframes auditoriumSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ============================================================
-   HERO
-============================================================ */
-
-.auditorium-hero {
-  position: relative;
-  width: 100%;
-  padding: 38px 20px 42px;
-  margin-bottom: 24px;
-  background: #002147;
-  border-bottom: 2px solid #fdb913;
-  border-radius: 0;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12);
-  color: #ffffff;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  min-height: auto;
-  overflow: hidden;
-}
-
-.auditorium-hero::before,
-.auditorium-hero::after,
-.auditorium-hero-overlay {
-  display: none;
-}
-
-.auditorium-hero-container {
-  width: 100% !important;
-  max-width: 850px !important;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-.auditorium-hero-content {
-  text-align: center !important;
-  color: #ffffff;
-  padding: 0;
-  width: 100% !important;
-  max-width: 850px !important;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.auditorium-hero-tag {
-  display: inline-block;
-  margin: 0 auto 8px auto !important;
-  color: #fdb913;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  text-align: center !important;
-}
-
-.auditorium-hero-content h1 {
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto !important;
-  color: #ffffff;
-  font-size: clamp(26px, 3.5vw, 36px);
-  line-height: 1.2;
-  font-weight: 750;
-  letter-spacing: -0.5px;
-  text-align: center !important;
-}
-
-.auditorium-hero-line {
-  display: none;
-}
-
-.auditorium-hero-content p {
-  display: none;
-}
-
-/* ============================================================
-   COMMON SECTION
-============================================================ */
-
-.auditorium-section-tag {
-  display: inline-block;
-  margin-bottom: 11px;
-  color: #b58a00;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.auditorium-section-heading {
-  margin-bottom: 24px;
-}
-
-.auditorium-section-heading h2,
-.auditorium-intro-content h2 {
-  margin: 0 0 12px;
-  color: #002147;
-  font-size: clamp(26px, 3.5vw, 36px);
-  line-height: 1.22;
-  font-weight: 750;
-  letter-spacing: -0.5px;
-}
-
-.auditorium-section-heading h2 span,
-.auditorium-intro-content h2 span {
-  display: block;
-  color: #c39713;
-}
-
-.auditorium-section-heading p {
-  max-width: 680px;
-  margin: 0 auto;
-  color: #6e7988;
-  font-size: 14.5px;
-  line-height: 1.7;
-}
-
-.auditorium-title-line {
-  width: 55px;
-  height: 3px;
-  margin-bottom: 20px;
-  border-radius: 4px;
-  background: #d5a100;
-}
-
-/* ============================================================
-   INTRODUCTION
-============================================================ */
-
-.auditorium-introduction {
-  padding: 40px 0;
-  background: #ffffff;
-}
-
-.auditorium-intro-content {
-  padding-right: 30px;
-}
-
-.auditorium-intro-content h2 {
-  font-size: clamp(26px, 3.5vw, 36px);
-}
-
-.auditorium-intro-content p {
-  margin-bottom: 14px;
-  color: #687586;
-  font-size: 14.5px;
-  line-height: 1.8;
-  text-align: justify !important;
-  text-justify: inter-word;
-}
-
-.auditorium-intro-points {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  margin-top: 20px;
-}
-
-.auditorium-intro-points div {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #294b70;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.auditorium-intro-points svg {
-  color: #c79a16;
-  flex-shrink: 0;
-}
-
-.auditorium-intro-image-wrapper {
-  position: relative;
-  height: 420px;
-  margin-left: 15px;
-  overflow: hidden;
+/* Loading State */
+.auditorium-page .auditorium-status {
+  width: 90%;
+  max-width: 90%;
+  margin: 40px auto;
+  padding: 64px 24px;
+  background: var(--aud-surface);
+  border: 1px solid var(--aud-border);
   border-radius: 16px;
-  background: #edf1f5;
-  box-shadow:
-    0 20px 55px rgba(16, 47, 82, 0.14),
-    0 5px 15px rgba(16, 47, 82, 0.06);
-}
-
-.auditorium-intro-image-wrapper::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(5, 25, 48, 0.35));
-  pointer-events: none;
-}
-
-.auditorium-intro-image {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-.auditorium-intro-image-wrapper:hover .auditorium-intro-image {
-  transform: scale(1.04);
-}
-
-.auditorium-image-badge {
-  position: absolute;
-  z-index: 2;
-  left: 25px;
-  bottom: 25px;
-  display: flex;
-  flex-direction: column;
-  padding: 14px 19px;
-  border-left: 3px solid #e1b126;
-  background: rgba(8, 31, 59, 0.88);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-}
-
-.auditorium-image-badge strong {
-  font-size: 17px;
-  letter-spacing: 1px;
-}
-
-.auditorium-image-badge span {
-  margin-top: 2px;
-  color: #e7c65d;
-  font-size: 12px;
-}
-
-/* ============================================================
-   FEATURES
-============================================================ */
-
-.auditorium-features {
-  padding: 40px 0;
-  background: #f6f8fb;
-}
-
-.auditorium-feature-card {
-  height: 100%;
-  padding: 30px 22px;
-  border: 1px solid #e8edf2;
-  border-radius: 13px;
-  background: #ffffff;
   text-align: center;
-  box-shadow: 0 7px 25px rgba(17, 48, 80, 0.045);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.06);
 }
 
-.auditorium-feature-card:hover {
-  transform: translateY(-5px);
-  border-color: #e2c45e;
-  box-shadow: 0 17px 35px rgba(17, 48, 80, 0.09);
+.auditorium-page .auditorium-spinner {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--aud-navy);
+  margin-bottom: 16px;
 }
 
-.auditorium-feature-icon {
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  background: #edf4fb;
-  color: #174778;
-  font-size: 23px;
-  transition:
-    background 0.3s ease,
-    color 0.3s ease;
-}
-
-.auditorium-feature-card:hover .auditorium-feature-icon {
-  background: #002147;
-  color: #f3cb4c;
-}
-
-.auditorium-feature-card h4 {
-  margin: 0 0 10px;
-  color: #002147;
-  font-size: 17px;
+.auditorium-page .auditorium-status h2 {
+  font-size: 1.35rem;
   font-weight: 700;
-}
-
-.auditorium-feature-card p {
-  margin: 0;
-  color: #758191;
-  font-size: 13px;
-  line-height: 1.7;
-  text-align: justify !important;
-  text-justify: inter-word;
-}
-
-/* ============================================================
-   STATISTICS
-============================================================ */
-
-.auditorium-statistics {
-  padding: 38px 24px;
-  background: #002147;
-  border-radius: 14px;
-  margin-top: 18px;
-  margin-bottom: 24px;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12);
-}
-
-.auditorium-stat-card {
-  position: relative;
-  height: 100%;
-  padding: 20px 15px;
-  text-align: center;
-}
-
-.auditorium-stat-card:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 15%;
-  right: 0;
-  width: 1px;
-  height: 70%;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.auditorium-stat-icon {
-  margin-bottom: 12px;
-  color: #e7bf3e;
-  font-size: 24px;
-}
-
-.auditorium-stat-card strong {
-  display: block;
-  margin-bottom: 5px;
-  color: #ffffff;
-  font-size: 32px;
-  font-weight: 750;
-}
-
-.auditorium-stat-card span {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 13px;
-}
-
-/* ============================================================
-   FACILITIES
-============================================================ */
-
-.auditorium-facilities {
-  padding: 40px 0;
-  background: #ffffff;
-}
-
-.auditorium-facility-card {
-  display: flex;
-  gap: 18px;
-  height: 100%;
-  padding: 24px;
-  border: 1px solid #e8edf2;
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 6px 22px rgba(18, 51, 84, 0.04);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.auditorium-facility-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 32px rgba(18, 51, 84, 0.09);
-}
-
-.auditorium-facility-icon {
-  width: 50px;
-  height: 50px;
-  min-width: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 11px;
-  background: #edf4fb;
-  color: #002147;
-  font-size: 20px;
-}
-
-.auditorium-facility-card h4 {
+  color: var(--aud-navy);
   margin: 0 0 8px;
-  color: #002147;
-  font-size: 16.5px;
-  font-weight: 700;
 }
 
-.auditorium-facility-card p {
-  margin: 0;
-  color: #758191;
-  font-size: 13px;
-  line-height: 1.7;
-  text-align: justify !important;
-  text-justify: inter-word;
-}
-
-/* ============================================================
-   USES
-============================================================ */
-
-.auditorium-uses {
-  padding: 40px 0;
-  background: #f6f8fb;
-}
-
-.auditorium-uses .auditorium-section-heading {
-  margin-bottom: 0;
-}
-
-.auditorium-uses .auditorium-section-heading h2 span {
-  display: block;
-}
-
-.auditorium-uses .auditorium-section-heading p {
-  max-width: 490px;
+.auditorium-page .auditorium-status p {
+  font-size: 0.95rem;
+  color: var(--aud-muted);
   margin: 0;
 }
 
-.auditorium-uses-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
-}
-
-.auditorium-use-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 58px;
-  padding: 13px 16px;
-  border: 1px solid #e3e8ee;
-  border-radius: 9px;
-  background: #ffffff;
-  color: #40536a;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 4px 13px rgba(16, 47, 82, 0.025);
-}
-
-.auditorium-use-item svg {
-  flex-shrink: 0;
-  color: #c89c17;
-  font-size: 16px;
-}
-
-/* ============================================================
-   GALLERY
-============================================================ */
-
-.auditorium-gallery {
-  padding: 40px 0;
-  background: #ffffff;
-}
-
-.auditorium-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.auditorium-gallery-item {
-  position: relative;
-  height: 270px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #edf1f5;
-  cursor: pointer;
-}
-
-.auditorium-gallery-item:nth-child(2),
-.auditorium-gallery-item:nth-child(5) {
-  height: 330px;
-}
-
-.auditorium-gallery-item img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.auditorium-gallery-item:hover img {
-  transform: scale(1.06);
-}
-
-.auditorium-gallery-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  padding: 20px;
-  opacity: 0;
-  background: linear-gradient(180deg, transparent 45%, rgba(5, 25, 48, 0.7));
-  transition: opacity 0.3s ease;
-}
-
-.auditorium-gallery-item:hover .auditorium-gallery-overlay {
-  opacity: 1;
-}
-
-.auditorium-gallery-overlay span {
-  padding: 7px 13px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 5px;
+/* Hero Banner — 90% Unified Width, Centered Solid #002147 Navy */
+.auditorium-page .auditorium-hero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 28px;
+  background-color: var(--aud-navy);
+  background-image: none;
   color: #ffffff;
-  font-size: 11px;
+  border-radius: 16px;
+  border-bottom: 3px solid var(--aud-gold);
+  padding: 48px 32px;
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.14);
+}
+
+.auditorium-page .auditorium-hero-content {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.auditorium-page .auditorium-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aud-gold);
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.4);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.auditorium-page .auditorium-hero-content h1 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
-  letter-spacing: 0.8px;
+  color: #ffffff;
+  margin: 0 0 12px;
+  line-height: 1.2;
 }
 
-/* ============================================================
-   RULES
-============================================================ */
-
-.auditorium-rules {
-  padding: 40px 0;
-  background: #f6f8fb;
+.auditorium-page .auditorium-hero-content p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  margin: 0 auto 22px;
+  max-width: 720px;
 }
 
-.auditorium-rules .auditorium-section-heading {
-  margin-bottom: 0;
+.auditorium-page .auditorium-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
-.auditorium-rules .auditorium-section-heading p {
-  max-width: 480px;
-  margin: 0;
+.auditorium-page .auditorium-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 7px 14px;
+  border-radius: 999px;
 }
 
-.auditorium-rules-list {
+.auditorium-page .auditorium-hero-meta svg {
+  color: var(--aud-gold);
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+/* Main Content Wrapper — 90% Unified Width */
+.auditorium-page .auditorium-content {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.auditorium-page .auditorium-container {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 24px;
 }
 
-.auditorium-rule-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 17px;
-  padding: 17px 19px;
-  border: 1px solid #e4e9ef;
-  border-radius: 10px;
-  background: #ffffff;
-}
-
-.auditorium-rule-item > span {
-  width: 30px;
-  min-width: 30px;
-  color: #c59a18;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-}
-
-.auditorium-rule-item p {
-  margin: 0;
-  color: #637286;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-/* ============================================================
-   FAQ
-============================================================ */
-
-.auditorium-faq {
-  padding: 40px 0;
-  background: #ffffff;
-}
-
-.auditorium-faq .accordion {
-  overflow: hidden;
-  border: 1px solid #e3e8ee;
-  border-radius: 12px;
-}
-
-.auditorium-faq .accordion-item {
-  border: 0;
-  border-bottom: 1px solid #e6ebf0;
-}
-
-.auditorium-faq .accordion-item:last-child {
-  border-bottom: 0;
-}
-
-.auditorium-faq .accordion-button {
-  padding: 18px 22px;
-  color: #294866;
-  background: #ffffff;
-  font-size: 14px;
-  font-weight: 650;
-  box-shadow: none;
-}
-
-.auditorium-faq .accordion-button:not(.collapsed) {
-  color: #002147;
-  background: #f6f9fc;
-  box-shadow: none;
-}
-
-.auditorium-faq .accordion-button:focus {
-  box-shadow: none;
-}
-
-.auditorium-faq .accordion-body {
-  padding: 0 22px 20px;
-  color: #6c7989;
-  font-size: 14px;
-  line-height: 1.8;
-  background: #f6f9fc;
-  text-align: justify !important;
-  text-justify: inter-word;
-}
-
-/* ============================================================
-   CTA
-============================================================ */
-
-.auditorium-cta {
-  padding: 38px 24px;
-  background: #002147;
-  border-radius: 14px;
-  margin-top: 24px;
-  margin-bottom: 35px;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12);
-}
-
-.auditorium-cta-inner {
-  position: relative;
+/* Non-Blocking Error Banner */
+.auditorium-page .auditorium-error-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 35px;
-  padding: 40px 48px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.055);
+  gap: 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  color: #991b1b;
+  padding: 14px 20px;
+  border-radius: 12px;
 }
 
-.auditorium-cta-inner::after {
-  content: "";
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  right: -150px;
-  top: -160px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
+.auditorium-page .auditorium-error-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
 }
 
-.auditorium-cta-label {
-  display: block;
-  margin-bottom: 10px;
-  color: #e7c64e;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.auditorium-cta-inner h2 {
-  margin: 0 0 10px;
+.auditorium-page .auditorium-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #dc2626;
   color: #ffffff;
-  font-size: clamp(24px, 3.5vw, 36px);
-  font-weight: 750;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.auditorium-cta-inner p {
-  max-width: 720px;
+.auditorium-page .auditorium-retry-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* Section Card */
+.auditorium-page .auditorium-section-card {
+  background: var(--aud-surface);
+  border: 1px solid var(--aud-border);
+  border-radius: 16px;
+  padding: 28px 30px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.auditorium-page .auditorium-section-tint {
+  background: #f1f5f9;
+}
+
+.auditorium-page .auditorium-card-full {
+  height: 100%;
+}
+
+.auditorium-page .auditorium-section-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--aud-navy);
+  background: var(--aud-gold-soft);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.auditorium-page .auditorium-section-card h2 {
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--aud-navy);
+  margin: 0 0 10px;
+}
+
+.auditorium-page .auditorium-section-card h2 span {
+  color: #b45309;
+}
+
+.auditorium-page .auditorium-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--aud-muted);
+  margin: 0 0 14px;
+}
+
+.auditorium-page .auditorium-section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 24px;
+}
+
+.auditorium-page .auditorium-section-head p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--aud-muted);
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 14px;
-  line-height: 1.8;
 }
 
-.auditorium-cta-icon {
-  width: 60px;
-  height: 60px;
-  min-width: 60px;
+.auditorium-page .auditorium-intro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.auditorium-page .auditorium-intro-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--aud-navy);
+  background: #f1f5f9;
+  border: 1px solid var(--aud-border);
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+
+.auditorium-page .auditorium-intro-chips svg {
+  color: #d97706;
+  font-size: 0.85rem;
+}
+
+/* Intro Media */
+.auditorium-page .auditorium-intro-media {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--aud-border);
+  background: #f1f5f9;
+  box-shadow: 0 10px 26px rgba(0, 33, 71, 0.1);
+}
+
+.auditorium-page .auditorium-intro-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.auditorium-page .auditorium-intro-media:hover .auditorium-intro-image {
+  transform: scale(1.03);
+}
+
+.auditorium-page .auditorium-intro-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #002147, #0b3466);
+  color: var(--aud-gold);
+  font-size: 3rem;
+}
+
+.auditorium-page .auditorium-intro-placeholder span {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.auditorium-page .auditorium-image-badge {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border-left: 4px solid var(--aud-gold);
+  background: rgba(0, 33, 71, 0.9);
+  color: #ffffff;
+}
+
+.auditorium-page .auditorium-image-badge strong {
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.auditorium-page .auditorium-image-badge span {
+  font-size: 0.78rem;
+  color: var(--aud-gold);
+}
+
+/* Statistics Strip */
+.auditorium-page .auditorium-stats-strip {
+  background: var(--aud-navy);
+  border-radius: 16px;
+  border-bottom: 3px solid var(--aud-gold);
+  padding: 26px 24px;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.14);
+}
+
+.auditorium-page .auditorium-stat-card {
+  height: 100%;
+  padding: 18px 14px;
+  text-align: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.auditorium-page .auditorium-stat-icon {
+  font-size: 1.5rem;
+  color: var(--aud-gold);
+  margin-bottom: 8px;
+}
+
+.auditorium-page .auditorium-stat-card strong {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.auditorium-page .auditorium-stat-card span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+/* Feature Cards */
+.auditorium-page .auditorium-feature-card {
+  height: 100%;
+  padding: 24px 20px;
+  border: 1px solid var(--aud-border);
+  border-radius: 14px;
+  background: #f8fafc;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.auditorium-page .auditorium-feature-card:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+  border-color: var(--aud-gold);
+  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.08);
+}
+
+.auditorium-page .auditorium-feature-icon {
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: var(--aud-navy);
+  font-size: 1.35rem;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.auditorium-page .auditorium-feature-card:hover .auditorium-feature-icon {
+  background: var(--aud-navy);
+  border-color: var(--aud-navy);
+  color: var(--aud-gold);
+}
+
+.auditorium-page .auditorium-feature-card h4 {
+  margin: 0 0 8px;
+  color: var(--aud-navy);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.auditorium-page .auditorium-feature-card p {
+  margin: 0;
+  color: var(--aud-muted);
+  font-size: 0.87rem;
+  line-height: 1.62;
+}
+
+/* Facility Cards */
+.auditorium-page .auditorium-facility-card {
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--aud-border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.auditorium-page .auditorium-facility-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--aud-gold);
+  box-shadow: 0 10px 22px rgba(0, 33, 71, 0.08);
+}
+
+.auditorium-page .auditorium-facility-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: var(--aud-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.auditorium-page .auditorium-facility-card h4 {
+  margin: 0 0 6px;
+  color: var(--aud-navy);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.auditorium-page .auditorium-facility-card p {
+  margin: 0;
+  color: var(--aud-muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+/* Uses & Rules */
+.auditorium-page .auditorium-uses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.auditorium-page .auditorium-use-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--aud-border);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--aud-text);
+}
+
+.auditorium-page .auditorium-use-item svg {
+  color: #d97706;
+  flex-shrink: 0;
+}
+
+.auditorium-page .auditorium-rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.auditorium-page .auditorium-rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--aud-border);
+}
+
+.auditorium-page .auditorium-rule-item span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--aud-navy);
+  color: var(--aud-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.auditorium-page .auditorium-rule-item p {
+  margin: 2px 0 0;
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--aud-text);
+}
+
+/* Gallery Grid */
+.auditorium-page .auditorium-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.auditorium-page .auditorium-gallery-item {
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--aud-border);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 215px;
+  background: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.08);
+}
+
+.auditorium-page .auditorium-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.auditorium-page .auditorium-gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.auditorium-page .auditorium-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 33, 71, 0.75), transparent 55%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 12px;
+}
+
+.auditorium-page .auditorium-gallery-overlay span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 33, 71, 0.9);
+  color: var(--aud-gold);
+  border: 1px solid rgba(253, 185, 19, 0.55);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* FAQ Accordion */
+.auditorium-page .auditorium-faq-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.auditorium-page .accordion-item {
+  border: 1px solid var(--aud-border);
+  border-radius: 12px !important;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: #ffffff;
+}
+
+.auditorium-page .accordion-button {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--aud-navy);
+  background: #ffffff;
+  padding: 16px 20px;
+  box-shadow: none !important;
+}
+
+.auditorium-page .accordion-button:not(.collapsed) {
+  background: #eff6ff;
+  color: var(--aud-navy);
+}
+
+.auditorium-page .accordion-body {
+  font-size: 0.91rem;
+  line-height: 1.65;
+  color: var(--aud-muted);
+  padding: 16px 20px;
+  border-top: 1px solid var(--aud-border);
+}
+
+/* Bottom CTA Banner */
+.auditorium-page .auditorium-cta-banner {
+  background: var(--aud-navy);
+  color: #ffffff;
+  border-radius: 16px;
+  border-bottom: 3px solid var(--aud-gold);
+  padding: 28px 30px;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.12);
+}
+
+.auditorium-page .auditorium-cta-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--aud-gold);
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.4);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.auditorium-page .auditorium-cta-banner h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.auditorium-page .auditorium-cta-banner p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  margin: 0;
+  max-width: 860px;
+}
+
+/* Gallery Lightbox */
+.auditorium-page .auditorium-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2060;
+  background: rgba(0, 17, 38, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auditorium-page .auditorium-lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(253, 185, 19, 0.55);
+}
+
+.auditorium-page .auditorium-lightbox-close,
+.auditorium-page .auditorium-lightbox-nav {
+  position: fixed;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  color: #e7c64e;
-  font-size: 20px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* ============================================================
-   TABLET
-============================================================ */
+.auditorium-page .auditorium-lightbox-close {
+  top: 22px;
+  right: 22px;
+}
 
-@media (max-width: 991px) {
-  .auditorium-hero {
-    min-height: auto;
-    padding: 30px 0 34px;
-    margin-bottom: 20px;
-  }
+.auditorium-page .auditorium-lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
 
-  .auditorium-introduction,
-  .auditorium-features,
-  .auditorium-facilities,
-  .auditorium-uses,
-  .auditorium-gallery,
-  .auditorium-rules,
-  .auditorium-faq {
-    padding: 35px 0;
-  }
+.auditorium-page .auditorium-lightbox-nav.is-prev {
+  left: 20px;
+}
 
-  .auditorium-statistics,
-  .auditorium-cta {
-    padding: 32px 0;
-  }
+.auditorium-page .auditorium-lightbox-nav.is-next {
+  right: 20px;
+}
 
-  .auditorium-intro-content {
-    padding-right: 0;
-  }
+.auditorium-page .auditorium-lightbox-close:hover,
+.auditorium-page .auditorium-lightbox-nav:hover {
+  background: var(--aud-gold);
+  border-color: var(--aud-gold);
+  color: var(--aud-navy);
+}
 
-  .auditorium-intro-image-wrapper {
-    height: 380px;
-    margin-left: 0;
-  }
-
-  .auditorium-stat-card {
-    padding: 18px 10px;
-  }
-
-  .auditorium-stat-card:nth-child(2)::after {
-    display: none;
-  }
-
-  .auditorium-gallery-grid {
-    gap: 14px;
-  }
-
-  .auditorium-gallery-item {
-    height: 230px;
-  }
-
-  .auditorium-gallery-item:nth-child(2),
-  .auditorium-gallery-item:nth-child(5) {
-    height: 270px;
-  }
-
-  .auditorium-cta-inner {
-    padding: 35px;
+/* Responsive Breakpoints */
+@media (max-width: 992px) {
+  .auditorium-page .auditorium-status,
+  .auditorium-page .auditorium-hero,
+  .auditorium-page .auditorium-content {
+    width: 92%;
+    max-width: 92%;
   }
 }
 
-/* ============================================================
-   MOBILE
-============================================================ */
-
-@media (max-width: 767px) {
-  .auditorium-hero {
-    min-height: auto;
-    padding: 26px 0 30px;
+@media (max-width: 768px) {
+  .auditorium-page {
+    padding: 20px 0 48px;
   }
 
-  .auditorium-hero-content {
-    padding: 0;
+  .auditorium-page .auditorium-status,
+  .auditorium-page .auditorium-hero,
+  .auditorium-page .auditorium-content {
+    width: 94%;
+    max-width: 94%;
   }
 
-  .auditorium-hero-content h1 {
-    font-size: 28px;
+  .auditorium-page .auditorium-hero {
+    padding: 36px 20px;
   }
 
-  .auditorium-introduction,
-  .auditorium-features,
-  .auditorium-facilities,
-  .auditorium-uses,
-  .auditorium-gallery,
-  .auditorium-rules,
-  .auditorium-faq {
-    padding: 28px 0;
-  }
-
-  .auditorium-statistics,
-  .auditorium-cta {
-    padding: 28px 0;
-  }
-
-  .auditorium-section-heading {
-    margin-bottom: 20px;
-  }
-
-  .auditorium-section-heading h2,
-  .auditorium-intro-content h2 {
-    font-size: 26px;
-  }
-
-  .auditorium-section-heading p {
-    font-size: 13.5px;
-    line-height: 1.65;
-  }
-
-  .auditorium-intro-image-wrapper {
-    height: 300px;
-  }
-
-  .auditorium-image-badge {
-    left: 18px;
-    bottom: 18px;
-  }
-
-  .auditorium-feature-card {
+  .auditorium-page .auditorium-section-card,
+  .auditorium-page .auditorium-cta-banner,
+  .auditorium-page .auditorium-stats-strip {
     padding: 22px 18px;
   }
 
-  .auditorium-stat-card {
-    padding: 14px 10px;
+  .auditorium-page .auditorium-intro-media {
+    height: 280px;
   }
 
-  .auditorium-stat-card::after {
-    display: none !important;
-  }
-
-  .auditorium-stat-card strong {
-    font-size: 26px;
-  }
-
-  .auditorium-facility-card {
-    padding: 18px;
-  }
-
-  .auditorium-uses-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .auditorium-gallery-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .auditorium-gallery-item,
-  .auditorium-gallery-item:nth-child(2),
-  .auditorium-gallery-item:nth-child(5) {
-    height: 200px;
-  }
-
-  .auditorium-gallery-overlay {
-    opacity: 1;
-  }
-
-  .auditorium-rule-item {
-    padding: 13px;
-  }
-
-  .auditorium-faq .accordion-button {
-    padding: 15px;
-    font-size: 13px;
-  }
-
-  .auditorium-faq .accordion-body {
-    padding: 0 15px 15px;
-    font-size: 13px;
-  }
-
-  .auditorium-cta-inner {
+  .auditorium-page .auditorium-error-banner {
     flex-direction: column;
     align-items: flex-start;
-    padding: 28px 20px;
-  }
-
-  .auditorium-cta-icon {
-    width: 50px;
-    height: 50px;
-    min-width: 50px;
   }
 }
 
-/* ============================================================
-   SMALL MOBILE
-============================================================ */
-
 @media (max-width: 480px) {
-  .auditorium-hero {
-    min-height: auto;
-    padding: 22px 0 26px;
+  .auditorium-page .auditorium-status,
+  .auditorium-page .auditorium-hero,
+  .auditorium-page .auditorium-content {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
   }
 
-  .auditorium-hero-content {
-    padding: 0;
+  .auditorium-page .auditorium-hero {
+    padding: 30px 16px;
   }
 
-  .auditorium-hero-content h1 {
-    font-size: 24px;
+  .auditorium-page .auditorium-section-card,
+  .auditorium-page .auditorium-cta-banner,
+  .auditorium-page .auditorium-stats-strip {
+    padding: 18px 14px;
   }
 
-  .auditorium-hero-tag {
-    font-size: 10px;
-    letter-spacing: 2px;
+  .auditorium-page .auditorium-intro-media {
+    height: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auditorium-page * {
+    transition: none !important;
+    animation: none !important;
   }
 
-  .auditorium-section-tag {
-    font-size: 10px;
-  }
-
-  .auditorium-section-heading h2,
-  .auditorium-intro-content h2 {
-    font-size: 23px;
-  }
-
-  .auditorium-intro-image-wrapper {
-    height: 250px;
-  }
-
-  .auditorium-intro-content p {
-    font-size: 13px;
-  }
-
-  .auditorium-gallery-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .auditorium-gallery-item,
-  .auditorium-gallery-item:nth-child(2),
-  .auditorium-gallery-item:nth-child(5) {
-    height: 220px;
-  }
-
-  .auditorium-use-item {
-    min-height: 48px;
-    padding: 10px 12px;
-  }
-
-  .auditorium-cta-inner h2 {
-    font-size: 23px;
+  .auditorium-page .auditorium-feature-card:hover,
+  .auditorium-page .auditorium-facility-card:hover,
+  .auditorium-page .auditorium-intro-media:hover .auditorium-intro-image,
+  .auditorium-page .auditorium-gallery-item:hover img,
+  .auditorium-page .auditorium-retry-btn:hover {
+    transform: none !important;
   }
 }

@@ -1,430 +1,806 @@
-/* =========================================================
-   CDC TEAM PUBLIC PAGE
-========================================================= */
+/* ==========================================================================
+   CDC Team Page Styles — IMSEC Institutional Theme (Navy #002147, Gold #fdb913)
+   ========================================================================== */
 
 .cdc-team-page {
-  width: 100%;
   min-height: 100vh;
-  padding: 0 0 50px;
-  background: #f6f8fb;
-  color: #172033;
-  box-sizing: border-box;
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  padding-bottom: 56px;
 }
 
-.cdc-team-container {
+/* Loading State */
+.cdc-team-page .cdc-team-status {
+  min-height: 60vh;
   width: 90%;
   max-width: 90%;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #475569;
+  text-align: center;
 }
 
-@media (max-width: 768px) {
-  .cdc-team-container,
-  .cdc-hero-container {
-    width: 94%;
-    max-width: 94%;
-  }
+.cdc-team-page .cdc-team-status .spinner-border {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #002147;
+  border-width: 0.24em;
 }
 
-/* =========================================================
-   HERO
-========================================================= */
-
-.cdc-hero {
-  position: relative;
-  width: 100%;
-  padding: 38px 20px 42px;
-  margin-bottom: 24px;
-  background: #002147;
-  border-bottom: 2px solid #fdb913;
-  border-radius: 0;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12);
-  color: #ffffff;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-.cdc-hero-container {
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-.hero-content span {
-  display: inline-block;
-  margin: 0 auto 10px auto !important;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  text-align: center !important;
-}
-
-.hero-content h1 {
-  margin: 0 auto;
-  color: #ffffff;
-  font-size: clamp(26px, 3.5vw, 36px);
-  line-height: 1.2;
-  font-weight: 750;
-  letter-spacing: -0.5px;
-  text-align: center !important;
-  width: 100%;
-}
-
-.hero-content p {
-  max-width: 750px;
-  margin: 8px auto 0 !important;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 13.5px;
-  line-height: 1.6;
-  text-align: center !important;
-}
-
-/* =========================================================
-   TEAM SECTION
-========================================================= */
-
-.team-section {
-  padding: 10px 0 45px;
-  background: transparent;
-}
-
-/* =========================================================
-   SECTION TITLE
-========================================================= */
-
-.section-title {
-  margin-bottom: 25px;
-}
-
-.section-title span {
-  display: block;
-  margin-bottom: 6px;
-  color: #1764aa;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-
-.section-title h2 {
+.cdc-team-page .cdc-team-status h3 {
   margin: 0;
-  color: #102d57;
-  font-size: 29px;
-  line-height: 1.25;
-  font-weight: 800;
+  color: #002147;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
-.section-title h2::after {
-  content: "";
-  display: block;
-  width: 48px;
-  height: 3px;
-  margin-top: 9px;
-  border-radius: 5px;
-  background: #1764aa;
+.cdc-team-page .cdc-team-status p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #64748b;
 }
 
-/* =========================================================
-   HORIZONTAL TEAM WRAPPER & ROW
-========================================================= */
-
-.team-horizontal-wrapper {
-  width: 100%;
+/* Hero Banner (90% Unified Width, Centered Content, Simple Solid Navy) */
+.cdc-team-page .cdc-hero {
+  width: 90%;
+  max-width: 90%;
+  margin: 28px auto 28px;
+  background: #002147;
+  background-image: none;
+  color: #ffffff;
+  border-radius: 16px;
+  border-bottom: 3px solid #fdb913;
+  padding: 44px 36px;
+  box-shadow: 0 12px 30px rgba(0, 33, 71, 0.14);
+  position: relative;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
-.team-horizontal-row {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch;
-  gap: 22px;
+.cdc-team-page .cdc-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cdc-team-page .cdc-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.4);
+  color: #fdb913;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.cdc-team-page .cdc-hero-content h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.cdc-team-page .cdc-hero-content p {
+  margin: 0 auto 22px;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 760px;
+}
+
+.cdc-team-page .cdc-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cdc-team-page .cdc-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.cdc-team-page .cdc-hero-meta span svg {
+  color: #fdb913;
+  flex-shrink: 0;
+}
+
+/* Main Content Area (90% Unified Width) */
+.cdc-team-page .cdc-content {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.cdc-team-page .cdc-team-container {
   width: 100%;
-  margin: 0 !important;
-  padding: 5px 3px 18px;
-  overflow-x: auto !important;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: #b8c3d0 #f1f3f6;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.team-horizontal-row::-webkit-scrollbar {
-  height: 7px;
+/* Error Banner */
+.cdc-team-page .cdc-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: #991b1b;
 }
 
-.team-horizontal-row::-webkit-scrollbar-track {
-  background: #f1f3f6;
-  border-radius: 10px;
+.cdc-team-page .cdc-error-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
 }
 
-.team-horizontal-row::-webkit-scrollbar-thumb {
-  background: #b8c3d0;
-  border-radius: 10px;
+.cdc-team-page .cdc-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #002147;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.team-horizontal-row::-webkit-scrollbar-thumb:hover {
-  background: #8f9baa;
+.cdc-team-page .cdc-retry-btn:hover {
+  background: #0b3366;
+  transform: translateY(-1px);
 }
 
-/* =========================================================
-   TEAM COLUMN
-========================================================= */
-
-.team-column {
-  flex: 0 0 340px !important;
-  width: 340px !important;
-  max-width: 340px !important;
-  min-width: 340px !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-/* =========================================================
-   TEAM CARD
-========================================================= */
-
-.team-card {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border: 1px solid #e0e4e9 !important;
-  border-radius: 0 !important;
+/* Shared Section Card & Typography */
+.cdc-team-page .cdc-section {
   background: #ffffff;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 28px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 }
 
-.team-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+.cdc-team-page .cdc-section-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #002147;
+  background: rgba(253, 185, 19, 0.22);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
 }
 
-.team-image {
+.cdc-team-page .cdc-section h2 {
+  margin: 0 0 10px;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #002147;
+}
+
+.cdc-team-page .cdc-section > p,
+.cdc-team-page .cdc-section .cdc-directory-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.cdc-team-page .cdc-intro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cdc-team-page .cdc-intro-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #002147;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.cdc-team-page .cdc-intro-chips span svg {
+  color: #d97706;
+}
+
+.cdc-team-page .cdc-highlight-box {
+  height: 100%;
+  padding: 26px 24px;
+  border-radius: 14px;
+  background: #002147;
+  border-bottom: 3px solid #fdb913;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.14);
+}
+
+.cdc-team-page .cdc-highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #fdb913;
+  color: #002147;
+  font-size: 1.25rem;
+}
+
+.cdc-team-page .cdc-highlight-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cdc-team-page .cdc-highlight-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.66;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Pillars Grid */
+.cdc-team-page .cdc-pillar-card {
+  height: 100%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #002147;
+  border-radius: 14px;
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cdc-team-page .cdc-pillar-card:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 33, 71, 0.08);
+  border-top-color: #fdb913;
+}
+
+.cdc-team-page .cdc-pillar-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(0, 33, 71, 0.08);
+  color: #002147;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cdc-team-page .cdc-pillar-card:hover .cdc-pillar-icon {
+  background: #002147;
+  color: #fdb913;
+}
+
+.cdc-team-page .cdc-pillar-card h4 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #002147;
+}
+
+.cdc-team-page .cdc-pillar-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* Directory Head & Filters */
+.cdc-team-page .cdc-directory-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.cdc-team-page .cdc-count-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #002147;
+  color: #fdb913;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cdc-team-page .cdc-count-chip span {
+  color: #ffffff;
+}
+
+.cdc-team-page .cdc-count-chip strong {
+  color: #fdb913;
+}
+
+.cdc-team-page .cdc-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.cdc-team-page .cdc-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
   width: 100%;
-  height: 300px;
-  overflow: hidden;
-  background: #f1f3f5;
+  max-width: 520px;
 }
 
-.team-image img {
-  display: block;
+.cdc-team-page .cdc-search-icon {
+  position: absolute;
+  left: 14px;
+  color: #64748b;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.cdc-team-page .cdc-search-box input {
+  width: 100%;
+  height: 42px;
+  padding: 9px 38px 9px 40px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.cdc-team-page .cdc-search-box input:focus {
+  background: #ffffff;
+  border-color: #002147;
+  box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
+}
+
+.cdc-team-page .cdc-search-clear-btn {
+  position: absolute;
+  right: 9px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cdc-team-page .cdc-search-clear-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.cdc-team-page .cdc-role-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cdc-team-page .cdc-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.cdc-team-page .cdc-role-pill span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cdc-team-page .cdc-role-pill:hover {
+  border-color: #002147;
+  color: #002147;
+  background: #ffffff;
+}
+
+.cdc-team-page .cdc-role-pill.is-active {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+}
+
+.cdc-team-page .cdc-role-pill.is-active span {
+  background: #fdb913;
+  color: #002147;
+}
+
+.cdc-team-page .cdc-reset-pills-btn {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #002147;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+/* Members Responsive Grid */
+.cdc-team-page .cdc-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.cdc-team-page .cdc-member-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.cdc-team-page .cdc-member-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(0, 33, 71, 0.11);
+  border-color: #cbd5e1;
+}
+
+.cdc-team-page .cdc-member-media {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.cdc-team-page .cdc-member-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: top center;
+  display: block;
   transition: transform 0.3s ease;
 }
 
-.team-card:hover .team-image img {
-  transform: scale(1.02);
+.cdc-team-page .cdc-member-card:hover .cdc-member-media img {
+  transform: scale(1.03);
 }
 
-.team-no-image {
+.cdc-team-page .cdc-member-no-image {
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #a0a8b2;
-  font-size: 50px;
+  color: #94a3b8;
+  font-size: 3rem;
 }
 
-.team-card .card-body {
-  padding: 17px 20px 18px;
-  background: #ffffff;
+.cdc-team-page .cdc-member-role-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 33, 71, 0.92);
+  border: 1px solid rgba(253, 185, 19, 0.65);
+  color: #fdb913;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
-.team-card h4 {
-  margin: 0 0 10px;
-  color: #064f8d;
-  font-size: 19px;
-  line-height: 1.35;
-  font-weight: 800;
-}
-
-.team-designation {
+.cdc-team-page .cdc-member-body {
+  flex: 1;
   display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 7px;
-  color: #222222;
-  font-size: 14px;
-  line-height: 1.4;
+  flex-direction: column;
+  padding: 20px;
 }
 
-.team-designation svg {
-  flex-shrink: 0;
-  color: #111111;
-  font-size: 14px;
+.cdc-team-page .cdc-member-body h4 {
+  margin: 0 0 6px;
+  color: #002147;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.team-email {
+.cdc-team-page .cdc-member-designation {
   display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #222222;
-  font-size: 14px;
-  line-height: 1.4;
+  align-items: flex-start;
+  gap: 8px;
+  color: #334155;
+  font-size: 0.89rem;
+  font-weight: 500;
+  line-height: 1.45;
+  margin-bottom: 12px;
 }
 
-.team-email svg {
+.cdc-team-page .cdc-member-designation svg {
+  color: #d97706;
   flex-shrink: 0;
-  color: #111111;
-  font-size: 14px;
+  margin-top: 3px;
 }
 
-.team-email span {
+.cdc-team-page .cdc-member-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.cdc-team-page .cdc-member-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #002147;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.cdc-team-page .cdc-member-chips span svg {
+  color: #d97706;
+}
+
+.cdc-team-page .cdc-member-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.cdc-team-page .cdc-contact-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  font-size: 0.84rem;
+  text-decoration: none;
   min-width: 0;
+  transition: color 0.15s ease;
+}
+
+.cdc-team-page .cdc-contact-line:hover {
+  color: #002147;
+}
+
+.cdc-team-page .cdc-contact-line svg {
+  color: #002147;
+  flex-shrink: 0;
+  font-size: 0.82rem;
+}
+
+.cdc-team-page .cdc-contact-line span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.team-phone {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 7px;
-  color: #222222;
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.team-phone svg {
-  flex-shrink: 0;
-  color: #111111;
-  font-size: 13px;
-}
-
-.team-buttons {
+.cdc-team-page .cdc-member-actions {
+  margin-top: auto;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
 }
 
-.linkedin-btn {
-  width: 38px;
-  height: 36px;
-  flex: 0 0 38px;
-  display: flex !important;
+.cdc-team-page .cdc-linkedin-btn {
+  width: 40px;
+  height: 38px;
+  flex-shrink: 0;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 !important;
-  border: none !important;
-  border-radius: 5px !important;
-  background: #0a66c2 !important;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
+  border-radius: 10px;
+  background: #0a66c2;
+  color: #ffffff;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.18s ease, transform 0.18s ease;
 }
 
-.linkedin-btn:hover {
-  background: #084f96 !important;
+.cdc-team-page .cdc-linkedin-btn:hover {
+  background: #084d93;
+  color: #ffffff;
   transform: translateY(-1px);
 }
 
-.profile-btn {
+.cdc-team-page .cdc-profile-btn {
   flex: 1;
-  height: 36px;
-  display: flex !important;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 12px !important;
-  border: none !important;
-  border-radius: 5px !important;
-  background: #1764aa !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
 }
 
-.profile-btn:hover {
-  background: #0e4e8c !important;
+.cdc-team-page .cdc-profile-btn:hover {
+  background: #0b3366;
   transform: translateY(-1px);
 }
 
-/* =========================================================
-   STATUS
-========================================================= */
+/* Empty State */
+.cdc-team-page .cdc-empty-box {
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 38px 24px;
+}
 
-.cdc-team-status {
-  min-height: 65vh;
+.cdc-team-page .cdc-empty-box svg {
+  color: #94a3b8;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.cdc-team-page .cdc-empty-box h4 {
+  margin: 0 0 6px;
+  color: #002147;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.cdc-team-page .cdc-empty-box p {
+  margin: 0 auto;
+  color: #64748b;
+  font-size: 0.91rem;
+  max-width: 520px;
+}
+
+/* Bottom CTA Banner */
+.cdc-team-page .cdc-cta-banner {
+  background: #002147;
+  color: #ffffff;
+  border-radius: 16px;
+  border-bottom: 3px solid #fdb913;
+  padding: 28px 30px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  box-shadow: 0 10px 26px rgba(0, 33, 71, 0.14);
+}
+
+.cdc-team-page .cdc-cta-badge {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 40px;
-  text-align: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.18);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: #fdb913;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.cdc-team-status > svg {
-  margin-bottom: 18px;
-  color: #1764aa;
-  font-size: 42px;
-}
-
-.cdc-team-status .spinner-border {
-  width: 38px;
-  height: 38px;
-  margin-bottom: 18px;
-}
-
-.cdc-team-status h3 {
+.cdc-team-page .cdc-cta-banner h3 {
   margin: 0;
-  color: #102d57;
-  font-size: 23px;
-  font-weight: 800;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #ffffff;
 }
 
-.cdc-team-status p {
-  margin: 9px 0 0;
-  color: #667085;
-  font-size: 14px;
+.cdc-team-page .cdc-cta-banner p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 780px;
+  line-height: 1.62;
 }
 
-/* =========================================================
-   PROFILE MODAL
-========================================================= */
+/* ==========================================================================
+   Scoped Profile Modal (.cdc-team-modal)
+   ========================================================================== */
+.cdc-team-modal .modal-header {
+  background: #002147;
+  color: #ffffff;
+  border-bottom: 3px solid #fdb913;
+}
 
-.cdc-profile-modal-image {
+.cdc-team-modal .modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.cdc-team-modal .cdc-profile-modal-image {
   display: block;
   width: 100%;
   max-width: 240px;
   height: 270px;
   margin: 0 auto;
   object-fit: cover;
-  border-radius: 11px;
-  border: 1px solid #e0e6ee;
+  object-position: top center;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
 }
 
-.cdc-profile-modal-no-image {
+.cdc-team-modal .cdc-profile-modal-no-image {
   width: 100%;
   max-width: 240px;
   height: 270px;
@@ -432,174 +808,139 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  border-radius: 11px;
-  background: #f1f4f8;
-  color: #9aa4b2;
-  font-size: 45px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 3rem;
 }
 
-.cdc-modal-role {
-  display: inline-flex;
-  padding: 5px 9px;
-  margin-bottom: 9px;
-  border-radius: 5px;
-  background: #eaf3fc;
-  color: #1764aa;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+.cdc-team-modal .cdc-modal-role {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.22);
+  color: #002147;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.modal-dialog {
-  max-height: calc(100vh - 30px);
-}
-
-.modal-content {
-  max-height: calc(100vh - 30px);
-}
-
-.modal-dialog-scrollable .modal-body {
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch;
-}
-
-.modal .cdc-modal-role + h3 {
+.cdc-team-modal h3 {
   margin: 0;
-  color: #102d57;
-  font-size: 25px;
-  font-weight: 800;
+  color: #002147;
+  font-size: 1.45rem;
+  font-weight: 700;
 }
 
-.modal .cdc-modal-role + h3 + h5 {
-  margin: 5px 0 20px;
-  color: #1764aa;
-  font-size: 14px;
+.cdc-team-modal h5 {
+  margin: 4px 0 16px;
+  color: #475569;
+  font-size: 0.96rem;
   font-weight: 600;
 }
 
-.modal .modal-body p {
-  color: #596579;
-  font-size: 14px;
-  line-height: 1.7;
+.cdc-team-modal .modal-body p {
+  color: #334155;
+  font-size: 0.91rem;
+  line-height: 1.65;
+  margin-bottom: 8px;
 }
 
-.modal .modal-body p svg {
-  margin-right: 7px;
-  color: #1764aa;
+.cdc-team-modal .modal-body p svg {
+  margin-right: 8px;
+  color: #002147;
 }
 
-.modal .modal-body p strong {
-  color: #344054;
+.cdc-team-modal .modal-body a {
+  color: #002147;
+  text-decoration: none;
+  font-weight: 500;
 }
 
-.cdc-modal-section {
-  margin-top: 25px;
-  padding-top: 20px;
-  border-top: 1px solid #e5e9ef;
+.cdc-team-modal .modal-body a:hover {
+  text-decoration: underline;
 }
 
-.cdc-modal-section h5 {
+.cdc-team-modal .cdc-modal-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cdc-team-modal .cdc-modal-section h5 {
   margin: 0 0 8px;
-  color: #102d57;
-  font-size: 15px;
-  font-weight: 800;
+  color: #002147;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
-.cdc-modal-section p {
-  margin: 0;
-  color: #596579;
-  font-size: 14px;
-  line-height: 1.85;
+.cdc-team-modal .cdc-modal-linkedin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0a66c2;
+  border-color: #0a66c2;
+  color: #ffffff;
+  font-weight: 600;
 }
 
-/* =========================================================
-   MEDIA QUERIES
-========================================================= */
+.cdc-team-modal .cdc-modal-linkedin-btn:hover {
+  background: #084d93;
+  border-color: #084d93;
+}
 
+/* Responsive Breakpoints (Unified 92% / 94% / calc(100% - 24px)) */
 @media (max-width: 992px) {
-  .team-column {
-    flex: 0 0 320px !important;
-    width: 320px !important;
-    max-width: 320px !important;
-    min-width: 320px !important;
+  .cdc-team-page .cdc-hero,
+  .cdc-team-page .cdc-content,
+  .cdc-team-page .cdc-team-status {
+    width: 92%;
+    max-width: 92%;
+  }
+
+  .cdc-team-page .cdc-hero {
+    padding: 36px 26px;
   }
 }
 
 @media (max-width: 768px) {
-  .cdc-hero {
-    padding: 24px 0 28px;
-    margin-bottom: 20px;
+  .cdc-team-page .cdc-hero,
+  .cdc-team-page .cdc-content,
+  .cdc-team-page .cdc-team-status {
+    width: 94%;
+    max-width: 94%;
   }
 
-  .hero-content h1 {
-    font-size: 24px;
+  .cdc-team-page .cdc-hero {
+    margin: 18px auto 20px;
+    padding: 28px 18px;
+    border-radius: 14px;
   }
 
-  .hero-content p {
-    font-size: 13px;
+  .cdc-team-page .cdc-section,
+  .cdc-team-page .cdc-cta-banner {
+    padding: 20px 18px;
   }
 
-  .team-section {
-    padding: 10px 0 35px;
-  }
-
-  .section-title {
-    margin-bottom: 20px;
-  }
-
-  .section-title h2 {
-    font-size: 25px;
-  }
-
-  .team-horizontal-row {
-    gap: 15px;
-  }
-
-  .team-column {
-    flex: 0 0 300px !important;
-    width: 300px !important;
-    max-width: 300px !important;
-    min-width: 300px !important;
-  }
-
-  .team-image {
-    height: 270px;
+  .cdc-team-page .cdc-reset-pills-btn {
+    margin-left: 0;
   }
 }
 
 @media (max-width: 480px) {
-  .cdc-team-container,
-  .cdc-hero-container {
+  .cdc-team-page .cdc-hero,
+  .cdc-team-page .cdc-content,
+  .cdc-team-page .cdc-team-status {
     width: calc(100% - 24px);
     max-width: calc(100% - 24px);
   }
+}
 
-  .cdc-hero {
-    padding: 20px 0 24px;
-    margin-bottom: 16px;
-  }
-
-  .hero-content h1 {
-    font-size: 22px;
-  }
-
-  .team-column {
-    flex: 0 0 285px !important;
-    width: 285px !important;
-    max-width: 285px !important;
-    min-width: 285px !important;
-  }
-
-  .team-image {
-    height: 255px;
-  }
-
-  .team-card h4 {
-    font-size: 18px;
-  }
-
-  .team-email {
-    font-size: 13px;
+@media (prefers-reduced-motion: reduce) {
+  .cdc-team-page * {
+    transition: none !important;
+    animation: none !important;
   }
 }

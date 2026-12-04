@@ -5,25 +5,32 @@
 .ims-group-image-page {
   width: 100%;
   min-height: 100vh;
+  overflow-x: hidden;
   background: #ffffff;
   color: #172033;
 }
 
 /* =========================================
-   HERO (Solid Footer Theme #002147)
+   HERO (Solid Footer Theme #002147, 90% WIDTH)
 ========================================= */
 
 .ims-group-image-hero {
   position: relative;
+  width: 90%;
+  max-width: 90%;
+  margin: 28px auto 24px;
   min-height: 180px;
   display: flex !important;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 30px 15px;
+  padding: 36px 24px;
   background: #002147 !important;
   background-image: none !important;
-  border-bottom: 2px solid #fdb913;
+  border-bottom: 3px solid #fdb913;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
   color: #ffffff;
 }
 
@@ -77,8 +84,18 @@
 ========================================= */
 
 .ims-group-image-content {
-  padding: 38px 0 45px;
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto;
+  padding: 20px 0 45px;
   background: #ffffff;
+}
+
+.ims-group-image-content .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
 
 /* =========================================
@@ -330,9 +347,17 @@
 ========================================= */
 
 @media (max-width: 768px) {
+  .ims-group-image-hero,
+  .ims-group-image-content {
+    width: 94%;
+    max-width: 94%;
+  }
+
   .ims-group-image-hero {
     min-height: 150px;
-    padding: 20px 15px;
+    margin: 18px auto 18px;
+    padding: 24px 16px;
+    border-radius: 14px;
   }
 
   .ims-group-image-hero-content h1 {
@@ -340,7 +365,7 @@
   }
 
   .ims-group-image-content {
-    padding: 30px 0 40px;
+    padding: 16px 0 40px;
   }
 
   .ims-group-image-card-content {

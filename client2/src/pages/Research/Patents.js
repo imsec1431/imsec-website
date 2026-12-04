@@ -1,11 +1,28 @@
-import React, { useState, useEffect } from "react";
-import { Row, Col, Spinner } from "react-bootstrap";
-import { FaSearch, FaExternalLinkAlt, FaAward } from "react-icons/fa";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Col, Form, Pagination, Row, Spinner } from "react-bootstrap";
 import {
-  getPublicPatents,
+  FaAward,
+  FaCalendarAlt,
+  FaCheckCircle,
+  FaExclamationCircle,
+  FaExternalLinkAlt,
+  FaFileSignature,
+  FaLightbulb,
+  FaSearch,
+  FaShieldAlt,
+  FaSyncAlt,
+  FaTimes,
+} from "react-icons/fa";
+import {
   getPublicPatentContent,
+  getPublicPatents,
 } from "../../services/patentService.js";
 import "./Patents.css";
+
+const DEFAULT_ABOUT_IMAGE =
+  "https://images.unsplash.com/photo-1581092335397-9583eb92d232?w=1200&q=80";
+
+const STATUS_FILTERS = ["All", "Granted", "Published", "Filed"];
 
 const Patents = () => {
   const [patents, setPatents] = useState([]);
@@ -17,118 +34,266 @@ const Patents = () => {
   });
   const [content, setContent] = useState(null);
   const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [patentsRes, contentRes] = await Promise.all([
-          getPublicPatents(),
-          getPublicPatentContent(),
-        ]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 20;
 
-        setPatents(patentsRes.data || []);
-        if (patentsRes.stats) {
-          setStats(patentsRes.stats);
+  const fetchData = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const [patentsRes, contentRes] = await Promise.allSettled([
+        getPublicPatents(),
+        getPublicPatentContent(),
+      ]);
+
+      if (patentsRes.status === "fulfilled") {
+        setPatents(patentsRes.value?.data || []);
+        if (patentsRes.value?.stats) {
+          setStats(patentsRes.value.stats);
         }
-        if (contentRes.data) {
-          setContent(contentRes.data);
-        }
-      } catch (err) {
-        console.error("Failed to load patent page data:", err);
-      } finally {
-        setLoading(false);
       }
-    };
 
-    fetchData();
+      if (contentRes.status === "fulfilled" && contentRes.value?.data) {
+        setContent(contentRes.value.data);
+      }
+
+      if (
+        patentsRes.status === "rejected" &&
+        contentRes.status === "rejected"
+      ) {
+        setError("Unable to load patent information right now.");
+      } else if (patentsRes.status === "rejected") {
+        setError("Unable to load the patents directory right now.");
+      }
+    } catch (err) {
+      console.error("Failed to load patent page data:", err);
+      setError("Unable to load patent information right now.");
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const filteredPatents = patents.filter(
-    (item) =>
-      item.title?.toLowerCase().includes(search.toLowerCase()) ||
-      item.inventors?.toLowerCase().includes(search.toLowerCase()) ||
-      item.applicationNo?.includes(search)
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  const statusCounts = useMemo(() => {
+    const counts = { All: patents.length, Granted: 0, Published: 0, Filed: 0 };
+    for (const item of patents) {
+      const normalized = item.status || "Filed";
+      counts[normalized] = (counts[normalized] || 0) + 1;
+    }
+    return counts;
+  }, [patents]);
+
+  const hasActiveFilters = Boolean(search.trim()) || statusFilter !== "All";
+
+  const clearFilters = () => {
+    setSearch("");
+    setStatusFilter("All");
+    setCurrentPage(1);
+  };
+
+  const filteredPatents = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    return patents.filter((item) => {
+      const matchesSearch =
+        !query ||
+        [
+          item.title,
+          item.inventors,
+          item.applicationNo,
+          item.applicant,
+          item.patentNo,
+          item.status,
+        ]
+          .filter(Boolean)
+          .some((val) => String(val).toLowerCase().includes(query));
+
+      const itemStatus = item.status || "Filed";
+      const matchesStatus =
+        statusFilter === "All" || itemStatus === statusFilter;
+
+      return matchesSearch && matchesStatus;
+    });
+  }, [patents, search, statusFilter]);
+
+  const totalPages = Math.ceil(filteredPatents.length / itemsPerPage);
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentPatents = filteredPatents.slice(
+    indexOfFirstItem,
+    indexOfLastItem
   );
+
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+    const tableElement = document.getElementById("patents-table-view");
+    if (tableElement) {
+      tableElement.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   const dynamicStats = [
     {
       id: 1,
+      icon: <FaFileSignature />,
       number: stats.filed ? `${stats.filed}+` : "150+",
       title: "Patents Filed",
     },
     {
       id: 2,
+      icon: <FaAward />,
       number: stats.granted ? `${stats.granted}+` : "40+",
       title: "Patents Granted",
     },
     {
       id: 3,
+      icon: <FaShieldAlt />,
       number: stats.published ? `${stats.published}` : "12",
-      title: "Copyrights / Published",
+      title: "Published Patents",
     },
     {
       id: 4,
-      number: stats.total ? `${stats.total}` : "18",
+      icon: <FaLightbulb />,
+      number: stats.total ? `${stats.total}` : `${patents.length || 18}`,
       title: "Total Innovations",
     },
   ];
 
+  const timelineItems =
+    content?.timeline && content.timeline.length > 0
+      ? content.timeline
+      : [
+          { year: "2022", count: "15 Filed" },
+          { year: "2023", count: "28 Filed" },
+          { year: "2024", count: "42 Filed" },
+          { year: "2025", count: "55 Filed" },
+        ];
+
+  const aboutImage = content?.aboutImage || DEFAULT_ABOUT_IMAGE;
+
   if (loading) {
     return (
-      <div className="patents-page">
+      <main className="patents-page">
         <div className="patents-status">
-          <div className="text-center">
-            <Spinner
-              animation="border"
-              role="status"
-              style={{
-                width: "42px",
-                height: "42px",
-                color: "#002147",
-              }}
-            />
-            <p className="mt-3 text-muted">Loading Patents...</p>
-          </div>
+          <Spinner animation="border" />
+          <p>Loading Patents...</p>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
     <main className="patents-page">
-      {/* ================= Hero Banner ================= */}
+      {/* ================= Hero Banner (90% Width) ================= */}
       <section className="patents-hero">
         <div className="patents-hero-content">
+          <span className="patent-hero-eyebrow">
+            {content?.sectionTag || "RESEARCH & INNOVATION"}
+          </span>
           <h1>Patents &amp; Intellectual Property</h1>
+          <p>
+            Protecting novel inventions, engineering prototypes, and applied
+            breakthroughs by IMSEC faculty members and student inventors.
+          </p>
+
+          <div className="patent-hero-meta">
+            <span>
+              <FaLightbulb />
+              <strong>{patents.length}</strong> Patent Records
+            </span>
+            <span>
+              <FaAward />
+              <strong>{statusCounts.Granted}</strong> Granted
+            </span>
+            <span>
+              <FaShieldAlt />
+              <strong>{statusCounts.Published}</strong> Published
+            </span>
+          </div>
         </div>
       </section>
 
-      {/* ================= Content Area ================= */}
+      {/* ================= Content Area (90% Width) ================= */}
       <section className="patents-content">
         <div className="patents-container">
-          {/* Introduction Box */}
-          <div
-            className="patents-introduction"
-            style={{ textAlign: "justify" }}
-          >
-            <p style={{ textAlign: "justify" }}>
-              {content?.description1 ||
-                "IMS Engineering College promotes innovation, creativity and intellectual property through quality research and patent filing. Faculty members and students are encouraged to transform innovative ideas into valuable intellectual assets."}
-            </p>
-            <p style={{ textAlign: "justify" }}>
-              {content?.description2 ||
-                "The institute actively supports patent drafting, filing, publication and commercialization through its dedicated Research & Development Cell, fostering entrepreneurial mindsets and technological breakthroughs."}
-            </p>
+          {error && (
+            <div className="patent-error-banner">
+              <div className="patent-error-text">
+                <FaExclamationCircle />
+                <span>{error}</span>
+              </div>
+              <button
+                type="button"
+                className="patent-retry-btn"
+                onClick={fetchData}
+              >
+                <FaSyncAlt /> Retry
+              </button>
+            </div>
+          )}
+
+          {/* ================= Introduction Highlight Box ================= */}
+          <div className="patents-introduction">
+            <Row className="align-items-center g-4">
+              {aboutImage && (
+                <Col lg={5}>
+                  <div className="patent-intro-image-frame">
+                    <img
+                      src={aboutImage}
+                      alt={content?.title || "Intellectual Property & Patents"}
+                      className="patent-intro-image"
+                    />
+                  </div>
+                </Col>
+              )}
+
+              <Col lg={aboutImage ? 7 : 12}>
+                <span className="patent-section-eyebrow">
+                  {content?.sectionTag || "RESEARCH & INNOVATION"}
+                </span>
+                <h2>{content?.title || "Intellectual Property & Patents"}</h2>
+                <p>
+                  {content?.description1 ||
+                    "IMS Engineering College promotes innovation, creativity and intellectual property through quality research and patent filing. Faculty members and students are encouraged to transform innovative ideas into valuable intellectual assets."}
+                </p>
+                <p>
+                  {content?.description2 ||
+                    "The institute actively supports patent drafting, filing, publication and commercialization through its dedicated Research & Development Cell, fostering entrepreneurial mindsets and technological breakthroughs."}
+                </p>
+                <div className="patent-intro-chips">
+                  <span>
+                    <FaCheckCircle /> Patent Drafting &amp; Filing
+                  </span>
+                  <span>
+                    <FaCheckCircle /> IPR Cell Mentorship
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Technology Commercialization
+                  </span>
+                </div>
+              </Col>
+            </Row>
           </div>
 
-          {/* Statistics */}
+          {/* ================= Statistics ================= */}
           <section className="patents-section">
-            <h2>Intellectual Property Highlights</h2>
-            <Row className="g-3 mt-1">
+            <div className="patent-section-header">
+              <span className="patent-section-eyebrow">KEY METRICS</span>
+              <h2>Intellectual Property Highlights</h2>
+            </div>
+            <Row className="g-3">
               {dynamicStats.map((item) => (
-                <Col lg={3} sm={6} key={item.id}>
+                <Col lg={3} md={6} sm={6} key={item.id}>
                   <div className="patent-stat-card">
+                    <div className="patent-stat-icon">{item.icon}</div>
                     <h3>{item.number}</h3>
                     <p>{item.title}</p>
                   </div>
@@ -137,23 +302,18 @@ const Patents = () => {
             </Row>
           </section>
 
-          {/* Patent Timeline */}
+          {/* ================= Patent Timeline ================= */}
           <section className="patents-section">
-            <h2>Patent Filing Timeline</h2>
-            <Row className="g-3 mt-1">
-              {(content?.timeline && content.timeline.length > 0
-                ? content.timeline
-                : [
-                    { year: "2022", count: "15 Filed" },
-                    { year: "2023", count: "28 Filed" },
-                    { year: "2024", count: "42 Filed" },
-                    { year: "2025", count: "55 Filed" },
-                  ]
-              ).map((item, index) => (
-                <Col lg={3} sm={6} key={index}>
+            <div className="patent-section-header">
+              <span className="patent-section-eyebrow">YEARLY PROGRESS</span>
+              <h2>Patent Filing Timeline</h2>
+            </div>
+            <Row className="g-3">
+              {timelineItems.map((item, index) => (
+                <Col lg={3} md={6} sm={6} key={index}>
                   <div className="patent-timeline-card">
                     <div className="patent-timeline-icon">
-                      <FaAward />
+                      <FaCalendarAlt />
                     </div>
                     <h4>{item.year}</h4>
                     <p>{item.count}</p>
@@ -163,35 +323,113 @@ const Patents = () => {
             </Row>
           </section>
 
-          {/* Patent Directory Table */}
-          <section className="patents-section">
-            <h2>Patents Directory</h2>
-            <p style={{ textAlign: "justify" }}>
+          {/* ================= Patent Directory Table ================= */}
+          <section className="patents-section" id="patents-table-view">
+            <div className="patent-directory-head">
+              <div className="patent-section-header mb-0">
+                <span className="patent-section-eyebrow">IPR REGISTRY</span>
+                <h2>Patents Directory</h2>
+              </div>
+              <div className="patent-count-chip">
+                <FaAward />
+                <span>
+                  Showing <strong>{filteredPatents.length}</strong> of{" "}
+                  {patents.length}
+                </span>
+              </div>
+            </div>
+
+            <p className="patent-directory-desc">
               Explore the comprehensive registry of patents filed, published,
               and granted by the Indian Patent Office and international patent
               authorities to IMS Engineering College faculty and student
               inventors.
             </p>
 
-            {/* Search Bar */}
-            <div className="patent-search-wrapper mt-3">
-              <Row>
-                <Col lg={6} md={8}>
+            {/* Filter & Search Toolbar */}
+            <div className="patent-search-wrapper">
+              <Row className="g-3 align-items-center">
+                <Col lg={8} md={8}>
                   <div className="patent-search-box">
-                    <FaSearch />
+                    <FaSearch className="patent-search-icon" />
                     <input
                       type="text"
-                      placeholder="Search by Patent Title, Inventor or Application Number..."
+                      placeholder="Search by patent title, inventor, application no., applicant, or grant no...."
+                      aria-label="Search patents"
                       value={search}
-                      onChange={(e) => setSearch(e.target.value)}
+                      onChange={(e) => {
+                        setSearch(e.target.value);
+                        setCurrentPage(1);
+                      }}
                     />
+                    {search && (
+                      <button
+                        type="button"
+                        className="patent-search-clear-btn"
+                        onClick={() => {
+                          setSearch("");
+                          setCurrentPage(1);
+                        }}
+                        aria-label="Clear search"
+                      >
+                        <FaTimes />
+                      </button>
+                    )}
                   </div>
                 </Col>
+
+                <Col lg={4} md={4}>
+                  <Form.Select
+                    aria-label="Filter by patent status"
+                    value={statusFilter}
+                    onChange={(e) => {
+                      setStatusFilter(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                  >
+                    {STATUS_FILTERS.map((st) => (
+                      <option key={st} value={st}>
+                        {st === "All"
+                          ? `All Statuses (${statusCounts.All || 0})`
+                          : `${st} (${statusCounts[st] || 0})`}
+                      </option>
+                    ))}
+                  </Form.Select>
+                </Col>
               </Row>
+
+              <div className="patent-status-pills">
+                {STATUS_FILTERS.map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    className={`patent-status-pill ${
+                      statusFilter === st ? "is-active" : ""
+                    }`}
+                    onClick={() => {
+                      setStatusFilter(st);
+                      setCurrentPage(1);
+                    }}
+                  >
+                    {st}
+                    <span>{statusCounts[st] || 0}</span>
+                  </button>
+                ))}
+
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    className="patent-reset-pills-btn"
+                    onClick={clearFilters}
+                  >
+                    Clear All
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Table */}
-            <div className="patent-table-container mt-3">
+            <div className="patent-table-container">
               <table className="patent-table">
                 <thead>
                   <tr>
@@ -202,10 +440,10 @@ const Patents = () => {
                     <th>Inventor(s)</th>
                     <th>Patent Title</th>
                     <th>Applicant</th>
-                    <th className="text-center" style={{ width: "105px" }}>
+                    <th className="text-center" style={{ width: "110px" }}>
                       Filed Date
                     </th>
-                    <th className="text-center" style={{ width: "120px" }}>
+                    <th className="text-center" style={{ width: "125px" }}>
                       Published / Granted
                     </th>
                     <th className="text-center" style={{ width: "130px" }}>
@@ -214,17 +452,22 @@ const Patents = () => {
                     <th className="text-center" style={{ width: "105px" }}>
                       Status
                     </th>
-                    <th className="text-center" style={{ width: "95px" }}>
+                    <th className="text-center" style={{ width: "100px" }}>
                       Access
                     </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredPatents.length > 0 ? (
-                    filteredPatents.map((item, index) => (
+                  {currentPatents.length > 0 ? (
+                    currentPatents.map((item, index) => (
                       <tr key={item._id || index}>
-                        <td className="text-center">{index + 1}</td>
-                        <td style={{ fontWeight: 600 }}>
+                        <td className="text-center patent-sn-cell">
+                          {String(indexOfFirstItem + index + 1).padStart(
+                            2,
+                            "0"
+                          )}
+                        </td>
+                        <td className="patent-app-cell">
                           {item.applicationNo}
                         </td>
                         <td>{item.inventors}</td>
@@ -261,7 +504,7 @@ const Patents = () => {
                               className="patent-view-link"
                             >
                               <span>View</span>
-                              <FaExternalLinkAlt style={{ fontSize: "10px" }} />
+                              <FaExternalLinkAlt />
                             </a>
                           ) : (
                             <span className="text-muted small">—</span>
@@ -271,15 +514,103 @@ const Patents = () => {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={10} className="text-center py-4 text-muted">
-                        No patent records found matching your search.
+                      <td colSpan={10} className="patent-empty-cell">
+                        <div className="patent-empty-state">
+                          <FaAward />
+                          <h5>
+                            {patents.length === 0
+                              ? "No Patent Records Available Yet"
+                              : "No Patent Records Found"}
+                          </h5>
+                          <p>
+                            {patents.length === 0
+                              ? "Registered patents and IPR milestones will appear here once published."
+                              : "Try clearing your search query or switching the status filter."}
+                          </p>
+                          {hasActiveFilters && (
+                            <button
+                              type="button"
+                              className="patent-retry-btn"
+                              onClick={clearFilters}
+                            >
+                              Clear Filters
+                            </button>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   )}
                 </tbody>
               </table>
             </div>
+
+            {/* Pagination */}
+            {filteredPatents.length > itemsPerPage && (
+              <div className="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2 patent-pagination-wrapper">
+                <span className="text-muted small">
+                  Showing {indexOfFirstItem + 1} to{" "}
+                  {Math.min(indexOfLastItem, filteredPatents.length)} of{" "}
+                  {filteredPatents.length} entries
+                </span>
+
+                <Pagination className="mb-0">
+                  <Pagination.First
+                    onClick={() => handlePageChange(1)}
+                    disabled={currentPage === 1}
+                  />
+                  <Pagination.Prev
+                    onClick={() => handlePageChange(currentPage - 1)}
+                    disabled={currentPage === 1}
+                  />
+
+                  {Array.from({ length: totalPages }, (_, i) => i + 1)
+                    .filter((page) => {
+                      return (
+                        page === 1 ||
+                        page === totalPages ||
+                        (page >= currentPage - 1 && page <= currentPage + 1)
+                      );
+                    })
+                    .map((page, idx, array) => {
+                      const previousPage = array[idx - 1];
+                      return (
+                        <React.Fragment key={page}>
+                          {previousPage && page - previousPage > 1 && (
+                            <Pagination.Ellipsis disabled />
+                          )}
+                          <Pagination.Item
+                            active={page === currentPage}
+                            onClick={() => handlePageChange(page)}
+                          >
+                            {page}
+                          </Pagination.Item>
+                        </React.Fragment>
+                      );
+                    })}
+
+                  <Pagination.Next
+                    onClick={() => handlePageChange(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                  />
+                  <Pagination.Last
+                    onClick={() => handlePageChange(totalPages)}
+                    disabled={currentPage === totalPages}
+                  />
+                </Pagination>
+              </div>
+            )}
           </section>
+
+          {/* ================= CTA Banner ================= */}
+          <div className="patent-cta-banner">
+            <span className="patent-cta-badge">INTELLECTUAL PROPERTY CELL</span>
+            <h3>Innovate. Protect. Commercialize.</h3>
+            <p>
+              IMSEC&apos;s R&amp;D and IPR Cell supports inventors from idea
+              disclosure and prior-art search to patent prosecution and
+              technology transfer.
+            </p>
+          </div>
         </div>
       </section>
     </main>

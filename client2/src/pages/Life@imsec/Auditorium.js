@@ -1,52 +1,46 @@
-import React, { useEffect, useState } from "react";
-import { Container, Row, Col, Accordion } from "react-bootstrap";
-
+import React, { useCallback, useEffect, useState } from "react";
+import { Accordion, Col, Row, Spinner } from "react-bootstrap";
 import {
-  FaUsers,
-  FaMicrophone,
-  FaVideo,
-  FaLightbulb,
-  FaChair,
-  FaDesktop,
-  FaFan,
-  FaShieldAlt,
-  FaCalendarAlt,
-  FaHeadset,
   FaBuilding,
+  FaCalendarAlt,
+  FaChair,
   FaCheckCircle,
-  FaArrowRight,
+  FaChevronLeft,
+  FaChevronRight,
+  FaDesktop,
+  FaExclamationCircle,
+  FaFan,
+  FaHeadset,
+  FaImages,
+  FaLightbulb,
+  FaMicrophone,
+  FaShieldAlt,
+  FaSyncAlt,
+  FaTimes,
+  FaUsers,
+  FaVideo,
 } from "react-icons/fa";
 
 import { getAuditorium } from "../../services/auditoriumService";
-
 import "./Auditorium.css";
-
-/*
-|--------------------------------------------------------------------------
-| Default Fallback Data
-|--------------------------------------------------------------------------
-*/
 
 const DEFAULT_DATA = {
   hero: {
     title: "Auditorium",
-    breadcrumb: "Home / Life @ IMSEC / Auditorium",
-    image: {
-      url: "",
-    },
+    subtitle:
+      "A modern, acoustically designed campus venue for seminars, conferences, convocations, cultural programmes, and flagship institutional events at IMSEC.",
+    image: { url: "" },
   },
 
   introduction: {
-    tag: "LIFE @ IMSEC",
+    tag: "Life @ IMSEC",
     title: "A Space for",
     highlight: "Ideas & Events",
     description1:
-      "The auditorium at IMS Engineering College provides a modern and well-equipped venue for academic, cultural and institutional events.",
+      "The auditorium at IMS Engineering College provides a modern and well-equipped venue for academic, cultural, and institutional events.",
     description2:
-      "It serves as a central gathering space for students, faculty and guests for seminars, conferences, workshops, cultural programmes and other important events.",
-    image: {
-      url: "",
-    },
+      "It serves as a central gathering space for students, faculty, and distinguished guests for seminars, conferences, workshops, cultural programmes, and flagship institutional ceremonies.",
+    image: { url: "" },
   },
 
   features: [
@@ -54,25 +48,25 @@ const DEFAULT_DATA = {
       icon: "FaUsers",
       title: "Spacious Seating",
       description:
-        "A comfortable seating arrangement designed to accommodate large gatherings and institutional programmes.",
+        "A comfortable tiered seating arrangement designed to accommodate large gatherings and institutional programmes.",
     },
     {
       icon: "FaMicrophone",
       title: "Modern Audio System",
       description:
-        "Audio facilities support lectures, seminars, conferences, cultural programmes and presentations.",
+        "Integrated audio facilities support keynote lectures, seminars, conferences, cultural events, and presentations.",
     },
     {
       icon: "FaVideo",
       title: "Visual Presentation",
       description:
-        "Presentation and display facilities help deliver engaging academic and professional programmes.",
+        "High-clarity projection and display systems help deliver engaging academic and professional programmes.",
     },
     {
       icon: "FaLightbulb",
       title: "Stage Lighting",
       description:
-        "Professional lighting arrangements enhance academic, cultural and ceremonial events.",
+        "Professional stage illumination enhances academic, cultural, and ceremonial occasions across the year.",
     },
   ],
 
@@ -81,37 +75,37 @@ const DEFAULT_DATA = {
       icon: "FaChair",
       title: "Comfortable Seating",
       description:
-        "Well-arranged seating provides a comfortable experience for students, faculty members and guests.",
+        "Well-arranged ergonomic seating provides a comfortable viewing experience for students, faculty, and guests.",
     },
     {
       icon: "FaMicrophone",
       title: "Sound System",
       description:
-        "Suitable audio equipment supports speeches, lectures, performances and presentations.",
+        "Acoustic reinforcement and microphone equipment support speeches, lectures, performances, and panel sessions.",
     },
     {
       icon: "FaDesktop",
       title: "Presentation Support",
       description:
-        "Presentation facilities are available for seminars, workshops, conferences and academic activities.",
+        "Dedicated presentation controls support seminars, workshops, conferences, and technical symposiums.",
     },
     {
       icon: "FaLightbulb",
       title: "Stage Lighting",
       description:
-        "Lighting facilities provide suitable illumination for different types of programmes.",
+        "Configurable lighting arrangements provide balanced illumination tailored to diverse event formats.",
     },
     {
       icon: "FaFan",
       title: "Air Conditioned",
       description:
-        "A comfortable indoor environment supports long-duration academic and institutional programmes.",
+        "A climate-controlled indoor environment supports full-day conferences and extended institutional events.",
     },
     {
       icon: "FaShieldAlt",
       title: "Safe Environment",
       description:
-        "The venue is maintained to provide a safe and organized environment for institutional activities.",
+        "Maintained with clear emergency access and safety protocols to ensure an organized venue for every programme.",
     },
   ],
 
@@ -168,12 +162,12 @@ const DEFAULT_DATA = {
     {
       question: "What type of events can be organized in the auditorium?",
       answer:
-        "The auditorium can be used for seminars, conferences, workshops, cultural programmes, orientation programmes, guest lectures, meetings and other institutional activities.",
+        "The auditorium can be used for seminars, conferences, workshops, cultural programmes, orientation programmes, guest lectures, meetings, and other institutional activities.",
     },
     {
       question: "Can students use the auditorium?",
       answer:
-        "Yes. Students can use the auditorium for approved academic, cultural and institutional activities under the guidance of the concerned faculty or coordinator.",
+        "Yes. Students can use the auditorium for approved academic, cultural, and institutional activities under the guidance of the concerned faculty or coordinator.",
     },
     {
       question: "Is advance booking required?",
@@ -183,22 +177,16 @@ const DEFAULT_DATA = {
     {
       question: "Are audio and presentation facilities available?",
       answer:
-        "The auditorium provides facilities to support audio communication and visual presentations for institutional programmes.",
+        "The auditorium provides integrated facilities to support audio communication and visual presentations for institutional programmes.",
     },
   ],
 
   cta: {
     title: "A Venue for Every Occasion",
     description:
-      "The IMSEC auditorium provides the perfect environment for learning, collaboration, celebration and memorable institutional events.",
+      "The IMSEC auditorium provides a modern, disciplined, and welcoming environment for learning, collaboration, celebration, and memorable institutional events.",
   },
 };
-
-/*
-|--------------------------------------------------------------------------
-| Icon Map
-|--------------------------------------------------------------------------
-*/
 
 const ICONS = {
   FaUsers,
@@ -213,38 +201,18 @@ const ICONS = {
   FaHeadset,
   FaBuilding,
   FaCheckCircle,
-  FaArrowRight,
 };
 
-/*
-|--------------------------------------------------------------------------
-| Get Icon
-|--------------------------------------------------------------------------
-*/
-
-const getIcon = (iconName, fallback = FaCheckCircle) => {
-  return ICONS[iconName] || fallback;
-};
-
-/*
-|--------------------------------------------------------------------------
-| Image Helper
-|--------------------------------------------------------------------------
-*/
+const getIcon = (iconName, fallback = FaCheckCircle) =>
+  ICONS[iconName] || fallback;
 
 const getImageUrl = (image, fallback = "") => {
   if (typeof image === "string") {
-    return image || fallback;
+    return image.trim() || fallback;
   }
 
-  return image?.url || fallback;
+  return (image?.url || "").trim() || fallback;
 };
-
-/*
-|--------------------------------------------------------------------------
-| Normalize API Data
-|--------------------------------------------------------------------------
-*/
 
 const normalizeData = (apiData) => {
   if (!apiData) {
@@ -254,51 +222,41 @@ const normalizeData = (apiData) => {
   return {
     ...DEFAULT_DATA,
     ...apiData,
-
     hero: {
       ...DEFAULT_DATA.hero,
       ...(apiData.hero || {}),
     },
-
     introduction: {
       ...DEFAULT_DATA.introduction,
       ...(apiData.introduction || {}),
     },
-
     features:
       Array.isArray(apiData.features) && apiData.features.length
         ? apiData.features
         : DEFAULT_DATA.features,
-
     facilities:
       Array.isArray(apiData.facilities) && apiData.facilities.length
         ? apiData.facilities
         : DEFAULT_DATA.facilities,
-
     gallery: Array.isArray(apiData.gallery)
-      ? apiData.gallery
+      ? apiData.gallery.filter((item) => Boolean(getImageUrl(item)))
       : DEFAULT_DATA.gallery,
-
     statistics:
       Array.isArray(apiData.statistics) && apiData.statistics.length
         ? apiData.statistics
         : DEFAULT_DATA.statistics,
-
     uses:
       Array.isArray(apiData.uses) && apiData.uses.length
         ? apiData.uses
         : DEFAULT_DATA.uses,
-
     rules:
       Array.isArray(apiData.rules) && apiData.rules.length
         ? apiData.rules
         : DEFAULT_DATA.rules,
-
     faqs:
       Array.isArray(apiData.faqs) && apiData.faqs.length
         ? apiData.faqs
         : DEFAULT_DATA.faqs,
-
     cta: {
       ...DEFAULT_DATA.cta,
       ...(apiData.cta || {}),
@@ -306,380 +264,377 @@ const normalizeData = (apiData) => {
   };
 };
 
-/*
-|--------------------------------------------------------------------------
-| Component
-|--------------------------------------------------------------------------
-*/
-
 const Auditorium = () => {
   const [data, setData] = useState(DEFAULT_DATA);
-
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
-  /*
-  |--------------------------------------------------------------------------
-  | Fetch Auditorium
-  |--------------------------------------------------------------------------
-  */
+  const fetchAuditorium = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-  useEffect(() => {
-    const fetchAuditorium = async () => {
-      try {
-        const response = await getAuditorium();
-
-        const auditoriumData = response?.data || response;
-
-        setData(normalizeData(auditoriumData));
-      } catch (error) {
-        console.error("Auditorium API Error:", error);
-
-        setData(DEFAULT_DATA);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchAuditorium();
+      const response = await getAuditorium();
+      const auditoriumData = response?.data || response;
+      setData(normalizeData(auditoriumData));
+    } catch (err) {
+      console.error("Auditorium API Error:", err);
+      setData(DEFAULT_DATA);
+      setError(
+        "Unable to sync live auditorium updates. Showing standard venue information."
+      );
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  /*
-  |--------------------------------------------------------------------------
-  | Loading
-  |--------------------------------------------------------------------------
-  */
+  useEffect(() => {
+    fetchAuditorium();
+  }, [fetchAuditorium]);
+
+  const galleryUrls = data.gallery
+    .map((img) => getImageUrl(img))
+    .filter(Boolean);
+
+  const handlePrevImage = (event) => {
+    event.stopPropagation();
+    if (!galleryUrls.length) {
+      return;
+    }
+
+    setLightboxIndex((prev) =>
+      prev <= 0 ? galleryUrls.length - 1 : prev - 1
+    );
+  };
+
+  const handleNextImage = (event) => {
+    event.stopPropagation();
+    if (!galleryUrls.length) {
+      return;
+    }
+
+    setLightboxIndex((prev) =>
+      prev >= galleryUrls.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const renderHero = () => (
+    <section className="auditorium-hero">
+      <div className="auditorium-hero-content">
+        <span className="auditorium-hero-eyebrow">Life @ IMSEC</span>
+        <h1>{data.hero?.title || "Auditorium"}</h1>
+        <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
+
+        <div className="auditorium-hero-meta">
+          <span>
+            <FaUsers /> 500+ Seating Capacity
+          </span>
+          <span>
+            <FaMicrophone /> Modern Audio-Visual Setup
+          </span>
+          <span>
+            <FaCalendarAlt /> Academic &amp; Cultural Events
+          </span>
+        </div>
+      </div>
+    </section>
+  );
 
   if (loading) {
     return (
-      <div className="auditorium-loading">
-        <div className="auditorium-loading-spinner" />
-        <p>Loading Auditorium...</p>
+      <div className="auditorium-page">
+        {renderHero()}
+
+        <div className="auditorium-status">
+          <Spinner animation="border" className="auditorium-spinner" />
+          <h2>Loading Auditorium</h2>
+          <p>Please wait while we load venue details, facilities, and gallery.</p>
+        </div>
       </div>
     );
   }
 
+  const introImageUrl = getImageUrl(data.introduction?.image);
+
   return (
     <div className="auditorium-page">
-      {/* ================================================================ */}
-      {/* HERO */}
-      {/* ================================================================ */}
+      {renderHero()}
 
-      <section className="auditorium-hero">
-        <div className="auditorium-hero-container text-center">
-          <div className="auditorium-hero-content text-center">
-            <span className="auditorium-hero-tag text-center">LIFE @ IMSEC</span>
+      <div className="auditorium-content">
+        <div className="auditorium-container">
+          {error && (
+            <div className="auditorium-error-banner" role="alert">
+              <div className="auditorium-error-text">
+                <FaExclamationCircle />
+                <span>{error}</span>
+              </div>
+              <button
+                type="button"
+                className="auditorium-retry-btn"
+                onClick={fetchAuditorium}
+              >
+                <FaSyncAlt /> Retry
+              </button>
+            </div>
+          )}
 
-            <h1 className="text-center">{data.hero?.title || "Auditorium"}</h1>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* INTRODUCTION */}
-      {/* ================================================================ */}
-
-      <section className="auditorium-introduction">
-        <Container>
-          <Row className="align-items-center g-5">
-            <Col lg={6} className="order-2 order-lg-1">
-              <div className="auditorium-intro-content">
-                <span className="auditorium-section-tag">
-                  {data.introduction?.tag || "LIFE @ IMSEC"}
+          {/* Introduction Card */}
+          <section className="auditorium-section-card">
+            <Row className="align-items-center g-4">
+              <Col lg={6}>
+                <span className="auditorium-section-eyebrow">
+                  {data.introduction?.tag || "Life @ IMSEC"}
                 </span>
 
-                <h2>
+                <h2 className="auditorium-heading">
                   {data.introduction?.title || "A Space for"}{" "}
                   <span>
                     {data.introduction?.highlight || "Ideas & Events"}
                   </span>
                 </h2>
 
-                <div className="auditorium-title-line" />
+                {data.introduction?.description1 && (
+                  <p className="auditorium-text">
+                    {data.introduction.description1}
+                  </p>
+                )}
 
-                <p>{data.introduction?.description1 || ""}</p>
+                {data.introduction?.description2 && (
+                  <p className="auditorium-text">
+                    {data.introduction.description2}
+                  </p>
+                )}
 
-                <p>{data.introduction?.description2 || ""}</p>
+                <div className="auditorium-intro-chips">
+                  <span>
+                    <FaCheckCircle /> Academic Events
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Cultural Programmes
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Conferences &amp; Workshops
+                  </span>
+                </div>
+              </Col>
 
-                <div className="auditorium-intro-points">
-                  <div>
-                    <FaCheckCircle />
-                    <span>Academic Events</span>
-                  </div>
+              <Col lg={6}>
+                <div className="auditorium-intro-media">
+                  {introImageUrl ? (
+                    <img
+                      src={introImageUrl}
+                      alt="IMSEC Auditorium"
+                      className="auditorium-intro-image"
+                    />
+                  ) : (
+                    <div className="auditorium-intro-placeholder">
+                      <FaBuilding />
+                      <span>Central Institutional Auditorium</span>
+                    </div>
+                  )}
 
-                  <div>
-                    <FaCheckCircle />
-                    <span>Cultural Programmes</span>
-                  </div>
-
-                  <div>
-                    <FaCheckCircle />
-                    <span>Conferences & Workshops</span>
+                  <div className="auditorium-image-badge">
+                    <strong>IMSEC</strong>
+                    <span>Central Auditorium</span>
                   </div>
                 </div>
-              </div>
-            </Col>
+              </Col>
+            </Row>
+          </section>
 
-            <Col lg={6} className="order-1 order-lg-2">
-              <div className="auditorium-intro-image-wrapper">
-                <img
-                  src={getImageUrl(data.introduction?.image)}
-                  alt="IMSEC Auditorium"
-                  className="auditorium-intro-image"
-                />
+          {/* Statistics Strip */}
+          {data.statistics.length > 0 && (
+            <section className="auditorium-stats-strip">
+              <Row className="g-3">
+                {data.statistics.map((stat, index) => {
+                  const Icon = getIcon(stat.icon, FaBuilding);
+                  return (
+                    <Col lg={3} md={6} key={`stat-${index}`}>
+                      <div className="auditorium-stat-card">
+                        <div className="auditorium-stat-icon">
+                          <Icon />
+                        </div>
+                        <strong>{stat.value}</strong>
+                        <span>{stat.label}</span>
+                      </div>
+                    </Col>
+                  );
+                })}
+              </Row>
+            </section>
+          )}
 
-                <div className="auditorium-image-badge">
-                  <strong>IMSEC</strong>
-
-                  <span>Auditorium</span>
-                </div>
-              </div>
-            </Col>
-          </Row>
-        </Container>
-      </section>
-
-      {/* ================================================================ */}
-      {/* FEATURES */}
-      {/* ================================================================ */}
-
-      <section className="auditorium-features">
-        <Container>
-          <div className="auditorium-section-heading text-center">
-            <span className="auditorium-section-tag">WHY OUR AUDITORIUM</span>
-
-            <h2>
-              Designed for
-              <span>Meaningful Experiences</span>
-            </h2>
-
-            <p>
-              A well-equipped environment designed to support academic, cultural
-              and institutional activities.
-            </p>
-          </div>
-
-          <Row className="g-4">
-            {data.features.map((feature, index) => {
-              const Icon = getIcon(feature.icon, FaCheckCircle);
-
-              return (
-                <Col lg={3} md={6} key={`feature-${index}`}>
-                  <div className="auditorium-feature-card">
-                    <div className="auditorium-feature-icon">
-                      <Icon />
-                    </div>
-
-                    <h4>{feature.title}</h4>
-
-                    <p>{feature.description}</p>
-                  </div>
-                </Col>
-              );
-            })}
-          </Row>
-        </Container>
-      </section>
-
-      {/* ================================================================ */}
-      {/* STATISTICS */}
-      {/* ================================================================ */}
-
-      <section className="auditorium-statistics">
-        <Container>
-          <Row className="g-4">
-            {data.statistics.map((stat, index) => {
-              const Icon = getIcon(stat.icon, FaBuilding);
-
-              return (
-                <Col lg={3} md={6} key={`stat-${index}`}>
-                  <div className="auditorium-stat-card">
-                    <div className="auditorium-stat-icon">
-                      <Icon />
-                    </div>
-
-                    <strong>{stat.value}</strong>
-
-                    <span>{stat.label}</span>
-                  </div>
-                </Col>
-              );
-            })}
-          </Row>
-        </Container>
-      </section>
-
-      {/* ================================================================ */}
-      {/* FACILITIES */}
-      {/* ================================================================ */}
-
-      <section className="auditorium-facilities">
-        <Container>
-          <div className="auditorium-section-heading text-center">
-            <span className="auditorium-section-tag">FACILITIES</span>
-
-            <h2>
-              Everything You
-              <span>Need for an Event</span>
-            </h2>
-          </div>
-
-          <Row className="g-4">
-            {data.facilities.map((facility, index) => {
-              const Icon = getIcon(facility.icon, FaCheckCircle);
-
-              return (
-                <Col lg={4} md={6} key={`facility-${index}`}>
-                  <div className="auditorium-facility-card">
-                    <div className="auditorium-facility-icon">
-                      <Icon />
-                    </div>
-
-                    <div>
-                      <h4>{facility.title}</h4>
-
-                      <p>{facility.description}</p>
-                    </div>
-                  </div>
-                </Col>
-              );
-            })}
-          </Row>
-        </Container>
-      </section>
-
-      {/* ================================================================ */}
-      {/* USES */}
-      {/* ================================================================ */}
-
-      <section className="auditorium-uses">
-        <Container>
-          <Row className="align-items-center g-5">
-            <Col lg={5}>
-              <div className="auditorium-section-heading">
-                <span className="auditorium-section-tag">
-                  MULTI-PURPOSE VENUE
+          {/* Highlights / Features Card */}
+          {data.features.length > 0 && (
+            <section className="auditorium-section-card">
+              <div className="auditorium-section-head">
+                <span className="auditorium-section-eyebrow">
+                  Why Our Auditorium
                 </span>
-
                 <h2>
-                  Ideal for
-                  <span>Every Occasion</span>
+                  Designed for <span>Meaningful Experiences</span>
                 </h2>
-
                 <p>
-                  The auditorium provides a versatile environment for a wide
-                  range of academic, cultural and institutional programmes.
+                  A well-equipped venue designed to support academic sessions,
+                  conferences, cultural showcases, and institutional milestones.
                 </p>
               </div>
-            </Col>
 
-            <Col lg={7}>
-              <div className="auditorium-uses-grid">
-                {data.uses.map((use, index) => (
-                  <div className="auditorium-use-item" key={`use-${index}`}>
-                    <FaCheckCircle />
+              <Row className="g-4">
+                {data.features.map((feature, index) => {
+                  const Icon = getIcon(feature.icon, FaCheckCircle);
+                  return (
+                    <Col lg={3} md={6} key={`feature-${index}`}>
+                      <div className="auditorium-feature-card">
+                        <div className="auditorium-feature-icon">
+                          <Icon />
+                        </div>
+                        <h4>{feature.title}</h4>
+                        <p>{feature.description}</p>
+                      </div>
+                    </Col>
+                  );
+                })}
+              </Row>
+            </section>
+          )}
 
-                    <span>{use}</span>
-                  </div>
-                ))}
+          {/* Facilities Card */}
+          {data.facilities.length > 0 && (
+            <section className="auditorium-section-card auditorium-section-tint">
+              <div className="auditorium-section-head">
+                <span className="auditorium-section-eyebrow">Facilities</span>
+                <h2>
+                  Everything You <span>Need for an Event</span>
+                </h2>
+                <p>
+                  Dedicated infrastructure ensuring smooth execution, audio
+                  clarity, comfort, and safety for participants and guests.
+                </p>
               </div>
-            </Col>
-          </Row>
-        </Container>
-      </section>
 
-      {/* ================================================================ */}
-      {/* GALLERY */}
-      {/* ================================================================ */}
+              <Row className="g-4">
+                {data.facilities.map((facility, index) => {
+                  const Icon = getIcon(facility.icon, FaCheckCircle);
+                  return (
+                    <Col lg={4} md={6} key={`facility-${index}`}>
+                      <div className="auditorium-facility-card">
+                        <div className="auditorium-facility-icon">
+                          <Icon />
+                        </div>
+                        <div>
+                          <h4>{facility.title}</h4>
+                          <p>{facility.description}</p>
+                        </div>
+                      </div>
+                    </Col>
+                  );
+                })}
+              </Row>
+            </section>
+          )}
 
-      {data.gallery.length > 0 && (
-        <section className="auditorium-gallery">
-          <Container>
-            <div className="auditorium-section-heading text-center">
-              <span className="auditorium-section-tag">GALLERY</span>
-
-              <h2>
-                Explore Our
-                <span>Auditorium</span>
-              </h2>
-            </div>
-
-            <div className="auditorium-gallery-grid">
-              {data.gallery.map((image, index) => (
-                <div
-                  className="auditorium-gallery-item"
-                  key={`gallery-${index}`}
-                >
-                  <img
-                    src={getImageUrl(image)}
-                    alt={`Auditorium ${index + 1}`}
-                  />
-
-                  <div className="auditorium-gallery-overlay">
-                    <span>View</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
-
-      {/* ================================================================ */}
-      {/* RULES */}
-      {/* ================================================================ */}
-
-      <section className="auditorium-rules">
-        <Container>
-          <Row className="g-5">
+          {/* Uses & Venue Guidelines */}
+          <Row className="g-4">
             <Col lg={5}>
-              <div className="auditorium-section-heading">
-                <span className="auditorium-section-tag">GUIDELINES</span>
-
+              <section className="auditorium-section-card auditorium-card-full">
+                <span className="auditorium-section-eyebrow">
+                  Multi-Purpose Venue
+                </span>
                 <h2>
-                  Auditorium
-                  <span>Rules</span>
+                  Ideal for <span>Every Occasion</span>
                 </h2>
-
-                <p>
-                  Please follow the guidelines to ensure a safe, comfortable and
-                  well-maintained environment for everyone.
+                <p className="auditorium-text">
+                  The auditorium provides a versatile setting for diverse
+                  academic, technical, and cultural gatherings throughout the
+                  academic year.
                 </p>
-              </div>
+
+                <div className="auditorium-uses-grid">
+                  {data.uses.map((use, index) => (
+                    <div className="auditorium-use-item" key={`use-${index}`}>
+                      <FaCheckCircle />
+                      <span>{use}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
             </Col>
 
             <Col lg={7}>
-              <div className="auditorium-rules-list">
-                {data.rules.map((rule, index) => (
-                  <div className="auditorium-rule-item" key={`rule-${index}`}>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
+              <section className="auditorium-section-card auditorium-card-full">
+                <span className="auditorium-section-eyebrow">Guidelines</span>
+                <h2>
+                  Auditorium <span>Rules &amp; Etiquette</span>
+                </h2>
+                <p className="auditorium-text">
+                  Please follow these institutional guidelines to keep the
+                  venue safe, orderly, and well-maintained for every programme.
+                </p>
 
-                    <p>{rule}</p>
-                  </div>
-                ))}
-              </div>
+                <div className="auditorium-rules-list">
+                  {data.rules.map((rule, index) => (
+                    <div className="auditorium-rule-item" key={`rule-${index}`}>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <p>{rule}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
             </Col>
           </Row>
-        </Container>
-      </section>
 
-      {/* ================================================================ */}
-      {/* FAQ */}
-      {/* ================================================================ */}
+          {/* Photo Gallery */}
+          {galleryUrls.length > 0 && (
+            <section className="auditorium-section-card auditorium-section-tint">
+              <div className="auditorium-section-head">
+                <span className="auditorium-section-eyebrow">Gallery</span>
+                <h2>
+                  Explore Our <span>Auditorium</span>
+                </h2>
+                <p>
+                  Click any photograph to view a larger glimpse of our campus
+                  auditorium and hosted events.
+                </p>
+              </div>
 
-      {data.faqs.length > 0 && (
-        <section className="auditorium-faq">
-          <Container>
-            <div className="auditorium-section-heading text-center">
-              <span className="auditorium-section-tag">FAQ</span>
+              <div className="auditorium-gallery-grid">
+                {galleryUrls.map((url, index) => (
+                  <button
+                    type="button"
+                    className="auditorium-gallery-item"
+                    key={`gallery-${index}`}
+                    onClick={() => setLightboxIndex(index)}
+                    aria-label={`View auditorium photo ${index + 1}`}
+                  >
+                    <img src={url} alt={`Auditorium ${index + 1}`} />
+                    <div className="auditorium-gallery-overlay">
+                      <span>
+                        <FaImages /> View
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
 
-              <h2>
-                Frequently Asked
-                <span>Questions</span>
-              </h2>
-            </div>
+          {/* Frequently Asked Questions */}
+          {data.faqs.length > 0 && (
+            <section className="auditorium-section-card">
+              <div className="auditorium-section-head">
+                <span className="auditorium-section-eyebrow">FAQ</span>
+                <h2>
+                  Frequently Asked <span>Questions</span>
+                </h2>
+                <p>
+                  Quick answers about auditorium bookings, event formats, and
+                  on-site support facilities.
+                </p>
+              </div>
 
-            <Row className="justify-content-center">
-              <Col lg={9}>
+              <div className="auditorium-faq-wrapper">
                 <Accordion flush>
                   {data.faqs.map((faq, index) => (
                     <Accordion.Item
@@ -687,40 +642,67 @@ const Auditorium = () => {
                       key={`faq-${index}`}
                     >
                       <Accordion.Header>{faq.question}</Accordion.Header>
-
                       <Accordion.Body>{faq.answer}</Accordion.Body>
                     </Accordion.Item>
                   ))}
                 </Accordion>
-              </Col>
-            </Row>
-          </Container>
-        </section>
+              </div>
+            </section>
+          )}
+
+          {/* Bottom Institutional Callout */}
+          <section className="auditorium-cta-banner">
+            <span className="auditorium-cta-badge">Life @ IMSEC</span>
+            <h3>{data.cta?.title || DEFAULT_DATA.cta.title}</h3>
+            <p>{data.cta?.description || DEFAULT_DATA.cta.description}</p>
+          </section>
+        </div>
+      </div>
+
+      {/* Gallery Lightbox */}
+      {lightboxIndex !== null && galleryUrls[lightboxIndex] && (
+        <div
+          className="auditorium-lightbox"
+          onClick={() => setLightboxIndex(null)}
+        >
+          <button
+            type="button"
+            className="auditorium-lightbox-close"
+            onClick={() => setLightboxIndex(null)}
+            aria-label="Close gallery viewer"
+          >
+            <FaTimes />
+          </button>
+
+          {galleryUrls.length > 1 && (
+            <button
+              type="button"
+              className="auditorium-lightbox-nav is-prev"
+              onClick={handlePrevImage}
+              aria-label="Previous photo"
+            >
+              <FaChevronLeft />
+            </button>
+          )}
+
+          <img
+            src={galleryUrls[lightboxIndex]}
+            alt={`Auditorium view ${lightboxIndex + 1}`}
+            onClick={(event) => event.stopPropagation()}
+          />
+
+          {galleryUrls.length > 1 && (
+            <button
+              type="button"
+              className="auditorium-lightbox-nav is-next"
+              onClick={handleNextImage}
+              aria-label="Next photo"
+            >
+              <FaChevronRight />
+            </button>
+          )}
+        </div>
       )}
-
-      {/* ================================================================ */}
-      {/* CTA */}
-      {/* ================================================================ */}
-
-      <section className="auditorium-cta">
-        <Container>
-          <div className="auditorium-cta-inner">
-            <div>
-              <span className="auditorium-cta-label">LIFE @ IMSEC</span>
-
-              <h2 style={{ color: "white" }}>
-                {data.cta?.title || "A Venue for Every Occasion"}
-              </h2>
-
-              <p style={{ color: "white" }}>{data.cta?.description || ""}</p>
-            </div>
-
-            <div className="auditorium-cta-icon">
-              <FaArrowRight />
-            </div>
-          </div>
-        </Container>
-      </section>
     </div>
   );
 };

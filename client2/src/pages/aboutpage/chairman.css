@@ -78,12 +78,13 @@ Hero Banner (Clean Solid Footer Theme #002147)
 ===========================================*/
 
 /*===========================================
-FIRST SECTION: HERO (FULL WIDTH)
+FIRST SECTION: HERO (90% WIDTH)
 ===========================================*/
 
 .chairman-hero {
   position: relative;
-  width: 100% !important;
+  width: 90% !important;
+  max-width: 90% !important;
   min-height: 180px;
 
   display: flex !important;
@@ -96,9 +97,11 @@ FIRST SECTION: HERO (FULL WIDTH)
   background: #002147 !important;
   background-image: none !important;
 
-  border-bottom: 2px solid #fdb913 !important;
-  padding: 35px 20px !important;
-  margin-bottom: 20px;
+  border-bottom: 3px solid #fdb913 !important;
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  padding: 35px 24px !important;
+  margin: 28px auto 24px;
 }
 
 .chairman-hero::before,
@@ -658,6 +661,7 @@ Responsive
 ==========================================*/
 
 @media (max-width: 850px) {
+  .chairman-hero,
   .chairman-wrapper,
   .principle-section,
   .quote-section,
@@ -670,6 +674,7 @@ Responsive
 }
 
 @media (max-width: 600px) {
+  .chairman-hero,
   .chairman-wrapper,
   .principle-section,
   .quote-section,
@@ -678,6 +683,11 @@ Responsive
   .cta-section {
     width: calc(100% - 24px) !important;
     max-width: calc(100% - 24px) !important;
+  }
+
+  .chairman-hero {
+    margin: 18px auto 18px;
+    border-radius: 14px;
   }
 
   .principle-section {

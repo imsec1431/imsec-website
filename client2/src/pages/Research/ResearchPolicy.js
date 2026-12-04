@@ -1,16 +1,23 @@
-import React, { useEffect, useState } from "react";
-import { Row, Col } from "react-bootstrap";
+import React, { useCallback, useEffect, useState } from "react";
+import { Col, Modal, Row, Spinner } from "react-bootstrap";
 import {
-  FaFlask,
-  FaBullseye,
-  FaShieldAlt,
-  FaBook,
-  FaUniversity,
   FaBalanceScale,
-  FaLightbulb,
-  FaUsers,
-  FaFilePdf,
+  FaBook,
+  FaBullseye,
+  FaCheckCircle,
+  FaCopyright,
+  FaDownload,
+  FaExclamationCircle,
   FaExternalLinkAlt,
+  FaEye,
+  FaFilePdf,
+  FaFlask,
+  FaLightbulb,
+  FaShieldAlt,
+  FaSyncAlt,
+  FaUniversity,
+  FaUserTie,
+  FaUsers,
 } from "react-icons/fa";
 import { getResearchPolicies } from "../../services/researchPolicyService";
 import "./ResearchPolicy.css";
@@ -25,28 +32,28 @@ const objectives = [
     title: "Promote Quality Research",
     icon: <FaFlask />,
     description:
-      "Encourage faculty members and students to undertake high-quality research and innovation.",
+      "Encourage faculty members and students to undertake high-impact, peer-reviewed research and innovation.",
   },
   {
     id: 2,
     title: "Research Ethics",
     icon: <FaShieldAlt />,
     description:
-      "Maintain academic integrity, originality and ethical standards in research activities.",
+      "Maintain academic integrity, originality, and strict ethical compliance across all scholarly outputs.",
   },
   {
     id: 3,
     title: "Innovation & Startups",
     icon: <FaLightbulb />,
     description:
-      "Support innovative ideas, patents, startups and product technology development.",
+      "Support novel ideas, patent disclosures, startup incubation, and product technology development.",
   },
   {
     id: 4,
     title: "Industry Collaboration",
     icon: <FaUniversity />,
     description:
-      "Strengthen partnerships with leading industries and research organizations.",
+      "Strengthen joint R&D, consultancy, and knowledge partnerships with leading industries and institutes.",
   },
 ];
 
@@ -56,28 +63,28 @@ const highlights = [
     title: "Faculty Research Support",
     icon: <FaBook />,
     description:
-      "Support publication, consultancy, funded research and technological innovation.",
+      "Incentives and support for indexed publications, consultancy, funded projects, and conference participation.",
   },
   {
     id: 2,
     title: "Student Research",
     icon: <FaUsers />,
     description:
-      "Promote UG and PG student research through capstone projects and faculty mentorship.",
+      "Promote UG and PG research aptitude through capstone innovation projects and structured faculty mentorship.",
   },
   {
     id: 3,
     title: "Seed Funding",
     icon: <FaBullseye />,
     description:
-      "Provide institutional seed grant support for promising, innovative research proposals.",
+      "Provide institutional seed grant assistance for promising, interdisciplinary research proposals.",
   },
   {
     id: 4,
     title: "Sponsored Projects",
     icon: <FaUniversity />,
     description:
-      "Encourage externally funded research projects from government agencies and industry.",
+      "Facilitate externally funded R&D grants from government agencies and industry partners.",
   },
 ];
 
@@ -91,93 +98,131 @@ const ethics = [
 ];
 
 const iprAreas = [
-  "Patent Filing",
-  "Copyright Protection",
-  "Trademark Registration",
-  "Technology Transfer",
-  "Commercialization",
-  "Innovation Protection",
+  { title: "Patent Filing", tag: "Inventions & Utility" },
+  { title: "Copyright Protection", tag: "Software & Literary Works" },
+  { title: "Trademark Registration", tag: "Brand & Identity" },
+  { title: "Technology Transfer", tag: "Lab to Market" },
+  { title: "Commercialization", tag: "Industry Licensing" },
+  { title: "Innovation Protection", tag: "Institutional IPR Cell" },
 ];
 
 const roles = [
-  "Director",
-  "Dean R&D",
-  "Research Cell",
-  "Faculty Members",
-  "Research Scholars",
-  "Students",
+  { title: "Director", scope: "Executive Policy Oversight" },
+  { title: "Dean R&D", scope: "Research Strategy & Grants" },
+  { title: "Research Cell", scope: "Review, Ethics & Coordination" },
+  { title: "Faculty Members", scope: "Principal Investigators & Mentors" },
+  { title: "Research Scholars", scope: "Doctoral & Applied Inquiry" },
+  { title: "Students", scope: "Capstone & Innovation Projects" },
 ];
 
 const ResearchPolicy = () => {
   const [policies, setPolicies] = useState([]);
   const [loadingPolicies, setLoadingPolicies] = useState(true);
   const [policyError, setPolicyError] = useState("");
+  const [previewPolicy, setPreviewPolicy] = useState(null);
+
+  const fetchPolicies = useCallback(async () => {
+    try {
+      setLoadingPolicies(true);
+      setPolicyError("");
+
+      const response = await getResearchPolicies();
+      const data = response.data?.data || [];
+
+      const activePolicies = data.filter(
+        (policy) => policy.status === "Active"
+      );
+      setPolicies(activePolicies);
+    } catch (error) {
+      console.error("Research Policy Fetch Error:", error);
+      setPolicyError("Unable to load policy documents right now.");
+    } finally {
+      setLoadingPolicies(false);
+    }
+  }, []);
 
   useEffect(() => {
-    const fetchPolicies = async () => {
-      try {
-        setLoadingPolicies(true);
-        setPolicyError("");
-
-        const response = await getResearchPolicies();
-        const data = response.data?.data || [];
-
-        // Show only Active policies
-        const activePolicies = data.filter(
-          (policy) => policy.status === "Active"
-        );
-
-        setPolicies(activePolicies);
-      } catch (error) {
-        console.error("Research Policy Fetch Error:", error);
-        setPolicyError("Unable to load policy documents at present.");
-      } finally {
-        setLoadingPolicies(false);
-      }
-    };
-
     fetchPolicies();
-  }, []);
+  }, [fetchPolicies]);
 
   return (
     <main className="research-policy-page">
-      {/* ================= Hero Banner ================= */}
+      {/* ================= Hero Banner (90% Width) ================= */}
       <section className="research-policy-hero">
         <div className="research-policy-hero-content">
+          <span className="research-policy-eyebrow">RESEARCH GOVERNANCE</span>
           <h1>Research Policy</h1>
+          <p>
+            Institutional framework governing research ethics, sponsored
+            projects, intellectual property protection, and academic integrity
+            at IMSEC.
+          </p>
+
+          <div className="research-policy-hero-meta">
+            <span>
+              <FaFilePdf />
+              <strong>{policies.length}</strong> Policy Documents
+            </span>
+            <span>
+              <FaBalanceScale />
+              <strong>{ethics.length}</strong> Ethics Standards
+            </span>
+            <span>
+              <FaCopyright />
+              <strong>{iprAreas.length}</strong> IPR Pillars
+            </span>
+          </div>
         </div>
       </section>
 
-      {/* ================= Content Area ================= */}
+      {/* ================= Content Area (90% Width) ================= */}
       <section className="research-policy-content">
         <div className="research-policy-container">
-          {/* Introduction Box */}
-          <div
-            className="research-policy-introduction"
-            style={{ textAlign: "justify" }}
-          >
-            <p style={{ textAlign: "justify" }}>
-              The Research Policy of IMS Engineering College aims to create a
-              vibrant research culture by encouraging innovation,
-              interdisciplinary collaboration, consultancy, publications,
-              patents and socially relevant research.
+          {/* ================= Introduction Box ================= */}
+          <div className="research-policy-introduction">
+            <span className="policy-section-eyebrow">POLICY FRAMEWORK</span>
+            <h2>Fostering Ethical &amp; Impactful Research</h2>
+            <p>
+              The Research Policy of IMS Engineering College establishes a
+              structured foundation for cultivating innovation,
+              interdisciplinary collaboration, industrial consultancy,
+              peer-reviewed publications, patents, and socially relevant
+              research.
             </p>
-            <p style={{ textAlign: "justify" }}>
-              The policy provides guidelines for faculty members, researchers
-              and students to undertake ethical, impactful and sustainable
-              research activities aligned with national priorities, statutory
-              standards and global academic benchmarks.
+            <p>
+              These guidelines empower faculty members, scholars, and students
+              to pursue transparent, ethical, and sustainable research aligned
+              with statutory standards and global academic benchmarks.
             </p>
+            <div className="policy-intro-chips">
+              <span>
+                <FaCheckCircle /> Zero-Plagiarism Mandate
+              </span>
+              <span>
+                <FaCheckCircle /> Institutional Seed Grants
+              </span>
+              <span>
+                <FaCheckCircle /> IPR &amp; Patent Support
+              </span>
+            </div>
           </div>
 
-          {/* Objectives */}
+          {/* ================= Objectives ================= */}
           <section className="research-policy-section">
-            <h2>Research Policy Objectives</h2>
-            <Row className="g-3 mt-1">
-              {objectives.map((item) => (
-                <Col lg={3} sm={6} key={item.id}>
+            <div className="policy-section-header">
+              <span className="policy-section-eyebrow">CORE OBJECTIVES</span>
+              <h2>Research Policy Objectives</h2>
+            </div>
+            <Row className="g-3">
+              {objectives.map((item, idx) => (
+                <Col lg={3} md={6} sm={6} key={item.id}>
                   <div className="policy-grid-card">
-                    <div className="policy-card-icon">{item.icon}</div>
+                    <div className="policy-card-top">
+                      <div className="policy-card-icon">{item.icon}</div>
+                      <span className="policy-card-num">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                    </div>
                     <h4>{item.title}</h4>
                     <p>{item.description}</p>
                   </div>
@@ -186,14 +231,24 @@ const ResearchPolicy = () => {
             </Row>
           </section>
 
-          {/* Highlights */}
+          {/* ================= Highlights ================= */}
           <section className="research-policy-section">
-            <h2>Key Features &amp; Highlights</h2>
-            <Row className="g-3 mt-1">
-              {highlights.map((item) => (
-                <Col lg={3} sm={6} key={item.id}>
+            <div className="policy-section-header">
+              <span className="policy-section-eyebrow">
+                INSTITUTIONAL SUPPORT
+              </span>
+              <h2>Key Features &amp; Highlights</h2>
+            </div>
+            <Row className="g-3">
+              {highlights.map((item, idx) => (
+                <Col lg={3} md={6} sm={6} key={item.id}>
                   <div className="policy-grid-card">
-                    <div className="policy-card-icon">{item.icon}</div>
+                    <div className="policy-card-top">
+                      <div className="policy-card-icon">{item.icon}</div>
+                      <span className="policy-card-num">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                    </div>
                     <h4>{item.title}</h4>
                     <p>{item.description}</p>
                   </div>
@@ -202,29 +257,36 @@ const ResearchPolicy = () => {
             </Row>
           </section>
 
-          {/* Ethical Research Practices */}
+          {/* ================= Ethical Research Practices ================= */}
           <section className="research-policy-section">
-            <h2>Ethical Research Practices</h2>
-            <Row className="align-items-center g-4 mt-1">
+            <div className="policy-section-header">
+              <span className="policy-section-eyebrow">ETHICAL STANDARDS</span>
+              <h2>Ethical Research Practices</h2>
+            </div>
+            <Row className="align-items-center g-4">
               <Col lg={5}>
-                <img
-                  src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1200&q=80"
-                  alt="Research Ethics"
-                  className="policy-ethics-image"
-                />
+                <div className="policy-ethics-image-frame">
+                  <img
+                    src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1200&q=80"
+                    alt="Research Ethics and Laboratory Integrity"
+                    className="policy-ethics-image"
+                  />
+                </div>
               </Col>
               <Col lg={7}>
-                <p style={{ textAlign: "justify" }}>
-                  IMSEC strictly adheres to international principles of research
-                  integrity, ethical guidelines and intellectual honesty. Every
-                  research publication, grant proposal and thesis produced by
-                  scholars and faculty must comply with rigorous institutional
-                  standards.
+                <p className="policy-ethics-lead">
+                  IMSEC strictly upholds international principles of research
+                  integrity, intellectual honesty, and peer-review
+                  accountability. Every publication, grant proposal, and thesis
+                  produced by scholars and faculty complies with institutional
+                  ethics screening.
                 </p>
                 <div className="policy-ethics-list">
                   {ethics.map((item, index) => (
                     <div className="policy-ethics-item" key={index}>
-                      <FaBalanceScale />
+                      <div className="policy-ethics-icon">
+                        <FaBalanceScale />
+                      </div>
                       <span>{item}</span>
                     </div>
                   ))}
@@ -233,61 +295,105 @@ const ResearchPolicy = () => {
             </Row>
           </section>
 
-          {/* Intellectual Property Rights */}
+          {/* ================= Intellectual Property Rights ================= */}
           <section className="research-policy-section">
-            <h2>Intellectual Property Rights (IPR)</h2>
-            <Row className="g-3 mt-1">
+            <div className="policy-section-header">
+              <span className="policy-section-eyebrow">
+                INTELLECTUAL PROPERTY
+              </span>
+              <h2>Intellectual Property Rights (IPR)</h2>
+            </div>
+            <Row className="g-3">
               {iprAreas.map((item, index) => (
-                <Col lg={4} sm={6} key={index}>
-                  <div className="policy-grid-card text-center">
+                <Col lg={4} md={6} sm={6} key={index}>
+                  <div className="policy-grid-card policy-center-card text-center">
                     <div className="policy-card-icon">
                       <FaLightbulb />
                     </div>
-                    <h5>{item}</h5>
+                    <h5>{item.title}</h5>
+                    <span className="policy-pill-tag">{item.tag}</span>
                   </div>
                 </Col>
               ))}
             </Row>
           </section>
 
-          {/* Roles & Responsibilities */}
+          {/* ================= Roles & Responsibilities ================= */}
           <section className="research-policy-section">
-            <h2>Roles &amp; Responsibilities</h2>
-            <Row className="g-3 mt-1">
+            <div className="policy-section-header">
+              <span className="policy-section-eyebrow">
+                GOVERNANCE STRUCTURE
+              </span>
+              <h2>Roles &amp; Responsibilities</h2>
+            </div>
+            <Row className="g-3">
               {roles.map((item, index) => (
-                <Col lg={4} sm={6} key={index}>
-                  <div className="policy-grid-card text-center">
-                    <div className="policy-card-icon">
-                      <FaUsers />
+                <Col lg={4} md={6} sm={6} key={index}>
+                  <div className="policy-role-card">
+                    <div className="policy-role-top">
+                      <div className="policy-card-icon">
+                        <FaUserTie />
+                      </div>
+                      <span className="policy-card-num">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                     </div>
-                    <h5>{item}</h5>
+                    <h5>{item.title}</h5>
+                    <p>{item.scope}</p>
                   </div>
                 </Col>
               ))}
             </Row>
           </section>
 
-          {/* Downloads / Policy Documents */}
+          {/* ================= Downloads / Policy Documents ================= */}
           <section className="research-policy-section">
-            <h2>Policy Documents &amp; Downloads</h2>
-            <p style={{ textAlign: "justify" }}>
-              Access the official research policies, guidelines, code of conduct
-              and institutional framework documents.
+            <div className="policy-docs-head">
+              <div className="policy-section-header mb-0">
+                <span className="policy-section-eyebrow">
+                  OFFICIAL DOCUMENTS
+                </span>
+                <h2>Policy Documents &amp; Downloads</h2>
+              </div>
+              {!loadingPolicies && !policyError && (
+                <span className="policy-docs-count">
+                  <FaFilePdf />
+                  <strong>{policies.length}</strong> Active{" "}
+                  {policies.length === 1 ? "Document" : "Documents"}
+                </span>
+              )}
+            </div>
+
+            <p className="policy-docs-subtitle">
+              Preview or download the official institutional research policies,
+              IPR guidelines, plagiarism norms, and research ethics framework.
             </p>
 
             {loadingPolicies && (
-              <div className="text-center py-4">
-                <div className="spinner-border text-primary" role="status" />
-                <p className="mt-2 text-muted">Loading policy documents...</p>
+              <div className="policy-loading-box">
+                <Spinner animation="border" />
+                <p>Loading policy documents...</p>
               </div>
             )}
 
             {!loadingPolicies && policyError && (
-              <div className="alert alert-warning">{policyError}</div>
+              <div className="policy-error-box">
+                <div className="policy-error-msg">
+                  <FaExclamationCircle />
+                  <span>{policyError}</span>
+                </div>
+                <button
+                  type="button"
+                  className="policy-retry-btn"
+                  onClick={fetchPolicies}
+                >
+                  <FaSyncAlt /> Retry
+                </button>
+              </div>
             )}
 
             {!loadingPolicies && !policyError && policies.length > 0 && (
-              <div className="policy-table-container mt-3">
+              <div className="policy-table-container">
                 <table className="policy-table">
                   <thead>
                     <tr>
@@ -295,57 +401,80 @@ const ResearchPolicy = () => {
                         S.N.
                       </th>
                       <th>Document Title</th>
-                      <th className="text-center" style={{ width: "120px" }}>
+                      <th className="text-center" style={{ width: "110px" }}>
                         Format
                       </th>
-                      <th className="text-center" style={{ width: "160px" }}>
-                        Action
+                      <th className="text-center" style={{ width: "310px" }}>
+                        Actions
                       </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {policies.map((policy, index) => (
-                      <tr key={policy._id}>
-                        <td className="text-center">{index + 1}</td>
-                        <td>
-                          <div className="policy-doc-title">
-                            <FaFilePdf />
-                            <span>{policy.title}</span>
-                          </div>
-                        </td>
-                        <td className="text-center">
-                          <span className="policy-badge">PDF</span>
-                        </td>
-                        <td className="text-center">
-                          <a
-                            href={policy.pdfUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="policy-pdf-btn"
-                          >
-                            <FaFilePdf />
-                            <span>View PDF</span>
-                            <FaExternalLinkAlt style={{ fontSize: "11px" }} />
-                          </a>
-                        </td>
-                      </tr>
-                    ))}
+                    {policies.map((policy, index) => {
+                      const hasPdf = Boolean(
+                        policy.pdfUrl && policy.pdfUrl.trim()
+                      );
+                      return (
+                        <tr key={policy._id || index}>
+                          <td className="text-center policy-sn-cell">
+                            {String(index + 1).padStart(2, "0")}
+                          </td>
+                          <td>
+                            <div className="policy-doc-title">
+                              <FaFilePdf />
+                              <span>{policy.title}</span>
+                            </div>
+                          </td>
+                          <td className="text-center">
+                            <span className="policy-badge">PDF</span>
+                          </td>
+                          <td className="text-center">
+                            {hasPdf ? (
+                              <div className="policy-row-actions">
+                                <button
+                                  type="button"
+                                  className="policy-preview-btn"
+                                  onClick={() => setPreviewPolicy(policy)}
+                                >
+                                  <FaEye /> Preview
+                                </button>
+                                <a
+                                  href={policy.pdfUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="policy-open-btn"
+                                >
+                                  <FaExternalLinkAlt /> Open
+                                </a>
+                                <a
+                                  href={policy.pdfUrl}
+                                  download
+                                  className="policy-pdf-btn"
+                                >
+                                  <FaDownload /> Download
+                                </a>
+                              </div>
+                            ) : (
+                              <span className="text-muted small">
+                                Unavailable
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
             )}
 
             {!loadingPolicies && !policyError && policies.length === 0 && (
-              <div className="text-center py-4">
-                <FaFilePdf
-                  style={{
-                    fontSize: "40px",
-                    color: "#94a3b8",
-                    marginBottom: "12px",
-                  }}
-                />
-                <h5 className="text-muted">No Policy Documents Available</h5>
-                <p className="text-muted small">
+              <div className="policy-empty-box">
+                <div className="policy-empty-icon">
+                  <FaFilePdf />
+                </div>
+                <h5>No Policy Documents Available</h5>
+                <p>
                   Official research policy documents will be published here as
                   they become available.
                 </p>
@@ -354,6 +483,61 @@ const ResearchPolicy = () => {
           </section>
         </div>
       </section>
+
+      {/* ================= PDF Preview Modal ================= */}
+      <Modal
+        show={Boolean(previewPolicy)}
+        onHide={() => setPreviewPolicy(null)}
+        size="xl"
+        centered
+        dialogClassName="policy-pdf-modal"
+      >
+        <Modal.Header closeButton className="policy-pdf-modal-header">
+          <Modal.Title className="policy-pdf-modal-title">
+            <FaFilePdf />
+            <span>{previewPolicy?.title || "Research Policy Document"}</span>
+          </Modal.Title>
+        </Modal.Header>
+
+        <Modal.Body className="policy-pdf-modal-body">
+          {previewPolicy?.pdfUrl && (
+            <iframe
+              src={previewPolicy.pdfUrl}
+              title={previewPolicy.title || "Research Policy PDF Preview"}
+              className="policy-pdf-frame"
+            />
+          )}
+        </Modal.Body>
+
+        <Modal.Footer className="policy-pdf-modal-footer">
+          {previewPolicy?.pdfUrl && (
+            <>
+              <a
+                href={previewPolicy.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="policy-open-btn"
+              >
+                <FaExternalLinkAlt /> Open in New Tab
+              </a>
+              <a
+                href={previewPolicy.pdfUrl}
+                download
+                className="policy-pdf-btn"
+              >
+                <FaDownload /> Download PDF
+              </a>
+            </>
+          )}
+          <button
+            type="button"
+            className="policy-modal-close-btn"
+            onClick={() => setPreviewPolicy(null)}
+          >
+            Close
+          </button>
+        </Modal.Footer>
+      </Modal>
     </main>
   );
 };

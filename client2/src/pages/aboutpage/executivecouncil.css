@@ -1,82 +1,116 @@
 /* ===========================================
-        Executive Council Page
-        IMSEC Website
-===========================================*/
+   EXECUTIVE COUNCIL PAGE
+   IMSEC Website
+=========================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
-}
-
-body {
+.executive-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #172033;
   overflow-x: hidden;
-  background: #fff;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  padding-bottom: 55px;
 }
 
 /* ===========================================
-        Common
-===========================================*/
+   COMMON SECTION HEADINGS & BADGES
+=========================================== */
 
-.section-tag {
+.executive-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.45);
   color: #fdb913;
-
-  font-size: 15px;
-
+  font-size: 12.5px;
   font-weight: 700;
-
-  letter-spacing: 2px;
-
+  letter-spacing: 1.6px;
   text-transform: uppercase;
-
-  margin-bottom: 10px;
 }
 
-.section-title {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
+.executive-hero-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fdb913;
+}
+
+.executive-section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.12);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: #002147;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.executive-section-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fdb913;
+}
+
+.executive-section-header {
+  max-width: 820px;
+  margin: 0 auto 28px;
+}
+
+.executive-page .section-title {
+  font-size: clamp(27px, 3.4vw, 37px);
   font-weight: 800;
   color: #002147;
+  line-height: 1.25;
   margin-bottom: 14px;
 }
 
-.section-title span {
-  color: #fdb913;
-}
-
-.section-title::after {
+.executive-page .section-title::after {
   content: "";
   display: block;
-  width: 60px;
-  height: 3px;
+  width: 56px;
+  height: 3.5px;
   background: #fdb913;
-  margin-top: 10px;
-  border-radius: 20px;
+  margin-top: 12px;
+  border-radius: 99px;
 }
 
-.text-center .section-title::after {
-  margin: 10px auto 0;
+.executive-page .section-title.centered::after {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ===========================================
-        Hero (Solid Footer Theme #002147)
-===========================================*/
+   HERO (SOLID FOOTER THEME #002147)
+=========================================== */
 
 .executive-hero {
   position: relative;
-  min-height: 180px;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  color: #fff;
-  overflow: hidden;
+  width: 90% !important;
+  max-width: 90% !important;
+  margin: 28px auto 32px !important;
   background: #002147 !important;
   background-image: none !important;
-  padding: 30px 15px;
-  border-bottom: 2px solid #fdb913;
+  border-radius: 14px;
+  border-bottom: 3px solid #fdb913 !important;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  color: #ffffff !important;
+  overflow: hidden;
 }
 
 .executive-hero::before,
@@ -85,78 +119,77 @@ body {
   content: none !important;
 }
 
-/* Hero Content */
-.executive-hero .container {
-  width: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+.executive-hero-container {
   position: relative;
   z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 38px 42px;
 }
 
 .executive-hero .hero-content {
-  width: 100% !important;
-  max-width: 900px !important;
-  margin: 0 auto !important;
-  text-align: center !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
+  max-width: 820px;
+  text-align: left;
   color: #ffffff !important;
-  padding: 0 !important;
 }
 
 .executive-hero .hero-content h1 {
-  font-size: clamp(2rem, 4vw, 2.8rem) !important;
+  font-size: clamp(28px, 3.6vw, 40px) !important;
   font-weight: 800 !important;
   line-height: 1.2 !important;
-  color: #fff !important;
-  margin: 0 0 10px 0 !important;
-  letter-spacing: -0.5px;
-  text-align: center !important;
-  width: 100% !important;
+  color: #ffffff !important;
+  margin: 0 0 12px 0 !important;
+  letter-spacing: -0.4px;
+  text-align: left !important;
 }
 
 .executive-hero .hero-content h1::after {
   display: none !important;
 }
 
-/* Breadcrumb */
 .executive-hero .hero-content p {
-  margin: 0 auto !important;
-  font-size: 14px !important;
-  color: rgba(255, 255, 255, 0.85) !important;
-  line-height: 1.5 !important;
-  text-align: center !important;
-  width: 100% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex-wrap: wrap !important;
+  max-width: 780px;
+  margin: 0 !important;
+  font-size: 16px !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  line-height: 1.75 !important;
+  text-align: justify !important;
 }
 
-.executive-hero .hero-content span {
-  color: #fdb913 !important;
-  margin: 0 8px !important;
+.executive-hero-icon {
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(253, 185, 19, 0.35);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fdb913;
+  font-size: 34px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: all 0.25s ease;
+}
+
+.executive-hero:hover .executive-hero-icon {
+  background: rgba(253, 185, 19, 0.14);
+  border-color: #fdb913;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 /* ===========================================
-        Introduction
-===========================================*/
-
-/* ==========================================
    ALL SECTIONS EXCEPT HERO (90% WIDTH)
-==========================================*/
+=========================================== */
 
 .executive-intro,
 .executive-members,
-.leadership-quote,
-.leadership-stats,
-.executive-cta {
+.executive-responsibilities,
+.leadership-quote {
   width: 90% !important;
   max-width: 90% !important;
   margin-left: auto !important;
@@ -164,25 +197,12 @@ body {
   box-sizing: border-box !important;
 }
 
-/* ==========================================
-   INNER CONTAINER (FILLS 100% OF 90% SECTION)
-==========================================*/
-
 .executive-intro .container,
-.executive-intro .container-fluid,
-.executive-intro .container-lg,
-.executive-members .container,
 .executive-members .container-fluid,
 .executive-members .container-lg,
-.leadership-quote .container,
-.leadership-quote .container-fluid,
-.leadership-quote .container-lg,
-.leadership-stats .container,
-.leadership-stats .container-fluid,
-.leadership-stats .container-lg,
-.executive-cta .container,
-.executive-cta .container-fluid,
-.executive-cta .container-lg {
+.executive-responsibilities .container-fluid,
+.executive-responsibilities .container-lg,
+.leadership-quote .container {
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 auto !important;
@@ -191,195 +211,366 @@ body {
   box-sizing: border-box !important;
 }
 
+/* ===========================================
+   INTRODUCTION CARD
+=========================================== */
+
 .executive-intro {
-  background: #fff;
-  padding: 36px 0 24px !important;
+  padding: 0 0 32px !important;
 }
 
-.executive-intro .section-title {
-  text-align: center;
+.executive-intro-card {
+  padding: 36px 38px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
-.executive-intro .section-title::after {
-  margin: 10px auto 0;
+.executive-intro-copy {
+  max-width: 960px;
+  margin: 0 auto;
 }
 
-.executive-image {
-  width: 100%;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-  transition: 0.45s;
-}
-
-.executive-image:hover {
-  transform: scale(1.02);
-}
-
-.executive-intro p {
-  color: #374151;
-  font-size: 17px !important;
-  line-height: 1.85 !important;
-  text-align: justify !important;
+.executive-intro-copy p {
+  color: #334155;
+  font-size: 16.5px;
+  line-height: 1.85;
+  text-align: justify;
   text-justify: inter-word;
-  margin-bottom: 14px;
+  margin: 0 0 14px;
+}
+
+.executive-intro-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.executive-mandate-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.executive-mandate-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #002147;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.executive-mandate-pills svg {
+  color: #fdb913;
+  font-size: 14px;
 }
 
 /* ===========================================
-        Member Cards
-===========================================*/
+   MEMBER CARDS SECTION
+=========================================== */
 
 .executive-members {
-  background: #f8f9fb !important;
-  padding: 36px 24px !important;
-  border-radius: 14px !important;
-  border: 1px solid #edf2f7 !important;
-  box-shadow: 0 2px 10px rgba(0, 33, 71, 0.04) !important;
-  margin-top: 15px !important;
-  margin-bottom: 25px !important;
+  padding: 0 0 32px !important;
+}
+
+.executive-members-card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
+}
+
+.executive-member-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #002147;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.executive-member-count svg {
+  color: #fdb913;
 }
 
 .member-card {
-  background: #fff;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.08);
-  border: 1px solid #edf2f7;
-  transition: 0.35s;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 18px 20px 24px;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.05);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-top-color 0.25s ease,
+    background 0.25s ease;
 }
 
 .member-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.14);
+  background: #ffffff;
+  border-top-color: #fdb913;
+  box-shadow: 0 16px 34px rgba(0, 33, 71, 0.12);
+}
+
+.member-card-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.member-index {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
 }
 
 .member-image-wrapper {
-  max-width: 140px;
-  margin: 20px auto 10px auto;
+  width: 144px;
+  height: 144px;
+  margin: 0 auto 16px;
   overflow: hidden;
   border-radius: 50%;
-  position: relative;
+  border: 4px solid #eaf3fb;
+  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.12);
+  background: #002147;
+  transition: border-color 0.25s ease;
+}
+
+.member-card:hover .member-image-wrapper {
+  border-color: #fdb913;
 }
 
 .member-image {
   width: 100%;
-  height: 140px;
+  height: 100%;
   object-fit: cover;
-  transition: 0.5s;
+  display: block;
+  transition: transform 0.45s ease;
 }
 
 .member-card:hover .member-image {
-  transform: scale(1.08);
+  transform: scale(1.07);
+}
+
+.member-image-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #002147;
+  color: #fdb913;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
 .member-body {
-  padding: 10px 18px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: center;
   text-align: center;
 }
 
 .member-body h4 {
   color: #002147;
-  font-weight: 700;
-  font-size: 1.15rem;
-  margin-bottom: 6px;
+  font-weight: 800;
+  font-size: 19.5px;
+  line-height: 1.35;
+  margin: 0 0 10px;
 }
 
-.member-body span {
+.member-designation {
   display: inline-block;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #002147;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 18px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.member-card:hover .member-designation {
   background: #002147;
-  color: #ffffff;
-  padding: 5px 16px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 15px;
+  border-color: #002147;
+  color: #fdb913;
 }
 
 .member-social {
+  margin-top: auto;
   display: flex;
   justify-content: center;
-  gap: 12px;
 }
 
 .member-social a {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #002147;
-  color: #fff;
-  display: flex;
-  justify-content: center;
+  display: inline-flex;
   align-items: center;
-  transition: 0.3s;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
   text-decoration: none;
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
 }
 
 .member-social a:hover {
-  background: #00152e;
-  color: #ffffff;
-  transform: translateY(-3px);
-}
-
-/* ===========================================
-        Leadership Statistics
-===========================================*/
-
-.leadership-stats {
-  background: #ffffff;
-  padding: 45px 0;
-}
-
-.stat-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 25px 20px;
-  text-align: center;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.08);
-  transition: 0.35s;
-  height: 100%;
-  border-bottom: 3px solid transparent;
-}
-
-.stat-card:hover {
-  transform: translateY(-6px);
-  border-bottom: 3px solid #fdb913;
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.14);
-}
-
-.stat-icon {
-  font-size: 45px;
-  color: #fdb913;
-  margin-bottom: 12px;
-}
-
-.stat-card h2 {
+  background: #fdb913;
   color: #002147;
-  font-size: 32px;
-  font-weight: 800;
-  margin-bottom: 8px;
+  transform: translateY(-2px);
 }
 
-.stat-card p {
-  color: #666;
-  font-size: 15px;
-  margin: 0;
+.executive-empty-state {
+  padding: 36px 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 16px;
 }
 
 /* ===========================================
-        Quote Section (Solid Footer Theme #002147)
-===========================================*/
+   ROLES & RESPONSIBILITIES SECTION
+=========================================== */
+
+.executive-responsibilities {
+  padding: 0 0 32px !important;
+}
+
+.executive-responsibilities-card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
+}
+
+.executive-resp-card {
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 26px 22px;
+  text-align: left;
+  height: 100%;
+  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.04);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #002147;
+  transition:
+    transform 0.25s ease,
+    border-top-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.executive-resp-card:hover {
+  transform: translateY(-5px);
+  background: #ffffff;
+  border-top-color: #fdb913;
+  box-shadow: 0 14px 30px rgba(0, 33, 71, 0.11);
+}
+
+.executive-resp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.executive-resp-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #eaf3fb;
+  color: #002147;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.executive-resp-card:hover .executive-resp-icon {
+  background: #002147;
+  color: #fdb913;
+}
+
+.executive-resp-index {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.executive-resp-card h4 {
+  color: #002147;
+  font-weight: 800;
+  font-size: 20.5px;
+  margin-bottom: 10px;
+}
+
+.executive-resp-card p {
+  color: #475569;
+  font-size: 15.5px;
+  line-height: 1.75;
+  margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* ===========================================
+   QUOTE SECTION (SOLID FOOTER THEME #002147)
+=========================================== */
 
 .leadership-quote {
   background: #002147 !important;
   background-image: none !important;
-  padding: 38px 24px !important;
-  color: #fff !important;
+  padding: 44px 32px !important;
+  color: #ffffff !important;
   position: relative;
   overflow: hidden;
   border: none !important;
-  border-radius: 14px !important;
-  box-shadow: 0 4px 15px rgba(0, 33, 71, 0.12) !important;
-  margin-top: 24px !important;
+  border-bottom: 3px solid #fdb913 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14) !important;
+  margin-top: 0 !important;
   margin-bottom: 35px !important;
 }
 
@@ -390,162 +581,235 @@ body {
 }
 
 .quote-box {
-  max-width: 850px;
+  max-width: 860px;
   margin: auto;
   text-align: center;
   position: relative;
   z-index: 2;
-  padding: 0 15px;
 }
 
-.quote-icon {
-  font-size: 48px;
+.quote-icon-badge {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.35);
   color: #fdb913;
-  line-height: 1;
-  display: block;
-  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.quote-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #fdb913;
+  font-size: 13px;
   font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
 }
 
 .quote-box h2 {
-  font-size: clamp(1.2rem, 2.5vw, 1.75rem);
-  line-height: 1.5;
+  font-size: clamp(20px, 2.6vw, 28px);
+  line-height: 1.55;
   font-weight: 600;
-  margin-bottom: 12px;
-  font-style: italic;
-  color: #fff !important;
-}
-
-.quote-box h5 {
-  color: #fdb913;
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 0;
-  letter-spacing: 0.5px;
-}
-
-/* ===========================================
-        CTA Section
-===========================================*/
-
-.executive-cta {
-  background: #fff;
-  padding: 45px 0;
-}
-
-.executive-cta .row {
-  background: #002147 !important;
-  border-radius: 20px;
-  padding: 35px 25px;
-  color: #fff;
-}
-
-.executive-cta h2 {
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.executive-cta p {
-  color: #ddd;
-  line-height: 1.7;
   margin: 0;
+  font-style: italic;
+  color: #ffffff !important;
 }
 
-.executive-cta .btn {
-  padding: 10px 24px;
-  font-weight: 600;
-  transition: 0.35s;
+.executive-quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
 }
 
-.executive-cta .btn-warning {
-  background: #002147;
-  color: #ffffff;
-  border: none;
+.executive-quote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
-.executive-cta .btn-warning:hover {
-  background: #00152e;
-  color: #ffffff;
-  transform: translateY(-3px);
-}
-
-.executive-cta .btn-outline-light {
-  border: 2px solid #fff;
-}
-
-.executive-cta .btn-outline-light:hover {
-  background: #fff;
+.executive-quote-btn.primary {
+  background: #fdb913;
   color: #002147;
-  transform: translateY(-3px);
+}
+
+.executive-quote-btn.primary:hover {
+  background: #ffffff;
+  color: #002147;
+  transform: translateY(-2px);
+}
+
+.executive-quote-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.executive-quote-btn.secondary:hover {
+  background: #ffffff;
+  color: #002147;
+  transform: translateY(-2px);
 }
 
 /* ===========================================
-        Responsive
-===========================================*/
+   LOADING STATE
+=========================================== */
 
-@media (max-width: 992px) {
-  .executive-hero {
-    min-height: 160px;
-    padding: 25px 15px;
-  }
+.executive-status {
+  min-height: 45vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+}
 
-  .executive-intro,
-  .executive-members,
-  .leadership-quote,
-  .executive-cta {
-    padding: 30px 16px !important;
+.executive-spinner {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border: 4px solid #dbeafe;
+  border-top-color: #002147;
+  border-radius: 50%;
+  animation: executiveSpin 0.8s linear infinite;
+}
+
+@keyframes executiveSpin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-@media (max-width: 850px) {
+.executive-status h3 {
+  margin: 0 0 6px;
+  color: #002147;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.executive-status p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+
+@media (max-width: 900px) {
+
+  .executive-hero,
   .executive-intro,
   .executive-members,
-  .leadership-quote,
-  .leadership-stats,
-  .executive-cta {
+  .executive-responsibilities,
+  .leadership-quote {
     width: 94% !important;
     max-width: 94% !important;
   }
-}
 
-@media (max-width: 768px) {
-  .executive-hero {
-    min-height: 150px;
-    padding: 20px 15px;
+  .executive-hero-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 24px;
+    gap: 20px;
   }
 
-  .executive-intro p {
-    font-size: 15.5px !important;
-    line-height: 1.75 !important;
+  .executive-hero .hero-content {
+    text-align: center;
   }
 
-  .hero-content h1 {
-    font-size: 1.8rem;
+  .executive-hero .hero-content h1,
+  .executive-hero .hero-content p {
+    text-align: center !important;
   }
 
-  .quote-box h2 {
-    font-size: 1.15rem;
-  }
-
-  .quote-box h5 {
-    font-size: 15px;
+  .executive-hero-icon {
+    width: 68px;
+    height: 68px;
+    flex: 0 0 68px;
+    font-size: 28px;
   }
 }
 
 @media (max-width: 600px) {
+
+  .executive-hero,
   .executive-intro,
   .executive-members,
-  .leadership-quote,
-  .leadership-stats,
-  .executive-cta {
+  .executive-responsibilities,
+  .leadership-quote {
     width: calc(100% - 24px) !important;
     max-width: calc(100% - 24px) !important;
   }
-}
 
-@media (max-width: 576px) {
-  .section-title {
-    font-size: 1.7rem;
+  .executive-hero {
+    margin: 18px auto 22px !important;
+  }
+
+  .executive-hero-container {
+    padding: 24px 18px;
+  }
+
+  .executive-hero .hero-content h1 {
+    font-size: 26px !important;
+  }
+
+  .executive-hero .hero-content p {
+    font-size: 15px !important;
+  }
+
+  .executive-intro,
+  .executive-members,
+  .executive-responsibilities {
+    padding: 0 0 22px !important;
+  }
+
+  .executive-intro-card {
+    padding: 22px 18px;
+  }
+
+  .executive-intro-copy p {
+    font-size: 15.5px;
+  }
+
+  .executive-members-card,
+  .executive-responsibilities-card {
+    padding: 26px 16px;
+  }
+
+  .executive-page .section-title {
+    font-size: 24px;
+  }
+
+  .leadership-quote {
+    padding: 30px 18px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .quote-box h2 {
+    font-size: 19px;
+  }
+
+  .executive-quote-btn {
+    width: 100%;
+    justify-content: center;
   }
 }

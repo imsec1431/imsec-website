@@ -4,17 +4,21 @@
 
 .ims-society-page {
   min-height: 100vh;
+  overflow-x: hidden;
   background: #f8fafc;
   color: #1e293b;
   font-family: "Poppins", "Segoe UI", sans-serif;
 }
 
 /* =========================================
-   HERO
+   HERO (90% WIDTH)
 ========================================= */
 
 .ims-society-hero {
   position: relative;
+  width: 90%;
+  max-width: 90%;
+  margin: 28px auto 24px;
   min-height: 360px;
   display: flex;
   align-items: center;
@@ -26,6 +30,9 @@
   background-position: center;
   background-repeat: no-repeat;
   border-bottom: 3px solid #fdb913;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
   color: #ffffff;
   text-align: center;
 }
@@ -197,6 +204,7 @@
 ========================================= */
 
 @media (max-width: 900px) {
+  .ims-society-hero,
   .ims-society-container {
     width: 92%;
     max-width: 92%;
@@ -205,8 +213,17 @@
 
 @media (max-width: 768px) {
   .ims-society-hero {
+    width: 94%;
+    max-width: 94%;
     min-height: 220px;
+    margin: 18px auto 18px;
     padding: 28px 18px 24px;
+    border-radius: 14px;
+  }
+
+  .ims-society-container {
+    width: 94%;
+    max-width: 94%;
   }
 
   .ims-society-hero-content h1 {

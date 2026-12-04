@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   FaBuilding,
   FaGraduationCap,
   FaUsers,
   FaBookOpen,
   FaUniversity,
-  FaArrowRight,
+  FaCheckCircle,
   FaMapMarkerAlt,
   FaExternalLinkAlt,
+  FaArrowRight,
 } from "react-icons/fa";
 
 import "./IMSGroup.css";
@@ -55,13 +57,10 @@ const IMSGroup = () => {
   if (loading) {
     return (
       <div className="ims-group-page">
+        <section className="ims-group-hero" />
         <div className="ims-group-status">
-          <div className="ims-group-status-icon">
-            <FaUniversity />
-          </div>
-
+          <div className="ims-group-status-spinner" aria-hidden="true" />
           <h2>Loading IMS Group...</h2>
-
           <p>Please wait while we load the information.</p>
         </div>
       </div>
@@ -128,13 +127,16 @@ const IMSGroup = () => {
 
       <section className="ims-group-introduction">
         <div className="ims-group-container">
-          <div className="ims-group-section-heading">
-            <h2>Excellence in Education</h2>
-          </div>
+          <div className="ims-group-intro-card">
+            <div className="ims-group-section-heading">
+              <span className="ims-group-eyebrow">LEGACY &amp; EXCELLENCE</span>
+              <h2>{group.title || "IMS Group of Institutions"}</h2>
+            </div>
 
-          {group.subtitle && (
-            <p className="ims-group-intro-text">{group.subtitle}</p>
-          )}
+            {group.subtitle && (
+              <p className="ims-group-intro-text">{group.subtitle}</p>
+            )}
+          </div>
         </div>
       </section>
 
@@ -213,6 +215,7 @@ const IMSGroup = () => {
       <section className="ims-group-institutions">
         <div className="ims-group-container">
           <div className="ims-group-section-heading">
+            <span className="ims-group-eyebrow">OUR CAMPUSES</span>
             <h2>Institutions Under IMS Group</h2>
 
             <p>
@@ -227,29 +230,17 @@ const IMSGroup = () => {
                 className="ims-group-institution-card"
                 key={institution._id || index}
               >
-                {/*=================================
-                  INSTITUTION ICON
-                  =================================*/}
+                <div className="ims-group-institution-top">
+                  <div className="ims-group-institution-icon">
+                    <FaUniversity />
+                  </div>
 
-                <div className="ims-group-institution-icon">
-                  <FaUniversity />
+                  <div className="ims-group-institution-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
                 </div>
 
-                {/*=================================
-                  NUMBER
-                  =================================*/}
-
-                <div className="ims-group-institution-number">0{index + 1}</div>
-
-                {/*=================================
-                  NAME
-                  =================================*/}
-
                 <h3>{institution.name}</h3>
-
-                {/*=================================
-                  LOCATION
-                  =================================*/}
 
                 {institution.location && (
                   <div className="ims-group-location">
@@ -259,19 +250,11 @@ const IMSGroup = () => {
                   </div>
                 )}
 
-                {/*=================================
-                  DESCRIPTION
-                  =================================*/}
-
                 {institution.description && (
                   <p className="ims-group-institution-description">
                     {institution.description}
                   </p>
                 )}
-
-                {/*=================================
-                  COURSES
-                  =================================*/}
 
                 {institution.courses?.length > 0 && (
                   <div className="ims-group-courses">
@@ -282,7 +265,7 @@ const IMSGroup = () => {
                         .filter((course) => course?.trim())
                         .map((course, courseIndex) => (
                           <li key={courseIndex}>
-                            <FaArrowRight />
+                            <FaCheckCircle />
 
                             <span>{course}</span>
                           </li>
@@ -291,20 +274,18 @@ const IMSGroup = () => {
                   </div>
                 )}
 
-                {/*=================================
-                  WEBSITE
-                  =================================*/}
-
                 {institution.website && (
-                  <a
-                    className="ims-group-institution-link"
-                    href={institution.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Visit Website
-                    <FaExternalLinkAlt />
-                  </a>
+                  <div className="ims-group-institution-footer">
+                    <a
+                      className="ims-group-institution-link"
+                      href={institution.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Visit Official Website
+                      <FaExternalLinkAlt />
+                    </a>
+                  </div>
                 )}
               </article>
             ))}
@@ -323,12 +304,23 @@ const IMSGroup = () => {
               <FaGraduationCap />
             </div>
 
+            <span className="ims-group-cta-badge">COMMITTED TO EXCELLENCE</span>
+
             <h2>Building the Future Through Education</h2>
 
             <p>
               The IMS Group of Institutions continues to provide opportunities
               for academic growth, professional development and innovation.
             </p>
+
+            <div className="ims-group-cta-actions">
+              <Link to="/about/aboutimsec" className="ims-group-cta-btn primary">
+                Explore IMSEC <FaArrowRight />
+              </Link>
+              <Link to="/about/Campus" className="ims-group-cta-btn secondary">
+                Explore Campus <FaArrowRight />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
