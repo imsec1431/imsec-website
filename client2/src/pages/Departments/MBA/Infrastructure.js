@@ -8,6 +8,7 @@ import {
   FaMicrochip,
   FaChalkboardTeacher,
   FaServer,
+  FaBuilding,
 } from "react-icons/fa";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
@@ -196,13 +197,21 @@ const Infrastructure = () => {
       ===================================================== */}
 
       <section className="infraHero">
-        <div className="container">
-          <h1>{infrastructure.title || "Infrastructure"}</h1>
+        <div className="infraHeroContainer">
+          <div className="infraHeroContent">
+            <span className="infraHeroLabel">CAMPUS &amp; LAB FACILITIES</span>
 
-          <p style={{ color: "white" }}>
-            Providing excellent facilities for learning, innovation, research
+            <h2>{infrastructure.title || "Infrastructure"}</h2>
+
+            <p>
+              Providing excellent facilities for learning, innovation, research
             and professional development.
-          </p>
+            </p>
+          </div>
+
+          <div className="infraHeroIcon">
+            <FaBuilding />
+          </div>
         </div>
       </section>
 
@@ -316,7 +325,7 @@ const Infrastructure = () => {
       ===================================================== */}
 
       {gallery.length > 0 && (
-        <section className="container py-5">
+        <section className="container py-3">
           <div className="sectionTitle">
             <h2>Infrastructure Gallery</h2>
           </div>

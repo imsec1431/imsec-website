@@ -288,6 +288,8 @@
   color: #475569 !important;
   font-size: 15.5px;
   line-height: 1.78;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .classroom-lab-page .classroom-lab-about-points {
@@ -405,6 +407,8 @@
   color: #475569;
   font-size: 15.5px;
   line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
   margin: 0;
 }
 
@@ -484,6 +488,8 @@
   color: #475569 !important;
   font-size: 14.5px;
   line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
   margin: 0;
 }
 
@@ -573,6 +579,8 @@
   color: rgba(255, 255, 255, 0.86) !important;
   font-size: 14.5px;
   line-height: 1.72;
+  text-align: justify;
+  text-justify: inter-word;
   margin: 0;
 }
 
@@ -689,6 +697,8 @@
   color: #475569;
   font-size: 15.5px;
   line-height: 1.8;
+  text-align: justify;
+  text-justify: inter-word;
   margin: 0;
 }
 
@@ -724,6 +734,8 @@
   color: rgba(255, 255, 255, 0.9);
   font-size: 15.5px;
   line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
   margin: 0;
 }
 

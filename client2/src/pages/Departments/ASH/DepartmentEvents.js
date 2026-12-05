@@ -281,12 +281,22 @@ const DepartmentEvents = () => {
     return (
       <div className="eventsPage">
         <section className="eventsHero">
-          <h1>Departmental Events</h1>
+          <div className="eventsHeroContainer">
+            <div className="eventsHeroContent">
+              <span className="eventsHeroLabel">ACTIVITIES &amp; WORKSHOPS</span>
 
-          <p>
-            Discover workshops, coding contests, alumni talks, seminars and
+              <h2>Departmental Events</h2>
+
+              <p>
+                Discover workshops, coding contests, alumni talks, seminars and
             technical activities organized by the Department of ASH.
-          </p>
+              </p>
+            </div>
+
+            <div className="eventsHeroIcon">
+              <FaCalendarAlt />
+            </div>
+          </div>
         </section>
 
         <div className="eventsLoading">
@@ -311,13 +321,23 @@ const DepartmentEvents = () => {
       ===================================================== */}
 
       <section className="eventsHero">
-        <h1>Departmental Events</h1>
+          <div className="eventsHeroContainer">
+            <div className="eventsHeroContent">
+              <span className="eventsHeroLabel">ACTIVITIES &amp; WORKSHOPS</span>
 
-        <p>
-          Discover workshops, coding contests, alumni talks, seminars and
+              <h2>Departmental Events</h2>
+
+              <p>
+                Discover workshops, coding contests, alumni talks, seminars and
           technical activities organized by the Department of ASH.
-        </p>
-      </section>
+              </p>
+            </div>
+
+            <div className="eventsHeroIcon">
+              <FaCalendarAlt />
+            </div>
+          </div>
+        </section>
 
       {/* =====================================================
           SEARCH

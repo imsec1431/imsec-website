@@ -41,24 +41,16 @@ const CSDPanel = () => {
   };
 
   return (
-    <div className="csPanel">
+    <div className="mcaPanel">
       {/* Department Title */}
-      <div className="csPanelTitle text-center py-3">
-        <h2 className="fw-bold text-dark mb-1">CSD Department</h2>
-
-        <div
-          className="mx-auto bg-warning rounded"
-          style={{
-            width: "55px",
-            height: "4px",
-          }}
-        />
-      </div>
 
       {/* Horizontal Tab Bar - scrolls sideways on small screens instead
           of collapsing into a hamburger/sidebar drawer. */}
       <div className="tabBarWrapper">
         <nav className="tabBar">
+          <div className="mcaPanelHeader">
+            <h2>CSD</h2>
+          </div>
           {TABS.map(({ key, label, icon: Icon }) => (
             <button
               type="button"

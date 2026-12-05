@@ -1,210 +1,308 @@
-import { useEffect, useState } from "react";
-
-import { FaUserGraduate, FaEnvelope, FaPhone, FaHeart } from "react-icons/fa";
+import React, { useCallback, useEffect, useState } from "react";
+import { Accordion, Col, Row, Spinner } from "react-bootstrap";
+import {
+  FaBookOpen,
+  FaCheckCircle,
+  FaCompass,
+  FaEnvelope,
+  FaExclamationCircle,
+  FaHandsHelping,
+  FaHeart,
+  FaLock,
+  FaPhone,
+  FaSyncAlt,
+  FaUserGraduate,
+} from "react-icons/fa";
 
 import counsellingSupportService from "../../services/counsellingSupportService";
-
 import "./counsellingSupport.css";
 
 const DEFAULT_DATA = {
   title: "Counselling Support",
-
   heading: "Student Counselling Support",
-
   description:
-    "The institute provides counselling support to help students address academic, personal and career-related concerns.",
-
+    "The institute provides dedicated, confidential counselling support to help students address academic pressure, personal well-being, campus adjustment, and career-related concerns.",
   counsellorName: "Student Counsellor",
-
   designation: "Student Counsellor",
-
   email: "",
-
   phone: "",
-
   published: true,
 };
 
+const SUPPORT_AREAS = [
+  {
+    icon: FaBookOpen,
+    title: "Academic Guidance",
+    desc: "Support for study habits, exam stress management, time planning, and academic focus.",
+  },
+  {
+    icon: FaHeart,
+    title: "Personal & Emotional Well-Being",
+    desc: "A compassionate, non-judgmental space to navigate stress, anxiety, or personal concerns.",
+  },
+  {
+    icon: FaCompass,
+    title: "Career & Goal Clarity",
+    desc: "Constructive conversations around career choices, higher studies, and confidence building.",
+  },
+  {
+    icon: FaHandsHelping,
+    title: "Campus Adjustment",
+    desc: "Helping first-year and residential students adapt smoothly to college routines and peer life.",
+  },
+];
+
+const COUNSELLING_FAQS = [
+  {
+    question: "Are student counselling sessions kept confidential?",
+    answer:
+      "Yes. All counselling conversations are treated with strict privacy and respect to ensure students feel safe and supported.",
+  },
+  {
+    question: "What concerns can students discuss with the counsellor?",
+    answer:
+      "Students can seek guidance for academic stress, exam anxiety, homesickness, interpersonal challenges, career dilemmas, or personal well-being.",
+  },
+  {
+    question: "How can I schedule a session or reach out?",
+    answer:
+      "You can connect directly using the contact details listed on this page or approach the Student Welfare / Counsellor desk during working hours.",
+  },
+];
+
 const CounsellingSupport = () => {
   const [data, setData] = useState(DEFAULT_DATA);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
 
-  /* =========================================================
-     LOAD DATA
-  ========================================================= */
+  const loadData = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        setLoading(true);
-        setError("");
+      const response = await counsellingSupportService.getCounsellingSupport();
+      const pageData = response?.data?.data || response?.data || response;
 
-        const response =
-          await counsellingSupportService.getCounsellingSupport();
-
-        const pageData = response?.data?.data || response?.data || response;
-
-        setData({
-          ...DEFAULT_DATA,
-          ...(pageData || {}),
-        });
-      } catch (err) {
-        console.error(err);
-
-        setError(
-          err?.message || "Unable to load counselling support information.",
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadData();
+      setData({
+        ...DEFAULT_DATA,
+        ...(pageData || {}),
+      });
+    } catch (err) {
+      console.error("Counselling Support load error:", err);
+      setData(DEFAULT_DATA);
+      setError(
+        err?.message ||
+          "Unable to sync live counselling support details right now. Showing standard overview."
+      );
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  /* =========================================================
-     LOADING
-  ========================================================= */
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  const renderHero = () => (
+    <section className="cs-hero">
+      <div className="cs-hero-content">
+        <span className="cs-hero-eyebrow">Student Welfare</span>
+        <h1>{data.title || DEFAULT_DATA.title}</h1>
+        <p>
+          Dedicated, empathetic guidance helping IMSEC students navigate
+          academic demands, personal well-being, campus transition, and career
+          growth with confidence.
+        </p>
+
+        <div className="cs-hero-meta">
+          <span>
+            <FaLock /> Confidential Support
+          </span>
+          <span>
+            <FaHeart /> Student Well-Being Focus
+          </span>
+          <span>
+            <FaUserGraduate /> Dedicated Counsellor Guidance
+          </span>
+        </div>
+      </div>
+    </section>
+  );
 
   if (loading) {
     return (
-      <div className="counselling-public-loading">
-        <div className="counselling-loading-spinner"></div>
+      <div className="counselling-public-page">
+        {renderHero()}
 
-        <p>Loading Counselling Support...</p>
+        <div className="cs-status">
+          <Spinner animation="border" className="cs-spinner" />
+          <h2>Loading Counselling Support</h2>
+          <p>
+            Please wait while we load student counselling support details.
+          </p>
+        </div>
       </div>
     );
   }
-
-  /* =========================================================
-     ERROR
-  ========================================================= */
-
-  if (error) {
-    return (
-      <div className="counselling-public-error">
-        <h3>Unable to load Counselling Support</h3>
-
-        <p>{error}</p>
-      </div>
-    );
-  }
-
-  /* =========================================================
-     PUBLIC PAGE
-  ========================================================= */
 
   return (
     <div className="counselling-public-page">
-      {/* =====================================================
-          HERO
-      ===================================================== */}
+      {renderHero()}
 
-      <section className="counselling-public-hero">
-        <div className="counselling-hero-container text-center">
-          <div className="counselling-hero-content text-center">
-            <span className="counselling-hero-tag text-center">STUDENT WELFARE</span>
-            <h1 className="text-center">{data.title || "Counselling Support"}</h1>
-          </div>
-        </div>
-      </section>
+      <div className="cs-content">
+        <div className="cs-container">
+          {error && (
+            <div className="cs-error-banner" role="alert">
+              <div className="cs-error-text">
+                <FaExclamationCircle />
+                <span>{error}</span>
+              </div>
+              <button
+                type="button"
+                className="cs-retry-btn"
+                onClick={loadData}
+              >
+                <FaSyncAlt /> Retry
+              </button>
+            </div>
+          )}
 
-      {/* =====================================================
-          INTRODUCTION
-      ===================================================== */}
+          {/* Overview Card */}
+          <section className="cs-section-card">
+            <span className="cs-section-eyebrow">Student Welfare</span>
+            <h2>{data.heading || DEFAULT_DATA.heading}</h2>
 
-      <section className="counselling-intro-section">
-        <div className="counselling-container">
-          <div className="counselling-section-heading">
-            <span>STUDENT WELFARE</span>
-
-            <h2>{data.heading}</h2>
-          </div>
-
-          <div className="counselling-intro-content">
-            <div className="counselling-intro-icon">
-              <FaHeart />
+            <div className="cs-overview-box">
+              <div className="cs-overview-icon">
+                <FaHeart />
+              </div>
+              <p>{data.description || DEFAULT_DATA.description}</p>
             </div>
 
-            <p>{data.description}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          COUNSELLOR
-      ===================================================== */}
-
-      <section className="counselling-support-section">
-        <div className="counselling-container">
-          <div className="counselling-support-card">
-            <div className="counselling-person-icon">
-              <FaUserGraduate />
-            </div>
-
-            <div className="counselling-person-content">
-              <span className="counselling-card-label">
-                COUNSELLING SUPPORT
+            <div className="cs-intro-chips">
+              <span>
+                <FaCheckCircle /> Safe &amp; Confidential Space
               </span>
+              <span>
+                <FaCheckCircle /> Stress &amp; Time Management
+              </span>
+              <span>
+                <FaCheckCircle /> Personal &amp; Academic Guidance
+              </span>
+            </div>
+          </section>
 
-              <h3>{data.counsellorName}</h3>
+          {/* Counsellor Profile Card */}
+          {data.published !== false && (
+            <section className="cs-counsellor-card">
+              <div className="cs-person-icon">
+                <FaUserGraduate />
+              </div>
 
-              {data.designation && (
-                <p className="counselling-designation">{data.designation}</p>
-              )}
+              <div className="cs-person-content">
+                <span className="cs-section-eyebrow">Counselling Desk</span>
+                <h3>{data.counsellorName || DEFAULT_DATA.counsellorName}</h3>
 
-              <div className="counselling-contact-list">
-                {data.email && (
-                  <a
-                    href={`mailto:${data.email}`}
-                    className="counselling-contact-item"
-                  >
-                    <FaEnvelope />
-
-                    <span>{data.email}</span>
-                  </a>
+                {data.designation && (
+                  <p className="cs-designation">{data.designation}</p>
                 )}
 
-                {data.phone && (
-                  <a
-                    href={`tel:${data.phone}`}
-                    className="counselling-contact-item"
-                  >
-                    <FaPhone />
+                {data.email || data.phone ? (
+                  <div className="cs-contact-list">
+                    {data.email && (
+                      <a
+                        href={`mailto:${data.email}`}
+                        className="cs-contact-item"
+                      >
+                        <FaEnvelope />
+                        <span>{data.email}</span>
+                      </a>
+                    )}
 
-                    <span>{data.phone}</span>
-                  </a>
+                    {data.phone && (
+                      <a href={`tel:${data.phone}`} className="cs-contact-item">
+                        <FaPhone />
+                        <span>{data.phone}</span>
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <p className="cs-contact-note">
+                    Students may reach out directly through the Student Welfare
+                    office during campus hours for confidential appointments.
+                  </p>
                 )}
               </div>
+            </section>
+          )}
+
+          {/* Key Support Areas */}
+          <section className="cs-section-card cs-section-tint">
+            <div className="cs-section-head">
+              <span className="cs-section-eyebrow">Areas of Care</span>
+              <h2>How Counselling Support Helps</h2>
+              <p>
+                Structured support designed to empower students academically,
+                emotionally, and personally throughout their degree journey.
+              </p>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* =====================================================
-          INFORMATION
-      ===================================================== */}
+            <Row className="g-4">
+              {SUPPORT_AREAS.map((area) => {
+                const Icon = area.icon;
+                return (
+                  <Col lg={3} md={6} key={area.title}>
+                    <div className="cs-area-card">
+                      <div className="cs-area-icon">
+                        <Icon />
+                      </div>
+                      <h4>{area.title}</h4>
+                      <p>{area.desc}</p>
+                    </div>
+                  </Col>
+                );
+              })}
+            </Row>
+          </section>
 
-      <section className="counselling-info-section">
-        <div className="counselling-container">
-          <div className="counselling-info-box">
-            <div className="counselling-info-accent"></div>
+          {/* FAQ Section */}
+          <section className="cs-section-card">
+            <div className="cs-section-head">
+              <span className="cs-section-eyebrow">Helpful Information</span>
+              <h2>Frequently Asked Questions</h2>
+              <p>
+                Common questions about confidentiality, scope of support, and
+                connecting with the student counsellor.
+              </p>
+            </div>
 
-            <span>STUDENT SUPPORT</span>
+            <div className="cs-faq-wrapper">
+              <Accordion flush>
+                {COUNSELLING_FAQS.map((faq, index) => (
+                  <Accordion.Item
+                    eventKey={String(index)}
+                    key={`cs-faq-${index}`}
+                  >
+                    <Accordion.Header>{faq.question}</Accordion.Header>
+                    <Accordion.Body>{faq.answer}</Accordion.Body>
+                  </Accordion.Item>
+                ))}
+              </Accordion>
+            </div>
+          </section>
 
-            <h2>We Are Here to Support You</h2>
-
+          {/* Bottom Support Callout */}
+          <section className="cs-cta-banner">
+            <span className="cs-cta-badge">Student Support</span>
+            <h3>We Are Here to Support You</h3>
             <p>
-              Students can seek counselling support for academic concerns,
-              personal challenges, career guidance and other issues affecting
-              their overall student experience.
+              Students are encouraged to seek counselling support early for
+              academic concerns, personal challenges, career guidance, or any
+              issue affecting their well-being and overall campus experience.
             </p>
-          </div>
+          </section>
         </div>
-      </section>
+      </div>
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FaCheck, FaArrowRight, FaUserTie } from "react-icons/fa";
+import { FaCheck, FaArrowRight, FaUserTie, FaLaptopCode } from "react-icons/fa";
 
 import "../CSS/MCAOverview.css";
 
@@ -128,6 +128,33 @@ const MBAOverview = () => {
 
   return (
     <div className="overviewContainer">
+      {/* =====================================================
+          DEPARTMENT HERO / BANNER
+      ===================================================== */}
+
+      <section className="overviewHero">
+        <div className="overviewHeroContainer">
+          <div className="overviewHeroContent">
+            <span className="overviewEyebrow">MBA DEPARTMENT</span>
+
+            <h2>
+              {overview.bannerTitle ||
+                department?.name ||
+                "Master of Business Administration"}
+            </h2>
+
+            <p>
+              Empowering students with advanced knowledge, practical skills and
+              industry-oriented professional education.
+            </p>
+          </div>
+
+          <div className="overviewHeroIcon">
+            <FaLaptopCode />
+          </div>
+        </div>
+      </section>
+
       {/* =====================================================
           MAIN OVERVIEW IMAGE
       ===================================================== */}

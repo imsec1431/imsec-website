@@ -102,30 +102,22 @@ const DepartmentPlacement = () => {
 
   const Hero = () => (
     <section className="placementHero">
-      <div className="heroContent">
-        <span className="heroTag">
-          DEPARTMENT OF Electronics & Communication
-        </span>
+      <div className="placementHeroContainer">
+        <div className="placementHeroContent">
+          <span className="placementHeroLabel">CAREER &amp; PLACEMENT</span>
 
-        <h1>Placement & Career Opportunities</h1>
+          <h2>Placement & Career Opportunities</h2>
 
-        <p>
-          Our Department of Electronics & Communication consistently achieves
+          <p>
+            Our Department of Electronics & Communication consistently achieves
           excellent placement records through industry collaborations, career
           development programs, coding culture, internships and dedicated
           placement training.
-        </p>
-      </div>
+          </p>
+        </div>
 
-      <div className="heroImage">
-        <div className="circle circle1"></div>
-
-        <div className="circle circle2"></div>
-
-        <div className="circle circle3"></div>
-
-        <div className="placementIcon">
-          <FaGraduationCap />
+        <div className="placementHeroIcon">
+          <FaBriefcase />
         </div>
       </div>
     </section>

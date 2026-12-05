@@ -210,6 +210,8 @@
   color: #475569;
   font-size: 15.5px;
   line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .rulesRegulationsPage .rules-highlights {
@@ -600,6 +602,8 @@
   color: #475569;
   font-size: 15px;
   line-height: 1.8;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .rulesRegulationsPage .rule-actions {
@@ -725,6 +729,8 @@
   color: #475569;
   font-size: 14.5px;
   line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
   margin: 0;
 }
 
@@ -794,6 +800,8 @@
   color: #475569;
   font-size: 15px;
   line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
   margin: 0 0 0 42px;
 }
 

@@ -8,6 +8,7 @@ import {
   FaDownload,
   FaChevronLeft,
   FaChevronRight,
+  FaGraduationCap,
 } from "react-icons/fa";
 import "../CSS/StudentCorner.css";
 
@@ -109,16 +110,20 @@ const StudentCorner = () => {
     return (
       <div className="student-corner-page">
         <section className="student-corner-hero">
-          <div className="student-corner-overlay">
-            <div className="container">
-              <div className="student-corner-hero-content">
-                <span>CSE DEPARTMENT</span>
-                <h1>Student Corner</h1>
-                <p style={{ color: "white" }}>
-                  Important academic information, notices and resources for CSE
+          <div className="student-corner-hero-container">
+            <div className="student-corner-hero-content">
+              <span className="student-corner-hero-label">STUDENT RESOURCES</span>
+
+              <h2>Student Corner</h2>
+
+              <p>
+                Important academic information, notices and resources for CSE
                   students.
-                </p>
-              </div>
+              </p>
+            </div>
+
+            <div className="student-corner-hero-icon">
+              <FaGraduationCap />
             </div>
           </div>
         </section>
@@ -134,16 +139,20 @@ const StudentCorner = () => {
     return (
       <div className="student-corner-page">
         <section className="student-corner-hero">
-          <div className="student-corner-overlay">
-            <div className="container">
-              <div className="student-corner-hero-content">
-                <span>CS DEPARTMENT</span>
-                <h1>Student Corner</h1>
-                <p style={{ color: "white" }}>
-                  Important academic information, notices and resources for CSE
+          <div className="student-corner-hero-container">
+            <div className="student-corner-hero-content">
+              <span className="student-corner-hero-label">STUDENT RESOURCES</span>
+
+              <h2>Student Corner</h2>
+
+              <p>
+                Important academic information, notices and resources for CSE
                   students.
-                </p>
-              </div>
+              </p>
+            </div>
+
+            <div className="student-corner-hero-icon">
+              <FaGraduationCap />
             </div>
           </div>
         </section>
@@ -159,19 +168,23 @@ const StudentCorner = () => {
     <div className="student-corner-page">
       {/* HERO */}
       <section className="student-corner-hero">
-        <div className="student-corner-overlay">
-          <div className="container">
+          <div className="student-corner-hero-container">
             <div className="student-corner-hero-content">
-              <span>CS DEPARTMENT</span>
-              <h1>Student Corner</h1>
-              <p style={{ color: "white" }}>
+              <span className="student-corner-hero-label">STUDENT RESOURCES</span>
+
+              <h2>Student Corner</h2>
+
+              <p>
                 Important academic information, notices and resources for CSE
                 students.
               </p>
             </div>
+
+            <div className="student-corner-hero-icon">
+              <FaGraduationCap />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
       {/* PAGE INTRO */}
       <section className="student-corner-intro">

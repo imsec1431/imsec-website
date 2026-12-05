@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FaCheck, FaArrowRight, FaUserTie } from "react-icons/fa";
+import { FaCheck, FaArrowRight, FaUserTie, FaLaptopCode } from "react-icons/fa";
 
 import "../CSS/MCAOverview.css";
 
@@ -133,22 +133,25 @@ const CSOverview = () => {
       ===================================================== */}
 
       <section className="overviewHero">
-        <div className="overviewHeroContent">
-          <span className="overviewEyebrow">
-            Electronics & Communication DEPARTMENT
-          </span>
+        <div className="overviewHeroContainer">
+          <div className="overviewHeroContent">
+            <span className="overviewEyebrow">ECE DEPARTMENT</span>
 
-          <h1>
-            {overview.bannerTitle ||
-              department?.name ||
-              "Master of Computer Applications"}
-          </h1>
+            <h2>
+              {overview.bannerTitle ||
+                department?.name ||
+                "Electronics & Communication Engineering"}
+            </h2>
 
-          <p>
-            {
-              "Empowering students with advanced knowledge, practical skills and industry-oriented education."
-            }
-          </p>
+            <p>
+              Empowering students with advanced knowledge, practical skills and
+              industry-oriented professional education.
+            </p>
+          </div>
+
+          <div className="overviewHeroIcon">
+            <FaLaptopCode />
+          </div>
         </div>
       </section>
 

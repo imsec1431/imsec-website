@@ -717,13 +717,23 @@ const AcademicResults = () => {
     return (
       <div className="academicResultsPage">
         <section className="resultsHero">
-          <h1>ECE Academic Performance</h1>
+          <div className="resultsHeroContainer">
+            <div className="resultsHeroContent">
+              <span className="resultsHeroLabel">ACADEMIC EXCELLENCE</span>
 
-          <p>
-            The Department of ECE consistently demonstrates academic excellence
+              <h2>ECE Academic Performance</h2>
+
+              <p>
+                The Department of ECE consistently demonstrates academic excellence
             with outstanding AKTU university results, university rank holders,
             and excellent student performance across all academic sessions.
-          </p>
+              </p>
+            </div>
+
+            <div className="resultsHeroIcon">
+              <FaChartLine />
+            </div>
+          </div>
         </section>
 
         <div className="resultsLoading">
@@ -748,18 +758,24 @@ const AcademicResults = () => {
       =================================================== */}
 
       <section className="resultsHero">
-        <div className="heroDecoration heroDecorationOne"></div>
+          <div className="resultsHeroContainer">
+            <div className="resultsHeroContent">
+              <span className="resultsHeroLabel">ACADEMIC EXCELLENCE</span>
 
-        <div className="heroDecoration heroDecorationTwo"></div>
+              <h2>ECE Academic Performance</h2>
 
-        <h1>ECE Academic Performance</h1>
-
-        <p>
-          The Department of ECE consistently demonstrates academic excellence
+              <p>
+                The Department of ECE consistently demonstrates academic excellence
           with outstanding AKTU university results, university rank holders, and
           excellent student performance across all academic sessions.
-        </p>
-      </section>
+              </p>
+            </div>
+
+            <div className="resultsHeroIcon">
+              <FaChartLine />
+            </div>
+          </div>
+        </section>
 
       {/* ===================================================
           SEARCH

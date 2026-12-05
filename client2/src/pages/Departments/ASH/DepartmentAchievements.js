@@ -353,16 +353,22 @@ const DepartmentAchievements = () => {
     return (
       <div className="achievementPage">
         <section className="achievementHero">
-          <h1>Department Achievements</h1>
+          <div className="achievementHeroContainer">
+            <div className="achievementHeroContent">
+              <span className="achievementHeroLabel">EXCELLENCE &amp; HONORS</span>
 
-          <p
-            style={{
-              color: "white",
-            }}
-          >
-            Celebrating academic excellence, department achievements, faculty
+              <h2>Department Achievements</h2>
+
+              <p>
+                Celebrating academic excellence, department achievements, faculty
             achievements and student success of MBA.
-          </p>
+              </p>
+            </div>
+
+            <div className="achievementHeroIcon">
+              <FaTrophy />
+            </div>
+          </div>
         </section>
 
         <div
@@ -385,16 +391,22 @@ const DepartmentAchievements = () => {
     return (
       <div className="achievementPage">
         <section className="achievementHero">
-          <h1>Department Achievements</h1>
+          <div className="achievementHeroContainer">
+            <div className="achievementHeroContent">
+              <span className="achievementHeroLabel">EXCELLENCE &amp; HONORS</span>
 
-          <p
-            style={{
-              color: "white",
-            }}
-          >
-            Celebrating academic excellence, department achievements, faculty
+              <h2>Department Achievements</h2>
+
+              <p>
+                Celebrating academic excellence, department achievements, faculty
             achievements and student success of MBA.
-          </p>
+              </p>
+            </div>
+
+            <div className="achievementHeroIcon">
+              <FaTrophy />
+            </div>
+          </div>
         </section>
 
         <div
@@ -428,17 +440,23 @@ const DepartmentAchievements = () => {
       ===================================================== */}
 
       <section className="achievementHero">
-        <h1>Department Achievements</h1>
+          <div className="achievementHeroContainer">
+            <div className="achievementHeroContent">
+              <span className="achievementHeroLabel">EXCELLENCE &amp; HONORS</span>
 
-        <p
-          style={{
-            color: "white",
-          }}
-        >
-          Celebrating academic excellence, department achievements, faculty
+              <h2>Department Achievements</h2>
+
+              <p>
+                Celebrating academic excellence, department achievements, faculty
           achievements and student success of MBA.
-        </p>
-      </section>
+              </p>
+            </div>
+
+            <div className="achievementHeroIcon">
+              <FaTrophy />
+            </div>
+          </div>
+        </section>
 
       {/* =====================================================
           SEARCH

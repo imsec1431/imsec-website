@@ -1,224 +1,347 @@
-import React, { useEffect, useState } from "react";
-import { Container, Row, Col } from "react-bootstrap";
+import React, { useCallback, useEffect, useState } from "react";
+import { Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
-  FaGraduationCap,
-  FaLightbulb,
-  FaHandshake,
-  FaGlobe,
-  FaUsers,
+  FaArrowRight,
   FaAward,
-  FaFacebookF,
+  FaExclamationCircle,
+  FaGlobe,
+  FaGraduationCap,
+  FaHandshake,
+  FaLandmark,
+  FaLightbulb,
   FaLinkedinIn,
-  FaXTwitter,
-} from "react-icons/fa6";
+  FaQuoteLeft,
+  FaSyncAlt,
+  FaUsers,
+} from "react-icons/fa";
 
 import { getDirector } from "../../services/directorService";
+import "./directorPage.css";
 
-import "./chairman.css";
-
-/* ============================================
-   Static Data
-   Later this will come from Admin Panel
-============================================ */
-
-const leadership = [
+const GUIDING_PRINCIPLES = [
   {
     icon: <FaGraduationCap />,
     title: "Quality Education",
+    description:
+      "Academic rigor paired with hands-on technical learning and outcome-driven mentoring.",
   },
   {
     icon: <FaLightbulb />,
     title: "Innovation",
+    description:
+      "Cultivating curiosity, research mindset, and creative problem-solving for emerging challenges.",
   },
   {
     icon: <FaHandshake />,
     title: "Integrity",
+    description:
+      "Upholding ethical conduct, transparency, and accountability in every institutional endeavor.",
   },
   {
     icon: <FaGlobe />,
     title: "Global Vision",
+    description:
+      "Preparing graduates with industry readiness and perspectives suited for global careers.",
   },
   {
     icon: <FaUsers />,
     title: "Student Success",
+    description:
+      "Holistic development through dedicated mentorship, career guidance, and campus support.",
   },
   {
     icon: <FaAward />,
     title: "Leadership",
+    description:
+      "Inspiring confident, socially responsible engineers and leaders of tomorrow.",
   },
 ];
+
+const safeHref = (url) => {
+  if (!url || typeof url !== "string") {
+    return "";
+  }
+
+  const trimmed = url.trim();
+  if (!trimmed) {
+    return "";
+  }
+
+  if (
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("/")
+  ) {
+    return trimmed;
+  }
+
+  return `https://${trimmed}`;
+};
 
 const DirectorMessage = () => {
   const [director, setDirector] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [imageFailed, setImageFailed] = useState(false);
 
-  const fetchDirector = async () => {
+  const fetchDirector = useCallback(async () => {
     try {
-      const res = await getDirector();
+      setLoading(true);
+      setError("");
+      setImageFailed(false);
 
-      if (res.data?.data) {
-        setDirector(res.data.data);
-      }
-    } catch (error) {
-      console.error(error);
+      const res = await getDirector();
+      setDirector(res?.data?.data || null);
+    } catch (err) {
+      console.error("Unable to load Director's message:", err);
+      setError(
+        err?.response?.data?.message ||
+          err?.message ||
+          "Unable to load Director's message right now."
+      );
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchDirector();
-  }, []);
+  }, [fetchDirector]);
 
   const renderMessage = (text) => {
-    if (!text) return null;
-    const normalized = text.replace(/\r\n/g, "\n");
+    if (!text) {
+      return (
+        <p className="dm-empty-msg">
+          Director&apos;s message will be published here soon.
+        </p>
+      );
+    }
+
+    const normalized = String(text).replace(/\r\n/g, "\n");
     const hasDoubleNewline = /\n\s*\n/.test(normalized);
 
-    const paragraphs = hasDoubleNewline
-      ? normalized.split(/\n\s*\n/)
-      : normalized.split("\n");
-
-    return paragraphs
+    const paragraphs = (
+      hasDoubleNewline ? normalized.split(/\n\s*\n/) : normalized.split("\n")
+    )
       .map((p) => (hasDoubleNewline ? p.replace(/\n/g, " ") : p).trim())
-      .filter((p) => p.length > 0)
-      .map((para, index) => (
-        <p key={index} className="section-text" style={{ textAlign: "justify" }}>
-          {para}
-        </p>
-      ));
+      .filter(Boolean);
+
+    return paragraphs.map((para, index) => (
+      <p key={index} className="dm-message-para">
+        {para}
+      </p>
+    ));
   };
+
+  const directorName = director?.directorName || "Director, IMSEC";
+  const showPhoto = Boolean(director?.imageUrl && !imageFailed);
+  const linkedinUrl = safeHref(director?.linkedin);
 
   if (loading) {
     return (
-      <div className="text-center py-5">
-        <h3>Loading...</h3>
+      <div className="director-page">
+        <section className="dm-hero">
+          <div className="dm-hero-content">
+            <span className="dm-hero-eyebrow">
+              About IMSEC • Academic Leadership
+            </span>
+            <h1>Director&apos;s Message</h1>
+            <p>
+              Fostering academic excellence, innovation, and industry readiness
+              at IMS Engineering College.
+            </p>
+          </div>
+        </section>
+
+        <div className="dm-status">
+          <Spinner animation="border" role="status" className="dm-spinner" />
+          <h2>Loading Director&apos;s Message</h2>
+          <p>Please wait while we fetch leadership details...</p>
+        </div>
       </div>
     );
   }
-  return (
-    <>
-      {/* ================= Hero ================= */}
 
-      <section className="chairman-hero">
-        <Container>
-          <div className="hero-content text-center">
-            <h1 className="text-center">Director's Message</h1>
+  return (
+    <div className="director-page">
+      {/* Hero Banner */}
+      <section className="dm-hero">
+        <div className="dm-hero-content">
+          <span className="dm-hero-eyebrow">
+            About IMSEC • Academic Leadership
+          </span>
+          <h1>Director&apos;s Message</h1>
+          <p>
+            Fostering academic excellence, innovation, and industry readiness at
+            IMS Engineering College.
+          </p>
+
+          <div className="dm-hero-meta">
+            <span>
+              <FaLandmark /> IMS Engineering College
+            </span>
+            <span>
+              <FaAward /> Academic &amp; Research Leadership
+            </span>
+            <span>
+              <FaGraduationCap /> Future-Ready Education
+            </span>
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* ================= Chairman Section ================= */}
+      <main className="dm-content">
+        <div className="dm-container">
+          {error && (
+            <div className="dm-error-banner" role="alert">
+              <div className="dm-error-text">
+                <FaExclamationCircle />
+                <span>{error}</span>
+              </div>
+              <button
+                type="button"
+                className="dm-retry-btn"
+                onClick={fetchDirector}
+              >
+                <FaSyncAlt /> Retry
+              </button>
+            </div>
+          )}
 
-      <section className="chairman-wrapper py-5">
-        <Container>
-          <Row className="align-items-center g-5">
-            {/* Left Card */}
-
-            <Col lg={4}>
-              <div className="chairman-card">
-                <img
-                  src={
-                    director?.imageUrl ||
-                    "https://via.placeholder.com/350x400?text=Director"
-                  }
-                  alt={director?.directorName}
-                  className="chairman-photo"
-                />
-
-                <div className="chairman-info">
-                  <h3>{director?.directorName}</h3>
-
-                  <h5>Director</h5>
-
-                  <p style={{ color: "white" }}>IMS Engineering College</p>
+          {/* Profile & Message Section */}
+          <section className="dm-section-card">
+            <div className="dm-profile-grid">
+              {/* Left Portrait Card */}
+              <aside className="dm-portrait-card">
+                <div className="dm-portrait-media">
+                  {showPhoto ? (
+                    <img
+                      src={director.imageUrl}
+                      alt={directorName}
+                      onError={() => setImageFailed(true)}
+                    />
+                  ) : (
+                    <div className="dm-portrait-fallback">
+                      <FaLandmark />
+                      <span>IMSEC DIRECTOR</span>
+                    </div>
+                  )}
                 </div>
 
-                <hr />
+                <div className="dm-portrait-info">
+                  <h3>{directorName}</h3>
+                  <p className="dm-portrait-role">Director</p>
+                  <p className="dm-portrait-org">IMS Engineering College</p>
+                </div>
 
-                <div className="experience-box">
+                <div className="dm-badge-strip">
                   <FaAward />
-
                   <span>Director, IMS Engineering College</span>
                 </div>
 
-                <div className="social-icons">
-                  {director?.linkedin && (
+                {linkedinUrl && (
+                  <div className="dm-social-bar">
                     <a
-                      href={director.linkedin}
+                      href={linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      className="dm-linkedin-btn"
                     >
                       <FaLinkedinIn />
+                      <span>Connect on LinkedIn</span>
                     </a>
-                  )}
+                  </div>
+                )}
+              </aside>
+
+              {/* Right Message Body */}
+              <div className="dm-message-body">
+                <div className="dm-callout-header">
+                  <FaQuoteLeft className="dm-callout-icon" />
+                  <div>
+                    <h2>Building Future Engineers &amp; Leaders</h2>
+                    <span>
+                      Empowering students with technical mastery, research
+                      curiosity, and strong ethical values.
+                    </span>
+                  </div>
+                </div>
+
+                <span className="dm-section-eyebrow">
+                  From the Director&apos;s Desk
+                </span>
+
+                <div className="dm-message-paragraphs">
+                  {renderMessage(director?.message)}
+                </div>
+
+                <div className="dm-signature">
+                  <strong>{directorName}</strong>
+                  <span>Director, IMS Engineering College</span>
                 </div>
               </div>
-            </Col>
+            </div>
+          </section>
 
-            {/* Right */}
+          {/* Guiding Principles */}
+          <section className="dm-section-card">
+            <div className="dm-section-head">
+              <span className="dm-section-eyebrow">Core Values</span>
+              <h2>Our Guiding Principles</h2>
+              <p>
+                Foundational pillars that shape teaching, innovation, and
+                character building across IMS Engineering College.
+              </p>
+            </div>
 
-            <Col lg={8}>
-              <div className="message-box" style={{ textAlign: "justify" }}>
+            <div className="dm-principles-grid">
+              {GUIDING_PRINCIPLES.map((item) => (
+                <article className="dm-principle-card" key={item.title}>
+                  <div className="dm-principle-icon">{item.icon}</div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
 
-                <h2 className="section-title">
-                  Building Future
-                </h2>
-
-                {renderMessage(director?.message)}
-              </div>
-            </Col>
-          </Row>
-        </Container>
-      </section>
-
-      {/* ================= Leadership Principles ================= */}
-
-      <section className="principle-section py-5">
-        <Container>
-          <div className="text-center mb-5">
-
-            <h2 className="section-title">
-              Our Guiding
-              {/* <span> Principles</span> */}
-            </h2>
-          </div>
-
-          <Row className="g-4">
-            {leadership.map((item, index) => (
-              <Col lg={4} md={6} key={index}>
-                <div className="principle-card">
-                  <div className="principle-icon">{item.icon}</div>
-
-                  <h4>{item.title}</h4>
-                </div>
-              </Col>
-            ))}
-          </Row>
-        </Container>
-      </section>
-      {/* ================= Quote Section ================= */}
-
-      <section className="quote-section">
-        <Container>
-          <div className="quote-box">
-            <span className="quote-icon">"</span>
-
-            <h2 style={{ color: "white" }}>
+          {/* Leadership Quote Banner */}
+          <section className="dm-quote-banner">
+            <FaQuoteLeft className="dm-quote-banner-icon" />
+            <blockquote>
               At our institution, education goes beyond classrooms—it fosters
               innovation, critical thinking, ethical leadership, and a lifelong
               passion for learning.
-            </h2>
+            </blockquote>
+            <cite>— {directorName}</cite>
+          </section>
 
-            <h5>— {director?.directorName}</h5>
-          </div>
-        </Container>
-      </section>
+          {/* Bottom CTA Banner */}
+          <section className="dm-cta-banner">
+            <div className="dm-cta-copy">
+              <span className="dm-cta-badge">Shaping Future Innovators</span>
+              <h2>Begin Your Journey at IMSEC</h2>
+              <p>
+                Join IMS Engineering College to experience outcome-driven
+                engineering and management education backed by strong placement
+                mentorship.
+              </p>
+            </div>
 
-      {/* ================= Call To Action ================= */}
-
-
-    </>
+            <div className="dm-cta-actions">
+              <Link to="/Admissions/ApplyforAdmission" className="dm-cta-btn">
+                <span>Apply for Admission</span>
+                <FaArrowRight />
+              </Link>
+              <Link to="/about/aboutimsec" className="dm-cta-btn-outline">
+                <span>About IMSEC</span>
+              </Link>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
   );
 };
 

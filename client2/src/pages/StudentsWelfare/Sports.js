@@ -1,17 +1,25 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Col, Row, Spinner } from "react-bootstrap";
 import {
-  FaTrophy,
-  FaRunning,
-  FaDumbbell,
-  FaFutbol,
   FaBasketballBall,
-  FaTableTennis,
+  FaCheckCircle,
   FaChess,
-  FaMedal,
+  FaChevronLeft,
+  FaChevronRight,
   FaClock,
-  FaMapMarkerAlt,
+  FaDumbbell,
   FaEnvelope,
+  FaExclamationCircle,
+  FaFutbol,
+  FaImages,
+  FaMapMarkerAlt,
+  FaMedal,
   FaPhone,
+  FaRunning,
+  FaSyncAlt,
+  FaTableTennis,
+  FaTimes,
+  FaTrophy,
 } from "react-icons/fa";
 
 import sportsService from "../../services/sportsService";
@@ -19,11 +27,12 @@ import "./sports.css";
 
 const DEFAULT_DATA = {
   title: "Sports",
-  heroSubtitle: "Sports, Fitness & Recreation",
+  heroSubtitle:
+    "Promoting physical fitness, sportsmanship, discipline, teamwork, and campus recreation across outdoor grounds and indoor arenas.",
   breadcrumb: "Home / Student Welfare / Sports",
   heading: "Sports & Physical Fitness",
   description:
-    "The institute encourages students to participate in sports and physical fitness activities as an important part of holistic education. Sports provide opportunities to develop discipline, teamwork, leadership, confidence and a healthy lifestyle.",
+    "The institute encourages students to participate in sports and physical fitness activities as an important part of holistic education. Sports provide opportunities to develop discipline, teamwork, leadership, confidence, and a healthy lifestyle.",
 
   coordinatorName: "Sports Coordinator",
   coordinatorDesignation: "Coordinator, Sports & Physical Education",
@@ -32,23 +41,23 @@ const DEFAULT_DATA = {
 
   outdoorHeading: "Outdoor Sports Facilities",
   outdoorDescription:
-    "The institute provides outdoor sports facilities that encourage students to participate in regular practice, recreational activities and competitive events.",
+    "Spacious outdoor grounds encouraging regular student practice, recreational play, and competitive inter-college tournaments.",
 
   indoorHeading: "Indoor Sports Facilities",
   indoorDescription:
-    "Indoor sports facilities provide students with opportunities to practice recreational and competitive indoor games throughout the year.",
+    "Dedicated indoor courts and activity zones supporting recreational and competitive indoor games throughout the year.",
 
   fitnessHeading: "Fitness & Recreation",
   fitnessDescription:
-    "Fitness and recreational activities help students maintain physical fitness, improve endurance and develop healthy lifestyle habits.",
+    "Fitness and recreational programmes help students build stamina, agility, and consistent wellness habits alongside academics.",
 
   trainingHeading: "Coaching & Training",
   trainingDescription:
-    "Students are encouraged to participate in regular practice and sports activities under appropriate guidance. Coaching and training opportunities may be organized for different sports according to institutional requirements.",
+    "Students are encouraged to take part in regular practice sessions and structured coaching camps tailored to campus and university competitions.",
 
   activitiesHeading: "Sports Activities & Events",
   activitiesDescription:
-    "The institute promotes participation in inter-college competitions, sports events, tournaments, fitness activities and other recreational programmes.",
+    "IMSEC actively promotes student participation in annual sports meets, inter-college tournaments, fitness drives, and recreational events.",
 
   timingsHeading: "Sports Facility Timings",
   timings: "Monday to Saturday: 7:00 AM to 8:00 PM",
@@ -65,7 +74,7 @@ const DEFAULT_DATA = {
       _id: "default-football",
       title: "Football",
       description:
-        "Outdoor football facility for practice and student activities.",
+        "Outdoor football ground for practice and inter-department matches.",
       category: "Outdoor",
       isActive: true,
     },
@@ -73,7 +82,7 @@ const DEFAULT_DATA = {
       _id: "default-basketball",
       title: "Basketball",
       description:
-        "Basketball facility for regular practice and recreational activities.",
+        "Basketball court for regular practice and team recreation.",
       category: "Outdoor",
       isActive: true,
     },
@@ -81,14 +90,14 @@ const DEFAULT_DATA = {
       _id: "default-volleyball",
       title: "Volleyball",
       description:
-        "Volleyball facility for practice, recreation and competitions.",
+        "Volleyball court for practice sessions, recreation, and tournaments.",
       category: "Outdoor",
       isActive: true,
     },
     {
       _id: "default-badminton",
       title: "Badminton",
-      description: "Indoor badminton facility for regular student practice.",
+      description: "Indoor badminton courts for regular student practice.",
       category: "Indoor",
       isActive: true,
     },
@@ -96,14 +105,14 @@ const DEFAULT_DATA = {
       _id: "default-table-tennis",
       title: "Table Tennis",
       description:
-        "Indoor table tennis facility for recreational and competitive practice.",
+        "Indoor table tennis setup for recreational and competitive rallies.",
       category: "Indoor",
       isActive: true,
     },
     {
       _id: "default-chess",
       title: "Chess & Carrom",
-      description: "Indoor recreational games for students.",
+      description: "Indoor mind sports and recreational games for students.",
       category: "Indoor",
       isActive: true,
     },
@@ -111,7 +120,7 @@ const DEFAULT_DATA = {
       _id: "default-gym",
       title: "Gym & Fitness",
       description:
-        "Fitness facilities supporting physical conditioning and healthy lifestyle activities.",
+        "Fitness facilities supporting conditioning and healthy lifestyle habits.",
       category: "Fitness",
       isActive: true,
     },
@@ -122,7 +131,7 @@ const DEFAULT_DATA = {
       _id: "default-achievement-1",
       title: "Inter-College Sports Participation",
       description:
-        "Students are encouraged to represent the institute in inter-college and university-level sporting events.",
+        "Students regularly represent the institute in inter-college and university-level sporting championships.",
       year: "2026",
       isActive: true,
     },
@@ -130,7 +139,7 @@ const DEFAULT_DATA = {
       _id: "default-achievement-2",
       title: "Annual Sports Activities",
       description:
-        "The institute promotes annual sports activities and competitions for student participation.",
+        "Annual campus sports fests and inter-departmental competitions build camaraderie and athletic spirit.",
       year: "2026",
       isActive: true,
     },
@@ -174,414 +183,573 @@ const DEFAULT_DATA = {
 
 const getFacilityIcon = (title = "") => {
   const value = title.toLowerCase();
-
-  if (value.includes("cricket") || value.includes("football")) {
-    return <FaFutbol />;
-  }
-
-  if (value.includes("basketball")) {
-    return <FaBasketballBall />;
-  }
-
-  if (value.includes("badminton") || value.includes("table tennis")) {
-    return <FaTableTennis />;
-  }
-
-  if (value.includes("chess") || value.includes("carrom")) {
-    return <FaChess />;
-  }
-
-  if (value.includes("gym") || value.includes("fitness")) {
-    return <FaDumbbell />;
-  }
-
+  if (value.includes("cricket") || value.includes("football")) return <FaFutbol />;
+  if (value.includes("basketball")) return <FaBasketballBall />;
+  if (value.includes("badminton") || value.includes("table tennis")) return <FaTableTennis />;
+  if (value.includes("chess") || value.includes("carrom")) return <FaChess />;
+  if (value.includes("gym") || value.includes("fitness")) return <FaDumbbell />;
   return <FaRunning />;
 };
 
 const Sports = () => {
   const [data, setData] = useState(DEFAULT_DATA);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
-  useEffect(() => {
-    const loadSports = async () => {
-      try {
-        const response = await sportsService.getSports();
+  const loadSports = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-        const pageData = response?.data?.data || response?.data || response;
+      const response = await sportsService.getSports();
+      const pageData = response?.data?.data || response?.data || response;
 
-        if (pageData && typeof pageData === "object") {
-          setData({
-            ...DEFAULT_DATA,
-            ...pageData,
-            facilities: Array.isArray(pageData.facilities)
-              ? pageData.facilities
-              : DEFAULT_DATA.facilities,
-            achievements: Array.isArray(pageData.achievements)
-              ? pageData.achievements
-              : DEFAULT_DATA.achievements,
-            images: Array.isArray(pageData.images)
-              ? pageData.images
-              : DEFAULT_DATA.images,
-          });
-        }
-      } catch (error) {
-        console.error("Sports Page Error:", error);
-      } finally {
-        setLoading(false);
+      if (pageData && typeof pageData === "object") {
+        setData({
+          ...DEFAULT_DATA,
+          ...pageData,
+          facilities: Array.isArray(pageData.facilities)
+            ? pageData.facilities
+            : DEFAULT_DATA.facilities,
+          achievements: Array.isArray(pageData.achievements)
+            ? pageData.achievements
+            : DEFAULT_DATA.achievements,
+          images: Array.isArray(pageData.images)
+            ? pageData.images
+            : DEFAULT_DATA.images,
+        });
+      } else {
+        setData(DEFAULT_DATA);
       }
-    };
-
-    loadSports();
+    } catch (err) {
+      console.error("Sports Page Error:", err);
+      setData(DEFAULT_DATA);
+      setError(
+        "Unable to sync live sports details right now. Showing standard sports overview."
+      );
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const outdoorFacilities = useMemo(
-    () =>
-      (data.facilities || []).filter(
-        (item) => item?.isActive !== false && item?.category === "Outdoor",
-      ),
-    [data.facilities],
+  useEffect(() => {
+    loadSports();
+  }, [loadSports]);
+
+  const activeFacilities = useMemo(
+    () => (data.facilities || []).filter((item) => item && item.isActive !== false),
+    [data.facilities]
   );
 
-  const indoorFacilities = useMemo(
-    () =>
-      (data.facilities || []).filter(
-        (item) => item?.isActive !== false && item?.category === "Indoor",
-      ),
-    [data.facilities],
-  );
+  const categoryCounts = useMemo(() => {
+    let outdoor = 0;
+    let indoor = 0;
+    let fitness = 0;
+
+    activeFacilities.forEach((item) => {
+      if (item.category === "Outdoor") outdoor += 1;
+      else if (item.category === "Indoor") indoor += 1;
+      else if (item.category === "Fitness") fitness += 1;
+    });
+
+    return {
+      all: activeFacilities.length,
+      Outdoor: outdoor,
+      Indoor: indoor,
+      Fitness: fitness,
+    };
+  }, [activeFacilities]);
+
+  const filteredFacilities = useMemo(() => {
+    if (activeCategory === "all") {
+      return activeFacilities;
+    }
+
+    return activeFacilities.filter((item) => item.category === activeCategory);
+  }, [activeFacilities, activeCategory]);
 
   const fitnessFacilities = useMemo(
-    () =>
-      (data.facilities || []).filter(
-        (item) => item?.isActive !== false && item?.category === "Fitness",
-      ),
-    [data.facilities],
+    () => activeFacilities.filter((item) => item.category === "Fitness"),
+    [activeFacilities]
   );
 
   const activeAchievements = useMemo(
-    () => (data.achievements || []).filter((item) => item?.isActive !== false),
-    [data.achievements],
+    () => (data.achievements || []).filter((item) => item && item.isActive !== false),
+    [data.achievements]
   );
 
   const galleryImages = useMemo(
     () =>
       [...(data.images || [])]
         .filter((item) => item?.imageUrl)
-        .sort((a, b) => (a.order || 1) - (b.order || 1)),
-    [data.images],
+        .sort((a, b) => (Number(a.order) || 1) - (Number(b.order) || 1)),
+    [data.images]
+  );
+
+  const handlePrevImage = (event) => {
+    event.stopPropagation();
+    if (!galleryImages.length) return;
+    setLightboxIndex((prev) =>
+      prev <= 0 ? galleryImages.length - 1 : prev - 1
+    );
+  };
+
+  const handleNextImage = (event) => {
+    event.stopPropagation();
+    if (!galleryImages.length) return;
+    setLightboxIndex((prev) =>
+      prev >= galleryImages.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const renderHero = () => (
+    <section className="sp-hero">
+      <div className="sp-hero-content">
+        <span className="sp-hero-eyebrow">Student Welfare</span>
+        <h1>{data.title || DEFAULT_DATA.title}</h1>
+        <p>{data.heroSubtitle || DEFAULT_DATA.heroSubtitle}</p>
+
+        <div className="sp-hero-meta">
+          <span>
+            <FaTrophy /> {activeFacilities.length} Sports &amp; Fitness
+            Facilities
+          </span>
+          <span>
+            <FaClock /> {data.timings || DEFAULT_DATA.timings}
+          </span>
+          <span>
+            <FaMedal /> Tournaments &amp; Recreation
+          </span>
+        </div>
+      </div>
+    </section>
   );
 
   if (loading) {
     return (
-      <div className="sports-loading">
-        <div className="sports-loading-spinner" />
-        <p>Loading Sports information...</p>
+      <div className="sports-page">
+        {renderHero()}
+
+        <div className="sp-status">
+          <Spinner animation="border" className="sp-spinner" />
+          <h2>Loading Sports &amp; Recreation</h2>
+          <p>
+            Please wait while we load facilities, timings, and highlights.
+          </p>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="sports-page">
-      {/* HERO */}
-      <section className="sports-hero">
-        <div className="sports-hero-container text-center">
-          <div className="sports-hero-content text-center">
-            <span className="sports-hero-tag text-center">STUDENT WELFARE</span>
-            <h1 className="text-center">{data.title || "Sports"}</h1>
-          </div>
-        </div>
-      </section>
+      {renderHero()}
 
-      {/* INTRO */}
-      <section className="sports-section sports-intro-section">
-        <div className="sports-container">
-          <div className="sports-section-heading">
-            <span className="sports-heading-line" />
-            <span>SPORTS &amp; FITNESS</span>
-          </div>
-
-          <div className="sports-intro-grid">
-            <div>
-              <h2>{data.heading}</h2>
-
-              <p>{data.description}</p>
-            </div>
-
-            <div className="sports-intro-card">
-              <div className="sports-intro-icon">
-                <FaTrophy />
+      <div className="sp-content">
+        <div className="sp-container">
+          {error && (
+            <div className="sp-error-banner" role="alert">
+              <div className="sp-error-text">
+                <FaExclamationCircle />
+                <span>{error}</span>
               </div>
-
-              <h3>Holistic Development</h3>
-
-              <p>
-                Sports and fitness activities encourage teamwork, discipline,
-                leadership, confidence and a healthy lifestyle.
-              </p>
+              <button
+                type="button"
+                className="sp-retry-btn"
+                onClick={loadSports}
+              >
+                <FaSyncAlt /> Retry
+              </button>
             </div>
-          </div>
-        </div>
-      </section>
+          )}
 
-      {/* GALLERY */}
-      {galleryImages.length > 0 && (
-        <section className="sports-section sports-gallery-section">
-          <div className="sports-container">
-            <div className="sports-section-heading">
-              <span className="sports-heading-line" />
-              <span>SPORTS GALLERY</span>
-            </div>
+          {/* Overview Card */}
+          <section className="sp-section-card">
+            <Row className="align-items-center g-4">
+              <Col lg={7}>
+                <span className="sp-section-eyebrow">
+                  Sports &amp; Fitness
+                </span>
+                <h2>{data.heading || DEFAULT_DATA.heading}</h2>
+                <p className="sp-text">
+                  {data.description || DEFAULT_DATA.description}
+                </p>
 
-            <div className="sports-gallery">
-              {galleryImages.map((image) => (
-                <div
-                  className="sports-gallery-card"
-                  key={image._id || image.imageUrl}
-                >
-                  <img
-                    src={image.imageUrl}
-                    alt={image.altText || image.title || "Sports"}
-                  />
-
-                  <div className="sports-gallery-caption">{image.title}</div>
+                <div className="sp-intro-chips">
+                  <span>
+                    <FaCheckCircle /> Outdoor Grounds
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Indoor Courts
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Team Spirit &amp; Wellness
+                  </span>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+              </Col>
 
-      {/* OUTDOOR */}
-      {outdoorFacilities.length > 0 && (
-        <section className="sports-section">
-          <div className="sports-container">
-            <div className="sports-section-heading">
-              <span className="sports-heading-line" />
-              <span>OUTDOOR SPORTS</span>
-            </div>
-
-            <div className="sports-content-heading">
-              <h2>{data.outdoorHeading}</h2>
-              <p>{data.outdoorDescription}</p>
-            </div>
-
-            <div className="sports-facilities-grid">
-              {outdoorFacilities.map((facility) => (
-                <div
-                  className="sports-facility-card"
-                  key={facility._id || facility.title}
-                >
-                  <div className="sports-facility-icon">
-                    {getFacilityIcon(facility.title)}
-                  </div>
-
-                  <div>
-                    <h3>{facility.title}</h3>
-                    <p>{facility.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* INDOOR */}
-      {indoorFacilities.length > 0 && (
-        <section className="sports-section sports-light-section">
-          <div className="sports-container">
-            <div className="sports-section-heading">
-              <span className="sports-heading-line" />
-              <span>INDOOR SPORTS</span>
-            </div>
-
-            <div className="sports-content-heading">
-              <h2>{data.indoorHeading}</h2>
-              <p>{data.indoorDescription}</p>
-            </div>
-
-            <div className="sports-facilities-grid">
-              {indoorFacilities.map((facility) => (
-                <div
-                  className="sports-facility-card"
-                  key={facility._id || facility.title}
-                >
-                  <div className="sports-facility-icon">
-                    {getFacilityIcon(facility.title)}
-                  </div>
-
-                  <div>
-                    <h3>{facility.title}</h3>
-                    <p>{facility.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* FITNESS */}
-      <section className="sports-section">
-        <div className="sports-container">
-          <div className="sports-section-heading">
-            <span className="sports-heading-line" />
-            <span>FITNESS &amp; RECREATION</span>
-          </div>
-
-          <div className="sports-feature-grid">
-            <div className="sports-feature-card">
-              <div className="sports-feature-icon">
-                <FaDumbbell />
-              </div>
-
-              <h2>{data.fitnessHeading}</h2>
-
-              <p>{data.fitnessDescription}</p>
-
-              {fitnessFacilities.length > 0 && (
-                <div className="sports-feature-list">
-                  {fitnessFacilities.map((facility) => (
-                    <div
-                      key={facility._id || facility.title}
-                      className="sports-feature-list-item"
-                    >
-                      <span>✓</span>
-                      {facility.title}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div className="sports-feature-card">
-              <div className="sports-feature-icon">
-                <FaRunning />
-              </div>
-
-              <h2>{data.trainingHeading}</h2>
-
-              <p>{data.trainingDescription}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ACTIVITIES */}
-      <section className="sports-section sports-light-section">
-        <div className="sports-container">
-          <div className="sports-section-heading">
-            <span className="sports-heading-line" />
-            <span>ACTIVITIES &amp; EVENTS</span>
-          </div>
-
-          <div className="sports-activities-card">
-            <div className="sports-activities-icon">
-              <FaMedal />
-            </div>
-
-            <div>
-              <h2>{data.activitiesHeading}</h2>
-              <p>{data.activitiesDescription}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ACHIEVEMENTS */}
-      {activeAchievements.length > 0 && (
-        <section className="sports-section">
-          <div className="sports-container">
-            <div className="sports-section-heading">
-              <span className="sports-heading-line" />
-              <span>SPORTS HIGHLIGHTS</span>
-            </div>
-
-            <div className="sports-achievements-grid">
-              {activeAchievements.map((achievement) => (
-                <div
-                  className="sports-achievement-card"
-                  key={achievement._id || achievement.title}
-                >
-                  {achievement.year && (
-                    <div className="sports-achievement-year">
-                      {achievement.year}
-                    </div>
-                  )}
-
-                  <div className="sports-achievement-icon">
+              <Col lg={5}>
+                <div className="sp-holistic-card">
+                  <div className="sp-holistic-icon">
                     <FaTrophy />
                   </div>
-
-                  <h3>{achievement.title}</h3>
-
-                  <p>{achievement.description}</p>
+                  <h3>Holistic Student Development</h3>
+                  <p>
+                    Sports and athletic activities cultivate teamwork, mental
+                    resilience, discipline, leadership, and lifelong healthy
+                    habits.
+                  </p>
                 </div>
-              ))}
+              </Col>
+            </Row>
+          </section>
+
+          {/* Interactive Facilities Directory */}
+          {activeFacilities.length > 0 && (
+            <section className="sp-section-card">
+              <div className="sp-board-head">
+                <div>
+                  <span className="sp-section-eyebrow">Campus Facilities</span>
+                  <h2>Outdoor, Indoor &amp; Fitness Zones</h2>
+                  <p>
+                    {activeCategory === "Outdoor"
+                      ? data.outdoorDescription
+                      : activeCategory === "Indoor"
+                        ? data.indoorDescription
+                        : activeCategory === "Fitness"
+                          ? data.fitnessDescription
+                          : "Browse dedicated grounds, courts, and indoor games available across IMSEC."}
+                  </p>
+                </div>
+
+                <div
+                  className="sp-cat-pills"
+                  role="tablist"
+                  aria-label="Filter sports facilities"
+                >
+                  <button
+                    type="button"
+                    className={`sp-cat-pill ${
+                      activeCategory === "all" ? "is-active" : ""
+                    }`}
+                    onClick={() => setActiveCategory("all")}
+                  >
+                    All <span>{categoryCounts.all}</span>
+                  </button>
+
+                  {categoryCounts.Outdoor > 0 && (
+                    <button
+                      type="button"
+                      className={`sp-cat-pill ${
+                        activeCategory === "Outdoor" ? "is-active" : ""
+                      }`}
+                      onClick={() => setActiveCategory("Outdoor")}
+                    >
+                      Outdoor <span>{categoryCounts.Outdoor}</span>
+                    </button>
+                  )}
+
+                  {categoryCounts.Indoor > 0 && (
+                    <button
+                      type="button"
+                      className={`sp-cat-pill ${
+                        activeCategory === "Indoor" ? "is-active" : ""
+                      }`}
+                      onClick={() => setActiveCategory("Indoor")}
+                    >
+                      Indoor <span>{categoryCounts.Indoor}</span>
+                    </button>
+                  )}
+
+                  {categoryCounts.Fitness > 0 && (
+                    <button
+                      type="button"
+                      className={`sp-cat-pill ${
+                        activeCategory === "Fitness" ? "is-active" : ""
+                      }`}
+                      onClick={() => setActiveCategory("Fitness")}
+                    >
+                      Fitness <span>{categoryCounts.Fitness}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <Row className="g-4">
+                {filteredFacilities.map((facility) => (
+                  <Col
+                    lg={3}
+                    md={6}
+                    key={facility._id || facility.title}
+                  >
+                    <article className="sp-facility-card">
+                      <div className="sp-facility-top">
+                        <div className="sp-facility-icon">
+                          {getFacilityIcon(facility.title)}
+                        </div>
+                        {facility.category && (
+                          <span className="sp-cat-badge">
+                            {facility.category}
+                          </span>
+                        )}
+                      </div>
+                      <h3>{facility.title}</h3>
+                      <p>{facility.description}</p>
+                    </article>
+                  </Col>
+                ))}
+              </Row>
+            </section>
+          )}
+
+          {/* Gallery Showcase */}
+          {galleryImages.length > 0 && (
+            <section className="sp-section-card sp-section-tint">
+              <div className="sp-section-head">
+                <span className="sp-section-eyebrow">Sports Gallery</span>
+                <h2>Athletics, Courts &amp; Grounds</h2>
+                <p>
+                  Click any photograph to view a larger glimpse of our campus
+                  sports and fitness facilities.
+                </p>
+              </div>
+
+              <Row className="g-4">
+                {galleryImages.map((image, index) => (
+                  <Col
+                    lg={3}
+                    md={6}
+                    key={image._id || image.imageUrl}
+                  >
+                    <button
+                      type="button"
+                      className="sp-gallery-card"
+                      onClick={() => setLightboxIndex(index)}
+                      aria-label={`View ${image.title || "sports photo"}`}
+                    >
+                      <img
+                        src={image.imageUrl}
+                        alt={image.altText || image.title || "Sports"}
+                      />
+                      <div className="sp-gallery-overlay">
+                        <span>{image.title || "Campus Sports"}</span>
+                        <small>
+                          <FaImages /> View
+                        </small>
+                      </div>
+                    </button>
+                  </Col>
+                ))}
+              </Row>
+            </section>
+          )}
+
+          {/* Fitness & Coaching Split */}
+          <Row className="g-4">
+            <Col lg={6}>
+              <section className="sp-section-card sp-card-full">
+                <div className="sp-split-icon">
+                  <FaDumbbell />
+                </div>
+                <span className="sp-section-eyebrow">
+                  Fitness &amp; Recreation
+                </span>
+                <h2>{data.fitnessHeading || DEFAULT_DATA.fitnessHeading}</h2>
+                <p className="sp-text">
+                  {data.fitnessDescription || DEFAULT_DATA.fitnessDescription}
+                </p>
+
+                {fitnessFacilities.length > 0 && (
+                  <div className="sp-feature-list">
+                    {fitnessFacilities.map((facility) => (
+                      <span
+                        key={facility._id || facility.title}
+                        className="sp-feature-chip"
+                      >
+                        <FaCheckCircle /> {facility.title}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </section>
+            </Col>
+
+            <Col lg={6}>
+              <section className="sp-section-card sp-card-full">
+                <div className="sp-split-icon">
+                  <FaRunning />
+                </div>
+                <span className="sp-section-eyebrow">Training Programs</span>
+                <h2>{data.trainingHeading || DEFAULT_DATA.trainingHeading}</h2>
+                <p className="sp-text">
+                  {data.trainingDescription || DEFAULT_DATA.trainingDescription}
+                </p>
+              </section>
+            </Col>
+          </Row>
+
+          {/* Activities & Achievements */}
+          <section className="sp-section-card sp-section-tint">
+            <div className="sp-activities-banner">
+              <div className="sp-activities-icon">
+                <FaMedal />
+              </div>
+              <div>
+                <span className="sp-cta-badge">Events &amp; Highlights</span>
+                <h3>{data.activitiesHeading || DEFAULT_DATA.activitiesHeading}</h3>
+                <p>
+                  {data.activitiesDescription ||
+                    DEFAULT_DATA.activitiesDescription}
+                </p>
+              </div>
             </div>
+
+            {activeAchievements.length > 0 && (
+              <Row className="g-4">
+                {activeAchievements.map((achievement) => (
+                  <Col
+                    lg={6}
+                    key={achievement._id || achievement.title}
+                  >
+                    <div className="sp-achievement-card">
+                      <div className="sp-achievement-head">
+                        <div className="sp-achievement-icon">
+                          <FaTrophy />
+                        </div>
+                        {achievement.year && (
+                          <span className="sp-year-pill">
+                            {achievement.year}
+                          </span>
+                        )}
+                      </div>
+                      <h4>{achievement.title}</h4>
+                      <p>{achievement.description}</p>
+                    </div>
+                  </Col>
+                ))}
+              </Row>
+            )}
+          </section>
+
+          {/* Timings & Coordinator Split */}
+          <Row className="g-4">
+            <Col lg={5}>
+              <section className="sp-timing-card">
+                <div className="sp-timing-icon">
+                  <FaClock />
+                </div>
+                <div>
+                  <span>Facility Schedule</span>
+                  <h3>{data.timingsHeading || DEFAULT_DATA.timingsHeading}</h3>
+                  <p>{data.timings || DEFAULT_DATA.timings}</p>
+                </div>
+              </section>
+            </Col>
+
+            <Col lg={7}>
+              <section className="sp-contact-card">
+                <span className="sp-section-eyebrow">Sports Coordination</span>
+                <h3>{data.coordinatorName || DEFAULT_DATA.coordinatorName}</h3>
+                {data.coordinatorDesignation && (
+                  <p className="sp-designation">
+                    {data.coordinatorDesignation}
+                  </p>
+                )}
+
+                <div className="sp-contact-details">
+                  {data.coordinatorEmail && (
+                    <a href={`mailto:${data.coordinatorEmail}`}>
+                      <FaEnvelope />
+                      <span>{data.coordinatorEmail}</span>
+                    </a>
+                  )}
+
+                  {data.coordinatorPhone && (
+                    <a href={`tel:${data.coordinatorPhone}`}>
+                      <FaPhone />
+                      <span>{data.coordinatorPhone}</span>
+                    </a>
+                  )}
+
+                  <div className="sp-campus-tag">
+                    <FaMapMarkerAlt />
+                    <span>Institute Campus</span>
+                  </div>
+                </div>
+              </section>
+            </Col>
+          </Row>
+
+          {/* Bottom Institutional Callout */}
+          <section className="sp-cta-banner">
+            <span className="sp-cta-badge">Campus Athletics</span>
+            <h3>Teamwork, Discipline &amp; Healthy Competition</h3>
+            <p>
+              Students across all departments are encouraged to participate in
+              daily sports practice, fitness sessions, and university-level
+              tournaments to build leadership and campus camaraderie.
+            </p>
+          </section>
+        </div>
+      </div>
+
+      {/* Gallery Lightbox */}
+      {lightboxIndex !== null && galleryImages[lightboxIndex] && (
+        <div
+          className="sp-lightbox"
+          onClick={() => setLightboxIndex(null)}
+        >
+          <button
+            type="button"
+            className="sp-lightbox-close"
+            onClick={() => setLightboxIndex(null)}
+            aria-label="Close gallery viewer"
+          >
+            <FaTimes />
+          </button>
+
+          {galleryImages.length > 1 && (
+            <button
+              type="button"
+              className="sp-lightbox-nav is-prev"
+              onClick={handlePrevImage}
+              aria-label="Previous photo"
+            >
+              <FaChevronLeft />
+            </button>
+          )}
+
+          <div
+            className="sp-lightbox-dialog"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <img
+              src={galleryImages[lightboxIndex].imageUrl}
+              alt={
+                galleryImages[lightboxIndex].altText ||
+                galleryImages[lightboxIndex].title ||
+                "Sports facility"
+              }
+            />
+            {galleryImages[lightboxIndex].title && (
+              <p>{galleryImages[lightboxIndex].title}</p>
+            )}
           </div>
-        </section>
+
+          {galleryImages.length > 1 && (
+            <button
+              type="button"
+              className="sp-lightbox-nav is-next"
+              onClick={handleNextImage}
+              aria-label="Next photo"
+            >
+              <FaChevronRight />
+            </button>
+          )}
+        </div>
       )}
-
-      {/* TIMINGS */}
-      <section className="sports-timing-section">
-        <div className="sports-container">
-          <div className="sports-timing-card">
-            <div className="sports-timing-icon">
-              <FaClock />
-            </div>
-
-            <div>
-              <h2>{data.timingsHeading}</h2>
-              <p>{data.timings}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* COORDINATOR */}
-      <section className="sports-section">
-        <div className="sports-container">
-          <div className="sports-section-heading">
-            <span className="sports-heading-line" />
-            <span>SPORTS COORDINATION</span>
-          </div>
-
-          <div className="sports-contact-card">
-            <div className="sports-contact-main">
-              <div className="sports-contact-icon">
-                <FaRunning />
-              </div>
-
-              <div>
-                <h2>{data.coordinatorName}</h2>
-                <p>{data.coordinatorDesignation}</p>
-              </div>
-            </div>
-
-            <div className="sports-contact-details">
-              {data.coordinatorEmail && (
-                <a href={`mailto:${data.coordinatorEmail}`}>
-                  <FaEnvelope />
-                  <span>{data.coordinatorEmail}</span>
-                </a>
-              )}
-
-              {data.coordinatorPhone && (
-                <a href={`tel:${data.coordinatorPhone}`}>
-                  <FaPhone />
-                  <span>{data.coordinatorPhone}</span>
-                </a>
-              )}
-
-              <div>
-                <FaMapMarkerAlt />
-                <span>Institute Campus</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };
