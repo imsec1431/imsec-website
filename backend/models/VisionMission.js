@@ -90,7 +90,7 @@ const visionMissionSchema = new mongoose.Schema(
 
     visionTitle: {
       type: String,
-      default: "Our Vision",
+      default: "Vision",
       trim: true,
     },
 
@@ -103,7 +103,7 @@ const visionMissionSchema = new mongoose.Schema(
 
     missionTitle: {
       type: String,
-      default: "Our Mission",
+      default: "Mission",
       trim: true,
     },
 

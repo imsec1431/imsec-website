@@ -270,7 +270,7 @@
    VISION & MISSION CARDS
 ==========================================*/
 
-.vision-card {
+.vm-page .vision-card {
   background: #ffffff;
   padding: 32px 28px;
   border-radius: 16px;
@@ -285,13 +285,13 @@
   text-align: left;
 }
 
-.vision-card:hover {
+.vm-page .vision-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 15px 35px rgba(0, 33, 71, 0.12);
   border-top-color: #fdb913;
 }
 
-.vision-card-top {
+.vm-page .vision-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -315,13 +315,13 @@
     transform 0.25s ease;
 }
 
-.vision-card:hover .icon-box {
+.vm-page .vision-card:hover .icon-box {
   background: #002147;
   color: #fdb913;
   transform: translateY(-2px);
 }
 
-.vision-pill {
+.vm-page .vision-pill {
   padding: 5px 14px;
   border-radius: 999px;
   background: rgba(253, 185, 19, 0.14);
@@ -332,14 +332,14 @@
   letter-spacing: 1px;
 }
 
-.vision-card h3 {
+.vm-page .vision-card h3 {
   color: #002147;
   font-weight: 800;
   font-size: 24px;
   margin-bottom: 14px;
 }
 
-.vision-card p {
+.vm-page .vision-card p {
   color: #334155;
   line-height: 1.85;
   font-size: 16px;
@@ -380,7 +380,7 @@
    MISSION PILLARS (NAVY SHOWCASE BAND)
 ==========================================*/
 
-.mission-section {
+.vm-page .mission-section {
   margin-top: 0 !important;
   margin-bottom: 32px !important;
   padding: 40px 32px !important;
@@ -391,33 +391,35 @@
   box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14) !important;
 }
 
-.mission-card {
-  background: rgba(255, 255, 255, 0.06);
+.vm-page .mission-card {
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   padding: 26px 22px;
   text-align: left;
   height: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,
     background 0.25s ease;
 }
 
-.mission-card:hover {
+.vm-page .mission-card:hover {
   transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.14);
   border-color: rgba(253, 185, 19, 0.65);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
 }
 
-.mission-card-top {
+.vm-page .mission-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 16px;
 }
 
-.mission-icon {
+.vm-page .mission-icon {
   width: 58px;
   height: 58px;
   border-radius: 14px;
@@ -432,11 +434,11 @@
   transition: transform 0.25s ease;
 }
 
-.mission-card:hover .mission-icon {
+.vm-page .mission-card:hover .mission-icon {
   transform: scale(1.06);
 }
 
-.mission-index {
+.vm-page .mission-index {
   padding: 4px 12px;
   border-radius: 999px;
   background: rgba(253, 185, 19, 0.16);
@@ -447,7 +449,7 @@
   letter-spacing: 0.6px;
 }
 
-.mission-card h4 {
+.vm-page .mission-card h4 {
   color: #ffffff;
   font-weight: 700;
   font-size: 20.5px;
@@ -455,12 +457,12 @@
   transition: color 0.25s ease;
 }
 
-.mission-card:hover h4 {
+.vm-page .mission-card:hover h4 {
   color: #fdb913;
 }
 
-.mission-card p {
-  color: rgba(255, 255, 255, 0.88);
+.vm-page .mission-card p {
+  color: rgba(255, 255, 255, 0.9);
   line-height: 1.75;
   font-size: 15.5px;
   margin: 0;
@@ -774,16 +776,16 @@
     padding: 0 0 22px !important;
   }
 
-  .vision-card {
+  .vm-page .vision-card {
     padding: 24px 18px;
   }
 
-  .mission-section {
+  .vm-page .mission-section {
     padding: 26px 16px !important;
     margin-bottom: 22px !important;
   }
 
-  .mission-card {
+  .vm-page .mission-card {
     padding: 22px 16px;
   }
 

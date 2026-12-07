@@ -15,12 +15,12 @@ const getDefaultVisionMissionData = () => ({
   introDescription:
     "To become a globally recognized institution by providing quality education, promoting research, innovation, entrepreneurship and producing competent professionals with ethical values.",
 
-  visionTitle: "Our Vision",
+  visionTitle: "Vision",
 
   visionDescription:
     "To become a globally recognized institution by providing quality education, promoting innovation, research, entrepreneurship and producing socially responsible professionals.",
 
-  missionTitle: "Our Mission",
+  missionTitle: "Mission",
 
   missionItems: [
     "Provide quality technical education.",

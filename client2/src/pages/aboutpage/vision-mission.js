@@ -38,7 +38,7 @@ const VisionMission = () => {
 
         setError(
           err?.response?.data?.message ||
-            "Unable to load Vision & Mission information.",
+          "Unable to load Vision & Mission information.",
         );
       } finally {
         setLoading(false);
@@ -217,10 +217,10 @@ const VisionMission = () => {
                   <div className="icon-box">
                     <FaEye />
                   </div>
-                  <span className="vision-pill">OUR VISION</span>
+                  <span className="vision-pill"> VISION</span>
                 </div>
 
-                <h3>{data.visionTitle || "Our Vision"}</h3>
+                <h3>{(data.visionTitle || "Vision").replace(/^our\s+/i, "")}</h3>
 
                 <p>{data.visionDescription}</p>
               </div>
@@ -234,10 +234,10 @@ const VisionMission = () => {
                   <div className="icon-box">
                     <FaBullseye />
                   </div>
-                  <span className="vision-pill">OUR MISSION</span>
+                  <span className="vision-pill"> MISSION</span>
                 </div>
 
-                <h3>{data.missionTitle || "Our Mission"}</h3>
+                <h3>{(data.missionTitle || "Mission").replace(/^our\s+/i, "")}</h3>
 
                 {missionItems.length > 0 ? (
                   <ul className="vm-mission-list">
@@ -366,13 +366,13 @@ const VisionMission = () => {
               {(values.length > 0
                 ? values.map((item) => getValueText(item))
                 : [
-                    "Integrity",
-                    "Innovation",
-                    "Leadership",
-                    "Excellence",
-                    "Research",
-                    "Team Work",
-                  ]
+                  "Integrity",
+                  "Innovation",
+                  "Leadership",
+                  "Excellence",
+                  "Research",
+                  "Team Work",
+                ]
               ).map((label, index) => (
                 <Col lg={2} md={4} sm={6} xs={6} key={index}>
                   <div className="value-card">
