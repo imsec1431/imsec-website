@@ -390,7 +390,7 @@ const NewsTicker = () => {
       <div className="ticker-container">
         {/* Fixed Latest News Label */}
 
-        <div className="ticker-label">📢 Latest News</div>
+        <div className="ticker-label"> Latest News</div>
 
         {/* Scrolling Titles */}
 

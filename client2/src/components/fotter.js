@@ -1,4 +1,4 @@
-import footerlogo from "./images/imseclogo.png";
+import footerlogo from "./images/imsec-footer-logo.jpg";
 import { NavLink } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";

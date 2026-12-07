@@ -12,7 +12,7 @@
 
 /* Logo Card */
 .footer-logo-card {
-  background-color: #ffffff;
+  background-color: #f7f7f7;
   padding: 20px;
   border-radius: 8px;
   width: 100%;
@@ -41,7 +41,6 @@
   object-fit: contain;
   margin: auto;
   display: block;
-  filter: brightness(0) saturate(100%) invert(8%) sepia(87%) saturate(3755%) hue-rotate(204deg) brightness(94%) contrast(106%);
 }
 
 /* Headings */

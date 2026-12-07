@@ -19,7 +19,7 @@ import axios from "axios";
 
 import { getPublicDepartments } from "../services/departmentService";
 import imseclogo from "./imsec-logo.png";
-import imsecEmblem from "./images/imseclogo.png";
+import imsecEmblem from "./images/imsec-mid-emblem.png";
 
 import "./navbar.css";
 
@@ -414,17 +414,23 @@ const NavigationBar = () => {
           <Container fluid className="imsec-mid-container">
             {/* Left: Logo & College Branding */}
             <Link to="/" className="mid-nav-brand" onClick={handleNavClick}>
-              <img
-                src={imsecEmblem}
-                alt="IMS Engineering College Logo"
-                className="mid-nav-logo-img"
-              />
+              <div className="mid-nav-logo-wrap">
+                <img
+                  src={imsecEmblem}
+                  alt="IMS Engineering College Logo"
+                  className="mid-nav-logo-img"
+                />
+                <span className="mid-nav-logo-estd">Estd. 2002</span>
+              </div>
               <div className="mid-nav-title-block">
                 <div className="mid-nav-college-name">
                   <span className="mid-nav-name-main">IMS Engineering College</span>
                   <div className="mid-nav-name-subtitle">
                     <span className="mid-nav-sub-prefix">Under the Aegis of</span>
                     <strong className="mid-nav-sub-society">IMS Society, Ghaziabad</strong>
+                  </div>
+                  <div className="mid-nav-college-code">
+                    <span>College Code :</span> <strong>143</strong>
                   </div>
                 </div>
               </div>
