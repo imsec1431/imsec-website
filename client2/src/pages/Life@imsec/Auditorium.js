@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Accordion, Col, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaBuilding,
   FaCalendarAlt,
   FaChair,
@@ -297,49 +299,123 @@ const Auditorium = () => {
     .map((img) => getImageUrl(img))
     .filter(Boolean);
 
-  const handlePrevImage = (event) => {
-    event.stopPropagation();
-    if (!galleryUrls.length) {
-      return;
-    }
+  const handlePrevImage = useCallback(
+    (event) => {
+      if (event) event.stopPropagation();
+      if (!galleryUrls.length) return;
 
-    setLightboxIndex((prev) =>
-      prev <= 0 ? galleryUrls.length - 1 : prev - 1
-    );
-  };
-
-  const handleNextImage = (event) => {
-    event.stopPropagation();
-    if (!galleryUrls.length) {
-      return;
-    }
-
-    setLightboxIndex((prev) =>
-      prev >= galleryUrls.length - 1 ? 0 : prev + 1
-    );
-  };
-
-  const renderHero = () => (
-    <section className="auditorium-hero">
-      <div className="auditorium-hero-content">
-        <span className="auditorium-hero-eyebrow">Life @ IMSEC</span>
-        <h1>{data.hero?.title || "Auditorium"}</h1>
-        <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
-
-        <div className="auditorium-hero-meta">
-          <span>
-            <FaUsers /> 500+ Seating Capacity
-          </span>
-          <span>
-            <FaMicrophone /> Modern Audio-Visual Setup
-          </span>
-          <span>
-            <FaCalendarAlt /> Academic &amp; Cultural Events
-          </span>
-        </div>
-      </div>
-    </section>
+      setLightboxIndex((prev) =>
+        prev <= 0 ? galleryUrls.length - 1 : prev - 1
+      );
+    },
+    [galleryUrls.length]
   );
+
+  const handleNextImage = useCallback(
+    (event) => {
+      if (event) event.stopPropagation();
+      if (!galleryUrls.length) return;
+
+      setLightboxIndex((prev) =>
+        prev >= galleryUrls.length - 1 ? 0 : prev + 1
+      );
+    },
+    [galleryUrls.length]
+  );
+
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setLightboxIndex(null);
+      if (event.key === "ArrowLeft") handlePrevImage();
+      if (event.key === "ArrowRight") handleNextImage();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxIndex, handlePrevImage, handleNextImage]);
+
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const renderHero = () => {
+    const firstStat = data.statistics?.[0] || {
+      value: "500+",
+      label: "Seating",
+    };
+    const secondStat = data.statistics?.[1] || {
+      value: "100+",
+      label: "Annual Events",
+    };
+
+    return (
+      <section className="auditorium-hero">
+        <div className="auditorium-hero-grid">
+          <div className="auditorium-hero-content">
+            <span className="auditorium-hero-eyebrow">Life @ IMSEC</span>
+            <h1>{data.hero?.title || "Auditorium"}</h1>
+            <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
+
+            <div className="auditorium-hero-actions">
+              <button
+                type="button"
+                className="auditorium-hero-btn auditorium-hero-btn-primary"
+                onClick={() => scrollToSection("auditorium-facilities")}
+              >
+                <FaDesktop /> Explore Facilities
+              </button>
+              <button
+                type="button"
+                className="auditorium-hero-btn auditorium-hero-btn-outline"
+                onClick={() => scrollToSection("auditorium-guidelines")}
+              >
+                <FaShieldAlt /> Venue Guidelines
+              </button>
+              <Link
+                to="/Life@IMSEC/Events"
+                className="auditorium-hero-btn auditorium-hero-btn-outline"
+              >
+                <FaCalendarAlt /> Campus Events <FaArrowRight />
+              </Link>
+            </div>
+          </div>
+
+          <aside className="auditorium-hero-panel" aria-label="Venue Snapshot">
+            <div className="auditorium-hero-panel-head">
+              <span>Venue Snapshot</span>
+              <span className="auditorium-hero-panel-pill">Central Hall</span>
+            </div>
+
+            <div className="auditorium-hero-panel-stats">
+              <div className="auditorium-panel-stat">
+                <strong>{firstStat.value}</strong>
+                <span>{firstStat.label}</span>
+              </div>
+              <div className="auditorium-panel-stat">
+                <strong>{secondStat.value}</strong>
+                <span>{secondStat.label}</span>
+              </div>
+              <div className="auditorium-panel-stat">
+                <strong>{data.facilities.length}</strong>
+                <span>Core Facilities</span>
+              </div>
+            </div>
+
+            <p className="auditorium-hero-panel-note">
+              Acoustically engineered, air-conditioned central auditorium
+              supporting national conferences, keynote talks, convocations, and
+              student cultural fests.
+            </p>
+          </aside>
+        </div>
+      </section>
+    );
+  };
 
   if (loading) {
     return (
@@ -349,7 +425,9 @@ const Auditorium = () => {
         <div className="auditorium-status">
           <Spinner animation="border" className="auditorium-spinner" />
           <h2>Loading Auditorium</h2>
-          <p>Please wait while we load venue details, facilities, and gallery.</p>
+          <p>
+            Please wait while we load venue details, facilities, and gallery.
+          </p>
         </div>
       </div>
     );
@@ -502,7 +580,10 @@ const Auditorium = () => {
 
           {/* Facilities Card */}
           {data.facilities.length > 0 && (
-            <section className="auditorium-section-card auditorium-section-tint">
+            <section
+              id="auditorium-facilities"
+              className="auditorium-section-card auditorium-section-tint"
+            >
               <div className="auditorium-section-head">
                 <span className="auditorium-section-eyebrow">Facilities</span>
                 <h2>
@@ -536,7 +617,7 @@ const Auditorium = () => {
           )}
 
           {/* Uses & Venue Guidelines */}
-          <Row className="g-4">
+          <Row id="auditorium-guidelines" className="g-4">
             <Col lg={5}>
               <section className="auditorium-section-card auditorium-card-full">
                 <span className="auditorium-section-eyebrow">
@@ -609,9 +690,12 @@ const Auditorium = () => {
                     aria-label={`View auditorium photo ${index + 1}`}
                   >
                     <img src={url} alt={`Auditorium ${index + 1}`} />
+                    <span className="auditorium-gallery-index">
+                      #{String(index + 1).padStart(2, "0")}
+                    </span>
                     <div className="auditorium-gallery-overlay">
                       <span>
-                        <FaImages /> View
+                        <FaImages /> View Photo
                       </span>
                     </div>
                   </button>
@@ -652,9 +736,29 @@ const Auditorium = () => {
 
           {/* Bottom Institutional Callout */}
           <section className="auditorium-cta-banner">
-            <span className="auditorium-cta-badge">Life @ IMSEC</span>
-            <h3>{data.cta?.title || DEFAULT_DATA.cta.title}</h3>
-            <p>{data.cta?.description || DEFAULT_DATA.cta.description}</p>
+            <div className="auditorium-cta-content">
+              <span className="auditorium-cta-badge">Life @ IMSEC</span>
+              <h3>{data.cta?.title || DEFAULT_DATA.cta.title}</h3>
+              <p>{data.cta?.description || DEFAULT_DATA.cta.description}</p>
+            </div>
+
+            <div className="auditorium-cta-links">
+              <Link to="/Life@IMSEC/Events" className="auditorium-cta-btn">
+                Campus Events <FaArrowRight />
+              </Link>
+              <Link
+                to="/Life@IMSEC/students-clubs"
+                className="auditorium-cta-btn auditorium-cta-btn-ghost"
+              >
+                Student Clubs <FaArrowRight />
+              </Link>
+              <Link
+                to="/Life@IMSEC/language-communication-lab"
+                className="auditorium-cta-btn auditorium-cta-btn-ghost"
+              >
+                Communication Lab <FaArrowRight />
+              </Link>
+            </div>
           </section>
         </div>
       </div>
@@ -664,6 +768,9 @@ const Auditorium = () => {
         <div
           className="auditorium-lightbox"
           onClick={() => setLightboxIndex(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Auditorium photo gallery viewer"
         >
           <button
             type="button"
@@ -685,11 +792,21 @@ const Auditorium = () => {
             </button>
           )}
 
-          <img
-            src={galleryUrls[lightboxIndex]}
-            alt={`Auditorium view ${lightboxIndex + 1}`}
+          <div
+            className="auditorium-lightbox-stage"
             onClick={(event) => event.stopPropagation()}
-          />
+          >
+            <img
+              src={galleryUrls[lightboxIndex]}
+              alt={`Auditorium view ${lightboxIndex + 1}`}
+            />
+            <div className="auditorium-lightbox-caption">
+              <span>IMSEC Central Auditorium</span>
+              <strong>
+                {lightboxIndex + 1} / {galleryUrls.length}
+              </strong>
+            </div>
+          </div>
 
           {galleryUrls.length > 1 && (
             <button

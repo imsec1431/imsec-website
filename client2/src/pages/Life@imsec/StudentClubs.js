@@ -1,10 +1,19 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Button, Col, Modal, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
+  FaAward,
   FaCheckCircle,
+  FaChevronLeft,
+  FaChevronRight,
+  FaCode,
   FaExclamationCircle,
   FaEye,
+  FaHandsHelping,
   FaListUl,
+  FaMicrophone,
+  FaMusic,
   FaPhoneAlt,
   FaSearch,
   FaSyncAlt,
@@ -24,6 +33,36 @@ const DEFAULT_HERO = {
     "Explore vibrant student-led technical, cultural, literary, and social clubs fostering creativity, teamwork, and leadership at IMSEC.",
 };
 
+const CLUB_PILLARS = [
+  {
+    icon: FaCode,
+    title: "Technical & Coding",
+    desc: "Peer coding, robotics, hackathons, emerging tech workshops, and applied engineering challenges.",
+  },
+  {
+    icon: FaMusic,
+    title: "Cultural & Arts",
+    desc: "Music, dance, theatre, fine arts, and flagship annual cultural showcases led by students.",
+  },
+  {
+    icon: FaMicrophone,
+    title: "Literary & Oratory",
+    desc: "Debates, extempore, Model UN, stage anchoring, and campus editorial storytelling.",
+  },
+  {
+    icon: FaHandsHelping,
+    title: "Social & Leadership",
+    desc: "Community outreach drives, campus volunteering, sustainability, and peer mentorship.",
+  },
+];
+
+const CLUB_OUTCOMES = [
+  "Hands-on technical workshops, coding sprints, and inter-college hackathons.",
+  "Annual cultural fests, performing arts showcases, and creative competitions.",
+  "Student-managed club governance, event planning, and budget coordination.",
+  "Dedicated faculty mentorship connecting academic skills with real teamwork.",
+];
+
 const StudentClubs = () => {
   const [hero, setHero] = useState(DEFAULT_HERO);
   const [clubs, setClubs] = useState([]);
@@ -31,6 +70,8 @@ const StudentClubs = () => {
   const [error, setError] = useState("");
 
   const [searchTerm, setSearchTerm] = useState("");
+  const [sortBy, setSortBy] = useState("default");
+  const [onlyWithContact, setOnlyWithContact] = useState(false);
   const [viewMode, setViewMode] = useState("grid");
   const [selectedClub, setSelectedClub] = useState(null);
 
@@ -67,13 +108,37 @@ const StudentClubs = () => {
     fetchStudentClubs();
   }, [fetchStudentClubs]);
 
+  const stats = useMemo(() => {
+    const coordinatorNames = new Set();
+    let contactCount = 0;
+
+    clubs.forEach((club) => {
+      const coordName = String(club?.coordinator?.name || "").trim();
+      if (coordName) {
+        coordinatorNames.add(coordName.toLowerCase());
+      }
+      if (String(club?.coordinator?.mobile || "").trim()) {
+        contactCount += 1;
+      }
+    });
+
+    return {
+      total: clubs.length,
+      coordinators: coordinatorNames.size,
+      contacts: contactCount,
+    };
+  }, [clubs]);
+
   const filteredClubs = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
-    if (!query) {
-      return clubs;
-    }
 
-    return clubs.filter((club) => {
+    const list = clubs.filter((club) => {
+      if (onlyWithContact && !String(club?.coordinator?.mobile || "").trim()) {
+        return false;
+      }
+
+      if (!query) return true;
+
       const haystack = [
         club?.name,
         club?.description,
@@ -87,7 +152,36 @@ const StudentClubs = () => {
 
       return haystack.includes(query);
     });
-  }, [clubs, searchTerm]);
+
+    if (sortBy === "name-asc") {
+      return [...list].sort((a, b) =>
+        String(a?.name || "").localeCompare(String(b?.name || ""))
+      );
+    }
+
+    if (sortBy === "coord-asc") {
+      return [...list].sort((a, b) =>
+        String(a?.coordinator?.name || "").localeCompare(
+          String(b?.coordinator?.name || "")
+        )
+      );
+    }
+
+    return list;
+  }, [clubs, searchTerm, onlyWithContact, sortBy]);
+
+  const selectedIndex = useMemo(() => {
+    if (!selectedClub) return -1;
+    return filteredClubs.findIndex((item) => item === selectedClub || (item._id && item._id === selectedClub._id));
+  }, [filteredClubs, selectedClub]);
+
+  const hasActiveFilters = Boolean(searchTerm.trim()) || onlyWithContact || sortBy !== "default";
+
+  const handleResetFilters = () => {
+    setSearchTerm("");
+    setOnlyWithContact(false);
+    setSortBy("default");
+  };
 
   const handleOpenModal = (club) => {
     setSelectedClub(club);
@@ -97,25 +191,89 @@ const StudentClubs = () => {
     setSelectedClub(null);
   };
 
+  const handlePrevModal = useCallback(() => {
+    if (filteredClubs.length <= 1 || selectedIndex === -1) return;
+    const prevIdx =
+      (selectedIndex - 1 + filteredClubs.length) % filteredClubs.length;
+    setSelectedClub(filteredClubs[prevIdx]);
+  }, [filteredClubs, selectedIndex]);
+
+  const handleNextModal = useCallback(() => {
+    if (filteredClubs.length <= 1 || selectedIndex === -1) return;
+    const nextIdx = (selectedIndex + 1) % filteredClubs.length;
+    setSelectedClub(filteredClubs[nextIdx]);
+  }, [filteredClubs, selectedIndex]);
+
+  useEffect(() => {
+    if (!selectedClub) return undefined;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "ArrowLeft") handlePrevModal();
+      if (e.key === "ArrowRight") handleNextModal();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedClub, handlePrevModal, handleNextModal]);
+
+  const scrollToDirectory = () => {
+    const target = document.getElementById("sc-directory");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const renderHero = () => (
     <section className="sc-hero">
-      <div className="sc-hero-content">
-        <span className="sc-hero-eyebrow">Life @ IMSEC</span>
-        <h1>{hero.title}</h1>
-        <p>{hero.subtitle}</p>
+      <div className="sc-hero-grid">
+        <div className="sc-hero-content">
+          <span className="sc-hero-eyebrow">Life @ IMSEC</span>
+          <h1>{hero.title}</h1>
+          <p>{hero.subtitle}</p>
 
-        <div className="sc-hero-meta">
-          <span>
-            <FaUsers /> {clubs.length} Active Club
-            {clubs.length === 1 ? "" : "s"}
-          </span>
-          <span>
-            <FaUserTie /> Dedicated Faculty &amp; Student Coordinators
-          </span>
-          <span>
-            <FaCheckCircle /> Holistic Campus Growth
-          </span>
+          <div className="sc-hero-actions">
+            <button
+              type="button"
+              className="sc-hero-btn sc-hero-btn-primary"
+              onClick={scrollToDirectory}
+            >
+              <FaUsers /> Explore Clubs
+            </button>
+            <Link
+              to="/Life@IMSEC/Events"
+              className="sc-hero-btn sc-hero-btn-outline"
+            >
+              <FaAward /> Campus Events <FaArrowRight />
+            </Link>
+          </div>
         </div>
+
+        <aside className="sc-hero-panel" aria-label="Student Clubs Snapshot">
+          <div className="sc-hero-panel-head">
+            <span>Campus Snapshot</span>
+            <span className="sc-hero-panel-pill">Student Societies</span>
+          </div>
+
+          <div className="sc-hero-panel-stats">
+            <div className="sc-panel-stat">
+              <strong>{stats.total}</strong>
+              <span>Active Clubs</span>
+            </div>
+            <div className="sc-panel-stat">
+              <strong>{stats.coordinators}</strong>
+              <span>Coordinators</span>
+            </div>
+            <div className="sc-panel-stat">
+              <strong>{stats.contacts}</strong>
+              <span>Direct Contacts</span>
+            </div>
+          </div>
+
+          <p className="sc-hero-panel-note">
+            Browse active student-run societies, connect directly with faculty
+            and student coordinators, and view complete club profiles.
+          </p>
+        </aside>
       </div>
     </section>
   );
@@ -156,35 +314,68 @@ const StudentClubs = () => {
             </div>
           )}
 
-          {/* Overview Card */}
-          <div className="sc-section-card">
-            <span className="sc-section-eyebrow">Beyond the Classroom</span>
-            <h2>Student Communities, Talent &amp; Leadership</h2>
-            <p className="sc-intro-text">
-              Student clubs at IMS Engineering College give learners an open
-              platform to pursue technical curiosity, creative expression,
-              teamwork, event management, and community leadership alongside
-              academic coursework.
-            </p>
+          {/* 4-Card Quick Pillars Strip */}
+          <section className="sc-pillars" aria-label="Club Domains">
+            {CLUB_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <article className="sc-pillar-card" key={pillar.title}>
+                  <div className="sc-pillar-icon">
+                    <Icon />
+                  </div>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.desc}</p>
+                </article>
+              );
+            })}
+          </section>
 
-            <div className="sc-intro-chips">
-              <span>
-                <FaCheckCircle /> Technical &amp; Coding Clubs
-              </span>
-              <span>
-                <FaCheckCircle /> Cultural &amp; Performing Arts
-              </span>
-              <span>
-                <FaCheckCircle /> Literary &amp; Communication
-              </span>
-              <span>
-                <FaCheckCircle /> Social &amp; Innovation Initiatives
-              </span>
+          {/* 2-Column Overview & Impact Outcomes */}
+          <section className="sc-section-card sc-overview-card">
+            <div className="sc-overview-grid">
+              <div>
+                <span className="sc-section-eyebrow">Beyond the Classroom</span>
+                <h2>Student Communities, Talent &amp; Leadership</h2>
+                <p className="sc-intro-text">
+                  Student clubs at IMS Engineering College give learners an open,
+                  collaborative platform to pursue technical curiosity,
+                  creative expression, teamwork, event management, and community
+                  leadership alongside academic coursework.
+                </p>
+
+                <div className="sc-intro-chips">
+                  <span>
+                    <FaCheckCircle /> Technical &amp; Coding Clubs
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Cultural &amp; Performing Arts
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Literary &amp; Communication
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Social &amp; Innovation Initiatives
+                  </span>
+                </div>
+              </div>
+
+              <aside className="sc-focus-panel">
+                <span className="sc-focus-tag">Why Join a Club</span>
+                <h3>Key Student Outcomes</h3>
+                <ul className="sc-focus-list">
+                  {CLUB_OUTCOMES.map((item, idx) => (
+                    <li key={idx}>
+                      <span>{String(idx + 1).padStart(2, "0")}</span>
+                      <p>{item}</p>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
             </div>
-          </div>
+          </section>
 
           {/* Directory Card */}
-          <div className="sc-section-card">
+          <section id="sc-directory" className="sc-section-card">
             <div className="sc-board-head">
               <div>
                 <span className="sc-section-eyebrow">Campus Directory</span>
@@ -209,7 +400,7 @@ const StudentClubs = () => {
                   <FaSearch className="sc-search-icon" />
                   <input
                     type="text"
-                    placeholder="Search by club name, coordinator name, or activity keyword..."
+                    placeholder="Search by club name, coordinator name, phone, or keyword..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     aria-label="Search student clubs"
@@ -226,29 +417,62 @@ const StudentClubs = () => {
                   )}
                 </div>
 
-                <div
-                  className="sc-view-toggle"
-                  role="group"
-                  aria-label="Toggle view layout"
-                >
+                <div className="sc-toolbar-controls">
+                  <select
+                    className="sc-sort-select"
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                    aria-label="Sort student clubs"
+                  >
+                    <option value="default">Featured Order</option>
+                    <option value="name-asc">Club Name (A–Z)</option>
+                    <option value="coord-asc">Coordinator (A–Z)</option>
+                  </select>
+
                   <button
                     type="button"
-                    className={`sc-view-btn ${
-                      viewMode === "grid" ? "is-active" : ""
+                    className={`sc-filter-pill ${
+                      onlyWithContact ? "is-active" : ""
                     }`}
-                    onClick={() => setViewMode("grid")}
+                    onClick={() => setOnlyWithContact((prev) => !prev)}
                   >
-                    <FaThLarge /> Cards
+                    <FaPhoneAlt /> With Contact
                   </button>
-                  <button
-                    type="button"
-                    className={`sc-view-btn ${
-                      viewMode === "table" ? "is-active" : ""
-                    }`}
-                    onClick={() => setViewMode("table")}
+
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      className="sc-filter-pill sc-clear-pill"
+                      onClick={handleResetFilters}
+                    >
+                      <FaTimes /> Clear
+                    </button>
+                  )}
+
+                  <div
+                    className="sc-view-toggle"
+                    role="group"
+                    aria-label="Toggle view layout"
                   >
-                    <FaListUl /> Table
-                  </button>
+                    <button
+                      type="button"
+                      className={`sc-view-btn ${
+                        viewMode === "grid" ? "is-active" : ""
+                      }`}
+                      onClick={() => setViewMode("grid")}
+                    >
+                      <FaThLarge /> Cards
+                    </button>
+                    <button
+                      type="button"
+                      className={`sc-view-btn ${
+                        viewMode === "table" ? "is-active" : ""
+                      }`}
+                      onClick={() => setViewMode("table")}
+                    >
+                      <FaListUl /> Table
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
@@ -264,15 +488,15 @@ const StudentClubs = () => {
                 <p>
                   {clubs.length === 0
                     ? "Student club information will be published here soon."
-                    : "Try adjusting your search query to view all student clubs."}
+                    : "Try adjusting your search query or filters to view all student clubs."}
                 </p>
-                {searchTerm && (
+                {hasActiveFilters && (
                   <button
                     type="button"
                     className="sc-reset-btn"
-                    onClick={() => setSearchTerm("")}
+                    onClick={handleResetFilters}
                   >
-                    <FaTimes /> Reset Search
+                    <FaTimes /> Reset Filters
                   </button>
                 )}
               </div>
@@ -296,6 +520,12 @@ const StudentClubs = () => {
                         <span className="sc-card-number">
                           #{String(index + 1).padStart(2, "0")}
                         </span>
+
+                        {club.coordinator?.mobile && (
+                          <span className="sc-card-contact-badge">
+                            <FaPhoneAlt /> Direct Contact
+                          </span>
+                        )}
                       </div>
 
                       <div className="sc-card-body">
@@ -303,8 +533,8 @@ const StudentClubs = () => {
 
                         <p className="sc-card-desc">
                           {club.description
-                            ? club.description.length > 130
-                              ? `${club.description.slice(0, 130)}...`
+                            ? club.description.length > 140
+                              ? `${club.description.slice(0, 140)}...`
                               : club.description
                             : "Student-led co-curricular initiative fostering learning and campus participation."}
                         </p>
@@ -371,8 +601,8 @@ const StudentClubs = () => {
                           <strong>{club.name || "-"}</strong>
                           {club.description && (
                             <p>
-                              {club.description.length > 90
-                                ? `${club.description.slice(0, 90)}...`
+                              {club.description.length > 100
+                                ? `${club.description.slice(0, 100)}...`
                                 : club.description}
                             </p>
                           )}
@@ -423,18 +653,38 @@ const StudentClubs = () => {
                 </table>
               </div>
             )}
-          </div>
+          </section>
 
-          {/* Bottom Callout */}
-          <div className="sc-cta-banner">
-            <span className="sc-cta-badge">Campus Life &amp; Leadership</span>
-            <h3>Explore Your Interests &amp; Lead Campus Initiatives</h3>
-            <p>
-              Students are encouraged to connect with club coordinators to
-              participate in technical workshops, cultural fests, hackathons,
-              and collaborative peer learning communities throughout the year.
-            </p>
-          </div>
+          {/* Bottom Callout + Cross-Links */}
+          <section className="sc-cta-banner">
+            <div className="sc-cta-content">
+              <span className="sc-cta-badge">Campus Life &amp; Leadership</span>
+              <h3>Explore Your Interests &amp; Lead Campus Initiatives</h3>
+              <p>
+                Students are encouraged to connect with club coordinators to
+                participate in technical workshops, cultural fests, hackathons,
+                and collaborative peer learning communities throughout the year.
+              </p>
+            </div>
+
+            <div className="sc-cta-links">
+              <Link to="/Life@IMSEC/Events" className="sc-cta-btn">
+                Campus Events <FaArrowRight />
+              </Link>
+              <Link
+                to="/Life@IMSEC/Auditorium"
+                className="sc-cta-btn sc-cta-btn-ghost"
+              >
+                Auditorium &amp; Venues <FaArrowRight />
+              </Link>
+              <Link
+                to="/Life@IMSEC/language-communication-lab"
+                className="sc-cta-btn sc-cta-btn-ghost"
+              >
+                Communication Lab <FaArrowRight />
+              </Link>
+            </div>
+          </section>
         </div>
       </main>
 
@@ -451,7 +701,12 @@ const StudentClubs = () => {
           <>
             <Modal.Header closeButton>
               <div>
-                <small>IMSEC Student Club</small>
+                <small>
+                  IMSEC Student Club
+                  {selectedIndex >= 0 && filteredClubs.length > 0
+                    ? ` · ${selectedIndex + 1} of ${filteredClubs.length}`
+                    : ""}
+                </small>
                 <Modal.Title>{selectedClub.name || "Student Club"}</Modal.Title>
               </div>
             </Modal.Header>
@@ -517,7 +772,28 @@ const StudentClubs = () => {
               </div>
             </Modal.Body>
 
-            <Modal.Footer>
+            <Modal.Footer className="sc-modal-footer">
+              <div className="sc-modal-nav-group">
+                {filteredClubs.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      className="sc-modal-nav-btn"
+                      onClick={handlePrevModal}
+                    >
+                      <FaChevronLeft /> Previous Club
+                    </button>
+                    <button
+                      type="button"
+                      className="sc-modal-nav-btn"
+                      onClick={handleNextModal}
+                    >
+                      Next Club <FaChevronRight />
+                    </button>
+                  </>
+                )}
+              </div>
+
               <Button variant="secondary" onClick={handleCloseModal}>
                 Close
               </Button>

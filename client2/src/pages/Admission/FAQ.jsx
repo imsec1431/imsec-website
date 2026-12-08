@@ -186,6 +186,15 @@ const FAQ = () => {
   ========================================================= */
 
   const categories = ["All", ...(faqData.categories || [])];
+  const totalQuestions = faqData.faqs?.length || 0;
+  const totalCategories = (faqData.categories || []).length;
+
+  const scrollToFaqMain = () => {
+    const target = document.getElementById("faq-main-section");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   /* =========================================================
      PAGE
@@ -194,28 +203,93 @@ const FAQ = () => {
   return (
     <div className="publicFaqPage">
       {/* =====================================================
-          HERO
+          HERO / FIRST SECTION (Solid Navy #002147 + Gold Accent)
       ===================================================== */}
 
-      <section className="publicFaqHero">
-        <div className="publicFaqContainer text-center">
-          <div className="publicFaqHeroContent text-center">
-            <span className="publicFaqEyebrow text-center">
-              {faqData.heroLabel || "ADMISSIONS"}
+      <section className="publicFaqHero" aria-labelledby="public-faq-title">
+        <div className="publicFaqHeroGrid">
+          <div className="publicFaqHeroContent">
+            <span className="publicFaqEyebrow">
+              {faqData.heroLabel || "Admissions • Helpdesk"}
             </span>
 
-            <h1 className="text-center">
+            <h1 id="public-faq-title">
               {faqData.heroTitle ||
                 faqData.title ||
                 "Frequently Asked Questions"}
             </h1>
 
-            <p className="text-center">
+            <p className="publicFaqHeroSubtitle">
+              Admission Queries, Fees, Scholarships &amp; Campus Guidance
+            </p>
+
+            <p className="publicFaqHeroLead">
               {faqData.heroDescription ||
                 faqData.subtitle ||
-                "Find answers to frequently asked questions."}
+                "Find clear answers to common questions about admissions, programmes, scholarships, fee payment, and student facilities at IMS Engineering College."}
             </p>
+
+            <div className="publicFaqHeroActions">
+              <button
+                type="button"
+                className="publicFaqHeroBtn is-primary"
+                onClick={scrollToFaqMain}
+              >
+                <span>Browse Questions</span>
+                <FaArrowRight aria-hidden="true" />
+              </button>
+
+              <Link
+                to="/Admissions/AdmissionsProcess"
+                className="publicFaqHeroBtn is-secondary"
+              >
+                Admission Process
+              </Link>
+
+              <Link
+                to="/Admissions/ApplyforAdmission"
+                className="publicFaqHeroBtn is-secondary"
+              >
+                Apply Now
+              </Link>
+
+              <Link
+                to="/Admissions/FeeStructure"
+                className="publicFaqHeroBtn is-secondary"
+              >
+                Fee Structure
+              </Link>
+            </div>
           </div>
+
+          <aside className="publicFaqHeroPanel" aria-label="FAQ overview">
+            <div className="publicFaqHeroPanelHeader">
+              <span className="publicFaqHeroPanelKicker">
+                Knowledge Centre
+              </span>
+              <h2>FAQ Snapshot</h2>
+            </div>
+
+            <div className="publicFaqHeroStats">
+              <div className="publicFaqHeroStat">
+                <strong>{totalQuestions}</strong>
+                <span>Total Questions</span>
+              </div>
+              <div className="publicFaqHeroStat">
+                <strong>{totalCategories}</strong>
+                <span>Topic Categories</span>
+              </div>
+              <div className="publicFaqHeroStat">
+                <strong>{filteredFAQs.length}</strong>
+                <span>Showing Now</span>
+              </div>
+            </div>
+
+            <p className="publicFaqHeroPanelNote">
+              Use the search bar or category filters below to quickly locate
+              verified answers across admissions, academics, and student life.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -223,7 +297,7 @@ const FAQ = () => {
           MAIN
       ===================================================== */}
 
-      <main className="publicFaqMain">
+      <main id="faq-main-section" className="publicFaqMain">
         <div className="publicFaqContainer">
           {/* =================================================
               SEARCH

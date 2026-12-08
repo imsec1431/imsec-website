@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { Col, Row, Spinner } from "react-bootstrap";
 import {
+  FaArrowRight,
   FaBalanceScale,
+  FaBuilding,
   FaCalendarCheck,
   FaCheckCircle,
-  FaClipboardCheck,
   FaDownload,
   FaExclamationCircle,
   FaExternalLinkAlt,
@@ -61,6 +63,8 @@ const PlacementPolicy = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [docFilter, setDocFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("order");
   const [previewId, setPreviewId] = useState(null);
 
   const loadPolicies = useCallback(async () => {
@@ -99,23 +103,129 @@ const PlacementPolicy = () => {
 
   const filteredPolicies = useMemo(() => {
     const query = search.trim().toLowerCase();
-    if (!query) return sortedPolicies;
 
-    return sortedPolicies.filter((policy) =>
-      [
-        policy.title,
-        policy.shortDescription,
-        policy.content,
-        policy.documentTitle,
-      ]
-        .filter(Boolean)
-        .some((val) => String(val).toLowerCase().includes(query))
-    );
-  }, [sortedPolicies, search]);
+    const matched = sortedPolicies.filter((policy) => {
+      const matchesDoc =
+        docFilter === "all" || (docFilter === "pdf" && Boolean(policy.pdfLink));
+      const matchesQuery =
+        !query ||
+        [
+          policy.title,
+          policy.shortDescription,
+          policy.content,
+          policy.documentTitle,
+        ]
+          .filter(Boolean)
+          .some((val) => String(val).toLowerCase().includes(query));
+
+      return matchesDoc && matchesQuery;
+    });
+
+    if (sortBy === "recent") {
+      return [...matched].sort((a, b) => {
+        const da = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
+        const db = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+        return db - da;
+      });
+    }
+    if (sortBy === "title-asc") {
+      return [...matched].sort((a, b) =>
+        (a.title || "").localeCompare(b.title || "")
+      );
+    }
+    return matched;
+  }, [sortedPolicies, search, docFilter, sortBy]);
+
+  const hasActiveFilters =
+    Boolean(search.trim()) || docFilter !== "all" || sortBy !== "order";
+
+  const clearFilters = () => {
+    setSearch("");
+    setDocFilter("all");
+    setSortBy("order");
+  };
+
+  const scrollToPolicies = () => {
+    const el = document.getElementById("policy-documents-view");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const renderHero = () => (
+    <section className="placement-policy-hero">
+      <div className="policy-hero-grid">
+        <div className="placement-policy-hero-content">
+          <span className="policy-hero-eyebrow">
+            Career &amp; Placement Guidelines
+          </span>
+          <h1>Placement Policy</h1>
+          <p>
+            Official framework, eligibility norms, student code of conduct, and
+            process guidelines governing campus recruitment at IMSEC.
+          </p>
+
+          <div className="policy-hero-actions">
+            <button
+              type="button"
+              className="policy-hero-btn is-primary"
+              onClick={scrollToPolicies}
+            >
+              Read Policy Documents <FaArrowRight />
+            </button>
+            <Link
+              to="/Placements/PlacementsRecords"
+              className="policy-hero-btn is-secondary"
+            >
+              Placement Records <FaArrowRight />
+            </Link>
+            <Link
+              to="/Placements/OurRecruiters"
+              className="policy-hero-btn is-secondary"
+            >
+              <FaBuilding /> Our Recruiters
+            </Link>
+          </div>
+        </div>
+
+        <aside
+          className="policy-hero-panel"
+          aria-label="Placement Policy Snapshot"
+        >
+          <div className="policy-hero-panel-head">
+            <span>Governance Overview</span>
+            <span className="policy-hero-panel-pill">CDC Framework</span>
+          </div>
+
+          <div className="policy-hero-panel-stats">
+            <div className="policy-panel-stat">
+              <strong>{sortedPolicies.length}</strong>
+              <span>Policies</span>
+            </div>
+            <div className="policy-panel-stat">
+              <strong>{pdfCount}</strong>
+              <span>Official PDFs</span>
+            </div>
+            <div className="policy-panel-stat">
+              <strong>{POLICY_PILLARS.length}</strong>
+              <span>Core Pillars</span>
+            </div>
+          </div>
+
+          <p className="policy-hero-panel-note">
+            Transparent campus recruitment rules balancing merit-based student
+            opportunity with institutional commitments to hiring partners.
+          </p>
+        </aside>
+      </div>
+    </section>
+  );
 
   if (loading) {
     return (
       <main className="placement-policy-page">
+        {renderHero()}
+
         <div className="placement-policy-status">
           <Spinner animation="border" role="status" />
           <h3>Loading Placement Policy...</h3>
@@ -127,41 +237,14 @@ const PlacementPolicy = () => {
 
   return (
     <main className="placement-policy-page">
-      {/* ================= Hero Banner (90% Width, Centered, Simple Solid Navy) ================= */}
-      <section className="placement-policy-hero">
-        <div className="placement-policy-hero-content">
-          <span className="policy-hero-eyebrow">
-            CAREER &amp; PLACEMENT GUIDELINES
-          </span>
-          <h1>Placement Policy</h1>
-          <p>
-            Official framework, eligibility norms, student code of conduct, and
-            process guidelines governing campus recruitment at IMSEC.
-          </p>
-
-          <div className="policy-hero-meta">
-            <span>
-              <FaFileContract />
-              <strong>{sortedPolicies.length}</strong>{" "}
-              {sortedPolicies.length === 1 ? "Policy Published" : "Policies Published"}
-            </span>
-            <span>
-              <FaFilePdf />
-              <strong>{pdfCount}</strong> Official Documents
-            </span>
-            <span>
-              <FaClipboardCheck />
-              Transparent Guidelines
-            </span>
-          </div>
-        </div>
-      </section>
+      {/* ================= Hero Banner (Solid #002147 Navy + 2-Col Snapshot Panel) ================= */}
+      {renderHero()}
 
       {/* ================= Main Content Area (90% Width) ================= */}
       <div className="placement-policy-content-wrap">
         <div className="placement-policy-container">
           {error && (
-            <div className="policy-error-banner">
+            <div className="policy-error-banner" role="alert">
               <div className="policy-error-text">
                 <FaExclamationCircle />
                 <span>{error}</span>
@@ -181,7 +264,7 @@ const PlacementPolicy = () => {
             <Row className="align-items-center g-4 mb-4">
               <Col lg={8}>
                 <span className="policy-section-eyebrow">
-                  INSTITUTIONAL GOVERNANCE
+                  Institutional Governance
                 </span>
                 <h2>Campus Placement Guidelines</h2>
                 <p>
@@ -232,11 +315,11 @@ const PlacementPolicy = () => {
           </section>
 
           {/* ================= Published Policy Documents & Clauses ================= */}
-          <section className="policy-section">
+          <section className="policy-section" id="policy-documents-view">
             <div className="policy-directory-head">
               <div>
                 <span className="policy-section-eyebrow">
-                  OFFICIAL GUIDELINES
+                  Official Guidelines
                 </span>
                 <h2>Published Placement Policies</h2>
                 <p>
@@ -245,35 +328,83 @@ const PlacementPolicy = () => {
                 </p>
               </div>
 
-              <div className="policy-count-chip">
-                <FaFileContract />
-                <span>
-                  Showing <strong>{filteredPolicies.length}</strong> of{" "}
-                  {sortedPolicies.length}
-                </span>
+              <div className="policy-head-controls">
+                <div className="policy-count-chip">
+                  <FaFileContract />
+                  <span>
+                    Showing <strong>{filteredPolicies.length}</strong> of{" "}
+                    {sortedPolicies.length}
+                  </span>
+                </div>
+
+                {sortedPolicies.length > 1 && (
+                  <select
+                    className="policy-sort-select"
+                    aria-label="Sort placement policies"
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                  >
+                    <option value="order">Sort: Default Order</option>
+                    <option value="recent">Sort: Recently Updated</option>
+                    <option value="title-asc">Title: A to Z</option>
+                  </select>
+                )}
               </div>
             </div>
 
             {sortedPolicies.length > 0 && (
-              <div className="policy-search-box">
-                <FaSearch className="policy-search-icon" />
-                <input
-                  type="text"
-                  placeholder="Search policies by title, clause summary, or document name..."
-                  aria-label="Search placement policies"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                />
-                {search && (
+              <div className="policy-filter-bar">
+                <div className="policy-search-box">
+                  <FaSearch className="policy-search-icon" />
+                  <input
+                    type="text"
+                    placeholder="Search policies by title, clause summary, or document name..."
+                    aria-label="Search placement policies"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                  />
+                  {search && (
+                    <button
+                      type="button"
+                      className="policy-search-clear-btn"
+                      onClick={() => setSearch("")}
+                      aria-label="Clear search"
+                    >
+                      <FaTimes />
+                    </button>
+                  )}
+                </div>
+
+                <div className="policy-filter-pills">
                   <button
                     type="button"
-                    className="policy-search-clear-btn"
-                    onClick={() => setSearch("")}
-                    aria-label="Clear search"
+                    className={`policy-filter-pill ${
+                      docFilter === "all" ? "is-active" : ""
+                    }`}
+                    onClick={() => setDocFilter("all")}
                   >
-                    <FaTimes />
+                    All Policies <span>{sortedPolicies.length}</span>
                   </button>
-                )}
+                  <button
+                    type="button"
+                    className={`policy-filter-pill ${
+                      docFilter === "pdf" ? "is-active" : ""
+                    }`}
+                    onClick={() => setDocFilter("pdf")}
+                  >
+                    With Official PDF <span>{pdfCount}</span>
+                  </button>
+
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      className="policy-reset-btn"
+                      onClick={clearFilters}
+                    >
+                      <FaTimes /> Reset
+                    </button>
+                  )}
+                </div>
               </div>
             )}
 
@@ -290,13 +421,13 @@ const PlacementPolicy = () => {
                     ? "Official campus placement policies will appear here once published."
                     : "Try clearing or adjusting your search query."}
                 </p>
-                {search && (
+                {hasActiveFilters && (
                   <button
                     type="button"
-                    className="policy-retry-btn mt-2"
-                    onClick={() => setSearch("")}
+                    className="policy-retry-btn mt-3"
+                    onClick={clearFilters}
                   >
-                    Clear Search
+                    Clear Filters
                   </button>
                 )}
               </div>
@@ -417,13 +548,36 @@ const PlacementPolicy = () => {
 
           {/* ================= Bottom CTA Banner ================= */}
           <div className="policy-cta-banner">
-            <span className="policy-cta-badge">CAREER DEVELOPMENT CELL</span>
-            <h3>Equitable &amp; Student-Centric Placement Governance</h3>
-            <p>
-              For clarifications regarding offer policies, internship credits,
-              or campus recruitment registration, reach out to your departmental
-              CDC coordinator.
-            </p>
+            <div className="policy-cta-copy">
+              <span className="policy-cta-badge">Career Development Cell</span>
+              <h3>Equitable &amp; Student-Centric Placement Governance</h3>
+              <p>
+                For clarifications regarding offer policies, internship credits,
+                or campus recruitment registration, reach out to your
+                departmental CDC coordinator.
+              </p>
+            </div>
+
+            <div className="policy-cta-actions">
+              <Link
+                to="/Placements/CDCTeam"
+                className="policy-cta-btn is-gold"
+              >
+                Contact CDC Team <FaArrowRight />
+              </Link>
+              <Link
+                to="/Placements/PlacementsRecords"
+                className="policy-cta-btn is-outline"
+              >
+                Placement Records
+              </Link>
+              <Link
+                to="/Placements/OurRecruiters"
+                className="policy-cta-btn is-outline"
+              >
+                Our Recruiters
+              </Link>
+            </div>
           </div>
         </div>
       </div>

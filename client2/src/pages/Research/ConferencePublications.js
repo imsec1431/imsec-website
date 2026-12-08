@@ -1,15 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Col, Form, Pagination, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaBookOpen,
-  FaBuilding,
   FaCalendarAlt,
   FaChartBar,
   FaCheckCircle,
   FaDatabase,
   FaExclamationCircle,
   FaExternalLinkAlt,
-  FaFileAlt,
   FaGlobe,
   FaSearch,
   FaSyncAlt,
@@ -77,6 +77,7 @@ const ConferencePublications = () => {
   const [departmentFilter, setDepartmentFilter] = useState("All");
   const [yearFilter, setYearFilter] = useState("All");
   const [indexingFilter, setIndexingFilter] = useState("All");
+  const [sortBy, setSortBy] = useState("newest");
   const [conferencePapers, setConferencePapers] = useState([]);
   const [content, setContent] = useState(defaultContent);
   const [loading, setLoading] = useState(true);
@@ -150,7 +151,9 @@ const ConferencePublications = () => {
         new Set(
           conferencePapers
             .map((item) => item.publicationYear)
-            .filter((year) => year !== undefined && year !== null && year !== "")
+            .filter(
+              (year) => year !== undefined && year !== null && year !== ""
+            )
             .map(String)
         )
       ).sort((a, b) => Number(b) - Number(a)),
@@ -190,51 +193,79 @@ const ConferencePublications = () => {
   const filteredConference = useMemo(() => {
     const term = search.trim().toLowerCase();
 
-    return conferencePapers
-      .filter((item) => {
-        const matchesSearch =
-          !term ||
-          [
-            item.paperTitle,
-            item.authors,
-            item.conferenceName,
-            item.department,
-            item.publisher,
-            item.conferenceVenue,
-            item.indexingDatabase,
-            item.publicationYear,
-            item.identifier,
-            item.isbn,
-            item.doi,
-          ]
-            .filter((val) => val !== undefined && val !== null && val !== "")
-            .some((value) => String(value).toLowerCase().includes(term));
+    const list = conferencePapers.filter((item) => {
+      const matchesSearch =
+        !term ||
+        [
+          item.paperTitle,
+          item.authors,
+          item.conferenceName,
+          item.department,
+          item.publisher,
+          item.conferenceVenue,
+          item.indexingDatabase,
+          item.publicationYear,
+          item.identifier,
+          item.isbn,
+          item.doi,
+        ]
+          .filter((val) => val !== undefined && val !== null && val !== "")
+          .some((value) => String(value).toLowerCase().includes(term));
 
-        const matchesDepartment =
-          departmentFilter === "All" || item.department === departmentFilter;
+      const matchesDepartment =
+        departmentFilter === "All" || item.department === departmentFilter;
 
-        const matchesYear =
-          yearFilter === "All" ||
-          String(item.publicationYear || "") === yearFilter;
+      const matchesYear =
+        yearFilter === "All" ||
+        String(item.publicationYear || "") === yearFilter;
 
-        const matchesIndexing =
-          indexingFilter === "All" ||
-          item.indexingDatabase === indexingFilter;
+      const matchesIndexing =
+        indexingFilter === "All" ||
+        item.indexingDatabase === indexingFilter;
 
-        return (
-          matchesSearch &&
-          matchesDepartment &&
-          matchesYear &&
-          matchesIndexing
-        );
-      })
-      .sort((a, b) => {
+      return (
+        matchesSearch &&
+        matchesDepartment &&
+        matchesYear &&
+        matchesIndexing
+      );
+    });
+
+    if (sortBy === "oldest") {
+      return [...list].sort((a, b) => {
         const yearDiff =
-          Number(b.publicationYear || 0) - Number(a.publicationYear || 0);
+          Number(a.publicationYear || 0) - Number(b.publicationYear || 0);
         if (yearDiff !== 0) return yearDiff;
         return Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
       });
-  }, [conferencePapers, search, departmentFilter, yearFilter, indexingFilter]);
+    }
+
+    if (sortBy === "title-asc") {
+      return [...list].sort((a, b) =>
+        String(a.paperTitle || "").localeCompare(String(b.paperTitle || ""))
+      );
+    }
+
+    if (sortBy === "author-asc") {
+      return [...list].sort((a, b) =>
+        String(a.authors || "").localeCompare(String(b.authors || ""))
+      );
+    }
+
+    return [...list].sort((a, b) => {
+      const yearDiff =
+        Number(b.publicationYear || 0) - Number(a.publicationYear || 0);
+      if (yearDiff !== 0) return yearDiff;
+      return Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
+    });
+  }, [
+    conferencePapers,
+    search,
+    departmentFilter,
+    yearFilter,
+    indexingFilter,
+    sortBy,
+  ]);
 
   const totalPages = Math.ceil(filteredConference.length / itemsPerPage);
   const indexOfLastItem = currentPage * itemsPerPage;
@@ -252,12 +283,25 @@ const ConferencePublications = () => {
     }
   };
 
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const indexingCount = Math.max(
+    content?.indexingDatabases?.length || indexingOptions.length - 1,
+    0
+  );
+
   if (loading) {
     return (
       <main className="conference-publications-page">
         <div className="conference-publications-status">
-          <Spinner animation="border" />
-          <p>Loading conference papers...</p>
+          <Spinner animation="border" role="status" />
+          <h3>Loading Conference Publications</h3>
+          <p>Fetching national and international conference proceedings...</p>
         </div>
       </main>
     );
@@ -265,41 +309,96 @@ const ConferencePublications = () => {
 
   return (
     <main className="conference-publications-page">
-      {/* ================= Hero Banner (90% Width) ================= */}
+      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
       <section className="conference-publications-hero">
-        <div className="conference-publications-hero-content">
-          <span className="conf-hero-eyebrow">
-            {content?.sectionTag || "RESEARCH DISSEMINATION"}
-          </span>
-          <h1>{content?.heroTitle || "Conference Publications"}</h1>
-          <p>
-            National and international conference proceedings, peer-reviewed
-            technical papers, and global academic collaborations by IMSEC
-            faculty and researchers.
-          </p>
+        <div className="conf-hero-grid">
+          <div className="conference-publications-hero-content">
+            <span className="conf-hero-eyebrow">
+              {content?.sectionTag || "RESEARCH DISSEMINATION"}
+            </span>
+            <h1>{content?.heroTitle || "Conference Publications"}</h1>
+            <p className="conf-hero-subtitle">
+              National &amp; International Proceedings Directory
+            </p>
+            <p className="conf-hero-lead">
+              National and international conference proceedings, peer-reviewed
+              technical papers, and global academic collaborations by IMS
+              Engineering College faculty and researchers.
+            </p>
 
-          <div className="conf-hero-meta">
-            <span>
-              <FaFileAlt />
-              <strong>{conferencePapers.length}</strong> Conference Papers
-            </span>
-            <span>
-              <FaBuilding />
-              <strong>{Math.max(departmentOptions.length - 1, 0)}</strong>{" "}
-              Departments
-            </span>
-            <span>
-              <FaDatabase />
-              <strong>
-                {Math.max(
-                  content?.indexingDatabases?.length ||
-                    indexingOptions.length - 1,
-                  0
+            <div className="conf-hero-actions">
+              <button
+                type="button"
+                className="conf-hero-btn is-primary"
+                onClick={() => scrollToSection("conference-table-view")}
+              >
+                <span>Proceedings Directory</span>
+                <FaArrowRight />
+              </button>
+              {content?.statistics && content.statistics.length > 0 && (
+                <button
+                  type="button"
+                  className="conf-hero-btn is-secondary"
+                  onClick={() => scrollToSection("conf-metrics")}
+                >
+                  <span>Key Metrics</span>
+                </button>
+              )}
+              {content?.conferenceCategories &&
+                content.conferenceCategories.length > 0 && (
+                  <button
+                    type="button"
+                    className="conf-hero-btn is-secondary"
+                    onClick={() => scrollToSection("conf-platforms")}
+                  >
+                    <span>Platforms</span>
+                  </button>
                 )}
-              </strong>{" "}
-              Indexing Platforms
-            </span>
+              <Link
+                to="/Research/ResearchPublications"
+                className="conf-hero-btn is-secondary"
+              >
+                <span>Journals</span>
+              </Link>
+              <Link
+                to="/Research/ResearchPolicy"
+                className="conf-hero-btn is-secondary"
+              >
+                <span>Research Policy</span>
+              </Link>
+            </div>
           </div>
+
+          <aside
+            className="conf-hero-panel"
+            aria-label="Conference Publications Snapshot"
+          >
+            <div className="conf-hero-panel-head">
+              <span>CONFERENCE SNAPSHOT</span>
+              <span className="conf-hero-panel-pill">LIVE ARCHIVE</span>
+            </div>
+
+            <div className="conf-hero-panel-stats">
+              <div className="conf-panel-stat">
+                <strong>{conferencePapers.length}</strong>
+                <span>Papers</span>
+              </div>
+              <div className="conf-panel-stat">
+                <strong>{Math.max(departmentOptions.length - 1, 0)}</strong>
+                <span>Departments</span>
+              </div>
+              <div className="conf-panel-stat">
+                <strong>{indexingCount}</strong>
+                <span>Platforms</span>
+              </div>
+            </div>
+
+            <p className="conf-hero-panel-note">
+              Peer-reviewed technical papers presented across IEEE, Springer,
+              ACM, and Elsevier international scientific venues indexed in Scopus
+              and Web of Science.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -307,7 +406,7 @@ const ConferencePublications = () => {
       <section className="conference-publications-content">
         <div className="conference-publications-container">
           {error && (
-            <div className="conf-error-banner">
+            <div className="conf-error-banner" role="alert">
               <div className="conf-error-text">
                 <FaExclamationCircle />
                 <span>{error}</span>
@@ -317,7 +416,8 @@ const ConferencePublications = () => {
                 className="conf-retry-btn"
                 onClick={fetchPageData}
               >
-                <FaSyncAlt /> Retry
+                <FaSyncAlt />
+                <span>Retry</span>
               </button>
             </div>
           )}
@@ -365,7 +465,10 @@ const ConferencePublications = () => {
 
           {/* ================= Statistics ================= */}
           {content?.statistics && content.statistics.length > 0 && (
-            <section className="conference-publications-section">
+            <section
+              className="conference-publications-section"
+              id="conf-metrics"
+            >
               <div className="conf-section-header">
                 <span className="conf-section-eyebrow">KEY METRICS</span>
                 <h2>Key Conference Metrics</h2>
@@ -438,7 +541,10 @@ const ConferencePublications = () => {
           {/* ================= Conference Categories ================= */}
           {content?.conferenceCategories &&
             content.conferenceCategories.length > 0 && (
-              <section className="conference-publications-section">
+              <section
+                className="conference-publications-section"
+                id="conf-platforms"
+              >
                 <div className="conf-section-header">
                   <span className="conf-section-eyebrow">
                     PUBLICATION VENUES
@@ -475,12 +581,35 @@ const ConferencePublications = () => {
                 </span>
                 <h2>Conference Papers Directory</h2>
               </div>
-              <div className="conf-count-chip">
-                <FaBookOpen />
-                <span>
-                  Showing <strong>{filteredConference.length}</strong> of{" "}
-                  {conferencePapers.length}
-                </span>
+
+              <div className="conf-head-controls">
+                {conferencePapers.length > 1 && (
+                  <label className="conf-sort-control">
+                    <span>Sort</span>
+                    <select
+                      className="conf-sort-select"
+                      aria-label="Sort conference papers"
+                      value={sortBy}
+                      onChange={(e) => {
+                        setSortBy(e.target.value);
+                        setCurrentPage(1);
+                      }}
+                    >
+                      <option value="newest">Latest Year First</option>
+                      <option value="oldest">Oldest Year First</option>
+                      <option value="title-asc">Title: A to Z</option>
+                      <option value="author-asc">Authors: A to Z</option>
+                    </select>
+                  </label>
+                )}
+
+                <div className="conf-count-chip">
+                  <FaBookOpen />
+                  <span>
+                    Showing <strong>{filteredConference.length}</strong> of{" "}
+                    {conferencePapers.length}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -571,23 +700,24 @@ const ConferencePublications = () => {
                 </Col>
               </Row>
 
-              {indexingOptions.length > 2 && (
+              {(indexingOptions.length > 2 || hasActiveFilters) && (
                 <div className="conf-indexing-pills">
-                  {indexingOptions.map((db) => (
-                    <button
-                      key={db}
-                      type="button"
-                      className={`conf-indexing-pill ${
-                        indexingFilter === db ? "is-active" : ""
-                      }`}
-                      onClick={() => {
-                        setIndexingFilter(db);
-                        setCurrentPage(1);
-                      }}
-                    >
-                      {db}
-                    </button>
-                  ))}
+                  {indexingOptions.length > 2 &&
+                    indexingOptions.map((db) => (
+                      <button
+                        key={db}
+                        type="button"
+                        className={`conf-indexing-pill ${
+                          indexingFilter === db ? "is-active" : ""
+                        }`}
+                        onClick={() => {
+                          setIndexingFilter(db);
+                          setCurrentPage(1);
+                        }}
+                      >
+                        {db}
+                      </button>
+                    ))}
 
                   {hasActiveFilters && (
                     <button
@@ -781,9 +911,39 @@ const ConferencePublications = () => {
           {/* ================= CTA Banner ================= */}
           {content?.ctaTitle && (
             <div className="conf-cta-banner">
-              <span className="conf-cta-badge">GLOBAL COLLABORATION</span>
-              <h3>{content.ctaTitle}</h3>
-              {content.ctaDescription && <p>{content.ctaDescription}</p>}
+              <div className="conf-cta-copy">
+                <span className="conf-cta-badge">GLOBAL COLLABORATION</span>
+                <h3>{content.ctaTitle}</h3>
+                {content.ctaDescription && <p>{content.ctaDescription}</p>}
+              </div>
+
+              <div className="conf-cta-actions">
+                <Link
+                  to="/Research/ResearchPublications"
+                  className="conf-cta-btn is-gold"
+                >
+                  <span>Journal Publications</span>
+                  <FaArrowRight />
+                </Link>
+                <Link
+                  to="/Research/BooksBookChapters"
+                  className="conf-cta-btn is-outline"
+                >
+                  <span>Books &amp; Chapters</span>
+                </Link>
+                <Link
+                  to="/Research/Patents"
+                  className="conf-cta-btn is-outline"
+                >
+                  <span>Patents</span>
+                </Link>
+                <Link
+                  to="/Research/About"
+                  className="conf-cta-btn is-outline"
+                >
+                  <span>Research @ IMSEC</span>
+                </Link>
+              </div>
             </div>
           )}
         </div>

@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Accordion, Col, Row, Spinner } from "react-bootstrap";
 import {
+  FaArrowRight,
   FaBookOpen,
   FaCheckCircle,
   FaCompass,
@@ -103,35 +105,85 @@ const CounsellingSupport = () => {
     loadData();
   }, [loadData]);
 
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const renderHero = () => (
     <section className="cs-hero">
-      <div className="cs-hero-content">
-        <span className="cs-hero-eyebrow">Student Welfare</span>
-        <h1>{data.title || DEFAULT_DATA.title}</h1>
-        <p>
-          Dedicated, empathetic guidance helping IMSEC students navigate
-          academic demands, personal well-being, campus transition, and career
-          growth with confidence.
-        </p>
+      <div className="cs-hero-grid">
+        <div className="cs-hero-content">
+          <span className="cs-hero-eyebrow">Student Welfare</span>
+          <h1>{data.title || DEFAULT_DATA.title}</h1>
+          <p>
+            Dedicated, empathetic guidance helping IMSEC students navigate
+            academic demands, personal well-being, campus transition, and career
+            growth with confidence.
+          </p>
 
-        <div className="cs-hero-meta">
-          <span>
-            <FaLock /> Confidential Support
-          </span>
-          <span>
-            <FaHeart /> Student Well-Being Focus
-          </span>
-          <span>
-            <FaUserGraduate /> Dedicated Counsellor Guidance
-          </span>
+          <div className="cs-hero-actions">
+            <button
+              type="button"
+              className="cs-hero-btn is-primary"
+              onClick={() => scrollToSection("cs-counsellor-desk")}
+            >
+              Connect with Counsellor <FaArrowRight />
+            </button>
+            <button
+              type="button"
+              className="cs-hero-btn is-secondary"
+              onClick={() => scrollToSection("cs-areas-of-care")}
+            >
+              Areas of Care
+            </button>
+            <Link
+              to="/student-welfare/medical-support"
+              className="cs-hero-btn is-secondary"
+            >
+              Medical Support
+            </Link>
+          </div>
         </div>
+
+        <aside
+          className="cs-hero-panel"
+          aria-label="Counselling Support Highlights"
+        >
+          <div className="cs-hero-panel-head">
+            <span>Student Wellness</span>
+            <span className="cs-hero-panel-pill">Confidential Desk</span>
+          </div>
+
+          <div className="cs-hero-panel-stats">
+            <div className="cs-panel-stat">
+              <strong>{SUPPORT_AREAS.length}</strong>
+              <span>Care Areas</span>
+            </div>
+            <div className="cs-panel-stat">
+              <strong>{COUNSELLING_FAQS.length}</strong>
+              <span>Key FAQs</span>
+            </div>
+            <div className="cs-panel-stat">
+              <strong>Private</strong>
+              <span>Sessions</span>
+            </div>
+          </div>
+
+          <p className="cs-hero-panel-note">
+            Safe, non-judgmental campus counselling desk dedicated to emotional
+            resilience, academic clarity, and holistic student care.
+          </p>
+        </aside>
       </div>
     </section>
   );
 
   if (loading) {
     return (
-      <div className="counselling-public-page">
+      <main className="counselling-public-page">
         {renderHero()}
 
         <div className="cs-status">
@@ -141,12 +193,12 @@ const CounsellingSupport = () => {
             Please wait while we load student counselling support details.
           </p>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="counselling-public-page">
+    <main className="counselling-public-page">
       {renderHero()}
 
       <div className="cs-content">
@@ -169,32 +221,50 @@ const CounsellingSupport = () => {
 
           {/* Overview Card */}
           <section className="cs-section-card">
-            <span className="cs-section-eyebrow">Student Welfare</span>
-            <h2>{data.heading || DEFAULT_DATA.heading}</h2>
+            <Row className="align-items-center g-4">
+              <Col lg={8}>
+                <span className="cs-section-eyebrow">Student Welfare</span>
+                <h2>{data.heading || DEFAULT_DATA.heading}</h2>
 
-            <div className="cs-overview-box">
-              <div className="cs-overview-icon">
-                <FaHeart />
-              </div>
-              <p>{data.description || DEFAULT_DATA.description}</p>
-            </div>
+                <div className="cs-overview-box">
+                  <div className="cs-overview-icon">
+                    <FaHeart />
+                  </div>
+                  <p>{data.description || DEFAULT_DATA.description}</p>
+                </div>
 
-            <div className="cs-intro-chips">
-              <span>
-                <FaCheckCircle /> Safe &amp; Confidential Space
-              </span>
-              <span>
-                <FaCheckCircle /> Stress &amp; Time Management
-              </span>
-              <span>
-                <FaCheckCircle /> Personal &amp; Academic Guidance
-              </span>
-            </div>
+                <div className="cs-intro-chips">
+                  <span>
+                    <FaCheckCircle /> Safe &amp; Confidential Space
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Stress &amp; Time Management
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Personal &amp; Academic Guidance
+                  </span>
+                </div>
+              </Col>
+
+              <Col lg={4}>
+                <div className="cs-highlight-box">
+                  <div className="cs-highlight-icon">
+                    <FaLock />
+                  </div>
+                  <h3>Confidential Care Promise</h3>
+                  <p>
+                    Every student interaction is handled with empathy, strict
+                    privacy, and constructive support—encouraging early and
+                    open conversations.
+                  </p>
+                </div>
+              </Col>
+            </Row>
           </section>
 
           {/* Counsellor Profile Card */}
           {data.published !== false && (
-            <section className="cs-counsellor-card">
+            <section className="cs-counsellor-card" id="cs-counsellor-desk">
               <div className="cs-person-icon">
                 <FaUserGraduate />
               </div>
@@ -237,7 +307,10 @@ const CounsellingSupport = () => {
           )}
 
           {/* Key Support Areas */}
-          <section className="cs-section-card cs-section-tint">
+          <section
+            className="cs-section-card cs-section-tint"
+            id="cs-areas-of-care"
+          >
             <div className="cs-section-head">
               <span className="cs-section-eyebrow">Areas of Care</span>
               <h2>How Counselling Support Helps</h2>
@@ -293,17 +366,37 @@ const CounsellingSupport = () => {
 
           {/* Bottom Support Callout */}
           <section className="cs-cta-banner">
-            <span className="cs-cta-badge">Student Support</span>
-            <h3>We Are Here to Support You</h3>
-            <p>
-              Students are encouraged to seek counselling support early for
-              academic concerns, personal challenges, career guidance, or any
-              issue affecting their well-being and overall campus experience.
-            </p>
+            <div className="cs-cta-copy">
+              <span className="cs-cta-badge">Student Support</span>
+              <h3>We Are Here to Support You</h3>
+              <p>
+                Students are encouraged to seek counselling support early for
+                academic concerns, personal challenges, career guidance, or any
+                issue affecting their well-being and overall campus experience.
+              </p>
+            </div>
+
+            <div className="cs-cta-actions">
+              <Link
+                to="/student-welfare/medical-support"
+                className="cs-cta-btn is-gold"
+              >
+                Medical Support <FaArrowRight />
+              </Link>
+              <Link
+                to="/student-welfare/sports"
+                className="cs-cta-btn is-outline"
+              >
+                Sports Facilities
+              </Link>
+              <Link to="/student-welfare/gym" className="cs-cta-btn is-outline">
+                Campus Gym
+              </Link>
+            </div>
           </section>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

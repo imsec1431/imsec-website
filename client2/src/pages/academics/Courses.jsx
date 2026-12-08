@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaBookOpen,
   FaChevronUp,
   FaDownload,
@@ -140,6 +142,15 @@ const Courses = () => {
     setPreviewId(null);
   };
 
+  const handleHeroLevelJump = (category) => {
+    setActiveCategory(category);
+    setPreviewId(null);
+    const target = document.getElementById("courses-directory-section");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   /* =======================================================
      RENDER
   ======================================================= */
@@ -147,34 +158,94 @@ const Courses = () => {
   return (
     <main className="coursesPage">
       {/* ===================================================
-          HERO
+          HERO (Solid #002147 + 2-Col Curriculum Snapshot)
       =================================================== */}
 
       <section className="coursesHero">
-        <div className="coursesHeroContainer text-center">
-          <span className="coursesEyebrow">ACADEMICS</span>
+        <div className="coursesHeroGrid">
+          <div className="coursesHeroContainer">
+            <span className="coursesEyebrow">
+              ACADEMICS • PROGRAMMES &amp; SYLLABI
+            </span>
 
-          <h1 className="text-center">Courses &amp; Curriculum</h1>
+            <h1>Courses &amp; Curriculum</h1>
 
-          <p className="text-center">
-            Explore our academic programmes, degree structures, and year-wise
-            curriculum.
-          </p>
+            <p className="coursesHeroSubtitle">
+              Undergraduate, Postgraduate &amp; Year-Wise Curriculum Archive
+            </p>
 
-          {courses.length > 0 && (
-            <div className="coursesHeroMeta">
-              <span>
-                <strong>{categoryCounts.UG}</strong> Undergraduate Programmes
-              </span>
-              <span>
-                <strong>{categoryCounts.PG}</strong> Postgraduate Programmes
-              </span>
+            <p className="coursesHeroLead">
+              Explore AICTE-approved undergraduate and postgraduate degree
+              programmes, semester structures, and official year-wise syllabi
+              crafted for strong engineering and management foundations at IMS
+              Engineering College.
+            </p>
+
+            <div className="coursesHeroActions">
+              <button
+                type="button"
+                className="coursesHeroBtn is-primary"
+                onClick={() => handleHeroLevelJump("UG")}
+              >
+                <span>Undergraduate ({categoryCounts.UG})</span>
+                <FaArrowRight />
+              </button>
+              <button
+                type="button"
+                className="coursesHeroBtn is-secondary"
+                onClick={() => handleHeroLevelJump("PG")}
+              >
+                <span>Postgraduate ({categoryCounts.PG})</span>
+              </button>
+              <Link
+                to="/Academics/AcademicCalendar"
+                className="coursesHeroBtn is-secondary"
+              >
+                <span>Academic Calendar</span>
+              </Link>
+              <Link
+                to="/Academics/teaching-learning-process"
+                className="coursesHeroBtn is-secondary"
+              >
+                <span>Teaching-Learning</span>
+              </Link>
             </div>
-          )}
+          </div>
+
+          <aside
+            className="coursesHeroPanel"
+            aria-label="Programmes and Curriculum Snapshot"
+          >
+            <div className="coursesHeroPanelHead">
+              <span>CURRICULUM SNAPSHOT</span>
+              <span className="coursesHeroPanelPill">LIVE SYLLABI</span>
+            </div>
+
+            <div className="coursesHeroPanelStats">
+              <div className="coursesPanelStat">
+                <strong>{categoryCounts.UG}</strong>
+                <span>UG Courses</span>
+              </div>
+              <div className="coursesPanelStat">
+                <strong>{categoryCounts.PG}</strong>
+                <span>PG Courses</span>
+              </div>
+              <div className="coursesPanelStat">
+                <strong>{courses.length}</strong>
+                <span>Syllabi</span>
+              </div>
+            </div>
+
+            <p className="coursesHeroPanelNote">
+              Switch between UG and PG tabs or search by branch, year, or
+              subject title below to preview curriculum PDFs inline or download
+              official documents.
+            </p>
+          </aside>
         </div>
       </section>
 
-      <div className="coursesContainer">
+      <div className="coursesContainer" id="courses-directory-section">
         {/* ===================================================
             CATEGORY TABS & SEARCH TOOLBAR
         =================================================== */}

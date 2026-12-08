@@ -5,14 +5,26 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 .convocationPage {
+  --cnv-navy: #002147;
+  --cnv-navy-dark: #001530;
+  --cnv-gold: #fdb913;
+  --cnv-bg: #f4f7fb;
+
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-  padding: 0 0 60px;
-  background: #f8fafc;
-  font-family: "Poppins", "Segoe UI", sans-serif;
-  color: #172033;
+  padding: 28px 0 64px;
+  background: var(--cnv-bg);
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #0f172a;
   box-sizing: border-box;
+}
+
+.convocationPage a:focus-visible,
+.convocationPage button:focus-visible,
+.convocationPage input:focus-visible {
+  outline: 2px solid var(--cnv-gold);
+  outline-offset: 2px;
 }
 
 .convocationPage * {
@@ -26,41 +38,42 @@
 }
 
 /* =========================================================
-   HERO (Rounded Navy #002147 + Gold Accent, 90% Width)
+   HERO (Solid Navy #002147 + 2-Col Snapshot Panel, 90% Width)
 ========================================================= */
 
 .convocationHero {
+  position: relative;
   width: 90%;
   max-width: 90%;
-  margin: 28px auto 30px;
-  padding: 42px 32px;
+  margin: 0 auto 26px;
+  padding: 44px 42px;
   background: #002147;
-  border-bottom: 3px solid #fdb913;
-  border-radius: 16px;
-  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  background-image: none;
+  border-bottom: 4px solid #fdb913;
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0, 33, 71, 0.16);
   color: #ffffff;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+  overflow: hidden;
+}
+
+.conv-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 36px;
+  align-items: center;
 }
 
 .convocationHeroContainer {
-  width: 100%;
-  max-width: 860px;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+  text-align: left;
 }
 
 .convocationEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 0 auto 14px auto !important;
+  margin-bottom: 14px;
   padding: 6px 16px;
   color: #fdb913;
   background: rgba(253, 185, 19, 0.14);
@@ -68,7 +81,7 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 
@@ -81,50 +94,154 @@
 }
 
 .convocationHero h1 {
-  margin: 0 auto 10px;
+  margin: 0 0 8px;
   padding: 0;
   color: #ffffff;
-  font-size: clamp(1.95rem, 3.8vw, 2.7rem);
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.4px;
-  text-align: center !important;
-  width: 100%;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
-.convocationHero p {
-  max-width: 720px;
-  margin: 0 auto !important;
+.conv-hero-subtitle {
+  margin: 0 0 12px;
+  color: #fdb913;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.conv-hero-lead {
+  max-width: 680px;
+  margin: 0 0 24px;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 16px;
-  line-height: 1.75;
-  text-align: center !important;
+  font-size: 16.5px;
+  line-height: 1.78;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.convocationHeroMeta {
+.conv-hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
 }
 
-.convocationHeroMeta span {
+.conv-hero-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 13px;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 13.8px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.convocationHeroMeta svg,
-.convocationHeroMeta strong {
+.conv-hero-btn.is-primary {
+  background: #fdb913;
+  color: #001530;
+  box-shadow: 0 8px 20px rgba(253, 185, 19, 0.24);
+}
+
+.conv-hero-btn.is-primary:hover {
+  background: #ffd04f;
+  color: #001530;
+  transform: translateY(-2px);
+}
+
+.conv-hero-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.conv-hero-btn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fdb913;
   color: #fdb913;
+  transform: translateY(-2px);
+}
+
+/* Right Glass Convocation Snapshot Panel */
+.conv-hero-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.conv-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #ffffff;
+}
+
+.conv-hero-panel-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: #fdb913;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.conv-hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.conv-panel-stat {
+  background: rgba(0, 19, 44, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.conv-panel-stat strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #fdb913;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.conv-panel-stat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.conv-hero-panel-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* =========================================================
@@ -597,6 +714,13 @@
    RESPONSIVE
 ========================================================= */
 
+@media (max-width: 1100px) {
+  .conv-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
 @media (max-width: 992px) {
 
   .convocationHero,
@@ -604,13 +728,21 @@
     width: 92%;
     max-width: 92%;
   }
+
+  .convocationHero {
+    padding: 36px 26px;
+  }
 }
 
 @media (max-width: 768px) {
+  .convocationPage {
+    padding: 18px 0 48px;
+  }
+
   .convocationHero {
     width: 94%;
     max-width: 94%;
-    margin: 18px auto 20px;
+    margin: 0 auto 20px;
     padding: 28px 18px;
     border-radius: 14px;
   }
@@ -620,12 +752,10 @@
     max-width: 94%;
   }
 
-  .convocationHero h1 {
-    font-size: 1.75rem;
-  }
-
-  .convocationHero p {
-    font-size: 14px;
+  .conv-hero-subtitle,
+  .conv-hero-lead {
+    font-size: 15.5px;
+    line-height: 1.72;
   }
 
   .convocationPriorityHeader {
@@ -669,6 +799,10 @@
     width: calc(100% - 24px);
     max-width: calc(100% - 24px);
   }
+
+  .conv-hero-panel-stats {
+    gap: 8px;
+  }
 }
 
 /* =========================================================
@@ -676,13 +810,8 @@
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
-  .convocationViewBtn,
-  .convocationSocialList a,
-  .convocationCard,
-  .convocationRetryBtn,
-  .convocationSearchBox input {
-    transition: none;
-    transform: none;
+  .convocationPage * {
+    transition: none !important;
+    animation: none !important;
   }
 }

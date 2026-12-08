@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Col, Row, Spinner } from "react-bootstrap";
 import {
   FaAmbulance,
+  FaArrowRight,
   FaCheckCircle,
   FaEnvelope,
   FaExclamationCircle,
@@ -90,35 +92,82 @@ const MedicalSupport = () => {
     fetchMedicalSupport();
   }, [fetchMedicalSupport]);
 
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const renderHero = () => (
     <section className="ms-hero">
-      <div className="ms-hero-content">
-        <span className="ms-hero-eyebrow">Student Welfare</span>
-        <h1>{data.title || DEFAULT_DATA.title}</h1>
-        <p>
-          Dedicated on-campus healthcare support, first-aid readiness, and
-          student health assistance ensuring a safe and caring environment at
-          IMSEC.
-        </p>
+      <div className="ms-hero-grid">
+        <div className="ms-hero-content">
+          <span className="ms-hero-eyebrow">Student Welfare</span>
+          <h1>{data.title || DEFAULT_DATA.title}</h1>
+          <p>
+            Dedicated on-campus healthcare support, first-aid readiness, and
+            student health assistance ensuring a safe and caring environment at
+            IMSEC.
+          </p>
 
-        <div className="ms-hero-meta">
-          <span>
-            <FaFirstAid /> First-Aid &amp; Primary Care
-          </span>
-          <span>
-            <FaUserMd /> Dedicated Support Desk
-          </span>
-          <span>
-            <FaShieldAlt /> Student Safety &amp; Well-Being
-          </span>
+          <div className="ms-hero-actions">
+            <button
+              type="button"
+              className="ms-hero-btn is-primary"
+              onClick={() => scrollToSection("ms-support-desk")}
+            >
+              Contact Health Desk <FaArrowRight />
+            </button>
+            <button
+              type="button"
+              className="ms-hero-btn is-secondary"
+              onClick={() => scrollToSection("ms-campus-facilities")}
+            >
+              Campus Facilities
+            </button>
+            <Link
+              to="/student-welfare/counselling-support"
+              className="ms-hero-btn is-secondary"
+            >
+              Counselling Support
+            </Link>
+          </div>
         </div>
+
+        <aside className="ms-hero-panel" aria-label="Medical Support Snapshot">
+          <div className="ms-hero-panel-head">
+            <span>Campus Healthcare</span>
+            <span className="ms-hero-panel-pill">Health &amp; Safety</span>
+          </div>
+
+          <div className="ms-hero-panel-stats">
+            <div className="ms-panel-stat">
+              <strong>{CARE_PILLARS.length}</strong>
+              <span>Care Pillars</span>
+            </div>
+            <div className="ms-panel-stat">
+              <strong>First-Aid</strong>
+              <span>Primary Care</span>
+            </div>
+            <div className="ms-panel-stat">
+              <strong>On-Campus</strong>
+              <span>Support Desk</span>
+            </div>
+          </div>
+
+          <p className="ms-hero-panel-note">
+            Immediate first-aid care, campus health assistance, and prompt
+            referral coordination prioritizing student and staff well-being.
+          </p>
+        </aside>
       </div>
     </section>
   );
 
   if (loading) {
     return (
-      <div className="medical-support-page">
+      <main className="medical-support-page">
         {renderHero()}
 
         <div className="ms-status">
@@ -129,12 +178,12 @@ const MedicalSupport = () => {
             details.
           </p>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="medical-support-page">
+    <main className="medical-support-page">
       {renderHero()}
 
       <div className="ms-content">
@@ -157,32 +206,51 @@ const MedicalSupport = () => {
 
           {/* Overview Card */}
           <section className="ms-section-card">
-            <span className="ms-section-eyebrow">Health &amp; Well-Being</span>
-            <h2>{data.heading || DEFAULT_DATA.heading}</h2>
+            <Row className="align-items-center g-4">
+              <Col lg={8}>
+                <span className="ms-section-eyebrow">
+                  Health &amp; Well-Being
+                </span>
+                <h2>{data.heading || DEFAULT_DATA.heading}</h2>
 
-            <div className="ms-overview-box">
-              <div className="ms-overview-icon">
-                <FaHeartbeat />
-              </div>
-              <p>{data.description || DEFAULT_DATA.description}</p>
-            </div>
+                <div className="ms-overview-box">
+                  <div className="ms-overview-icon">
+                    <FaHeartbeat />
+                  </div>
+                  <p>{data.description || DEFAULT_DATA.description}</p>
+                </div>
 
-            <div className="ms-intro-chips">
-              <span>
-                <FaCheckCircle /> On-Campus Primary Assistance
-              </span>
-              <span>
-                <FaCheckCircle /> Responsive Support Desk
-              </span>
-              <span>
-                <FaCheckCircle /> Health &amp; Safety Priority
-              </span>
-            </div>
+                <div className="ms-intro-chips">
+                  <span>
+                    <FaCheckCircle /> On-Campus Primary Assistance
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Responsive Support Desk
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Health &amp; Safety Priority
+                  </span>
+                </div>
+              </Col>
+
+              <Col lg={4}>
+                <div className="ms-highlight-box">
+                  <div className="ms-highlight-icon">
+                    <FaFirstAid />
+                  </div>
+                  <h3>Prompt Care Readiness</h3>
+                  <p>
+                    Primary first-aid facilities and rapid campus response
+                    protocols ensure timely medical support whenever required.
+                  </p>
+                </div>
+              </Col>
+            </Row>
           </section>
 
           {/* Medical Support Contact Card */}
           {data.published !== false && (
-            <section className="ms-contact-card">
+            <section className="ms-contact-card" id="ms-support-desk">
               <div className="ms-contact-icon">
                 <FaUserMd />
               </div>
@@ -199,30 +267,40 @@ const MedicalSupport = () => {
                   <p className="ms-designation">{data.designation}</p>
                 )}
 
-                <div className="ms-contact-details">
-                  {data.email && (
-                    <a
-                      href={`mailto:${data.email}`}
-                      className="ms-contact-item"
-                    >
-                      <FaEnvelope />
-                      <span>{data.email}</span>
-                    </a>
-                  )}
+                {data.email || data.phone ? (
+                  <div className="ms-contact-details">
+                    {data.email && (
+                      <a
+                        href={`mailto:${data.email}`}
+                        className="ms-contact-item"
+                      >
+                        <FaEnvelope />
+                        <span>{data.email}</span>
+                      </a>
+                    )}
 
-                  {data.phone && (
-                    <a href={`tel:${data.phone}`} className="ms-contact-item">
-                      <FaPhone />
-                      <span>{data.phone}</span>
-                    </a>
-                  )}
-                </div>
+                    {data.phone && (
+                      <a href={`tel:${data.phone}`} className="ms-contact-item">
+                        <FaPhone />
+                        <span>{data.phone}</span>
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <p className="ms-contact-note">
+                    Students and staff can contact the campus health desk
+                    directly during working hours for medical support.
+                  </p>
+                )}
               </div>
             </section>
           )}
 
           {/* Facility Highlight & Pillars */}
-          <section className="ms-section-card ms-section-tint">
+          <section
+            className="ms-section-card ms-section-tint"
+            id="ms-campus-facilities"
+          >
             <div className="ms-facility-banner">
               <div className="ms-facility-icon">
                 <FaHospital />
@@ -253,17 +331,37 @@ const MedicalSupport = () => {
 
           {/* Bottom Institutional Callout */}
           <section className="ms-cta-banner">
-            <span className="ms-cta-badge">Campus Health Commitment</span>
-            <h3>Supporting a Safe &amp; Healthy Campus Community</h3>
-            <p>
-              In case of sudden illness or medical assistance on campus,
-              students and faculty members are encouraged to notify the Campus
-              Health Support desk immediately for prompt care.
-            </p>
+            <div className="ms-cta-copy">
+              <span className="ms-cta-badge">Campus Health Commitment</span>
+              <h3>Supporting a Safe &amp; Healthy Campus Community</h3>
+              <p>
+                In case of sudden illness or medical assistance on campus,
+                students and faculty members are encouraged to notify the Campus
+                Health Support desk immediately for prompt care.
+              </p>
+            </div>
+
+            <div className="ms-cta-actions">
+              <Link
+                to="/student-welfare/counselling-support"
+                className="ms-cta-btn is-gold"
+              >
+                Counselling Support <FaArrowRight />
+              </Link>
+              <Link
+                to="/student-welfare/sports"
+                className="ms-cta-btn is-outline"
+              >
+                Sports Facilities
+              </Link>
+              <Link to="/student-welfare/gym" className="ms-cta-btn is-outline">
+                Campus Gym
+              </Link>
+            </div>
           </section>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

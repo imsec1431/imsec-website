@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
   FaArrowRight,
   FaBookOpen,
@@ -395,37 +396,102 @@ const ClassroomLabs = () => {
 
   const showSection = (key) => activeFilter === "all" || activeFilter === key;
 
+  const handleHeroFilterJump = (key) => {
+    setActiveFilter(key);
+    const target = document.getElementById("cl-facilities-section");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <main className="classroom-lab-page">
       {/* ===================================================
-          HERO (90% WIDTH)
+          HERO (Solid #002147 + 2-Col Snapshot, 90% WIDTH)
       =================================================== */}
       <section className="classroom-lab-hero">
-        <div className="classroomLabsHeroContainer">
-          <span className="classroomLabsEyebrow">ACADEMICS</span>
-
-          <h1>{data.hero.title}</h1>
-
-          <p>{data.hero.subtitle}</p>
-
-          <div className="classroomLabsHeroMeta">
-            <span>
-              <FaChalkboardTeacher />
-              <strong>{classroomCount}</strong> Classroom Standards
+        <div className="cl-hero-grid">
+          <div className="classroomLabsHeroContainer">
+            <span className="classroomLabsEyebrow">
+              ACADEMICS • INFRASTRUCTURE &amp; LABS
             </span>
-            <span>
-              <FaFlask />
-              <strong>{labCount}</strong> Practical Lab Pillars
-            </span>
-            <span>
-              <FaLaptopCode />
-              <strong>{techCount}</strong> ICT Modules
-            </span>
+
+            <h1>{data.hero.title}</h1>
+
+            <p className="cl-hero-subtitle">{data.hero.subtitle}</p>
+
+            <p className="cl-hero-lead">
+              Spacious ICT-enabled classrooms, well-equipped practical
+              laboratories, and collaborative engineering spaces fostering
+              hands-on experimentation and conceptual mastery at IMS Engineering
+              College.
+            </p>
+
+            <div className="cl-hero-actions">
+              <button
+                type="button"
+                className="cl-hero-btn is-primary"
+                onClick={() => handleHeroFilterJump("all")}
+              >
+                <span>Explore Facilities</span>
+                <FaArrowRight />
+              </button>
+              <button
+                type="button"
+                className="cl-hero-btn is-secondary"
+                onClick={() => handleHeroFilterJump("classrooms")}
+              >
+                <span>Classrooms ({classroomCount})</span>
+              </button>
+              <button
+                type="button"
+                className="cl-hero-btn is-secondary"
+                onClick={() => handleHeroFilterJump("laboratories")}
+              >
+                <span>Laboratories ({labCount})</span>
+              </button>
+              <Link
+                to="/Academics/courses"
+                className="cl-hero-btn is-secondary"
+              >
+                <span>Offered Courses</span>
+              </Link>
+            </div>
           </div>
+
+          <aside
+            className="cl-hero-panel"
+            aria-label="Academic Facilities Overview"
+          >
+            <div className="cl-hero-panel-head">
+              <span>FACILITIES SNAPSHOT</span>
+              <span className="cl-hero-panel-pill">CAMPUS SPACES</span>
+            </div>
+
+            <div className="cl-hero-panel-stats">
+              <div className="cl-panel-stat">
+                <strong>{classroomCount}</strong>
+                <span>Classrooms</span>
+              </div>
+              <div className="cl-panel-stat">
+                <strong>{labCount}</strong>
+                <span>Laboratories</span>
+              </div>
+              <div className="cl-panel-stat">
+                <strong>{techCount}</strong>
+                <span>ICT Modules</span>
+              </div>
+            </div>
+
+            <p className="cl-hero-panel-note">
+              Filter below across modern classrooms, practical engineering labs,
+              ICT-enabled teaching tools, and conducive campus environments.
+            </p>
+          </aside>
         </div>
       </section>
 
-      <div className="classroomLabsContainer">
+      <div className="classroomLabsContainer" id="cl-facilities-section">
         {errorNotice && (
           <div className="classroom-lab-sync-banner">
             <div className="classroom-lab-sync-text">

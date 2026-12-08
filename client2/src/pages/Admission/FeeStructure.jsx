@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { Alert, Spinner } from "react-bootstrap";
 import {
+  FaArrowRight,
   FaAward,
   FaBuilding,
   FaCheckCircle,
@@ -176,41 +178,91 @@ const FeeStructure = () => {
           HERO
       ================================================= */}
 
-      <section className="publicFeeHero">
+      <section className="publicFeeHero" aria-labelledby="fee-hero-title">
         <div className="publicFeeHeroContainer">
           <div className="publicFeeHeroContent">
             <span className="publicFeeEyebrow">
-              {feeStructure.heroLabel || "ADMISSIONS"}
+              {feeStructure.heroLabel || "Admissions • Fee Schedule"}
             </span>
 
-            <h1>
+            <h1 id="fee-hero-title">
               {feeStructure.heroTitle || feeStructure.title || "Fee Structure"}
             </h1>
 
             <p>
               {feeStructure.heroDescription ||
                 feeStructure.subtitle ||
-                "Explore the fee structure for various programmes offered by IMS Engineering College."}
+                "Explore the programme-wise tuition fee schedule, hostel accommodation charges, payment methods, and scholarship details at IMS Engineering College."}
             </p>
 
-            <div className="publicFeeSession">
-              <span>Academic Session</span>
+            <div className="publicFeeHeroActions">
+              <button
+                type="button"
+                className="publicFeeHeroBtn is-primary"
+                onClick={() => scrollToSection("fee-programmes")}
+              >
+                <span>Programme Fees</span>
+                <FaArrowRight aria-hidden="true" />
+              </button>
 
-              <strong>{feeStructure.academicYear || "-"}</strong>
+              {feeStructure.hostels?.length > 0 && (
+                <button
+                  type="button"
+                  className="publicFeeHeroBtn is-secondary"
+                  onClick={() => scrollToSection("fee-hostel")}
+                >
+                  Hostel Fee
+                </button>
+              )}
+
+              <Link
+                to="/Admissions/PaymentProcedure"
+                className="publicFeeHeroBtn is-secondary"
+              >
+                Payment Procedure
+              </Link>
+
+              <Link
+                to="/Admissions/ApplyforAdmission"
+                className="publicFeeHeroBtn is-secondary"
+              >
+                Apply Online
+              </Link>
             </div>
           </div>
 
-          <div className="publicFeeHeroCard">
-            <div className="publicFeeHeroIcon">
-              <FaRupeeSign />
+          <aside
+            className="publicFeeHeroPanel"
+            aria-label="Fee Structure Snapshot"
+          >
+            <div className="publicFeeHeroPanelHead">
+              <span>Fee Overview</span>
+              <span className="publicFeeHeroPanelPill">
+                {feeStructure.academicYear || "Official Schedule"}
+              </span>
             </div>
 
-            <span>OFFICIAL</span>
+            <div className="publicFeeHeroPanelStats">
+              <div className="publicFeePanelStat">
+                <strong>{courses.length}</strong>
+                <span>Programmes</span>
+              </div>
+              <div className="publicFeePanelStat">
+                <strong>{feeStructure.hostels?.length || 0}</strong>
+                <span>Hostel Options</span>
+              </div>
+              <div className="publicFeePanelStat">
+                <strong>{quickNavSections.length}</strong>
+                <span>Sections</span>
+              </div>
+            </div>
 
-            <strong>Fee Information</strong>
-
-            <small>IMS Engineering College</small>
-          </div>
+            <p className="publicFeeHeroPanelNote">
+              Review year-wise tuition particulars, hostel facilities, accepted
+              payment modes, and scholarship policies for the{" "}
+              {feeStructure.academicYear || "current"} academic session.
+            </p>
+          </aside>
         </div>
       </section>
 

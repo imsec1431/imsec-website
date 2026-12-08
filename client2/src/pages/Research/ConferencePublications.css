@@ -1,17 +1,28 @@
 /* =========================================================
    IMSEC — CONFERENCE PUBLICATIONS (PUBLIC PAGE)
+   Theme: Navy #002147, Gold #fdb913
 ========================================================= */
 
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 .conference-publications-page {
+  --conf-navy: #002147;
+  --conf-navy-dark: #001530;
+  --conf-gold: #fdb913;
+  --conf-gold-soft: #fef7e0;
+  --conf-bg: #f4f7fb;
+  --conf-surface: #ffffff;
+  --conf-border: #e2e8f0;
+  --conf-text: #0f172a;
+  --conf-muted: #475569;
+
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-  padding: 0 0 60px;
-  background: #f8fafc;
-  color: #172033;
-  font-family: "Poppins", "Segoe UI", sans-serif;
+  padding: 28px 0 64px;
+  background: var(--conf-bg);
+  color: var(--conf-text);
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
   box-sizing: border-box;
 }
 
@@ -20,50 +31,50 @@
 }
 
 /* =========================================================
-   HERO BANNER (Rounded Navy #002147 + Gold Accent, 90% Width)
+   HERO BANNER (Solid #002147 Navy + 2-Col Snapshot Panel)
 ========================================================= */
 
 .conference-publications-page .conference-publications-hero {
+  position: relative;
   width: 90%;
   max-width: 90%;
-  margin: 28px auto 28px;
-  padding: 42px 32px;
+  margin: 0 auto 26px;
+  padding: 44px 42px;
   background: #002147;
-  border-bottom: 3px solid #fdb913;
-  border-radius: 16px;
-  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  background-image: none;
+  border-bottom: 4px solid var(--conf-gold);
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0, 33, 71, 0.16);
   color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
   overflow: hidden;
 }
 
-.conference-publications-page .conference-publications-hero-content {
-  width: 100%;
-  max-width: 860px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
+.conference-publications-page .conf-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 36px;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+}
+
+.conference-publications-page .conference-publications-hero-content {
+  text-align: left;
 }
 
 .conference-publications-page .conf-hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 0 auto 14px;
+  margin: 0 0 14px;
   padding: 6px 16px;
-  color: #fdb913;
+  color: var(--conf-gold);
   background: rgba(253, 185, 19, 0.14);
   border: 1px solid rgba(253, 185, 19, 0.45);
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 
@@ -72,50 +83,157 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fdb913;
+  background: var(--conf-gold);
 }
 
 .conference-publications-page .conference-publications-hero-content h1 {
-  margin: 0 auto 10px;
-  font-size: clamp(1.95rem, 3.8vw, 2.7rem);
-  line-height: 1.2;
+  margin: 0 0 8px;
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
+  line-height: 1.18;
   font-weight: 800;
   color: #ffffff;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.015em;
 }
 
-.conference-publications-page .conference-publications-hero-content p {
-  max-width: 720px;
-  margin: 0 auto;
+.conference-publications-page .conf-hero-subtitle {
+  margin: 0 0 12px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--conf-gold);
+  line-height: 1.5;
+}
+
+.conference-publications-page .conf-hero-lead {
+  max-width: 680px;
+  margin: 0 0 24px;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 16px;
-  line-height: 1.75;
+  font-size: 16.5px;
+  line-height: 1.78;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.conference-publications-page .conf-hero-meta {
+.conference-publications-page .conf-hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
 }
 
-.conference-publications-page .conf-hero-meta span {
+.conference-publications-page .conf-hero-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 13px;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 13.8px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.conference-publications-page .conf-hero-meta svg,
-.conference-publications-page .conf-hero-meta strong {
-  color: #fdb913;
+.conference-publications-page .conf-hero-btn.is-primary {
+  background: var(--conf-gold);
+  color: var(--conf-navy-dark);
+  box-shadow: 0 8px 20px rgba(253, 185, 19, 0.24);
+}
+
+.conference-publications-page .conf-hero-btn.is-primary:hover {
+  background: #ffd04f;
+  color: var(--conf-navy-dark);
+  transform: translateY(-2px);
+}
+
+.conference-publications-page .conf-hero-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.conference-publications-page .conf-hero-btn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--conf-gold);
+  color: var(--conf-gold);
+  transform: translateY(-2px);
+}
+
+/* Right Glass Snapshot Panel */
+.conference-publications-page .conf-hero-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.conference-publications-page .conf-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #ffffff;
+}
+
+.conference-publications-page .conf-hero-panel-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: var(--conf-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.conference-publications-page .conf-hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.conference-publications-page .conf-panel-stat {
+  background: rgba(0, 19, 44, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.conference-publications-page .conf-panel-stat strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--conf-gold);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.conference-publications-page .conf-panel-stat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.conference-publications-page .conf-hero-panel-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* =========================================================
@@ -154,7 +272,7 @@
   border-left: 4px solid #dc2626;
   border-radius: 12px;
   color: #991b1b;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 500;
 }
 
@@ -171,16 +289,17 @@
   padding: 8px 16px;
   border: none;
   border-radius: 8px;
-  background: #002147;
+  background: var(--conf-navy);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .conference-publications-page .conf-retry-btn:hover {
   background: #0b3466;
+  transform: translateY(-1px);
 }
 
 /* =========================================================
@@ -193,8 +312,9 @@
   padding: 4px 12px;
   margin-bottom: 8px;
   border-radius: 999px;
-  background: #eaf3fb;
-  color: #002147;
+  background: var(--conf-gold-soft);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: var(--conf-navy);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -202,7 +322,11 @@
 }
 
 .conference-publications-page .conf-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   margin-bottom: 18px;
+  text-align: left;
 }
 
 /* =========================================================
@@ -211,18 +335,18 @@
 
 .conference-publications-page .conference-publications-introduction {
   margin: 0 0 24px;
-  padding: 26px 28px;
-  border: 1px solid #e2e8f0;
-  border-top: 4px solid #002147;
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.05);
+  padding: 28px 30px;
+  border: 1px solid var(--conf-border);
+  border-top: 4px solid var(--conf-navy);
+  border-radius: 18px;
+  background: var(--conf-surface);
+  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.05);
 }
 
 .conference-publications-page .conf-intro-image-frame {
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--conf-border);
   box-shadow: 0 8px 22px rgba(0, 33, 71, 0.1);
 }
 
@@ -235,7 +359,7 @@
 
 .conference-publications-page .conference-publications-introduction h2 {
   margin: 0 0 12px;
-  color: #002147;
+  color: var(--conf-navy);
   font-size: clamp(1.35rem, 2.5vw, 1.7rem);
   font-weight: 800;
   line-height: 1.28;
@@ -247,18 +371,22 @@
   width: 52px;
   height: 3px;
   margin-top: 10px;
-  background: #fdb913;
+  background: var(--conf-gold);
   border-radius: 999px;
 }
 
 .conference-publications-page .conference-publications-introduction p {
-  margin: 0 0 10px;
-  color: #475569;
-  font-size: 15.5px;
-  line-height: 1.78;
+  margin: 0 0 12px;
+  color: #334155;
+  font-size: 16px;
+  line-height: 1.82;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.conference-publications-page .conference-publications-introduction p:last-of-type {
+.conference-publications-page
+  .conference-publications-introduction
+  p:last-of-type {
   margin-bottom: 0;
 }
 
@@ -276,14 +404,14 @@
   padding: 7px 14px;
   border-radius: 999px;
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #002147;
-  font-size: 13px;
+  border: 1px solid var(--conf-border);
+  color: var(--conf-navy);
+  font-size: 13.5px;
   font-weight: 600;
 }
 
 .conference-publications-page .conf-intro-chips svg {
-  color: #fdb913;
+  color: #d97706;
   flex-shrink: 0;
 }
 
@@ -293,17 +421,17 @@
 
 .conference-publications-page .conference-publications-section {
   margin: 0 0 24px;
-  padding: 26px 28px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.05);
+  padding: 28px 30px;
+  background: var(--conf-surface);
+  border: 1px solid var(--conf-border);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.05);
 }
 
 .conference-publications-page .conference-publications-section h2 {
   margin: 0;
-  color: #002147;
-  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  color: var(--conf-navy);
+  font-size: clamp(1.3rem, 2.3vw, 1.62rem);
   line-height: 1.25;
   font-weight: 800;
 }
@@ -314,7 +442,7 @@
   width: 48px;
   height: 3px;
   margin-top: 8px;
-  background: #fdb913;
+  background: var(--conf-gold);
   border-radius: 999px;
 }
 
@@ -324,8 +452,8 @@
 
 .conference-publications-page .conf-stat-card {
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-top: 3px solid #002147;
+  border: 1px solid var(--conf-border);
+  border-top: 3px solid var(--conf-navy);
   border-radius: 14px;
   padding: 22px 18px;
   text-align: center;
@@ -336,7 +464,7 @@
 
 .conference-publications-page .conf-stat-card:hover {
   background: #ffffff;
-  border-top-color: #fdb913;
+  border-top-color: var(--conf-gold);
   box-shadow: 0 8px 22px rgba(0, 33, 71, 0.08);
   transform: translateY(-3px);
 }
@@ -346,32 +474,34 @@
   height: 44px;
   border-radius: 12px;
   background: #eaf3fb;
-  color: #002147;
+  color: var(--conf-navy);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 18px;
   margin-bottom: 12px;
+  transition: background 0.22s ease, color 0.22s ease;
 }
 
 .conference-publications-page .conf-stat-card:hover .conf-stat-icon {
-  background: #002147;
-  color: #fdb913;
+  background: var(--conf-navy);
+  color: var(--conf-gold);
 }
 
 .conference-publications-page .conf-stat-card h3 {
   font-size: clamp(1.65rem, 3vw, 2.15rem);
   font-weight: 800;
-  color: #002147;
+  color: var(--conf-navy);
   margin: 0 0 6px;
   line-height: 1.15;
 }
 
 .conference-publications-page .conf-stat-card p {
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
-  color: #475569;
+  color: var(--conf-muted);
   margin: 0;
+  line-height: 1.5;
 }
 
 /* =========================================================
@@ -380,8 +510,8 @@
 
 .conference-publications-page .conf-timeline-card {
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-top: 3px solid #fdb913;
+  border: 1px solid var(--conf-border);
+  border-top: 3px solid var(--conf-gold);
   border-radius: 14px;
   padding: 22px 16px;
   text-align: center;
@@ -392,7 +522,7 @@
 
 .conference-publications-page .conf-timeline-card:hover {
   background: #ffffff;
-  border-top-color: #002147;
+  border-top-color: var(--conf-navy);
   box-shadow: 0 8px 22px rgba(0, 33, 71, 0.08);
   transform: translateY(-3px);
 }
@@ -402,7 +532,7 @@
   height: 46px;
   border-radius: 12px;
   background: #eaf3fb;
-  color: #002147;
+  color: var(--conf-navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -412,21 +542,21 @@
 }
 
 .conference-publications-page .conf-timeline-card:hover .conf-timeline-icon {
-  background: #002147;
-  color: #fdb913;
+  background: var(--conf-navy);
+  color: var(--conf-gold);
 }
 
 .conference-publications-page .conf-timeline-card h4 {
   font-size: 19px;
   font-weight: 800;
-  color: #002147;
+  color: var(--conf-navy);
   margin: 0 0 4px;
 }
 
 .conference-publications-page .conf-timeline-card p {
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
-  color: #475569;
+  color: var(--conf-muted);
   margin: 0;
 }
 
@@ -436,8 +566,8 @@
 
 .conference-publications-page .conf-category-card {
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-left: 4px solid #002147;
+  border: 1px solid var(--conf-border);
+  border-left: 4px solid var(--conf-navy);
   border-radius: 14px;
   padding: 18px 20px;
   display: flex;
@@ -450,7 +580,7 @@
 
 .conference-publications-page .conf-category-card:hover {
   background: #ffffff;
-  border-left-color: #fdb913;
+  border-left-color: var(--conf-gold);
   box-shadow: 0 8px 22px rgba(0, 33, 71, 0.08);
   transform: translateY(-2px);
 }
@@ -460,7 +590,7 @@
   height: 44px;
   border-radius: 12px;
   background: #eaf3fb;
-  color: #002147;
+  color: var(--conf-navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -470,8 +600,8 @@
 }
 
 .conference-publications-page .conf-category-card:hover .conf-category-icon {
-  background: #002147;
-  color: #fdb913;
+  background: var(--conf-navy);
+  color: var(--conf-gold);
 }
 
 .conference-publications-page .conf-card-kicker {
@@ -485,54 +615,91 @@
 }
 
 .conference-publications-page .conf-category-card h5 {
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 700;
-  color: #002147;
+  color: var(--conf-navy);
   margin: 0;
 }
 
 /* =========================================================
-   DIRECTORY SEARCH & FILTER TOOLBAR
+   DIRECTORY SEARCH, SORT & FILTER TOOLBAR
 ========================================================= */
 
 .conference-publications-page .conf-directory-head {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 10px;
 }
 
+.conference-publications-page .conf-head-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.conference-publications-page .conf-sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--conf-muted);
+}
+
+.conference-publications-page .conf-sort-select {
+  border: none;
+  background: transparent;
+  color: var(--conf-navy);
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
 .conference-publications-page .conf-count-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
+  padding: 7px 15px;
   border-radius: 999px;
-  background: #eaf3fb;
-  border: 1px solid #dbe7f3;
-  color: #002147;
+  background: var(--conf-navy);
+  color: var(--conf-gold);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.conference-publications-page .conf-count-chip span {
+  color: #ffffff;
 }
 
 .conference-publications-page .conf-count-chip strong {
-  font-weight: 700;
+  color: var(--conf-gold);
 }
 
 .conference-publications-page .conf-directory-desc {
-  color: #475569;
-  font-size: 15px;
-  line-height: 1.7;
+  color: #334155;
+  font-size: 16px;
+  line-height: 1.82;
   margin: 0 0 18px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .conference-publications-page .conf-search-wrapper {
   margin-bottom: 18px;
   padding: 16px;
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--conf-border);
   border-radius: 14px;
 }
 
@@ -549,7 +716,7 @@
 }
 
 .conference-publications-page .conf-search-box:focus-within {
-  border-color: #002147;
+  border-color: var(--conf-navy);
   box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
 }
 
@@ -564,9 +731,9 @@
   border: none !important;
   box-shadow: none !important;
   padding: 0;
-  font-size: 14px;
+  font-size: 14.5px;
   font-family: inherit;
-  color: #172033;
+  color: var(--conf-text);
   background: transparent;
   width: 100%;
 }
@@ -598,7 +765,7 @@
 }
 
 .conference-publications-page .conf-search-clear-btn:hover {
-  background: #002147;
+  background: var(--conf-navy);
   color: #ffffff;
 }
 
@@ -607,13 +774,13 @@
   border-radius: 10px;
   border: 1px solid #cbd5e1;
   background-color: #ffffff;
-  color: #002147;
+  color: var(--conf-navy);
   font-size: 13.5px;
   font-weight: 600;
 }
 
 .conference-publications-page .conf-search-wrapper .form-select:focus {
-  border-color: #002147;
+  border-color: var(--conf-navy);
   box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
 }
 
@@ -624,7 +791,7 @@
   gap: 8px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--conf-border);
 }
 
 .conference-publications-page .conf-indexing-pill {
@@ -640,14 +807,14 @@
 }
 
 .conference-publications-page .conf-indexing-pill:hover {
-  border-color: #002147;
-  color: #002147;
+  border-color: var(--conf-navy);
+  color: var(--conf-navy);
 }
 
 .conference-publications-page .conf-indexing-pill.is-active {
-  background: #002147;
-  border-color: #002147;
-  color: #ffffff;
+  background: var(--conf-navy);
+  border-color: var(--conf-navy);
+  color: var(--conf-gold);
 }
 
 .conference-publications-page .conf-reset-pills-btn {
@@ -672,7 +839,7 @@
 
 .conference-publications-page .conf-table-container {
   overflow-x: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--conf-border);
   border-radius: 12px;
   background: #ffffff;
 }
@@ -681,11 +848,11 @@
   width: 100%;
   border-collapse: collapse;
   margin: 0;
-  font-size: 14px;
+  font-size: 14.5px;
 }
 
 .conference-publications-page .conf-table thead tr {
-  background: #002147;
+  background: var(--conf-navy);
   color: #ffffff;
 }
 
@@ -707,8 +874,9 @@
 .conference-publications-page .conf-table td {
   padding: 14px;
   color: #334155;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--conf-border);
   vertical-align: middle;
+  line-height: 1.6;
 }
 
 .conference-publications-page .conf-table tbody tr:hover {
@@ -722,14 +890,14 @@
 
 .conference-publications-page .conf-title-cell {
   font-weight: 600;
-  color: #002147;
+  color: var(--conf-navy);
   min-width: 240px;
   line-height: 1.5;
 }
 
 .conference-publications-page .conf-submeta {
   margin-top: 4px;
-  font-size: 12px;
+  font-size: 13px;
   color: #64748b;
 }
 
@@ -738,7 +906,7 @@
   padding: 4px 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #002147;
+  color: var(--conf-navy);
   background: #f1f5f9;
   border-radius: 999px;
   white-space: nowrap;
@@ -749,7 +917,7 @@
   padding: 4px 10px;
   font-size: 12px;
   font-weight: 700;
-  color: #002147;
+  color: var(--conf-navy);
   background: #fef3c7;
   border-radius: 999px;
 }
@@ -759,7 +927,7 @@
   padding: 4px 10px;
   font-size: 11.5px;
   font-weight: 700;
-  color: #002147;
+  color: var(--conf-navy);
   background: #eaf3fb;
   border-radius: 999px;
   white-space: nowrap;
@@ -772,8 +940,8 @@
   padding: 6px 13px;
   font-size: 12.5px;
   font-weight: 600;
-  background: #fdb913;
-  color: #002147;
+  background: var(--conf-gold);
+  color: var(--conf-navy);
   border-radius: 8px;
   text-decoration: none;
   white-space: nowrap;
@@ -785,7 +953,7 @@
 }
 
 .conference-publications-page .conf-view-link:hover {
-  background: #002147;
+  background: var(--conf-navy);
   color: #ffffff;
   text-decoration: none;
 }
@@ -805,32 +973,35 @@
 
 .conference-publications-page .conf-empty-state svg {
   font-size: 32px;
-  color: #002147;
+  color: var(--conf-navy);
 }
 
 .conference-publications-page .conf-empty-state h5 {
   margin: 4px 0 0;
-  color: #002147;
+  color: var(--conf-navy);
   font-weight: 700;
 }
 
 .conference-publications-page .conf-empty-state p {
   margin: 0 0 8px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 /* =========================================================
    PAGINATION
 ========================================================= */
 
-.conference-publications-page .conf-pagination-wrapper .page-item.active .page-link {
-  background-color: #002147;
-  border-color: #002147;
-  color: #ffffff;
+.conference-publications-page
+  .conf-pagination-wrapper
+  .page-item.active
+  .page-link {
+  background-color: var(--conf-navy);
+  border-color: var(--conf-navy);
+  color: var(--conf-gold);
 }
 
 .conference-publications-page .conf-pagination-wrapper .page-link {
-  color: #002147;
+  color: var(--conf-navy);
   font-size: 14px;
   font-weight: 500;
   border-color: #cbd5e1;
@@ -838,50 +1009,101 @@
 
 .conference-publications-page .conf-pagination-wrapper .page-link:hover {
   background-color: #f1f5f9;
-  color: #002147;
+  color: var(--conf-navy);
 }
 
 /* =========================================================
-   CTA SECTION
+   BOTTOM CTA BANNER
 ========================================================= */
 
 .conference-publications-page .conf-cta-banner {
-  background: #002147;
-  border-bottom: 3px solid #fdb913;
-  border-radius: 16px;
-  padding: 36px 28px;
+  background: var(--conf-navy);
+  border-bottom: 4px solid var(--conf-gold);
+  border-radius: 18px;
+  padding: 30px 32px;
   color: #ffffff;
-  text-align: center;
-  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.14);
 }
 
 .conference-publications-page .conf-cta-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   padding: 5px 14px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   border-radius: 999px;
-  background: rgba(253, 185, 19, 0.16);
+  background: rgba(253, 185, 19, 0.18);
   border: 1px solid rgba(253, 185, 19, 0.45);
-  color: #fdb913;
+  color: var(--conf-gold);
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 1.4px;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
 .conference-publications-page .conf-cta-banner h3 {
-  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
-  font-weight: 800;
+  font-size: clamp(1.25rem, 2.2vw, 1.52rem);
+  font-weight: 700;
   color: #ffffff;
-  margin: 0 0 10px;
+  margin: 0 0 6px;
 }
 
 .conference-publications-page .conf-cta-banner p {
-  max-width: 740px;
+  max-width: 640px;
   font-size: 15.5px;
   color: rgba(255, 255, 255, 0.9);
-  margin: 0 auto;
+  margin: 0;
   line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.conference-publications-page .conf-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.conference-publications-page .conf-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+.conference-publications-page .conf-cta-btn.is-gold {
+  background: var(--conf-gold);
+  color: var(--conf-navy);
+}
+
+.conference-publications-page .conf-cta-btn.is-gold:hover {
+  background: #ffffff;
+  color: var(--conf-navy);
+  transform: translateY(-2px);
+}
+
+.conference-publications-page .conf-cta-btn.is-outline {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.conference-publications-page .conf-cta-btn.is-outline:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--conf-gold);
+  color: var(--conf-gold);
+  transform: translateY(-2px);
 }
 
 /* =========================================================
@@ -889,34 +1111,64 @@
 ========================================================= */
 
 .conference-publications-page .conference-publications-status {
-  min-height: 55vh;
+  width: 90%;
+  max-width: 90%;
+  margin: 36px auto;
+  padding: 68px 24px;
+  background: var(--conf-surface);
+  border: 1px solid var(--conf-border);
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 40px;
-  color: #002147;
-  font-weight: 600;
-  background: #f8fafc;
+  gap: 12px;
+  color: var(--conf-muted);
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.06);
 }
 
 .conference-publications-page .conference-publications-status .spinner-border {
-  width: 2.5rem;
-  height: 2.5rem;
-  color: #002147;
-  border-width: 0.25rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--conf-navy);
+  border-width: 0.24em;
+}
+
+.conference-publications-page .conference-publications-status h3 {
+  margin: 0;
+  color: var(--conf-navy);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.conference-publications-page .conference-publications-status p {
+  margin: 0;
+  font-size: 15px;
+  color: #64748b;
 }
 
 /* =========================================================
-   RESPONSIVE
+   RESPONSIVE BREAKPOINTS (92% / 94% / calc(100% - 24px))
 ========================================================= */
+
+@media (max-width: 1100px) {
+  .conference-publications-page .conf-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
 
 @media (max-width: 992px) {
   .conference-publications-page .conference-publications-hero,
-  .conference-publications-page .conference-publications-content {
+  .conference-publications-page .conference-publications-content,
+  .conference-publications-page .conference-publications-status {
     width: 92%;
     max-width: 92%;
+  }
+
+  .conference-publications-page .conference-publications-hero {
+    padding: 36px 26px;
   }
 
   .conference-publications-page .conference-publications-introduction,
@@ -926,47 +1178,68 @@
 }
 
 @media (max-width: 768px) {
-  .conference-publications-page .conference-publications-hero {
+  .conference-publications-page {
+    padding: 18px 0 48px;
+  }
+
+  .conference-publications-page .conference-publications-hero,
+  .conference-publications-page .conference-publications-content,
+  .conference-publications-page .conference-publications-status {
     width: 94%;
     max-width: 94%;
-    margin: 18px auto 20px;
+  }
+
+  .conference-publications-page .conference-publications-hero {
+    margin: 0 auto 20px;
     padding: 28px 18px;
     border-radius: 14px;
   }
 
-  .conference-publications-page .conference-publications-content {
-    width: 94%;
-    max-width: 94%;
+  .conference-publications-page .conf-hero-subtitle,
+  .conference-publications-page .conf-hero-lead {
+    font-size: 15.5px;
+    line-height: 1.72;
   }
 
-  .conference-publications-page .conference-publications-hero-content h1 {
-    font-size: 1.75rem;
-  }
-
-  .conference-publications-page .conference-publications-hero-content p {
-    font-size: 14.5px;
+  .conference-publications-page .conference-publications-introduction p,
+  .conference-publications-page .conf-directory-desc,
+  .conference-publications-page .conf-cta-banner p {
+    font-size: 15.5px;
+    line-height: 1.78;
   }
 
   .conference-publications-page .conference-publications-introduction,
-  .conference-publications-page .conference-publications-section {
+  .conference-publications-page .conference-publications-section,
+  .conference-publications-page .conf-cta-banner {
     margin-bottom: 18px;
-    padding: 18px 16px;
+    padding: 20px 16px;
   }
 
   .conference-publications-page .conf-intro-image {
     height: 220px;
   }
-
-  .conference-publications-page .conf-cta-banner {
-    padding: 28px 18px;
-  }
 }
 
 @media (max-width: 480px) {
   .conference-publications-page .conference-publications-hero,
-  .conference-publications-page .conference-publications-content {
+  .conference-publications-page .conference-publications-content,
+  .conference-publications-page .conference-publications-status {
     width: calc(100% - 24px);
     max-width: calc(100% - 24px);
+  }
+
+  .conference-publications-page .conf-hero-panel-stats {
+    gap: 8px;
+  }
+
+  .conference-publications-page .conf-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .conference-publications-page .conf-cta-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
@@ -975,15 +1248,8 @@
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .conference-publications-page .conf-stat-card,
-  .conference-publications-page .conf-timeline-card,
-  .conference-publications-page .conf-category-card,
-  .conference-publications-page .conf-timeline-icon,
-  .conference-publications-page .conf-category-icon,
-  .conference-publications-page .conf-indexing-pill,
-  .conference-publications-page .conf-view-link,
-  .conference-publications-page .conf-retry-btn {
-    transition: none;
-    transform: none;
+  .conference-publications-page * {
+    transition: none !important;
+    animation: none !important;
   }
 }

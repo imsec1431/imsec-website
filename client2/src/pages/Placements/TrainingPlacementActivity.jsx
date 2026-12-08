@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Button,
   Card,
@@ -10,6 +11,7 @@ import {
   Spinner,
 } from "react-bootstrap";
 import {
+  FaArrowRight,
   FaBriefcase,
   FaBuilding,
   FaCalendarAlt,
@@ -17,6 +19,7 @@ import {
   FaChevronLeft,
   FaChevronRight,
   FaExclamationCircle,
+  FaEye,
   FaFacebookF,
   FaImages,
   FaInstagram,
@@ -25,14 +28,13 @@ import {
   FaSearch,
   FaSyncAlt,
   FaTimes,
+  FaTrophy,
   FaTwitter,
   FaYoutube,
 } from "react-icons/fa";
 
 import { fetchTPActivities } from "../../services/tpActivityService";
 import "./TPActivity.css";
-
-const ACTIVITIES_PER_PAGE = 9;
 
 const CATEGORY_ORDER = [
   "placement-drive",
@@ -157,6 +159,8 @@ const TrainingPlacementActivity = () => {
   const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [sortBy, setSortBy] = useState("order");
+  const [itemsPerPage, setItemsPerPage] = useState(9);
   const [currentPage, setCurrentPage] = useState(1);
 
   const [selectedActivity, setSelectedActivity] = useState(null);
@@ -220,10 +224,19 @@ const TrainingPlacementActivity = () => {
     [categoryCounts]
   );
 
+  const totalGalleryPhotos = useMemo(() => {
+    return activities.reduce((sum, item) => {
+      const count = Array.isArray(item.gallery)
+        ? item.gallery.filter((g) => g && g.url).length
+        : 0;
+      return sum + count;
+    }, 0);
+  }, [activities]);
+
   const filteredActivities = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
 
-    return activities.filter((item) => {
+    const matched = activities.filter((item) => {
       const catSlug = getCategorySlug(item.category);
       const matchesCategory =
         selectedCategory === "all" || catSlug === selectedCategory;
@@ -242,6 +255,7 @@ const TrainingPlacementActivity = () => {
         item.organization,
         item.venue,
         getCategoryLabel(item.category),
+        formatDate(item.activityDate),
       ]
         .filter(Boolean)
         .join(" ")
@@ -249,16 +263,37 @@ const TrainingPlacementActivity = () => {
 
       return haystack.includes(query);
     });
-  }, [activities, searchTerm, selectedCategory]);
+
+    if (sortBy === "newest") {
+      return [...matched].sort((a, b) => {
+        const ta = a.activityDate ? new Date(a.activityDate).getTime() : 0;
+        const tb = b.activityDate ? new Date(b.activityDate).getTime() : 0;
+        return tb - ta;
+      });
+    }
+    if (sortBy === "oldest") {
+      return [...matched].sort((a, b) => {
+        const ta = a.activityDate ? new Date(a.activityDate).getTime() : 0;
+        const tb = b.activityDate ? new Date(b.activityDate).getTime() : 0;
+        return ta - tb;
+      });
+    }
+    if (sortBy === "title-asc") {
+      return [...matched].sort((a, b) =>
+        (a.title || "").localeCompare(b.title || "")
+      );
+    }
+    return matched;
+  }, [activities, searchTerm, selectedCategory, sortBy]);
 
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredActivities.length / ACTIVITIES_PER_PAGE)
+    Math.ceil(filteredActivities.length / itemsPerPage)
   );
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchTerm, selectedCategory]);
+  }, [searchTerm, selectedCategory, sortBy, itemsPerPage]);
 
   useEffect(() => {
     if (currentPage > totalPages) {
@@ -266,10 +301,13 @@ const TrainingPlacementActivity = () => {
     }
   }, [currentPage, totalPages]);
 
+  const indexOfFirstItem = (currentPage - 1) * itemsPerPage;
   const paginatedActivities = useMemo(() => {
-    const startIndex = (currentPage - 1) * ACTIVITIES_PER_PAGE;
-    return filteredActivities.slice(startIndex, startIndex + ACTIVITIES_PER_PAGE);
-  }, [filteredActivities, currentPage]);
+    return filteredActivities.slice(
+      indexOfFirstItem,
+      indexOfFirstItem + itemsPerPage
+    );
+  }, [filteredActivities, indexOfFirstItem, itemsPerPage]);
 
   const activeGallery = useMemo(() => {
     if (!selectedActivity || !Array.isArray(selectedActivity.gallery)) {
@@ -279,9 +317,47 @@ const TrainingPlacementActivity = () => {
     return selectedActivity.gallery.filter((item) => item && item.url);
   }, [selectedActivity]);
 
+  const selectedModalIndex = useMemo(() => {
+    if (!selectedActivity) return -1;
+    return filteredActivities.findIndex(
+      (item) => item._id === selectedActivity._id
+    );
+  }, [selectedActivity, filteredActivities]);
+
+  const hasActiveFilters =
+    Boolean(searchTerm.trim()) ||
+    selectedCategory !== "all" ||
+    sortBy !== "order";
+
+  const activeFilterTags = useMemo(() => {
+    const tags = [];
+    if (searchTerm.trim()) {
+      tags.push({
+        key: "search",
+        label: `Search: "${searchTerm.trim()}"`,
+        onRemove: () => {
+          setSearchTerm("");
+          setCurrentPage(1);
+        },
+      });
+    }
+    if (selectedCategory !== "all") {
+      tags.push({
+        key: "category",
+        label: `Category: ${getCategoryLabel(selectedCategory)}`,
+        onRemove: () => {
+          setSelectedCategory("all");
+          setCurrentPage(1);
+        },
+      });
+    }
+    return tags;
+  }, [searchTerm, selectedCategory]);
+
   const handleResetFilters = () => {
     setSearchTerm("");
     setSelectedCategory("all");
+    setSortBy("order");
     setCurrentPage(1);
   };
 
@@ -297,26 +373,64 @@ const TrainingPlacementActivity = () => {
     setLightboxIndex(null);
   };
 
-  const handlePrevImage = (event) => {
-    event.stopPropagation();
-    if (!activeGallery.length) {
-      return;
-    }
+  const handlePrevImage = useCallback(
+    (event) => {
+      if (event) event.stopPropagation();
+      if (!activeGallery.length) {
+        return;
+      }
 
-    setLightboxIndex((prev) =>
-      prev <= 0 ? activeGallery.length - 1 : prev - 1
-    );
+      setLightboxIndex((prev) =>
+        prev <= 0 ? activeGallery.length - 1 : prev - 1
+      );
+    },
+    [activeGallery.length]
+  );
+
+  const handleNextImage = useCallback(
+    (event) => {
+      if (event) event.stopPropagation();
+      if (!activeGallery.length) {
+        return;
+      }
+
+      setLightboxIndex((prev) =>
+        prev >= activeGallery.length - 1 ? 0 : prev + 1
+      );
+    },
+    [activeGallery.length]
+  );
+
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setLightboxIndex(null);
+      } else if (event.key === "ArrowLeft") {
+        handlePrevImage();
+      } else if (event.key === "ArrowRight") {
+        handleNextImage();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxIndex, handlePrevImage, handleNextImage]);
+
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+    const boardEl = document.getElementById("tp-activities-board");
+    if (boardEl) {
+      boardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
-  const handleNextImage = (event) => {
-    event.stopPropagation();
-    if (!activeGallery.length) {
-      return;
+  const scrollToBoard = () => {
+    const boardEl = document.getElementById("tp-activities-board");
+    if (boardEl) {
+      boardEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-
-    setLightboxIndex((prev) =>
-      prev >= activeGallery.length - 1 ? 0 : prev + 1
-    );
   };
 
   const renderSocialLinks = (socialMedia, className) => {
@@ -325,11 +439,36 @@ const TrainingPlacementActivity = () => {
     }
 
     const links = [
-      { key: "facebook", url: socialMedia.facebook, icon: <FaFacebookF />, label: "Facebook" },
-      { key: "instagram", url: socialMedia.instagram, icon: <FaInstagram />, label: "Instagram" },
-      { key: "linkedin", url: socialMedia.linkedin, icon: <FaLinkedinIn />, label: "LinkedIn" },
-      { key: "youtube", url: socialMedia.youtube, icon: <FaYoutube />, label: "YouTube" },
-      { key: "twitter", url: socialMedia.twitter, icon: <FaTwitter />, label: "X" },
+      {
+        key: "facebook",
+        url: socialMedia.facebook,
+        icon: <FaFacebookF />,
+        label: "Facebook",
+      },
+      {
+        key: "instagram",
+        url: socialMedia.instagram,
+        icon: <FaInstagram />,
+        label: "Instagram",
+      },
+      {
+        key: "linkedin",
+        url: socialMedia.linkedin,
+        icon: <FaLinkedinIn />,
+        label: "LinkedIn",
+      },
+      {
+        key: "youtube",
+        url: socialMedia.youtube,
+        icon: <FaYoutube />,
+        label: "YouTube",
+      },
+      {
+        key: "twitter",
+        url: socialMedia.twitter,
+        icon: <FaTwitter />,
+        label: "X",
+      },
     ].filter((item) => Boolean(safeHref(item.url)));
 
     if (!links.length) {
@@ -355,34 +494,75 @@ const TrainingPlacementActivity = () => {
 
   const renderHero = () => (
     <section className="tp-public-hero">
-      <div className="tp-public-hero-content">
-        <span className="tp-hero-eyebrow">Career Development Centre</span>
-        <h1>Training &amp; Placement Activities</h1>
-        <p>
-          Explore industry interactions, campus placement drives, pre-placement
-          talks, technical workshops, and career readiness initiatives organized
-          at IMSEC.
-        </p>
+      <div className="tp-hero-grid">
+        <div className="tp-public-hero-content">
+          <span className="tp-hero-eyebrow">Career Development Centre</span>
+          <h1>Training &amp; Placement Activities</h1>
+          <p>
+            Explore industry interactions, campus placement drives,
+            pre-placement talks, technical workshops, and career readiness
+            initiatives organized at IMSEC.
+          </p>
 
-        <div className="tp-hero-meta">
-          <span>
-            <FaBriefcase /> {activities.length} Published Activit
-            {activities.length === 1 ? "y" : "ies"}
-          </span>
-          <span>
-            <FaBuilding /> Industry &amp; Corporate Engagement
-          </span>
-          <span>
-            <FaCheckCircle /> Holistic Career Readiness
-          </span>
+          <div className="tp-hero-actions">
+            <button
+              type="button"
+              className="tp-hero-btn is-primary"
+              onClick={scrollToBoard}
+            >
+              Explore Activities <FaArrowRight />
+            </button>
+            <Link
+              to="/Placements/PlacementsRecords"
+              className="tp-hero-btn is-secondary"
+            >
+              Placement Records <FaArrowRight />
+            </Link>
+            <Link
+              to="/placements/shining-stars"
+              className="tp-hero-btn is-secondary"
+            >
+              <FaTrophy /> Shining Stars
+            </Link>
+          </div>
         </div>
+
+        <aside
+          className="tp-hero-panel"
+          aria-label="Training & Placement Activity Snapshot"
+        >
+          <div className="tp-hero-panel-head">
+            <span>CDC Activity Feed</span>
+            <span className="tp-hero-panel-pill">Events &amp; Drives</span>
+          </div>
+
+          <div className="tp-hero-panel-stats">
+            <div className="tp-panel-stat">
+              <strong>{activities.length}</strong>
+              <span>Activities</span>
+            </div>
+            <div className="tp-panel-stat">
+              <strong>{activeCategories.length}</strong>
+              <span>Categories</span>
+            </div>
+            <div className="tp-panel-stat">
+              <strong>{totalGalleryPhotos}</strong>
+              <span>Event Photos</span>
+            </div>
+          </div>
+
+          <p className="tp-hero-panel-note">
+            Continuous corporate sessions, placement drives, and skill
+            workshops equipping students for top engineering careers.
+          </p>
+        </aside>
       </div>
     </section>
   );
 
   if (loading) {
     return (
-      <div className="tp-public-page">
+      <main className="tp-public-page">
         {renderHero()}
 
         <div className="tp-public-status">
@@ -392,15 +572,12 @@ const TrainingPlacementActivity = () => {
             Please wait while we fetch the latest training and placement events.
           </p>
         </div>
-      </div>
+      </main>
     );
   }
 
-  const hasActiveFilters =
-    Boolean(searchTerm.trim()) || selectedCategory !== "all";
-
   return (
-    <div className="tp-public-page">
+    <main className="tp-public-page">
       {renderHero()}
 
       <section className="tp-public-content">
@@ -423,33 +600,53 @@ const TrainingPlacementActivity = () => {
 
           {/* Overview Section Card */}
           <div className="tp-section-card">
-            <span className="tp-section-eyebrow">CDC Engagement Overview</span>
-            <h2>Bridging Campus Talent with Industry Excellence</h2>
-            <p>
-              The Career Development Centre (CDC) regularly conducts structured
-              training workshops, expert talks, corporate sessions, and campus
-              recruitment drives so students build strong technical depth,
-              communication fluency, and workplace confidence.
-            </p>
+            <Row className="align-items-center g-4">
+              <Col lg={8}>
+                <span className="tp-section-eyebrow">
+                  CDC Engagement Overview
+                </span>
+                <h2>Bridging Campus Talent with Industry Excellence</h2>
+                <p>
+                  The Career Development Centre (CDC) regularly conducts
+                  structured training workshops, expert talks, corporate
+                  sessions, and campus recruitment drives so students build
+                  strong technical depth, communication fluency, and workplace
+                  confidence.
+                </p>
 
-            <div className="tp-intro-chips">
-              <span>
-                <FaCheckCircle /> Campus Placement Drives
-              </span>
-              <span>
-                <FaCheckCircle /> Pre-Placement Talks
-              </span>
-              <span>
-                <FaCheckCircle /> Domain Workshops &amp; Seminars
-              </span>
-              <span>
-                <FaCheckCircle /> Industry Mentorship Sessions
-              </span>
-            </div>
+                <div className="tp-intro-chips">
+                  <span>
+                    <FaCheckCircle /> Campus Placement Drives
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Pre-Placement Talks
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Domain Workshops &amp; Seminars
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Industry Mentorship Sessions
+                  </span>
+                </div>
+              </Col>
+
+              <Col lg={4}>
+                <div className="tp-highlight-box">
+                  <div className="tp-highlight-icon">
+                    <FaBriefcase />
+                  </div>
+                  <h3>Holistic Career Readiness</h3>
+                  <p>
+                    Interactive workshops, mock drives, and expert mentorship
+                    prepare every student for competitive hiring standards.
+                  </p>
+                </div>
+              </Col>
+            </Row>
           </div>
 
           {/* Activities Directory Card */}
-          <div className="tp-section-card">
+          <div className="tp-section-card" id="tp-activities-board">
             <div className="tp-board-head">
               <div>
                 <span className="tp-section-eyebrow">Activity Showcase</span>
@@ -460,16 +657,45 @@ const TrainingPlacementActivity = () => {
                 </p>
               </div>
 
-              <div className="tp-count-chip">
-                <span>Showing</span>
-                <strong>
-                  {filteredActivities.length} of {activities.length}
-                </strong>
+              <div className="tp-head-controls">
+                <div className="tp-count-chip">
+                  <span>Showing</span>
+                  <strong>
+                    {filteredActivities.length} of {activities.length}
+                  </strong>
+                </div>
+
+                {activities.length > 0 && (
+                  <>
+                    <select
+                      className="tp-sort-select"
+                      aria-label="Sort activities"
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                    >
+                      <option value="order">Sort: Default Order</option>
+                      <option value="newest">Date: Newest First</option>
+                      <option value="oldest">Date: Oldest First</option>
+                      <option value="title-asc">Title: A to Z</option>
+                    </select>
+
+                    <select
+                      className="tp-sort-select"
+                      aria-label="Activities per page"
+                      value={itemsPerPage}
+                      onChange={(e) => setItemsPerPage(Number(e.target.value))}
+                    >
+                      <option value={6}>6 / page</option>
+                      <option value={9}>9 / page</option>
+                      <option value={18}>18 / page</option>
+                    </select>
+                  </>
+                )}
               </div>
             </div>
 
             {activities.length > 0 && (
-              <>
+              <div className="tp-filters-wrap">
                 <Row className="g-3 tp-filter-bar">
                   <Col lg={8} md={7}>
                     <div className="tp-search-box">
@@ -547,7 +773,26 @@ const TrainingPlacementActivity = () => {
                     </button>
                   )}
                 </div>
-              </>
+
+                {activeFilterTags.length > 0 && (
+                  <div
+                    className="tp-active-tags"
+                    aria-label="Active filters"
+                  >
+                    {activeFilterTags.map((tag) => (
+                      <button
+                        key={tag.key}
+                        type="button"
+                        className="tp-active-tag"
+                        onClick={tag.onRemove}
+                      >
+                        <span>{tag.label}</span>
+                        <FaTimes />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             )}
 
             {!paginatedActivities.length ? (
@@ -566,7 +811,7 @@ const TrainingPlacementActivity = () => {
                 {hasActiveFilters && (
                   <button
                     type="button"
-                    className="tp-reset-btn"
+                    className="tp-reset-btn mt-3"
                     onClick={handleResetFilters}
                   >
                     <FaTimes /> Reset Filters
@@ -586,7 +831,19 @@ const TrainingPlacementActivity = () => {
                     return (
                       <Col key={activity._id} lg={4} md={6}>
                         <Card className="tp-activity-public-card">
-                          <div className="tp-activity-public-image">
+                          <div
+                            className="tp-activity-public-image"
+                            onClick={() => openActivity(activity)}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                openActivity(activity);
+                              }
+                            }}
+                            aria-label={`View ${activity.title}`}
+                          >
                             {activity.image ? (
                               <img
                                 src={activity.image}
@@ -657,7 +914,7 @@ const TrainingPlacementActivity = () => {
                                 className="tp-view-activity-button"
                                 onClick={() => openActivity(activity)}
                               >
-                                View Activity
+                                <FaEye /> View Activity
                               </Button>
 
                               {renderSocialLinks(
@@ -673,12 +930,25 @@ const TrainingPlacementActivity = () => {
                 </Row>
 
                 {totalPages > 1 && (
-                  <div className="tp-pagination-wrapper">
+                  <div className="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2 tp-pagination-wrapper">
+                    <span className="tp-pagination-summary">
+                      Showing {indexOfFirstItem + 1} to{" "}
+                      {Math.min(
+                        indexOfFirstItem + itemsPerPage,
+                        filteredActivities.length
+                      )}{" "}
+                      of {filteredActivities.length} activities
+                    </span>
+
                     <Pagination>
+                      <Pagination.First
+                        disabled={currentPage === 1}
+                        onClick={() => handlePageChange(1)}
+                      />
                       <Pagination.Prev
                         disabled={currentPage === 1}
                         onClick={() =>
-                          setCurrentPage((prev) => Math.max(1, prev - 1))
+                          handlePageChange(Math.max(1, currentPage - 1))
                         }
                       />
                       {Array.from({ length: totalPages }, (_, index) => {
@@ -687,7 +957,7 @@ const TrainingPlacementActivity = () => {
                           <Pagination.Item
                             key={pageNumber}
                             active={pageNumber === currentPage}
-                            onClick={() => setCurrentPage(pageNumber)}
+                            onClick={() => handlePageChange(pageNumber)}
                           >
                             {pageNumber}
                           </Pagination.Item>
@@ -696,10 +966,14 @@ const TrainingPlacementActivity = () => {
                       <Pagination.Next
                         disabled={currentPage === totalPages}
                         onClick={() =>
-                          setCurrentPage((prev) =>
-                            Math.min(totalPages, prev + 1)
+                          handlePageChange(
+                            Math.min(totalPages, currentPage + 1)
                           )
                         }
+                      />
+                      <Pagination.Last
+                        disabled={currentPage === totalPages}
+                        onClick={() => handlePageChange(totalPages)}
                       />
                     </Pagination>
                   </div>
@@ -710,14 +984,37 @@ const TrainingPlacementActivity = () => {
 
           {/* Bottom Institutional Banner */}
           <div className="tp-cta-banner">
-            <span className="tp-cta-badge">Career Readiness Focus</span>
-            <h3>Consistent Industry Exposure Across Every Semester</h3>
-            <p>
-              Students are encouraged to actively participate in CDC technical
-              sessions, aptitude bootcamps, and recruiter interactions to
-              strengthen employability and stay ahead in campus recruitment
-              processes.
-            </p>
+            <div className="tp-cta-copy">
+              <span className="tp-cta-badge">Career Readiness Focus</span>
+              <h3>Consistent Industry Exposure Across Every Semester</h3>
+              <p>
+                Students are encouraged to actively participate in CDC technical
+                sessions, aptitude bootcamps, and recruiter interactions to
+                strengthen employability and stay ahead in campus recruitment
+                processes.
+              </p>
+            </div>
+
+            <div className="tp-cta-actions">
+              <Link
+                to="/Placements/PlacementsRecords"
+                className="tp-cta-btn is-gold"
+              >
+                Placement Records <FaArrowRight />
+              </Link>
+              <Link
+                to="/Placements/OurRecruiters"
+                className="tp-cta-btn is-outline"
+              >
+                Our Recruiters
+              </Link>
+              <Link
+                to="/placements/training-internship"
+                className="tp-cta-btn is-outline"
+              >
+                Training &amp; Internship
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -848,7 +1145,55 @@ const TrainingPlacementActivity = () => {
             </Modal.Body>
 
             <Modal.Footer>
-              <Button variant="secondary" onClick={closeModal}>
+              <div className="tp-modal-nav">
+                <button
+                  type="button"
+                  className="tp-modal-nav-btn"
+                  disabled={selectedModalIndex <= 0}
+                  onClick={() => {
+                    if (selectedModalIndex > 0) {
+                      setSelectedActivity(
+                        filteredActivities[selectedModalIndex - 1]
+                      );
+                      setLightboxIndex(null);
+                    }
+                  }}
+                >
+                  <FaChevronLeft /> Previous
+                </button>
+                <span className="tp-modal-pos">
+                  {selectedModalIndex >= 0
+                    ? `${selectedModalIndex + 1} of ${filteredActivities.length}`
+                    : ""}
+                </span>
+                <button
+                  type="button"
+                  className="tp-modal-nav-btn"
+                  disabled={
+                    selectedModalIndex < 0 ||
+                    selectedModalIndex >= filteredActivities.length - 1
+                  }
+                  onClick={() => {
+                    if (
+                      selectedModalIndex >= 0 &&
+                      selectedModalIndex < filteredActivities.length - 1
+                    ) {
+                      setSelectedActivity(
+                        filteredActivities[selectedModalIndex + 1]
+                      );
+                      setLightboxIndex(null);
+                    }
+                  }}
+                >
+                  Next <FaChevronRight />
+                </button>
+              </div>
+
+              <Button
+                variant="secondary"
+                className="tp-modal-close-btn"
+                onClick={closeModal}
+              >
                 Close
               </Button>
             </Modal.Footer>
@@ -904,7 +1249,7 @@ const TrainingPlacementActivity = () => {
           )}
         </div>
       )}
-    </div>
+    </main>
   );
 };
 

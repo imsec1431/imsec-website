@@ -1,134 +1,281 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+/* ==========================================================================
+   All Committees Page Styles — IMSEC Theme (Navy #002147, Gold #fdb913)
+   Scoped strictly to .publicAllCommitteePage
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 
 .publicAllCommitteePage {
   --ac-navy: #002147;
-  --ac-navy-dark: #001733;
+  --ac-navy-dark: #001530;
+  --ac-navy-soft: #eef3fa;
   --ac-gold: #fdb913;
   --ac-gold-soft: #fef7e0;
-  --ac-bg: #f8fafc;
+  --ac-bg: #f4f7fb;
   --ac-surface: #ffffff;
-  --ac-border: #e2e8f0;
-  --ac-text: #1e293b;
-  --ac-muted: #475569;
+  --ac-border: #dce4f0;
+  --ac-text: #0f172a;
+  --ac-slate: #334155;
+  --ac-muted: #64748b;
 
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
   background-color: var(--ac-bg);
   color: var(--ac-text);
   min-height: 100vh;
   padding: 28px 0 64px;
   overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.publicAllCommitteePage *,
+.publicAllCommitteePage *::before,
+.publicAllCommitteePage *::after {
+  box-sizing: border-box;
 }
 
 /* Loading State */
 .publicAllCommitteePage .ac-status {
   width: 90%;
   max-width: 90%;
-  margin: 40px auto;
-  padding: 64px 24px;
+  margin: 0 auto;
+  padding: 68px 24px;
   background: var(--ac-surface);
   border: 1px solid var(--ac-border);
-  border-radius: 16px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   text-align: center;
-  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.06);
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.06);
 }
 
 .publicAllCommitteePage .ac-spinner {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.6rem;
+  height: 2.6rem;
   color: var(--ac-navy);
-  margin-bottom: 16px;
+  border-width: 0.24em;
 }
 
 .publicAllCommitteePage .ac-status h2 {
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--ac-navy);
-  margin: 0 0 8px;
+  margin: 0;
 }
 
 .publicAllCommitteePage .ac-status p {
-  font-size: 0.95rem;
+  font-size: 15px;
   color: var(--ac-muted);
   margin: 0;
 }
 
-/* Hero Banner — 90% Unified Width, Centered Solid #002147 Navy */
+/* ==========================================================================
+   HERO BANNER (Solid #002147 Navy + 2-Col Snapshot Panel)
+   ========================================================================== */
 .publicAllCommitteePage .ac-hero {
+  position: relative;
   width: 90%;
   max-width: 90%;
-  margin: 0 auto 28px;
-  background-color: var(--ac-navy);
+  margin: 0 auto 26px;
+  background: #002147;
   background-image: none;
   color: #ffffff;
-  border-radius: 16px;
-  border-bottom: 3px solid var(--ac-gold);
-  padding: 48px 32px;
-  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.14);
+  border-radius: 18px;
+  border-bottom: 4px solid var(--ac-gold);
+  padding: 44px 42px;
+  box-shadow: 0 14px 34px rgba(0, 33, 71, 0.16);
+  overflow: hidden;
+}
+
+.publicAllCommitteePage .ac-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 36px;
+  align-items: center;
 }
 
 .publicAllCommitteePage .ac-hero-content {
-  max-width: 820px;
-  margin: 0 auto;
-  text-align: center;
+  min-width: 0;
+  text-align: left;
 }
 
 .publicAllCommitteePage .ac-hero-eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   color: var(--ac-gold);
   background: rgba(253, 185, 19, 0.14);
-  border: 1px solid rgba(253, 185, 19, 0.4);
-  padding: 5px 14px;
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  padding: 6px 16px;
   border-radius: 999px;
   margin-bottom: 14px;
 }
 
+.publicAllCommitteePage .ac-hero-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ac-gold);
+}
+
 .publicAllCommitteePage .ac-hero-content h1 {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
+  font-weight: 800;
   color: #ffffff;
   margin: 0 0 12px;
-  line-height: 1.2;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
 .publicAllCommitteePage .ac-hero-content p {
-  font-size: 1rem;
-  line-height: 1.65;
-  color: #e2e8f0;
-  margin: 0 auto 22px;
-  max-width: 720px;
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 24px;
+  max-width: 660px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.publicAllCommitteePage .ac-hero-meta {
+.publicAllCommitteePage .ac-hero-actions {
   display: flex;
+  align-items: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
 }
 
-.publicAllCommitteePage .ac-hero-meta span {
+.publicAllCommitteePage .ac-hero-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 7px 14px;
-  border-radius: 999px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.publicAllCommitteePage .ac-hero-meta svg {
+.publicAllCommitteePage .ac-hero-btn.is-primary {
+  background: var(--ac-gold);
+  color: var(--ac-navy-dark);
+  box-shadow: 0 8px 20px rgba(253, 185, 19, 0.25);
+}
+
+.publicAllCommitteePage .ac-hero-btn.is-primary:hover {
+  background: #ffd04f;
+  color: var(--ac-navy-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(253, 185, 19, 0.34);
+}
+
+.publicAllCommitteePage .ac-hero-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.publicAllCommitteePage .ac-hero-btn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--ac-gold);
   color: var(--ac-gold);
-  font-size: 0.92rem;
-  flex-shrink: 0;
+  transform: translateY(-2px);
 }
 
-/* Main Content Wrapper — 90% Unified Width */
+/* Right Glass Snapshot Panel */
+.publicAllCommitteePage .ac-hero-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.publicAllCommitteePage .ac-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #ffffff;
+}
+
+.publicAllCommitteePage .ac-hero-panel-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: var(--ac-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.publicAllCommitteePage .ac-hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.publicAllCommitteePage .ac-panel-stat {
+  background: rgba(0, 19, 44, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.publicAllCommitteePage .ac-panel-stat strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ac-gold);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.publicAllCommitteePage .ac-panel-stat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.publicAllCommitteePage .ac-hero-panel-note {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.86);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* ==========================================================================
+   MAIN CONTENT WRAPPER (90% Unified Width)
+   ========================================================================== */
 .publicAllCommitteePage .ac-content {
   width: 90%;
   max-width: 90%;
@@ -138,15 +285,16 @@
 .publicAllCommitteePage .ac-container {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 26px;
 }
 
-/* Non-Blocking Error Banner */
+/* Error Banner */
 .publicAllCommitteePage .ac-error-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  flex-wrap: wrap;
   background: #fef2f2;
   border: 1px solid #fecaca;
   border-left: 4px solid #dc2626;
@@ -159,7 +307,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.92rem;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -167,12 +315,12 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #dc2626;
+  background: var(--ac-navy);
   color: #ffffff;
   border: none;
-  border-radius: 8px;
-  padding: 8px 14px;
-  font-size: 0.85rem;
+  border-radius: 9px;
+  padding: 9px 18px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
@@ -180,109 +328,191 @@
 }
 
 .publicAllCommitteePage .ac-retry-btn:hover {
-  background: #b91c1c;
+  background: #0b3366;
   transform: translateY(-1px);
 }
 
-/* Section Card */
+/* ==========================================================================
+   SECTION CARD & OVERVIEW
+   ========================================================================== */
 .publicAllCommitteePage .ac-section-card {
   background: var(--ac-surface);
   border: 1px solid var(--ac-border);
-  border-radius: 16px;
-  padding: 28px 30px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  border-top: 3px solid var(--ac-navy);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.05);
 }
 
 .publicAllCommitteePage .ac-section-eyebrow {
-  display: inline-block;
-  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 1px;
   color: var(--ac-navy);
-  background: var(--ac-gold-soft);
+  background: rgba(253, 185, 19, 0.22);
   border: 1px solid rgba(253, 185, 19, 0.45);
-  padding: 4px 12px;
+  padding: 4px 13px;
   border-radius: 999px;
   margin-bottom: 10px;
 }
 
 .publicAllCommitteePage .ac-section-card h2 {
-  font-size: 1.48rem;
-  font-weight: 700;
+  font-size: clamp(1.38rem, 2.2vw, 1.7rem);
+  font-weight: 800;
   color: var(--ac-navy);
   margin: 0 0 10px;
+  line-height: 1.25;
 }
 
 .publicAllCommitteePage .ac-intro-text {
-  font-size: 0.96rem;
-  line-height: 1.72;
-  color: var(--ac-muted);
-  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ac-slate);
+  margin: 0 0 14px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .publicAllCommitteePage .ac-intro-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin-top: 18px;
 }
 
 .publicAllCommitteePage .ac-intro-chips span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 0.84rem;
-  font-weight: 500;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--ac-navy);
-  background: #f1f5f9;
-  border: 1px solid var(--ac-border);
-  padding: 6px 13px;
+  background: var(--ac-navy-soft);
+  border: 1px solid #cbd8eb;
+  padding: 8px 15px;
   border-radius: 999px;
 }
 
 .publicAllCommitteePage .ac-intro-chips svg {
   color: #d97706;
-  font-size: 0.85rem;
 }
 
-/* Directory Header & Search */
+.publicAllCommitteePage .ac-highlight-box {
+  height: 100%;
+  padding: 26px 24px;
+  border-radius: 16px;
+  background: #002147;
+  border-bottom: 4px solid var(--ac-gold);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(0, 33, 71, 0.14);
+}
+
+.publicAllCommitteePage .ac-highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--ac-gold);
+  color: var(--ac-navy);
+  font-size: 1.35rem;
+}
+
+.publicAllCommitteePage .ac-highlight-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.publicAllCommitteePage .ac-highlight-box p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* ==========================================================================
+   DIRECTORY HEADER, CONTROLS & SEARCH BAR
+   ========================================================================== */
 .publicAllCommitteePage .ac-board-head {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--ac-border);
 }
 
 .publicAllCommitteePage .ac-board-head p {
-  font-size: 0.92rem;
-  color: var(--ac-muted);
+  font-size: 16px;
+  color: var(--ac-slate);
   margin: 0;
+  line-height: 1.72;
+}
+
+.publicAllCommitteePage .ac-head-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .publicAllCommitteePage .ac-count-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: var(--ac-navy);
-  padding: 8px 14px;
+  background: var(--ac-navy);
+  color: #ffffff;
+  padding: 8px 15px;
   border-radius: 10px;
-  font-size: 0.88rem;
+  font-size: 13.5px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .publicAllCommitteePage .ac-count-chip strong {
   font-weight: 700;
+  color: var(--ac-gold);
+}
+
+.publicAllCommitteePage .ac-sort-select {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
   color: var(--ac-navy);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.publicAllCommitteePage .ac-sort-select:focus {
+  background: #ffffff;
+  border-color: var(--ac-navy);
+  box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.1);
 }
 
 .publicAllCommitteePage .ac-search-bar {
   margin-bottom: 22px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--ac-border);
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid var(--ac-border);
+  border-radius: 14px;
 }
 
 .publicAllCommitteePage .ac-search-box {
@@ -294,17 +524,18 @@
 .publicAllCommitteePage .ac-search-icon {
   position: absolute;
   left: 14px;
-  color: #64748b;
-  font-size: 0.95rem;
+  color: var(--ac-muted);
+  font-size: 0.92rem;
   pointer-events: none;
 }
 
 .publicAllCommitteePage .ac-search-box input {
   width: 100%;
-  padding: 10px 38px 10px 40px;
+  height: 44px;
+  padding: 10px 40px 10px 42px;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
-  font-size: 0.92rem;
+  font-size: 14.5px;
   color: var(--ac-text);
   background: #ffffff;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -319,146 +550,221 @@
 .publicAllCommitteePage .ac-search-clear-btn {
   position: absolute;
   right: 10px;
-  background: #e2e8f0;
+  background: transparent;
   border: none;
-  color: #334155;
-  width: 24px;
-  height: 24px;
+  color: var(--ac-muted);
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .publicAllCommitteePage .ac-search-clear-btn:hover {
-  background: #cbd5e1;
+  background: #e2e8f0;
+  color: var(--ac-text);
 }
 
-/* Committee List & Card */
+/* ==========================================================================
+   COMMITTEE LIST, CARDS & INLINE PDF PREVIEW
+   ========================================================================== */
 .publicAllCommitteePage .ac-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .publicAllCommitteePage .ac-card {
-  display: grid;
-  grid-template-columns: 52px 52px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-  background: #ffffff;
+  background: #f8fafc;
   border: 1px solid var(--ac-border);
   border-left: 4px solid var(--ac-navy);
-  border-radius: 12px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .publicAllCommitteePage .ac-card:hover {
+  background: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 33, 71, 0.08);
-  border-color: #cbd5e1;
+  box-shadow: 0 12px 26px rgba(0, 33, 71, 0.08);
+  border-color: #b8c9e0;
   border-left-color: var(--ac-gold);
+}
+
+.publicAllCommitteePage .ac-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+}
+
+.publicAllCommitteePage .ac-card-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
 }
 
 .publicAllCommitteePage .ac-number {
   width: 46px;
   height: 46px;
-  border-radius: 10px;
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
-  color: var(--ac-navy);
-  font-size: 0.85rem;
-  font-weight: 700;
+  border-radius: 11px;
+  background: var(--ac-navy);
+  color: var(--ac-gold);
+  border-bottom: 3px solid var(--ac-gold);
+  font-size: 13.5px;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .publicAllCommitteePage .ac-pdf-icon {
   width: 48px;
   height: 48px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: #dc2626;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
+  flex-shrink: 0;
 }
 
 .publicAllCommitteePage .ac-info {
+  flex: 1;
   min-width: 0;
 }
 
-.publicAllCommitteePage .ac-info > span {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.publicAllCommitteePage .ac-info-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.publicAllCommitteePage .ac-doc-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
   color: #b45309;
-  margin-bottom: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.publicAllCommitteePage .ac-updated-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--ac-slate);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .publicAllCommitteePage .ac-info h3 {
   margin: 0;
   color: var(--ac-navy);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  line-height: 1.38;
+  line-height: 1.4;
   word-break: break-word;
 }
 
 .publicAllCommitteePage .ac-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
+.publicAllCommitteePage .ac-preview-btn,
 .publicAllCommitteePage .ac-view-btn,
 .publicAllCommitteePage .ac-download-btn {
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 9px 14px;
+  padding: 8px 15px;
   border-radius: 9px;
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.2s ease;
 }
 
-.publicAllCommitteePage .ac-view-btn {
+.publicAllCommitteePage .ac-preview-btn {
   background: var(--ac-navy);
-  color: #ffffff;
   border: 1px solid var(--ac-navy);
+  color: #ffffff;
 }
 
-.publicAllCommitteePage .ac-view-btn:hover {
-  background: var(--ac-navy-dark);
-  color: var(--ac-gold);
+.publicAllCommitteePage .ac-preview-btn:hover {
+  background: #0b3366;
   transform: translateY(-1px);
 }
 
-.publicAllCommitteePage .ac-download-btn {
+.publicAllCommitteePage .ac-view-btn {
   background: #ffffff;
   color: var(--ac-navy);
   border: 1px solid #cbd5e1;
 }
 
-.publicAllCommitteePage .ac-download-btn:hover {
-  background: var(--ac-gold-soft);
-  border-color: var(--ac-gold);
-  color: var(--ac-navy);
+.publicAllCommitteePage .ac-view-btn:hover {
+  background: var(--ac-navy);
+  border-color: var(--ac-navy);
+  color: #ffffff;
   transform: translateY(-1px);
+}
+
+.publicAllCommitteePage .ac-download-btn {
+  background: var(--ac-gold);
+  color: var(--ac-navy-dark);
+  border: 1px solid var(--ac-gold);
+}
+
+.publicAllCommitteePage .ac-download-btn:hover {
+  background: #ffd04f;
+  border-color: #ffd04f;
+  color: var(--ac-navy-dark);
+  transform: translateY(-1px);
+}
+
+.publicAllCommitteePage .ac-preview-frame-wrap {
+  padding: 0 24px 24px;
+}
+
+.publicAllCommitteePage .ac-preview-iframe {
+  width: 100%;
+  height: 580px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  display: block;
+  background: #f1f5f9;
 }
 
 /* Empty State */
@@ -477,14 +783,14 @@
 }
 
 .publicAllCommitteePage .ac-empty h3 {
-  font-size: 1.12rem;
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--ac-navy);
   margin: 0 0 8px;
 }
 
 .publicAllCommitteePage .ac-empty p {
-  font-size: 0.92rem;
+  font-size: 15px;
   color: var(--ac-muted);
   max-width: 500px;
   margin: 0 auto 16px;
@@ -499,7 +805,7 @@
   border: none;
   border-radius: 999px;
   padding: 8px 16px;
-  font-size: 0.84rem;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -510,14 +816,14 @@
 }
 
 /* Pagination */
-.publicAllCommitteePage .ac-pagination-wrapper {
-  display: flex;
-  justify-content: center;
-  margin-top: 26px;
+.publicAllCommitteePage .ac-pagination-summary {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ac-muted);
 }
 
 .publicAllCommitteePage .ac-pagination-wrapper .pagination {
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
   margin-bottom: 0;
 }
@@ -527,7 +833,7 @@
   border: 1px solid #cbd5e1;
   color: var(--ac-navy);
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 13.5px;
   padding: 7px 13px;
 }
 
@@ -537,52 +843,115 @@
   color: var(--ac-navy);
 }
 
-.publicAllCommitteePage .ac-pagination-wrapper .page-item.active .page-link {
+.publicAllCommitteePage
+  .ac-pagination-wrapper
+  .page-item.active
+  .page-link {
   background: var(--ac-navy);
   border-color: var(--ac-navy);
-  color: #ffffff;
+  color: var(--ac-gold);
 }
 
-/* Bottom CTA Banner */
+/* ==========================================================================
+   BOTTOM CTA BANNER
+   ========================================================================== */
 .publicAllCommitteePage .ac-cta-banner {
-  background: var(--ac-navy);
+  background: #002147;
   color: #ffffff;
-  border-radius: 16px;
-  border-bottom: 3px solid var(--ac-gold);
-  padding: 28px 30px;
-  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.12);
+  border-radius: 18px;
+  border-bottom: 4px solid var(--ac-gold);
+  padding: 30px 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 12px 30px rgba(0, 33, 71, 0.14);
+}
+
+.publicAllCommitteePage .ac-cta-copy {
+  max-width: 660px;
 }
 
 .publicAllCommitteePage .ac-cta-badge {
-  display: inline-block;
-  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.8px;
   color: var(--ac-gold);
-  background: rgba(253, 185, 19, 0.14);
-  border: 1px solid rgba(253, 185, 19, 0.4);
-  padding: 4px 12px;
+  background: rgba(253, 185, 19, 0.18);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  padding: 5px 14px;
   border-radius: 999px;
   margin-bottom: 10px;
 }
 
 .publicAllCommitteePage .ac-cta-banner h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.45rem;
+  font-weight: 800;
   color: #ffffff;
   margin: 0 0 8px;
 }
 
 .publicAllCommitteePage .ac-cta-banner p {
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: #e2e8f0;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.9);
   margin: 0;
-  max-width: 860px;
+  max-width: 650px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-/* Responsive Breakpoints */
+.publicAllCommitteePage .ac-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.publicAllCommitteePage .ac-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 19px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+.publicAllCommitteePage .ac-cta-btn.is-gold {
+  background: var(--ac-gold);
+  color: var(--ac-navy-dark);
+}
+
+.publicAllCommitteePage .ac-cta-btn.is-gold:hover {
+  background: #ffd04f;
+  color: var(--ac-navy-dark);
+  transform: translateY(-2px);
+}
+
+.publicAllCommitteePage .ac-cta-btn.is-outline {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.publicAllCommitteePage .ac-cta-btn.is-outline:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--ac-gold);
+  color: var(--ac-gold);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Unified 92% / 94% / calc(100% - 24px))
+   ========================================================================== */
 @media (max-width: 992px) {
   .publicAllCommitteePage .ac-status,
   .publicAllCommitteePage .ac-hero,
@@ -591,14 +960,23 @@
     max-width: 92%;
   }
 
-  .publicAllCommitteePage .ac-card {
-    grid-template-columns: 46px 48px minmax(0, 1fr);
+  .publicAllCommitteePage .ac-hero {
+    padding: 36px 26px;
+  }
+
+  .publicAllCommitteePage .ac-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .publicAllCommitteePage .ac-card-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
   }
 
   .publicAllCommitteePage .ac-actions {
-    grid-column: 3;
+    width: 100%;
     justify-content: flex-start;
-    margin-top: 4px;
   }
 }
 
@@ -615,7 +993,16 @@
   }
 
   .publicAllCommitteePage .ac-hero {
-    padding: 36px 20px;
+    padding: 32px 20px;
+    border-radius: 14px;
+  }
+
+  .publicAllCommitteePage .ac-hero-content p,
+  .publicAllCommitteePage .ac-intro-text,
+  .publicAllCommitteePage .ac-board-head p,
+  .publicAllCommitteePage .ac-cta-banner p {
+    font-size: 15.5px;
+    line-height: 1.72;
   }
 
   .publicAllCommitteePage .ac-section-card,
@@ -623,17 +1010,25 @@
     padding: 22px 18px;
   }
 
+  .publicAllCommitteePage .ac-card-row {
+    padding: 18px;
+  }
+
+  .publicAllCommitteePage .ac-pdf-icon {
+    display: none;
+  }
+
+  .publicAllCommitteePage .ac-preview-frame-wrap {
+    padding: 0 18px 18px;
+  }
+
+  .publicAllCommitteePage .ac-preview-iframe {
+    height: 440px;
+  }
+
   .publicAllCommitteePage .ac-error-banner {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .publicAllCommitteePage .ac-actions {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    padding-top: 10px;
-    border-top: 1px solid #f1f5f9;
   }
 }
 
@@ -646,29 +1041,38 @@
   }
 
   .publicAllCommitteePage .ac-hero {
-    padding: 30px 16px;
+    padding: 28px 16px;
+  }
+
+  .publicAllCommitteePage .ac-hero-panel-stats {
+    grid-template-columns: 1fr;
   }
 
   .publicAllCommitteePage .ac-section-card,
   .publicAllCommitteePage .ac-cta-banner {
-    padding: 18px 14px;
-  }
-
-  .publicAllCommitteePage .ac-card {
-    grid-template-columns: 40px 42px minmax(0, 1fr);
-    gap: 12px;
-    padding: 16px;
-  }
-
-  .publicAllCommitteePage .ac-number,
-  .publicAllCommitteePage .ac-pdf-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 0.9rem;
+    padding: 20px 16px;
   }
 
   .publicAllCommitteePage .ac-actions {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .publicAllCommitteePage .ac-preview-btn,
+  .publicAllCommitteePage .ac-view-btn,
+  .publicAllCommitteePage .ac-download-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .publicAllCommitteePage .ac-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .publicAllCommitteePage .ac-cta-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 

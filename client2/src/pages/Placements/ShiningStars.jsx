@@ -1,14 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaAward,
+  FaBuilding,
   FaChevronLeft,
   FaChevronRight,
+  FaDownload,
   FaExclamationCircle,
   FaExpand,
   FaExternalLinkAlt,
-  FaGraduationCap,
-  FaStar,
   FaSyncAlt,
   FaTimes,
   FaTrophy,
@@ -21,6 +23,7 @@ const ShiningStars = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [batchFilter, setBatchFilter] = useState("All");
+  const [sortBy, setSortBy] = useState("order");
   const [selectedIndex, setSelectedIndex] = useState(null);
 
   const loadStars = useCallback(async () => {
@@ -59,7 +62,9 @@ const ShiningStars = () => {
         counts[b] = (counts[b] || 0) + 1;
       }
     }
-    const sortedKeys = Object.keys(counts).sort((a, b) => b.localeCompare(a));
+    const sortedKeys = Object.keys(counts).sort((a, b) =>
+      b.localeCompare(a, undefined, { numeric: true })
+    );
     return [
       { label: "All", count: stars.length },
       ...sortedKeys.map((label) => ({ label, count: counts[label] })),
@@ -67,9 +72,29 @@ const ShiningStars = () => {
   }, [stars]);
 
   const filteredStars = useMemo(() => {
-    if (batchFilter === "All") return stars;
-    return stars.filter((s) => s.batch?.trim() === batchFilter);
-  }, [stars, batchFilter]);
+    const base =
+      batchFilter === "All"
+        ? stars
+        : stars.filter((s) => s.batch?.trim() === batchFilter);
+
+    if (sortBy === "newest-batch") {
+      return [...base].sort((a, b) =>
+        String(b.batch || "").localeCompare(String(a.batch || ""), undefined, {
+          numeric: true,
+        })
+      );
+    }
+
+    if (sortBy === "oldest-batch") {
+      return [...base].sort((a, b) =>
+        String(a.batch || "").localeCompare(String(b.batch || ""), undefined, {
+          numeric: true,
+        })
+      );
+    }
+
+    return base;
+  }, [stars, batchFilter, sortBy]);
 
   const selectedStar =
     selectedIndex !== null && filteredStars[selectedIndex]
@@ -109,9 +134,87 @@ const ShiningStars = () => {
     };
   }, [selectedIndex, handleNext, handlePrev]);
 
+  const scrollToGallery = () => {
+    const el = document.getElementById("shining-stars-gallery");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const renderHero = () => (
+    <section className="shining-stars-hero">
+      <div className="shining-hero-grid">
+        <div className="shining-stars-heading">
+          <span className="shining-hero-eyebrow">
+            Student Achievements &amp; Hall of Fame
+          </span>
+          <h1>Shining Stars</h1>
+          <p>
+            Celebrating the outstanding placements, corporate offers, and
+            distinguished achievements of IMS Engineering College students.
+          </p>
+
+          <div className="shining-hero-actions">
+            <button
+              type="button"
+              className="shining-hero-btn is-primary"
+              onClick={scrollToGallery}
+            >
+              <FaTrophy /> Explore Achievers
+            </button>
+            <Link
+              to="/Placements/PlacementsRecords"
+              className="shining-hero-btn is-secondary"
+            >
+              Placement Records <FaArrowRight />
+            </Link>
+            <Link
+              to="/Placements/OurRecruiters"
+              className="shining-hero-btn is-secondary"
+            >
+              <FaBuilding /> Our Recruiters
+            </Link>
+          </div>
+        </div>
+
+        <aside
+          className="shining-hero-panel"
+          aria-label="Shining Stars Snapshot"
+        >
+          <div className="shining-hero-panel-head">
+            <span>Hall of Fame</span>
+            <span className="shining-hero-panel-pill">Achievers</span>
+          </div>
+
+          <div className="shining-hero-panel-stats">
+            <div className="shining-panel-stat">
+              <strong>{stars.length}</strong>
+              <span>Posters</span>
+            </div>
+            <div className="shining-panel-stat">
+              <strong>{Math.max(batchOptions.length - 1, 0)}</strong>
+              <span>Batches</span>
+            </div>
+            <div className="shining-panel-stat">
+              <strong>{batchOptions[1]?.label || "Live"}</strong>
+              <span>Latest Batch</span>
+            </div>
+          </div>
+
+          <p className="shining-hero-panel-note">
+            High-resolution placement recognition posters spotlighting milestone
+            corporate selections and top career breakthroughs at IMSEC.
+          </p>
+        </aside>
+      </div>
+    </section>
+  );
+
   if (loading) {
     return (
       <main className="shining-stars-page">
+        {renderHero()}
+
         <div className="shining-stars-loading">
           <Spinner animation="border" role="status" />
           <h3>Loading Shining Stars...</h3>
@@ -124,43 +227,14 @@ const ShiningStars = () => {
   return (
     <>
       <main className="shining-stars-page">
-        {/* ================= Hero Banner (90% Width, Centered, Simple Solid Navy) ================= */}
-        <section className="shining-stars-hero">
-          <div className="shining-stars-heading">
-            <span className="shining-hero-eyebrow">
-              STUDENT ACHIEVEMENTS &amp; HALL OF FAME
-            </span>
-            <h1>Shining Stars</h1>
-            <p>
-              Celebrating the outstanding placements, corporate offers, and
-              distinguished achievements of IMS Engineering College students.
-            </p>
-
-            <div className="shining-hero-meta">
-              <span>
-                <FaTrophy />
-                <strong>{stars.length}</strong> Featured Achievers
-              </span>
-              {batchOptions.length > 1 && (
-                <span>
-                  <FaGraduationCap />
-                  <strong>{batchOptions.length - 1}</strong>{" "}
-                  {batchOptions.length - 1 === 1 ? "Batch" : "Batches"}
-                </span>
-              )}
-              <span>
-                <FaStar />
-                Hall of Excellence
-              </span>
-            </div>
-          </div>
-        </section>
+        {/* ================= Hero Banner (Solid #002147 Navy + 2-Col Snapshot Panel) ================= */}
+        {renderHero()}
 
         {/* ================= Main Content Area (90% Width) ================= */}
         <div className="shining-stars-content">
           <div className="shining-stars-container">
             {error && (
-              <div className="shining-error-banner">
+              <div className="shining-error-banner" role="alert">
                 <div className="shining-error-text">
                   <FaExclamationCircle />
                   <span>{error}</span>
@@ -176,11 +250,11 @@ const ShiningStars = () => {
             )}
 
             {/* ================= Gallery Section ================= */}
-            <section className="shining-section">
+            <section id="shining-stars-gallery" className="shining-section">
               <div className="shining-section-head-row">
-                <div>
+                <div className="shining-section-intro">
                   <span className="shining-section-eyebrow">
-                    PLACEMENT ROLL OF HONOUR
+                    Placement Roll of Honour
                   </span>
                   <h2>Featured Student Achievers</h2>
                   <p>
@@ -189,12 +263,30 @@ const ShiningStars = () => {
                   </p>
                 </div>
 
-                <div className="shining-count-chip">
-                  <FaAward />
-                  <span>
-                    Showing <strong>{filteredStars.length}</strong> of{" "}
-                    {stars.length}
-                  </span>
+                <div className="shining-head-controls">
+                  <div className="shining-count-chip">
+                    <FaAward />
+                    <span>
+                      Showing <strong>{filteredStars.length}</strong> of{" "}
+                      {stars.length}
+                    </span>
+                  </div>
+
+                  {stars.length > 1 && (
+                    <select
+                      className="shining-sort-select"
+                      value={sortBy}
+                      onChange={(e) => {
+                        setSortBy(e.target.value);
+                        setSelectedIndex(null);
+                      }}
+                      aria-label="Sort shining stars"
+                    >
+                      <option value="order">Featured Order</option>
+                      <option value="newest-batch">Newest Batch</option>
+                      <option value="oldest-batch">Oldest Batch</option>
+                    </select>
+                  )}
                 </div>
               </div>
 
@@ -219,16 +311,17 @@ const ShiningStars = () => {
                     </button>
                   ))}
 
-                  {batchFilter !== "All" && (
+                  {(batchFilter !== "All" || sortBy !== "order") && (
                     <button
                       type="button"
                       className="shining-reset-btn"
                       onClick={() => {
                         setBatchFilter("All");
+                        setSortBy("order");
                         setSelectedIndex(null);
                       }}
                     >
-                      Clear Filter
+                      <FaTimes /> Reset
                     </button>
                   )}
                 </div>
@@ -236,7 +329,7 @@ const ShiningStars = () => {
 
               {filteredStars.length === 0 ? (
                 <div className="shining-stars-empty">
-                  <FaStar />
+                  <FaTrophy />
                   <h3>
                     {stars.length === 0
                       ? "No Shining Stars Available Yet"
@@ -310,23 +403,47 @@ const ShiningStars = () => {
               )}
             </section>
 
-            {/* ================= Bottom CTA Banner ================= */}
-            <div className="shining-cta-banner">
-              <span className="shining-cta-badge">
-                EXCELLENCE IN PLACEMENTS
-              </span>
-              <h3>Inspiring the Next Generation of Engineers</h3>
-              <p>
-                IMSEC nurtures technical mastery, competitive readiness, and
-                industry partnerships that help students secure landmark career
-                launches year after year.
-              </p>
-            </div>
+            {/* ================= Bottom CTA Banner + Cross-Links ================= */}
+            <section className="shining-cta-banner">
+              <div className="shining-cta-copy">
+                <span className="shining-cta-badge">
+                  Excellence in Placements
+                </span>
+                <h3>Inspiring the Next Generation of Engineers</h3>
+                <p>
+                  IMSEC nurtures technical mastery, competitive readiness, and
+                  industry partnerships that help students secure landmark
+                  career launches year after year.
+                </p>
+              </div>
+
+              <div className="shining-cta-actions">
+                <Link
+                  to="/Placements/PlacementsRecords"
+                  className="shining-cta-btn is-gold"
+                >
+                  <span>Placement Records</span>
+                  <FaArrowRight />
+                </Link>
+                <Link
+                  to="/Placements/OurRecruiters"
+                  className="shining-cta-btn is-outline"
+                >
+                  <span>Our Recruiters</span>
+                </Link>
+                <Link
+                  to="/Placements/CDCTeam"
+                  className="shining-cta-btn is-outline"
+                >
+                  <span>CDC Team</span>
+                </Link>
+              </div>
+            </section>
           </div>
         </div>
       </main>
 
-      {/* ================= Lightbox Modal with Prev / Next Navigation ================= */}
+      {/* ================= Lightbox Modal with Navigation ================= */}
       {selectedStar && (
         <div
           className="shining-star-modal"
@@ -352,6 +469,17 @@ const ShiningStars = () => {
               </div>
 
               <div className="shining-modal-actions">
+                <a
+                  href={selectedStar.image}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shining-modal-open-btn"
+                  aria-label="Download achievement poster"
+                >
+                  <FaDownload />
+                  <span>Download</span>
+                </a>
                 <a
                   href={selectedStar.image}
                   target="_blank"

@@ -1,22 +1,31 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+/* ==========================================================================
+   Auditorium Page CSS — IMSEC Theme (#002147 / #fdb913)
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 
 .auditorium-page {
   --aud-navy: #002147;
-  --aud-navy-dark: #001733;
+  --aud-navy-dark: #001530;
   --aud-gold: #fdb913;
   --aud-gold-soft: #fef7e0;
   --aud-bg: #f8fafc;
   --aud-surface: #ffffff;
   --aud-border: #e2e8f0;
-  --aud-text: #1e293b;
-  --aud-muted: #475569;
+  --aud-text: #172033;
+  --aud-muted: #334155;
 
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", "Segoe UI", sans-serif;
   background-color: var(--aud-bg);
   color: var(--aud-text);
   min-height: 100vh;
   padding: 28px 0 64px;
   overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.auditorium-page * {
+  box-sizing: border-box;
 }
 
 /* Loading State */
@@ -47,88 +56,208 @@
 }
 
 .auditorium-page .auditorium-status p {
-  font-size: 0.95rem;
+  font-size: 15px;
   color: var(--aud-muted);
   margin: 0;
 }
 
-/* Hero Banner — 90% Unified Width, Centered Solid #002147 Navy */
+/* ==========================================================================
+   HERO BANNER (Solid #002147 Navy + 2-Col Venue Snapshot Panel)
+   ========================================================================== */
 .auditorium-page .auditorium-hero {
+  position: relative;
   width: 90%;
   max-width: 90%;
-  margin: 0 auto 28px;
-  background-color: var(--aud-navy);
+  margin: 0 auto 24px;
+  background: #002147;
   background-image: none;
   color: #ffffff;
-  border-radius: 16px;
+  border-radius: 18px;
   border-bottom: 3px solid var(--aud-gold);
-  padding: 48px 32px;
-  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.14);
+  padding: 44px 40px;
+  box-shadow: 0 12px 30px rgba(0, 33, 71, 0.14);
+  overflow: hidden;
+}
+
+.auditorium-page .auditorium-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.9fr);
+  gap: 32px;
+  align-items: center;
 }
 
 .auditorium-page .auditorium-hero-content {
-  max-width: 820px;
-  margin: 0 auto;
-  text-align: center;
+  text-align: left;
 }
 
 .auditorium-page .auditorium-hero-eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--aud-gold);
   background: rgba(253, 185, 19, 0.14);
-  border: 1px solid rgba(253, 185, 19, 0.4);
-  padding: 5px 14px;
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  padding: 6px 16px;
   border-radius: 999px;
   margin-bottom: 14px;
 }
 
+.auditorium-page .auditorium-hero-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aud-gold);
+}
+
 .auditorium-page .auditorium-hero-content h1 {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
+  font-weight: 800;
   color: #ffffff;
   margin: 0 0 12px;
-  line-height: 1.2;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
 }
 
 .auditorium-page .auditorium-hero-content p {
-  font-size: 1rem;
-  line-height: 1.65;
-  color: #e2e8f0;
-  margin: 0 auto 22px;
-  max-width: 720px;
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 22px;
+  max-width: 680px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.auditorium-page .auditorium-hero-meta {
+.auditorium-page .auditorium-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
 }
 
-.auditorium-page .auditorium-hero-meta span {
+.auditorium-page .auditorium-hero-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #f8fafc;
+  gap: 9px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auditorium-page .auditorium-hero-btn-primary {
+  background: var(--aud-gold);
+  color: var(--aud-navy-dark);
+  box-shadow: 0 8px 20px rgba(253, 185, 19, 0.26);
+}
+
+.auditorium-page .auditorium-hero-btn-primary:hover {
+  background: #ffd04f;
+  color: var(--aud-navy-dark);
+  transform: translateY(-2px);
+}
+
+.auditorium-page .auditorium-hero-btn-outline {
   background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.auditorium-page .auditorium-hero-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--aud-gold);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Right Glass Venue Snapshot Panel */
+.auditorium-page .auditorium-hero-panel {
+  background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 7px 14px;
+  border-radius: 16px;
+  padding: 22px;
+  backdrop-filter: blur(8px);
+}
+
+.auditorium-page .auditorium-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #ffffff;
+}
+
+.auditorium-page .auditorium-hero-panel-pill {
+  padding: 4px 10px;
   border-radius: 999px;
-}
-
-.auditorium-page .auditorium-hero-meta svg {
+  background: rgba(253, 185, 19, 0.18);
+  border: 1px solid rgba(253, 185, 19, 0.45);
   color: var(--aud-gold);
-  font-size: 0.92rem;
-  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
-/* Main Content Wrapper — 90% Unified Width */
+.auditorium-page .auditorium-hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.auditorium-page .auditorium-panel-stat {
+  background: rgba(0, 21, 48, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.auditorium-page .auditorium-panel-stat strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--aud-gold);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.auditorium-page .auditorium-panel-stat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.auditorium-page .auditorium-hero-panel-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* ==========================================================================
+   MAIN CONTENT WRAPPER — 90% Unified Width
+   ========================================================================== */
 .auditorium-page .auditorium-content {
   width: 90%;
   max-width: 90%;
@@ -159,7 +288,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.92rem;
+  font-size: 14.5px;
   font-weight: 500;
 }
 
@@ -172,7 +301,7 @@
   border: none;
   border-radius: 8px;
   padding: 8px 14px;
-  font-size: 0.85rem;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
@@ -203,10 +332,10 @@
 
 .auditorium-page .auditorium-section-eyebrow {
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.9px;
   color: var(--aud-navy);
   background: var(--aud-gold-soft);
   border: 1px solid rgba(253, 185, 19, 0.45);
@@ -216,10 +345,10 @@
 }
 
 .auditorium-page .auditorium-section-card h2 {
-  font-size: 1.48rem;
+  font-size: 1.55rem;
   font-weight: 700;
   color: var(--aud-navy);
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 
 .auditorium-page .auditorium-section-card h2 span {
@@ -227,21 +356,23 @@
 }
 
 .auditorium-page .auditorium-text {
-  font-size: 0.95rem;
-  line-height: 1.7;
+  font-size: 16px;
+  line-height: 1.78;
   color: var(--aud-muted);
   margin: 0 0 14px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .auditorium-page .auditorium-section-head {
   text-align: center;
-  max-width: 680px;
-  margin: 0 auto 24px;
+  max-width: 720px;
+  margin: 0 auto 26px;
 }
 
 .auditorium-page .auditorium-section-head p {
-  font-size: 0.94rem;
-  line-height: 1.65;
+  font-size: 15.5px;
+  line-height: 1.72;
   color: var(--aud-muted);
   margin: 0;
 }
@@ -250,25 +381,25 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .auditorium-page .auditorium-intro-chips span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 0.84rem;
-  font-weight: 500;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--aud-navy);
   background: #f1f5f9;
   border: 1px solid var(--aud-border);
-  padding: 6px 13px;
+  padding: 7px 14px;
   border-radius: 999px;
 }
 
 .auditorium-page .auditorium-intro-chips svg {
   color: #d97706;
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 
 /* Intro Media */
@@ -302,13 +433,13 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: linear-gradient(135deg, #002147, #0b3466);
+  background: var(--aud-navy);
   color: var(--aud-gold);
   font-size: 3rem;
 }
 
 .auditorium-page .auditorium-intro-placeholder span {
-  font-size: 0.92rem;
+  font-size: 15px;
   font-weight: 600;
   color: #ffffff;
 }
@@ -322,7 +453,7 @@
   padding: 10px 16px;
   border-radius: 10px;
   border-left: 4px solid var(--aud-gold);
-  background: rgba(0, 33, 71, 0.9);
+  background: rgba(0, 33, 71, 0.92);
   color: #ffffff;
 }
 
@@ -332,7 +463,7 @@
 }
 
 .auditorium-page .auditorium-image-badge span {
-  font-size: 0.78rem;
+  font-size: 12.5px;
   color: var(--aud-gold);
 }
 
@@ -350,8 +481,8 @@
   padding: 18px 14px;
   text-align: center;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .auditorium-page .auditorium-stat-icon {
@@ -362,8 +493,8 @@
 
 .auditorium-page .auditorium-stat-card strong {
   display: block;
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-size: 1.8rem;
+  font-weight: 800;
   color: #ffffff;
   line-height: 1.2;
 }
@@ -371,7 +502,7 @@
 .auditorium-page .auditorium-stat-card span {
   display: block;
   margin-top: 4px;
-  font-size: 0.85rem;
+  font-size: 13.5px;
   color: #e2e8f0;
   font-weight: 500;
 }
@@ -381,6 +512,7 @@
   height: 100%;
   padding: 24px 20px;
   border: 1px solid var(--aud-border);
+  border-top: 3px solid var(--aud-gold);
   border-radius: 14px;
   background: #f8fafc;
   text-align: center;
@@ -392,7 +524,7 @@
   background: #ffffff;
   transform: translateY(-3px);
   border-color: var(--aud-gold);
-  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.08);
+  box-shadow: 0 12px 26px rgba(0, 33, 71, 0.09);
 }
 
 .auditorium-page .auditorium-feature-icon {
@@ -407,7 +539,8 @@
   border: 1px solid #dbeafe;
   color: var(--aud-navy);
   font-size: 1.35rem;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .auditorium-page .auditorium-feature-card:hover .auditorium-feature-icon {
@@ -417,17 +550,19 @@
 }
 
 .auditorium-page .auditorium-feature-card h4 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--aud-navy);
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
 .auditorium-page .auditorium-feature-card p {
   margin: 0;
   color: var(--aud-muted);
-  font-size: 0.87rem;
-  line-height: 1.62;
+  font-size: 14.5px;
+  line-height: 1.68;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* Facility Cards */
@@ -467,15 +602,17 @@
 .auditorium-page .auditorium-facility-card h4 {
   margin: 0 0 6px;
   color: var(--aud-navy);
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   font-weight: 700;
 }
 
 .auditorium-page .auditorium-facility-card p {
   margin: 0;
   color: var(--aud-muted);
-  font-size: 0.86rem;
-  line-height: 1.6;
+  font-size: 14.5px;
+  line-height: 1.66;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* Uses & Rules */
@@ -494,7 +631,7 @@
   border-radius: 10px;
   background: #f8fafc;
   border: 1px solid var(--aud-border);
-  font-size: 0.86rem;
+  font-size: 14px;
   font-weight: 500;
   color: var(--aud-text);
 }
@@ -515,7 +652,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 11px 14px;
+  padding: 12px 14px;
   border-radius: 10px;
   background: #f8fafc;
   border: 1px solid var(--aud-border);
@@ -530,16 +667,18 @@
   border-radius: 8px;
   background: var(--aud-navy);
   color: var(--aud-gold);
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .auditorium-page .auditorium-rule-item p {
   margin: 2px 0 0;
-  font-size: 0.89rem;
-  line-height: 1.58;
+  font-size: 14.5px;
+  line-height: 1.65;
   color: var(--aud-text);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* Gallery Grid */
@@ -555,7 +694,7 @@
   border: 1px solid var(--aud-border);
   border-radius: 12px;
   overflow: hidden;
-  height: 215px;
+  height: 220px;
   background: #ffffff;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(0, 33, 71, 0.08);
@@ -573,10 +712,24 @@
   transform: scale(1.05);
 }
 
+.auditorium-page .auditorium-gallery-index {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 33, 71, 0.9);
+  color: var(--aud-gold);
+  border: 1px solid rgba(253, 185, 19, 0.5);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
 .auditorium-page .auditorium-gallery-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 33, 71, 0.75), transparent 55%);
+  background: linear-gradient(to top, rgba(0, 33, 71, 0.78), transparent 55%);
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -587,18 +740,18 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(0, 33, 71, 0.9);
+  background: rgba(0, 33, 71, 0.92);
   color: var(--aud-gold);
   border: 1px solid rgba(253, 185, 19, 0.55);
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 600;
 }
 
 /* FAQ Accordion */
 .auditorium-page .auditorium-faq-wrapper {
-  max-width: 900px;
+  max-width: 920px;
   margin: 0 auto;
 }
 
@@ -611,7 +764,7 @@
 }
 
 .auditorium-page .accordion-button {
-  font-size: 0.96rem;
+  font-size: 15.5px;
   font-weight: 600;
   color: var(--aud-navy);
   background: #ffffff;
@@ -625,50 +778,103 @@
 }
 
 .auditorium-page .accordion-body {
-  font-size: 0.91rem;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.72;
   color: var(--aud-muted);
   padding: 16px 20px;
   border-top: 1px solid var(--aud-border);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-/* Bottom CTA Banner */
+/* Bottom CTA Banner + Cross-Links */
 .auditorium-page .auditorium-cta-banner {
   background: var(--aud-navy);
   color: #ffffff;
   border-radius: 16px;
   border-bottom: 3px solid var(--aud-gold);
-  padding: 28px 30px;
-  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.12);
+  padding: 32px 34px;
+  box-shadow: 0 10px 26px rgba(0, 33, 71, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.auditorium-page .auditorium-cta-content {
+  flex: 1 1 520px;
 }
 
 .auditorium-page .auditorium-cta-badge {
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.9px;
   color: var(--aud-gold);
   background: rgba(253, 185, 19, 0.14);
-  border: 1px solid rgba(253, 185, 19, 0.4);
-  padding: 4px 12px;
+  border: 1px solid rgba(253, 185, 19, 0.42);
+  padding: 5px 12px;
   border-radius: 999px;
   margin-bottom: 10px;
 }
 
 .auditorium-page .auditorium-cta-banner h3 {
-  font-size: 1.25rem;
+  font-size: 1.38rem;
   font-weight: 700;
   color: #ffffff;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
 
 .auditorium-page .auditorium-cta-banner p {
-  font-size: 0.94rem;
-  line-height: 1.65;
+  font-size: 15.5px;
+  line-height: 1.75;
   color: #e2e8f0;
   margin: 0;
-  max-width: 860px;
+  max-width: 780px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.auditorium-page .auditorium-cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.auditorium-page .auditorium-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--aud-gold);
+  color: var(--aud-navy-dark);
+  border: 1px solid var(--aud-gold);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.auditorium-page .auditorium-cta-btn:hover {
+  background: #ffd04f;
+  color: var(--aud-navy-dark);
+  transform: translateY(-2px);
+}
+
+.auditorium-page .auditorium-cta-btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.auditorium-page .auditorium-cta-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--aud-gold);
+  color: #ffffff;
 }
 
 /* Gallery Lightbox */
@@ -676,19 +882,45 @@
   position: fixed;
   inset: 0;
   z-index: 2060;
-  background: rgba(0, 17, 38, 0.9);
+  background: rgba(0, 17, 38, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
 }
 
-.auditorium-page .auditorium-lightbox img {
+.auditorium-page .auditorium-lightbox-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   max-width: 90%;
-  max-height: 85vh;
+}
+
+.auditorium-page .auditorium-lightbox-stage img {
+  max-width: 100%;
+  max-height: 78vh;
   border-radius: 12px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   border: 2px solid rgba(253, 185, 19, 0.55);
+}
+
+.auditorium-page .auditorium-lightbox-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.auditorium-page .auditorium-lightbox-caption strong {
+  color: var(--aud-gold);
 }
 
 .auditorium-page .auditorium-lightbox-close,
@@ -732,13 +964,19 @@
   color: var(--aud-navy);
 }
 
-/* Responsive Breakpoints */
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
 @media (max-width: 992px) {
   .auditorium-page .auditorium-status,
   .auditorium-page .auditorium-hero,
   .auditorium-page .auditorium-content {
     width: 92%;
     max-width: 92%;
+  }
+
+  .auditorium-page .auditorium-hero-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -755,7 +993,13 @@
   }
 
   .auditorium-page .auditorium-hero {
-    padding: 36px 20px;
+    padding: 34px 20px;
+  }
+
+  .auditorium-page .auditorium-hero-content p,
+  .auditorium-page .auditorium-text {
+    font-size: 15.5px;
+    line-height: 1.72;
   }
 
   .auditorium-page .auditorium-section-card,
@@ -783,7 +1027,11 @@
   }
 
   .auditorium-page .auditorium-hero {
-    padding: 30px 16px;
+    padding: 28px 16px;
+  }
+
+  .auditorium-page .auditorium-hero-panel-stats {
+    grid-template-columns: 1fr;
   }
 
   .auditorium-page .auditorium-section-card,
@@ -803,10 +1051,12 @@
     animation: none !important;
   }
 
+  .auditorium-page .auditorium-intro-media:hover .auditorium-intro-image,
   .auditorium-page .auditorium-feature-card:hover,
   .auditorium-page .auditorium-facility-card:hover,
-  .auditorium-page .auditorium-intro-media:hover .auditorium-intro-image,
   .auditorium-page .auditorium-gallery-item:hover img,
+  .auditorium-page .auditorium-hero-btn:hover,
+  .auditorium-page .auditorium-cta-btn:hover,
   .auditorium-page .auditorium-retry-btn:hover {
     transform: none !important;
   }

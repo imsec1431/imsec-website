@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { Alert, Button, Spinner } from "react-bootstrap";
 import {
+  FaArrowRight,
   FaCheck,
   FaCheckCircle,
   FaCopy,
@@ -203,6 +205,22 @@ const PaymentProcedure = () => {
     },
   ];
 
+  const populatedBankFields = bankRows.filter(
+    (row) => String(row.value || "").trim().length > 0,
+  ).length;
+
+  const activeChannelsCount =
+    (erpUrl ? 1 : 0) +
+    (paymentProcedure.qrCodeUrl ? 1 : 0) +
+    (populatedBankFields > 0 ? 1 : 0);
+
+  const scrollToSection = (sectionId) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   /* =========================================================
      PAGE
   ========================================================= */
@@ -210,19 +228,107 @@ const PaymentProcedure = () => {
   return (
     <div className="payment-procedure-public-page">
       {/* ===================================================
-          HERO
+          HERO / FIRST SECTION (Solid Navy #002147 + Gold Accent)
       =================================================== */}
 
-      <section className="payment-procedure-public-hero">
-        <div className="payment-procedure-public-hero-container text-center">
-          <span className="payment-public-eyebrow text-center">ADMISSIONS</span>
+      <section
+        className="payment-procedure-public-hero"
+        aria-labelledby="payment-procedure-title"
+      >
+        <div className="payment-hero-grid">
+          <div className="payment-procedure-public-hero-container">
+            <span className="payment-public-eyebrow">
+              Admissions • Fee Payment
+            </span>
 
-          <h1 className="text-center">Payment Procedure</h1>
+            <h1 id="payment-procedure-title">Payment Procedure</h1>
 
-          <p className="text-center">
-            Follow the payment instructions below for making your academic or
-            hostel fee payment.
-          </p>
+            <p className="payment-hero-subtitle">
+              Online ERP Fee Portal, Scan &amp; Pay QR, and RTGS / NEFT Bank
+              Transfer Details
+            </p>
+
+            <p className="payment-hero-lead">
+              Follow the official payment instructions below for making your
+              academic or hostel fee payment at IMS Engineering College using the
+              online transaction portal, QR code, or verified institutional bank
+              account details.
+            </p>
+
+            <div className="payment-hero-actions">
+              <button
+                type="button"
+                className="payment-hero-btn is-primary"
+                onClick={() => scrollToSection("payment-bank-section")}
+              >
+                <span>Bank Account Details</span>
+                <FaArrowRight aria-hidden="true" />
+              </button>
+
+              {erpUrl && (
+                <button
+                  type="button"
+                  className="payment-hero-btn is-secondary"
+                  onClick={() =>
+                    window.open(erpUrl, "_blank", "noopener,noreferrer")
+                  }
+                >
+                  <span>ERP Portal</span>
+                  <FaExternalLinkAlt aria-hidden="true" />
+                </button>
+              )}
+
+              <Link
+                to="/Admissions/FeeStructure"
+                className="payment-hero-btn is-secondary"
+              >
+                Fee Structure
+              </Link>
+
+              <Link
+                to="/Admissions/ApplyforAdmission"
+                className="payment-hero-btn is-secondary"
+              >
+                Apply for Admission
+              </Link>
+            </div>
+          </div>
+
+          <aside
+            className="payment-hero-panel"
+            aria-label="Payment procedure overview"
+          >
+            <div className="payment-hero-panel-header">
+              <span className="payment-hero-panel-kicker">
+                Payment Channels
+              </span>
+              <h2>Transaction Snapshot</h2>
+            </div>
+
+            <div className="payment-hero-stats">
+              <div className="payment-hero-stat">
+                <strong>{activeChannelsCount}</strong>
+                <span>Active Payment Modes</span>
+              </div>
+              <div className="payment-hero-stat">
+                <strong>
+                  {populatedBankFields}/{bankRows.length}
+                </strong>
+                <span>Bank Account Fields</span>
+              </div>
+              <div className="payment-hero-stat">
+                <strong>
+                  {paymentProcedure.qrCodeUrl ? "Ready" : "Not Set"}
+                </strong>
+                <span>Scan &amp; Pay QR</span>
+              </div>
+            </div>
+
+            <p className="payment-hero-panel-note">
+              After completing your transaction, upload your payment confirmation
+              details on the ERP / Portal using the Online Transaction option.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -231,7 +337,10 @@ const PaymentProcedure = () => {
             ONLINE TRANSACTION
         =================================================== */}
 
-        <section className="payment-online-section">
+        <section
+          id="payment-online-section"
+          className="payment-online-section"
+        >
           <div className="payment-online-content">
             <span className="payment-section-label">
               FOR ONLINE TRANSACTION
@@ -289,7 +398,7 @@ const PaymentProcedure = () => {
             BANK DETAILS
         =================================================== */}
 
-        <section className="payment-bank-section">
+        <section id="payment-bank-section" className="payment-bank-section">
           <div className="payment-section-heading">
             <div className="payment-heading-left">
               <div className="payment-heading-icon" aria-hidden="true">

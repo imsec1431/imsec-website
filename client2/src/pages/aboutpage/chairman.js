@@ -234,11 +234,6 @@ const ChairmanMessage = () => {
                 <div className="cm-message-paragraphs">
                   {renderMessage(chairman?.message)}
                 </div>
-
-                <div className="cm-signature">
-                  <strong>{chairmanName}</strong>
-                  <span>Chairman, IMS Society</span>
-                </div>
               </div>
             </div>
           </section>

@@ -1,12 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaBookOpen,
-  FaChevronUp,
   FaDownload,
   FaExternalLinkAlt,
-  FaEye,
-  FaFilePdf,
   FaSearch,
   FaSyncAlt,
   FaTimes,
@@ -19,7 +18,6 @@ import "./LearningDevelopmentCentre.css";
 const LearningDevelopmentCentre = () => {
   const [documents, setDocuments] = useState([]);
   const [searchText, setSearchText] = useState("");
-  const [previewId, setPreviewId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -65,40 +63,108 @@ const LearningDevelopmentCentre = () => {
     );
   }, [documents, searchText]);
 
+  const withPdfCount = useMemo(
+    () => documents.filter((item) => Boolean(item?.pdfLink)).length,
+    [documents],
+  );
+
+  const scrollToResources = () => {
+    const el = document.getElementById("ldc-resources-section");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   /* =========================================================
      RENDER
   ========================================================= */
 
   return (
-    <div className="publicLearningDevelopmentCentre">
+    <main className="publicLearningDevelopmentCentre">
       {/* =====================================================
-          HERO (90% WIDTH)
+          HERO (Solid #002147 + 2-Col Resource Snapshot, 90% Width)
       ===================================================== */}
 
       <section className="ldcHero">
-        <div className="ldcHeroContainer text-center">
-          <span className="ldcEyebrow">ACADEMICS</span>
+        <div className="ldcHeroGrid">
+          <div className="ldcHeroContainer">
+            <span className="ldcEyebrow">
+              ACADEMICS • SKILL &amp; RESOURCE HUB
+            </span>
 
-          <h1 className="text-center">Learning Development Centre</h1>
+            <h1>Learning Development Centre</h1>
 
-          <p className="text-center">
-            Access important Learning Development Centre documents, guidelines,
-            and academic resources provided by IMSEC.
-          </p>
+            <p className="ldcHeroSubtitle">
+              Academic Guidelines, Training Modules &amp; Learning Resources
+            </p>
 
-          {documents.length > 0 && (
-            <div className="ldcHeroMeta">
-              <span>
-                <FaFilePdf aria-hidden="true" />
-                <strong>{documents.length}</strong>{" "}
-                {documents.length === 1 ? "Document" : "Documents"} Published
-              </span>
+            <p className="ldcHeroLead">
+              Access official Learning Development Centre guidelines,
+              capability-building modules, academic handbooks, and curated
+              training resources supporting continuous growth at IMS Engineering
+              College.
+            </p>
+
+            <div className="ldcHeroActions">
+              <button
+                type="button"
+                className="ldcHeroBtn is-primary"
+                onClick={scrollToResources}
+              >
+                <span>Resource Archive</span>
+                <FaArrowRight />
+              </button>
+              <Link
+                to="/Academics/teaching-learning-process"
+                className="ldcHeroBtn is-secondary"
+              >
+                <span>Teaching-Learning</span>
+              </Link>
+              <Link to="/Academics/courses" className="ldcHeroBtn is-secondary">
+                <span>Offered Courses</span>
+              </Link>
+              <Link
+                to="/Academics/AcademicCalendar"
+                className="ldcHeroBtn is-secondary"
+              >
+                <span>Academic Calendar</span>
+              </Link>
             </div>
-          )}
+          </div>
+
+          <aside
+            className="ldcHeroPanel"
+            aria-label="Learning Development Centre Snapshot"
+          >
+            <div className="ldcHeroPanelHead">
+              <span>RESOURCE SNAPSHOT</span>
+              <span className="ldcHeroPanelPill">LIVE ARCHIVE</span>
+            </div>
+
+            <div className="ldcHeroPanelStats">
+              <div className="ldcPanelStat">
+                <strong>{documents.length}</strong>
+                <span>Documents</span>
+              </div>
+              <div className="ldcPanelStat">
+                <strong>{withPdfCount}</strong>
+                <span>PDF Files</span>
+              </div>
+              <div className="ldcPanelStat">
+                <strong>{filteredDocuments.length}</strong>
+                <span>Shown</span>
+              </div>
+            </div>
+
+            <p className="ldcHeroPanelNote">
+              Filter documents by title below or open and download official
+              Learning Development Centre PDF handbooks directly.
+            </p>
+          </aside>
         </div>
       </section>
 
-      <div className="ldcContainer">
+      <div className="ldcContainer" id="ldc-resources-section">
         <section className="ldcSection">
           {/* LOADING */}
           {loading && (
@@ -192,15 +258,9 @@ const LearningDevelopmentCentre = () => {
                 <div className="ldcDocumentList">
                   {filteredDocuments.map((item, index) => {
                     const docId = item._id || `${item.title}-${index}`;
-                    const isPreviewOpen = previewId === docId;
 
                     return (
-                      <article
-                        className={`ldcDocumentCard ${
-                          isPreviewOpen ? "is-preview-open" : ""
-                        }`}
-                        key={docId}
-                      >
+                      <article className="ldcDocumentCard" key={docId}>
                         <div className="ldcDocumentRow">
                           <div className="ldcDocumentLeft">
                             <div className="ldcDocumentNumber">
@@ -219,29 +279,6 @@ const LearningDevelopmentCentre = () => {
 
                           {item.pdfLink && (
                             <div className="ldcDocumentActions">
-                              <button
-                                type="button"
-                                className={`ldcPreviewButton ${
-                                  isPreviewOpen ? "is-open" : ""
-                                }`}
-                                onClick={() =>
-                                  setPreviewId((prev) =>
-                                    prev === docId ? null : docId,
-                                  )
-                                }
-                                aria-expanded={isPreviewOpen}
-                              >
-                                {isPreviewOpen ? (
-                                  <>
-                                    <FaChevronUp /> Hide Preview
-                                  </>
-                                ) : (
-                                  <>
-                                    <FaEye /> Preview PDF
-                                  </>
-                                )}
-                              </button>
-
                               <a
                                 href={item.pdfLink}
                                 target="_blank"
@@ -266,15 +303,6 @@ const LearningDevelopmentCentre = () => {
                             </div>
                           )}
                         </div>
-
-                        {isPreviewOpen && item.pdfLink && (
-                          <div className="ldcPreviewFrame">
-                            <iframe
-                              src={item.pdfLink}
-                              title={item.title || "Learning Development Centre PDF"}
-                            />
-                          </div>
-                        )}
                       </article>
                     );
                   })}
@@ -284,7 +312,7 @@ const LearningDevelopmentCentre = () => {
           )}
         </section>
       </div>
-    </div>
+    </main>
   );
 };
 

@@ -7,7 +7,6 @@ import {
   FaExternalLinkAlt,
   FaUniversity,
   FaCalendarAlt,
-  FaShieldAlt,
   FaArrowRight,
   FaTimes,
   FaFolderOpen,
@@ -110,31 +109,108 @@ const Approvals = () => {
     });
   }, [documents, activeFilter, searchQuery]);
 
+  const scrollToDocuments = () => {
+    const target = document.getElementById("approvals-documents");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const handleQuickFilter = (type) => {
+    setActiveFilter(type);
+    scrollToDocuments();
+  };
+
   return (
     <main className="approvals-page">
       {/* ================= HERO ================= */}
-      <section className="approvals-hero">
-        <div className="approvals-hero-container">
+      <section className="approvals-hero" aria-labelledby="approvals-hero-title">
+        <div className="approvals-hero-grid">
           <div className="approvals-hero-content">
             <span className="approvals-hero-eyebrow">
-              STATUTORY RECOGNITION
+              About IMSEC • Statutory Recognition
             </span>
-            <h1>Approvals &amp; Affiliations</h1>
+            <h1 id="approvals-hero-title">Approvals &amp; Affiliations</h1>
             <p>
               Official institutional approvals, university affiliations,
               accreditation certificates, and statutory compliance records of
               IMS Engineering College, Ghaziabad.
             </p>
+
+            <div className="approvals-hero-actions">
+              <button
+                type="button"
+                className="approvals-hero-btn is-primary"
+                onClick={scrollToDocuments}
+              >
+                <span>Browse Documents</span>
+                <FaArrowRight aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                className="approvals-hero-btn is-secondary"
+                onClick={() => handleQuickFilter("Approval")}
+              >
+                Approvals ({loading ? "..." : typeCounts.Approval})
+              </button>
+
+              <button
+                type="button"
+                className="approvals-hero-btn is-secondary"
+                onClick={() => handleQuickFilter("Affiliation")}
+              >
+                Affiliations ({loading ? "..." : typeCounts.Affiliation})
+              </button>
+
+              <Link
+                to="/about/aboutimsec"
+                className="approvals-hero-btn is-secondary"
+              >
+                About IMSEC
+              </Link>
+            </div>
           </div>
 
-          <div className="approvals-hero-icon">
-            <FaShieldAlt />
-          </div>
+          <aside
+            className="approvals-hero-panel"
+            aria-label="Approvals and Affiliations Snapshot"
+          >
+            <div className="approvals-hero-panel-head">
+              <span>Compliance Archive</span>
+              <span className="approvals-hero-panel-pill">
+                AICTE &amp; AKTU
+              </span>
+            </div>
+
+            <div className="approvals-hero-panel-stats">
+              <div className="approvals-hero-stat">
+                <strong>{loading ? "..." : documents.length}</strong>
+                <span>Documents</span>
+              </div>
+              <div className="approvals-hero-stat">
+                <strong>{loading ? "..." : typeCounts.Approval}</strong>
+                <span>Approvals</span>
+              </div>
+              <div className="approvals-hero-stat">
+                <strong>{loading ? "..." : typeCounts.Affiliation}</strong>
+                <span>Affiliations</span>
+              </div>
+            </div>
+
+            <p className="approvals-hero-panel-note">
+              Filter official statutory records by document type or search by
+              issuing authority and academic session below.
+            </p>
+          </aside>
         </div>
       </section>
 
       {/* ================= CONTROLS & DOCUMENTS ================= */}
-      <section className="approvals-content-section">
+      <section
+        id="approvals-documents"
+        className="approvals-content-section"
+      >
         <div className="approvals-container">
           {/* Search & Category Filter Card */}
           <div className="approvals-controls-card">

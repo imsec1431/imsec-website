@@ -1,17 +1,21 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Col, Pagination, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
+import { Col, Modal, Pagination, Row, Spinner } from "react-bootstrap";
 import {
+  FaArrowRight,
   FaAward,
-  FaBriefcase,
   FaBuilding,
   FaCheckCircle,
+  FaChevronLeft,
+  FaChevronRight,
   FaExclamationCircle,
   FaExternalLinkAlt,
+  FaEye,
   FaGlobe,
-  FaHandshake,
   FaSearch,
   FaSyncAlt,
   FaTimes,
+  FaTrophy,
 } from "react-icons/fa";
 import { fetchMajorRecruiters } from "../../services/majorRecruiterService";
 import "./OurRecruiters.css";
@@ -37,8 +41,10 @@ const OurRecruiters = () => {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("All");
+  const [sortBy, setSortBy] = useState("order");
+  const [itemsPerPage, setItemsPerPage] = useState(24);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 24;
+  const [selectedRecruiter, setSelectedRecruiter] = useState(null);
 
   const loadRecruiters = useCallback(async () => {
     try {
@@ -89,7 +95,7 @@ const OurRecruiters = () => {
   const filteredRecruiters = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    return sortedRecruiters.filter((recruiter) => {
+    const matched = sortedRecruiters.filter((recruiter) => {
       const cat = recruiter.category || "major-recruiter";
       const matchesCategory =
         categoryFilter === "All" || cat === categoryFilter;
@@ -105,7 +111,19 @@ const OurRecruiters = () => {
 
       return matchesCategory && matchesQuery;
     });
-  }, [sortedRecruiters, search, categoryFilter]);
+
+    if (sortBy === "name-asc") {
+      return [...matched].sort((a, b) =>
+        (a.companyName || "").localeCompare(b.companyName || "")
+      );
+    }
+    if (sortBy === "name-desc") {
+      return [...matched].sort((a, b) =>
+        (b.companyName || "").localeCompare(a.companyName || "")
+      );
+    }
+    return matched;
+  }, [sortedRecruiters, search, categoryFilter, sortBy]);
 
   const totalPages = Math.ceil(filteredRecruiters.length / itemsPerPage);
   const indexOfLastItem = currentPage * itemsPerPage;
@@ -116,25 +134,142 @@ const OurRecruiters = () => {
   );
 
   const hasActiveFilters =
-    Boolean(search.trim()) || categoryFilter !== "All";
+    Boolean(search.trim()) || categoryFilter !== "All" || sortBy !== "order";
 
   const clearFilters = () => {
     setSearch("");
     setCategoryFilter("All");
+    setSortBy("order");
     setCurrentPage(1);
   };
+
+  const activeFilterTags = useMemo(() => {
+    const tags = [];
+    if (search.trim()) {
+      tags.push({
+        key: "search",
+        label: `Search: "${search.trim()}"`,
+        onRemove: () => {
+          setSearch("");
+          setCurrentPage(1);
+        },
+      });
+    }
+    if (categoryFilter !== "All") {
+      tags.push({
+        key: "category",
+        label: `Category: ${getCategoryLabel(categoryFilter)}`,
+        onRemove: () => {
+          setCategoryFilter("All");
+          setCurrentPage(1);
+        },
+      });
+    }
+    return tags;
+  }, [search, categoryFilter]);
+
+  const selectedModalIndex = useMemo(() => {
+    if (!selectedRecruiter) return -1;
+    return filteredRecruiters.findIndex(
+      (item, idx) =>
+        (item._id || item.id || `rec-${idx}`) ===
+        (selectedRecruiter._id || selectedRecruiter.id)
+    );
+  }, [selectedRecruiter, filteredRecruiters]);
+
+  const websiteCount = useMemo(
+    () => sortedRecruiters.filter((r) => Boolean(r.website)).length,
+    [sortedRecruiters]
+  );
 
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
     const gridEl = document.getElementById("recruiters-directory-view");
     if (gridEl) {
-      gridEl.scrollIntoView({ behavior: "smooth" });
+      gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  const scrollToDirectory = () => {
+    const gridEl = document.getElementById("recruiters-directory-view");
+    if (gridEl) {
+      gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const renderHero = () => (
+    <section className="major-public-hero">
+      <div className="major-hero-grid">
+        <div className="major-public-hero-content">
+          <span className="major-hero-eyebrow">Corporate Partnerships</span>
+          <h1>Major Recruiters &amp; Industry Partners</h1>
+          <p>
+            Leading enterprises, global technology innovators, and core
+            engineering employers recruiting talent from IMS Engineering
+            College.
+          </p>
+
+          <div className="major-hero-actions">
+            <button
+              type="button"
+              className="major-hero-btn is-primary"
+              onClick={scrollToDirectory}
+            >
+              Explore Recruiters <FaArrowRight />
+            </button>
+            <Link
+              to="/Placements/PlacementsRecords"
+              className="major-hero-btn is-secondary"
+            >
+              Placement Records <FaArrowRight />
+            </Link>
+            <Link
+              to="/placements/shining-stars"
+              className="major-hero-btn is-secondary"
+            >
+              <FaTrophy /> Shining Stars
+            </Link>
+          </div>
+        </div>
+
+        <aside
+          className="major-hero-panel"
+          aria-label="Corporate Partnerships Snapshot"
+        >
+          <div className="major-hero-panel-head">
+            <span>Recruiter Network</span>
+            <span className="major-hero-panel-pill">Industry Connect</span>
+          </div>
+
+          <div className="major-hero-panel-stats">
+            <div className="major-panel-stat">
+              <strong>{sortedRecruiters.length}</strong>
+              <span>Partners</span>
+            </div>
+            <div className="major-panel-stat">
+              <strong>{Math.max(categoryCounts.length - 1, 0)}</strong>
+              <span>Categories</span>
+            </div>
+            <div className="major-panel-stat">
+              <strong>{websiteCount}</strong>
+              <span>Portals</span>
+            </div>
+          </div>
+
+          <p className="major-hero-panel-note">
+            Long-standing campus hiring collaborations spanning IT services,
+            product engineering, consulting, and core manufacturing sectors.
+          </p>
+        </aside>
+      </div>
+    </section>
+  );
 
   if (loading) {
     return (
       <main className="major-public-page">
+        {renderHero()}
+
         <div className="major-public-status">
           <Spinner animation="border" role="status" />
           <h3>Loading Major Recruiters...</h3>
@@ -146,39 +281,14 @@ const OurRecruiters = () => {
 
   return (
     <main className="major-public-page">
-      {/* ================= Hero Banner (90% Width, Centered, Simple Solid Navy) ================= */}
-      <section className="major-public-hero">
-        <div className="major-public-hero-content">
-          <span className="major-hero-eyebrow">CORPORATE PARTNERSHIPS</span>
-          <h1>Major Recruiters &amp; Industry Partners</h1>
-          <p>
-            Leading enterprises, global technology innovators, and core
-            engineering employers recruiting talent from IMS Engineering
-            College.
-          </p>
-
-          <div className="major-hero-meta">
-            <span>
-              <FaBuilding />
-              <strong>{sortedRecruiters.length}</strong> Hiring Partners
-            </span>
-            <span>
-              <FaHandshake />
-              Corporate Connect
-            </span>
-            <span>
-              <FaBriefcase />
-              Placements &amp; Internships
-            </span>
-          </div>
-        </div>
-      </section>
+      {/* ================= Hero Banner (Solid #002147 Navy + 2-Col Snapshot Panel) ================= */}
+      {renderHero()}
 
       {/* ================= Main Content Area (90% Width) ================= */}
       <div className="major-public-content">
         <div className="major-recruiters-container">
           {error && (
-            <div className="major-error-banner">
+            <div className="major-error-banner" role="alert">
               <div className="major-error-text">
                 <FaExclamationCircle />
                 <span>{error}</span>
@@ -197,9 +307,7 @@ const OurRecruiters = () => {
           <section className="major-section">
             <Row className="align-items-center g-4">
               <Col lg={8}>
-                <span className="major-section-eyebrow">
-                  INDUSTRY ALLIANCES
-                </span>
+                <span className="major-section-eyebrow">Industry Alliances</span>
                 <h2>Trusted by Leading Organizations</h2>
                 <p>
                   IMS Engineering College fosters enduring partnerships with
@@ -240,9 +348,7 @@ const OurRecruiters = () => {
           <section className="major-section" id="recruiters-directory-view">
             <div className="major-directory-head">
               <div>
-                <span className="major-section-eyebrow">
-                  CORPORATE CONNECT
-                </span>
+                <span className="major-section-eyebrow">Corporate Connect</span>
                 <h2>Our Major Recruiters</h2>
                 <p>
                   Search and explore partner organizations across sectors hiring
@@ -250,40 +356,86 @@ const OurRecruiters = () => {
                 </p>
               </div>
 
-              <div className="major-count-chip">
-                <FaBuilding />
-                <span>
-                  Showing <strong>{filteredRecruiters.length}</strong> of{" "}
-                  {sortedRecruiters.length}
-                </span>
+              <div className="major-head-controls">
+                <div className="major-count-chip">
+                  <FaBuilding />
+                  <span>
+                    Showing <strong>{filteredRecruiters.length}</strong> of{" "}
+                    {sortedRecruiters.length}
+                  </span>
+                </div>
+
+                {sortedRecruiters.length > 0 && (
+                  <>
+                    <select
+                      className="major-sort-select"
+                      aria-label="Sort recruiters"
+                      value={sortBy}
+                      onChange={(e) => {
+                        setSortBy(e.target.value);
+                        setCurrentPage(1);
+                      }}
+                    >
+                      <option value="order">Sort: Default Order</option>
+                      <option value="name-asc">Name: A to Z</option>
+                      <option value="name-desc">Name: Z to A</option>
+                    </select>
+
+                    <select
+                      className="major-sort-select"
+                      aria-label="Recruiters per page"
+                      value={itemsPerPage}
+                      onChange={(e) => {
+                        setItemsPerPage(Number(e.target.value));
+                        setCurrentPage(1);
+                      }}
+                    >
+                      <option value={12}>12 / page</option>
+                      <option value={24}>24 / page</option>
+                      <option value={48}>48 / page</option>
+                    </select>
+                  </>
+                )}
               </div>
             </div>
 
             {sortedRecruiters.length > 0 && (
               <div className="major-filter-bar">
-                <div className="major-search-box">
-                  <FaSearch className="major-search-icon" />
-                  <input
-                    type="text"
-                    placeholder="Search recruiters by company name, domain, or description..."
-                    aria-label="Search major recruiters"
-                    value={search}
-                    onChange={(e) => {
-                      setSearch(e.target.value);
-                      setCurrentPage(1);
-                    }}
-                  />
-                  {search && (
-                    <button
-                      type="button"
-                      className="major-search-clear-btn"
-                      onClick={() => {
-                        setSearch("");
+                <div className="major-search-row">
+                  <div className="major-search-box">
+                    <FaSearch className="major-search-icon" />
+                    <input
+                      type="text"
+                      placeholder="Search recruiters by company name, domain, or description..."
+                      aria-label="Search major recruiters"
+                      value={search}
+                      onChange={(e) => {
+                        setSearch(e.target.value);
                         setCurrentPage(1);
                       }}
-                      aria-label="Clear search"
+                    />
+                    {search && (
+                      <button
+                        type="button"
+                        className="major-search-clear-btn"
+                        onClick={() => {
+                          setSearch("");
+                          setCurrentPage(1);
+                        }}
+                        aria-label="Clear search"
+                      >
+                        <FaTimes />
+                      </button>
+                    )}
+                  </div>
+
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      className="major-reset-btn"
+                      onClick={clearFilters}
                     >
-                      <FaTimes />
+                      <FaTimes /> Clear All
                     </button>
                   )}
                 </div>
@@ -306,16 +458,22 @@ const OurRecruiters = () => {
                         <span>{cat.count}</span>
                       </button>
                     ))}
+                  </div>
+                )}
 
-                    {hasActiveFilters && (
+                {activeFilterTags.length > 0 && (
+                  <div className="major-active-tags" aria-label="Active filters">
+                    {activeFilterTags.map((tag) => (
                       <button
+                        key={tag.key}
                         type="button"
-                        className="major-reset-btn"
-                        onClick={clearFilters}
+                        className="major-active-tag"
+                        onClick={tag.onRemove}
                       >
-                        Clear All
+                        <span>{tag.label}</span>
+                        <FaTimes />
                       </button>
-                    )}
+                    ))}
                   </div>
                 )}
               </div>
@@ -339,7 +497,7 @@ const OurRecruiters = () => {
                 {hasActiveFilters && (
                   <button
                     type="button"
-                    className="major-retry-btn mt-2"
+                    className="major-retry-btn mt-3"
                     onClick={clearFilters}
                   >
                     Clear Filters
@@ -348,58 +506,81 @@ const OurRecruiters = () => {
               </div>
             ) : (
               <div className="major-recruiter-grid">
-                {currentRecruiters.map((recruiter, index) => (
-                  <article
-                    className="major-recruiter-card"
-                    key={recruiter._id || recruiter.id || `rec-${index}`}
-                  >
-                    <div className="major-recruiter-logo">
-                      {recruiter.logo ? (
-                        <img
-                          src={recruiter.logo}
-                          alt={recruiter.logoAlt || recruiter.companyName}
-                          loading="lazy"
-                        />
-                      ) : (
-                        <FaBuilding />
-                      )}
-                      {recruiter.category && (
-                        <span className="major-recruiter-cat-badge">
-                          {getCategoryLabel(recruiter.category)}
+                {currentRecruiters.map((recruiter, index) => {
+                  const categoryLabel = getCategoryLabel(recruiter.category);
+
+                  return (
+                    <article
+                      className="major-recruiter-card"
+                      key={recruiter._id || recruiter.id || `rec-${index}`}
+                    >
+                      <button
+                        type="button"
+                        className="major-recruiter-logo"
+                        onClick={() => setSelectedRecruiter(recruiter)}
+                        aria-label={`View details for ${recruiter.companyName}`}
+                      >
+                        {recruiter.logo ? (
+                          <img
+                            src={recruiter.logo}
+                            alt={recruiter.logoAlt || recruiter.companyName}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <FaBuilding />
+                        )}
+                        {recruiter.category && (
+                          <span className="major-recruiter-cat-badge">
+                            {categoryLabel}
+                          </span>
+                        )}
+                        <span className="major-recruiter-quickview">
+                          <FaEye /> Quick View
                         </span>
-                      )}
-                    </div>
+                      </button>
 
-                    <div className="major-recruiter-body">
-                      <h3>{recruiter.companyName}</h3>
+                      <div className="major-recruiter-body">
+                        <h3>{recruiter.companyName}</h3>
 
-                      {recruiter.description && (
-                        <p className="major-recruiter-description">
-                          {recruiter.description}
-                        </p>
-                      )}
+                        {recruiter.description && (
+                          <p className="major-recruiter-description">
+                            {recruiter.description}
+                          </p>
+                        )}
 
-                      {recruiter.website && (
-                        <a
-                          href={normalizeWebsiteUrl(recruiter.website)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="major-recruiter-website"
-                        >
-                          <FaGlobe />
-                          <span>Visit Website</span>
-                          <FaExternalLinkAlt />
-                        </a>
-                      )}
-                    </div>
-                  </article>
-                ))}
+                        <div className="major-recruiter-actions">
+                          {recruiter.website ? (
+                            <a
+                              href={normalizeWebsiteUrl(recruiter.website)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="major-recruiter-website"
+                            >
+                              <FaGlobe />
+                              <span>Visit Website</span>
+                              <FaExternalLinkAlt />
+                            </a>
+                          ) : (
+                            <button
+                              type="button"
+                              className="major-recruiter-website is-details"
+                              onClick={() => setSelectedRecruiter(recruiter)}
+                            >
+                              <FaEye />
+                              <span>View Profile</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             )}
 
             {filteredRecruiters.length > itemsPerPage && (
               <div className="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2 major-pagination-wrapper">
-                <span className="text-muted small">
+                <span className="major-pagination-summary">
                   Showing {indexOfFirstItem + 1} to{" "}
                   {Math.min(indexOfLastItem, filteredRecruiters.length)} of{" "}
                   {filteredRecruiters.length} recruiters
@@ -455,16 +636,163 @@ const OurRecruiters = () => {
 
           {/* ================= Bottom CTA Banner ================= */}
           <div className="major-cta-banner">
-            <span className="major-cta-badge">CAMPUS RECRUITMENT DRIVE</span>
-            <h3>Invite Your Organization to Campus</h3>
-            <p>
-              IMSEC welcomes industry leaders for full-time campus hiring,
-              internship drives, technical mentoring, and collaborative
-              innovation programs.
-            </p>
+            <div className="major-cta-copy">
+              <span className="major-cta-badge">Campus Recruitment Drive</span>
+              <h3>Invite Your Organization to Campus</h3>
+              <p>
+                IMSEC welcomes industry leaders for full-time campus hiring,
+                internship drives, technical mentoring, and collaborative
+                innovation programs.
+              </p>
+            </div>
+
+            <div className="major-cta-actions">
+              <Link
+                to="/Placements/PlacementsRecords"
+                className="major-cta-btn is-gold"
+              >
+                Placement Records <FaArrowRight />
+              </Link>
+              <Link
+                to="/placements/shining-stars"
+                className="major-cta-btn is-outline"
+              >
+                <FaTrophy /> Shining Stars
+              </Link>
+              <Link to="/Placements/CDCTeam" className="major-cta-btn is-outline">
+                Contact CDC Team
+              </Link>
+            </div>
           </div>
         </div>
       </div>
+
+      {/* ================= Recruiter Detail Modal ================= */}
+      <Modal
+        show={Boolean(selectedRecruiter)}
+        onHide={() => setSelectedRecruiter(null)}
+        centered
+        size="lg"
+        dialogClassName="major-detail-modal"
+      >
+        {selectedRecruiter && (
+          <>
+            <Modal.Header closeButton>
+              <div>
+                <small>
+                  {getCategoryLabel(selectedRecruiter.category)} Profile
+                </small>
+                <Modal.Title>{selectedRecruiter.companyName}</Modal.Title>
+              </div>
+            </Modal.Header>
+
+            <Modal.Body>
+              <div className="major-modal-profile">
+                <div className="major-modal-logo">
+                  {selectedRecruiter.logo ? (
+                    <img
+                      src={selectedRecruiter.logo}
+                      alt={
+                        selectedRecruiter.logoAlt ||
+                        selectedRecruiter.companyName
+                      }
+                    />
+                  ) : (
+                    <FaBuilding />
+                  )}
+                </div>
+
+                <div className="major-modal-identity">
+                  <span className="major-modal-badge">
+                    {getCategoryLabel(selectedRecruiter.category)}
+                  </span>
+                  <h3>{selectedRecruiter.companyName}</h3>
+                  {selectedRecruiter.website && (
+                    <a
+                      href={normalizeWebsiteUrl(selectedRecruiter.website)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="major-modal-site-link"
+                    >
+                      <FaGlobe />
+                      <span>{selectedRecruiter.website}</span>
+                      <FaExternalLinkAlt />
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div className="major-modal-description-box">
+                <h4>Organization Overview</h4>
+                <p>
+                  {selectedRecruiter.description ||
+                    `${selectedRecruiter.companyName} is a valued corporate partner collaborating with IMS Engineering College for campus recruitment and industry engagement.`}
+                </p>
+              </div>
+            </Modal.Body>
+
+            <Modal.Footer>
+              <div className="major-modal-nav">
+                <button
+                  type="button"
+                  className="major-modal-nav-btn"
+                  disabled={selectedModalIndex <= 0}
+                  onClick={() =>
+                    selectedModalIndex > 0 &&
+                    setSelectedRecruiter(
+                      filteredRecruiters[selectedModalIndex - 1]
+                    )
+                  }
+                >
+                  <FaChevronLeft /> Previous
+                </button>
+                <span className="major-modal-pos">
+                  {selectedModalIndex >= 0
+                    ? `${selectedModalIndex + 1} of ${filteredRecruiters.length}`
+                    : ""}
+                </span>
+                <button
+                  type="button"
+                  className="major-modal-nav-btn"
+                  disabled={
+                    selectedModalIndex < 0 ||
+                    selectedModalIndex >= filteredRecruiters.length - 1
+                  }
+                  onClick={() =>
+                    selectedModalIndex >= 0 &&
+                    selectedModalIndex < filteredRecruiters.length - 1 &&
+                    setSelectedRecruiter(
+                      filteredRecruiters[selectedModalIndex + 1]
+                    )
+                  }
+                >
+                  Next <FaChevronRight />
+                </button>
+              </div>
+
+              <div className="major-modal-footer-actions">
+                {selectedRecruiter.website && (
+                  <a
+                    href={normalizeWebsiteUrl(selectedRecruiter.website)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="major-modal-visit-btn"
+                  >
+                    <FaGlobe /> Visit Website <FaExternalLinkAlt />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  className="major-modal-close-btn"
+                  onClick={() => setSelectedRecruiter(null)}
+                >
+                  Close
+                </button>
+              </div>
+            </Modal.Footer>
+          </>
+        )}
+      </Modal>
     </main>
   );
 };

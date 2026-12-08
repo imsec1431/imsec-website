@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Col, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaCheckCircle,
   FaClock,
   FaCoffee,
@@ -8,6 +10,7 @@ import {
   FaLeaf,
   FaShieldAlt,
   FaSyncAlt,
+  FaTint,
   FaUsers,
   FaUtensils,
 } from "react-icons/fa";
@@ -59,6 +62,40 @@ const CAFETERIA_AMENITIES = [
     title: "Spacious Seating Lounge",
     desc: "Bright and comfortable seating designed for group discussions, breaks, and socializing.",
   },
+];
+
+const HYGIENE_STANDARDS = [
+  {
+    code: "01",
+    icon: FaShieldAlt,
+    title: "Clean Kitchen Operations",
+    desc: "Maintained preparation counters, food-grade utensils, and regular cleanliness inspections.",
+  },
+  {
+    code: "02",
+    icon: FaTint,
+    title: "Filtered Water Usage",
+    desc: "Purified water utilized across cooking, beverage stations, and campus drinking points.",
+  },
+  {
+    code: "03",
+    icon: FaClock,
+    title: "Fresh Daily Batches",
+    desc: "Meals and snacks prepared fresh through scheduled academic breaks and afternoon hours.",
+  },
+  {
+    code: "04",
+    icon: FaUsers,
+    title: "Organized Campus Lounge",
+    desc: "Well-ventilated, clean seating encouraging peer breaks and collaborative discussions.",
+  },
+];
+
+const DINING_ETIQUETTE = [
+  "Keep tables, trays, and common seating zones tidy after finishing meals.",
+  "Dispose of wrappers and leftovers responsibly using designated bins.",
+  "Follow orderly queues during peak break hours for smooth counter service.",
+  "Maintain a respectful, student-friendly atmosphere inside the dining hall.",
 ];
 
 const normalizeData = (data) => ({
@@ -120,24 +157,71 @@ const Cafeteria = () => {
     loadCafeteria();
   }, [loadCafeteria]);
 
+  const scrollToSection = (sectionId) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const renderHero = () => (
     <section className="caf-hero">
-      <div className="caf-hero-content">
-        <span className="caf-hero-eyebrow">Life @ IMSEC</span>
-        <h1>{data.hero?.title || DEFAULT_DATA.hero.title}</h1>
-        <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
+      <div className="caf-hero-grid">
+        <div className="caf-hero-content">
+          <span className="caf-hero-eyebrow">Life @ IMSEC</span>
+          <h1>{data.hero?.title || DEFAULT_DATA.hero.title}</h1>
+          <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
 
-        <div className="caf-hero-meta">
-          <span>
-            <FaUtensils /> Fresh Meals &amp; Snacks
-          </span>
-          <span>
-            <FaShieldAlt /> Hygienic Kitchen Standards
-          </span>
-          <span>
-            <FaUsers /> Spacious Campus Seating
-          </span>
+          <div className="caf-hero-actions">
+            <button
+              type="button"
+              className="caf-hero-btn caf-hero-btn-primary"
+              onClick={() => scrollToSection("caf-amenities")}
+            >
+              <FaUtensils /> Dining Highlights
+            </button>
+            <button
+              type="button"
+              className="caf-hero-btn caf-hero-btn-outline"
+              onClick={() => scrollToSection("caf-standards")}
+            >
+              <FaShieldAlt /> Hygiene Standards
+            </button>
+            <Link
+              to="/Life@IMSEC/HostelMess"
+              className="caf-hero-btn caf-hero-btn-outline"
+            >
+              Hostel &amp; Mess <FaArrowRight />
+            </Link>
+          </div>
         </div>
+
+        <aside className="caf-hero-panel" aria-label="Cafeteria Snapshot">
+          <div className="caf-hero-panel-head">
+            <span>Dining Snapshot</span>
+            <span className="caf-hero-panel-pill">Campus Hub</span>
+          </div>
+
+          <div className="caf-hero-panel-stats">
+            <div className="caf-panel-stat">
+              <strong>{CAFETERIA_AMENITIES.length}</strong>
+              <span>Key Amenities</span>
+            </div>
+            <div className="caf-panel-stat">
+              <strong>{HYGIENE_STANDARDS.length}</strong>
+              <span>Quality Checks</span>
+            </div>
+            <div className="caf-panel-stat">
+              <strong>Daily</strong>
+              <span>Academic Hours</span>
+            </div>
+          </div>
+
+          <p className="caf-hero-panel-note">
+            Freshly cooked meals, energizing beverages, purified drinking water,
+            and bright campus seating throughout daily academic hours.
+          </p>
+        </aside>
       </div>
     </section>
   );
@@ -199,7 +283,7 @@ const Cafeteria = () => {
 
                   <div className="caf-image-badge">
                     <FaUtensils />
-                    <span>IMSEC Cafeteria</span>
+                    <span>IMSEC Cafeteria · Dining Lounge</span>
                   </div>
                 </div>
               </Col>
@@ -228,44 +312,153 @@ const Cafeteria = () => {
             </Row>
           </section>
 
+          {/* Hygiene & Service Standards Navy Band */}
+          <section
+            id="caf-standards"
+            className="caf-standards-band"
+            aria-label="Cafeteria Quality and Hygiene Standards"
+          >
+            <div className="caf-standards-head">
+              <div>
+                <span className="caf-standards-eyebrow">
+                  Quality &amp; Hygiene
+                </span>
+                <h2>Hygiene &amp; Campus Service Standards</h2>
+              </div>
+              <p>
+                Consistent kitchen sanitation, filtered water, fresh batches,
+                and organized seating ensure safe daily dining across campus.
+              </p>
+            </div>
+
+            <div className="caf-standards-grid">
+              {HYGIENE_STANDARDS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <article className="caf-standard-card" key={item.code}>
+                    <div className="caf-standard-top">
+                      <span className="caf-standard-code">{item.code}</span>
+                      <span className="caf-standard-icon">
+                        <Icon />
+                      </span>
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
           {/* Dining Highlights */}
-          <section className="caf-section-card caf-section-tint">
+          <section
+            id="caf-amenities"
+            className="caf-section-card caf-section-tint"
+          >
             <div className="caf-section-head">
               <span className="caf-section-eyebrow">What We Offer</span>
               <h2>Cafeteria Highlights &amp; Amenities</h2>
               <p>
-                Thoughtfully maintained dining facilities built around freshness,
-                cleanliness, and student convenience.
+                Thoughtfully maintained dining facilities built around
+                freshness, cleanliness, and student convenience.
               </p>
             </div>
 
             <Row className="g-4">
-              {CAFETERIA_AMENITIES.map((item) => {
+              {CAFETERIA_AMENITIES.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <Col lg={3} md={6} key={item.title}>
-                    <div className="caf-amenity-card">
-                      <div className="caf-amenity-icon">
-                        <Icon />
+                    <article className="caf-amenity-card">
+                      <div className="caf-amenity-top">
+                        <div className="caf-amenity-icon">
+                          <Icon />
+                        </div>
+                        <span className="caf-amenity-index">
+                          #{String(idx + 1).padStart(2, "0")}
+                        </span>
                       </div>
                       <h4>{item.title}</h4>
                       <p>{item.desc}</p>
-                    </div>
+                    </article>
                   </Col>
                 );
               })}
             </Row>
           </section>
 
-          {/* Bottom Callout */}
+          {/* Campus Dining Culture & Etiquette */}
+          <section className="caf-section-card">
+            <div className="caf-culture-grid">
+              <div>
+                <span className="caf-section-eyebrow">
+                  Student Community Space
+                </span>
+                <h2>Collaborative Breaks &amp; Campus Culture</h2>
+                <p className="caf-text">
+                  Beyond meals and refreshments, the cafeteria serves as a lively
+                  meeting point where engineering peers brainstorm project
+                  ideas, unwind after studio and lab sessions, and build lasting
+                  campus friendships.
+                </p>
+
+                <div className="caf-intro-chips">
+                  <span>
+                    <FaCoffee /> Quick Refreshment Breaks
+                  </span>
+                  <span>
+                    <FaUsers /> Peer &amp; Team Discussions
+                  </span>
+                  <span>
+                    <FaLeaf /> Clean Seating Zones
+                  </span>
+                </div>
+              </div>
+
+              <aside className="caf-etiquette-panel">
+                <span className="caf-etiquette-tag">Shared Space Care</span>
+                <h3>Cafeteria Etiquette</h3>
+                <ul className="caf-etiquette-list">
+                  {DINING_ETIQUETTE.map((rule, idx) => (
+                    <li key={idx}>
+                      <span>{String(idx + 1).padStart(2, "0")}</span>
+                      <p>{rule}</p>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            </div>
+          </section>
+
+          {/* Bottom Callout + Cross-Links */}
           <section className="caf-cta-banner">
-            <span className="caf-cta-badge">Life @ IMSEC</span>
-            <h3>Food, Comfort &amp; Community</h3>
-            <p>
-              A welcoming cafeteria environment where students and faculty can
-              take a refreshing break, recharge between classes, and share
-              quality time during the academic day.
-            </p>
+            <div className="caf-cta-content">
+              <span className="caf-cta-badge">Life @ IMSEC</span>
+              <h3>Food, Comfort &amp; Community</h3>
+              <p>
+                A welcoming cafeteria environment where students and faculty can
+                take a refreshing break, recharge between classes, and share
+                quality time during the academic day.
+              </p>
+            </div>
+
+            <div className="caf-cta-links">
+              <Link to="/Life@IMSEC/HostelMess" className="caf-cta-btn">
+                Hostel &amp; Mess <FaArrowRight />
+              </Link>
+              <Link
+                to="/Life@IMSEC/students-clubs"
+                className="caf-cta-btn caf-cta-btn-ghost"
+              >
+                Student Clubs <FaArrowRight />
+              </Link>
+              <Link
+                to="/Life@IMSEC/Events"
+                className="caf-cta-btn caf-cta-btn-ghost"
+              >
+                Campus Events <FaArrowRight />
+              </Link>
+            </div>
           </section>
         </div>
       </div>

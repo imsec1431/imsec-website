@@ -1,133 +1,293 @@
 /* ==========================================================================
    Training & Internship Page Styles — IMSEC Theme (Navy #002147, Gold #fdb913)
+   Scoped strictly to .training-public-page
    ========================================================================== */
 
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
 .training-public-page {
+  --ti-navy: #002147;
+  --ti-navy-dark: #001530;
+  --ti-navy-soft: #eef3fa;
+  --ti-gold: #fdb913;
+  --ti-gold-soft: #fef7e0;
+  --ti-bg: #f4f7fb;
+  --ti-surface: #ffffff;
+  --ti-border: #dce4f0;
+  --ti-text: #0f172a;
+  --ti-slate: #334155;
+  --ti-muted: #64748b;
+
   min-height: 100vh;
-  background: #f8fafc;
-  color: #1e293b;
+  background: var(--ti-bg);
+  color: var(--ti-text);
   font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
-  padding-bottom: 56px;
+  padding: 28px 0 64px;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.training-public-page *,
+.training-public-page *::before,
+.training-public-page *::after {
+  box-sizing: border-box;
 }
 
 /* Loading State */
 .training-public-page .training-public-loading {
-  min-height: 60vh;
   width: 90%;
   max-width: 90%;
   margin: 0 auto;
+  padding: 68px 24px;
+  background: var(--ti-surface);
+  border: 1px solid var(--ti-border);
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  color: #475569;
-  font-size: 0.98rem;
-  font-weight: 500;
+  gap: 12px;
+  color: var(--ti-muted);
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.06);
 }
 
 .training-public-page .training-public-loading .spinner-border {
-  width: 2.5rem;
-  height: 2.5rem;
-  color: #002147;
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--ti-navy);
   border-width: 0.24em;
 }
 
-/* Hero Banner (90% Unified Width, Centered Content, Simple Solid Navy) */
+.training-public-page .training-public-loading h3 {
+  margin: 0;
+  color: var(--ti-navy);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.training-public-page .training-public-loading p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ti-muted);
+}
+
+/* ==========================================================================
+   HERO BANNER (Solid #002147 Navy + 2-Col Snapshot Panel)
+   ========================================================================== */
 .training-public-page .training-public-hero {
+  position: relative;
   width: 90%;
   max-width: 90%;
-  margin: 28px auto 28px;
+  margin: 0 auto 26px;
   background: #002147;
   background-image: none;
   color: #ffffff;
-  border-radius: 16px;
-  border-bottom: 3px solid #fdb913;
-  padding: 44px 36px;
-  box-shadow: 0 12px 30px rgba(0, 33, 71, 0.14);
-  position: relative;
+  border-radius: 18px;
+  border-bottom: 4px solid var(--ti-gold);
+  padding: 44px 42px;
+  box-shadow: 0 14px 34px rgba(0, 33, 71, 0.16);
   overflow: hidden;
-  box-sizing: border-box;
+}
+
+.training-public-page .training-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 36px;
+  align-items: center;
 }
 
 .training-public-page .training-hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
+  min-width: 0;
+  text-align: left;
 }
 
 .training-public-page .training-hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 14px;
+  padding: 6px 16px;
   border-radius: 999px;
-  background: rgba(253, 185, 19, 0.16);
-  border: 1px solid rgba(253, 185, 19, 0.4);
-  color: #fdb913;
-  font-size: 0.78rem;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: var(--ti-gold);
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
 
+.training-public-page .training-hero-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ti-gold);
+}
+
 .training-public-page .training-hero-content h1 {
   margin: 0 0 12px;
-  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
-  font-weight: 700;
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
+  font-weight: 800;
   color: #ffffff;
-  line-height: 1.2;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
 .training-public-page .training-hero-content p {
-  margin: 0 auto 22px;
-  font-size: 1rem;
-  line-height: 1.68;
+  margin: 0 0 24px;
+  font-size: 16.5px;
+  line-height: 1.78;
   color: rgba(255, 255, 255, 0.9);
-  max-width: 760px;
+  max-width: 660px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.training-public-page .training-hero-meta {
+.training-public-page .training-hero-actions {
   display: flex;
+  align-items: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
 }
 
-.training-public-page .training-hero-meta span {
+.training-public-page .training-hero-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.training-public-page .training-hero-btn.is-primary {
+  background: var(--ti-gold);
+  color: var(--ti-navy-dark);
+  box-shadow: 0 8px 20px rgba(253, 185, 19, 0.25);
+}
+
+.training-public-page .training-hero-btn.is-primary:hover {
+  background: #ffd04f;
+  color: var(--ti-navy-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(253, 185, 19, 0.34);
+}
+
+.training-public-page .training-hero-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
   color: #ffffff;
-  font-size: 0.84rem;
-  font-weight: 500;
 }
 
-.training-public-page .training-hero-meta span svg {
-  color: #fdb913;
-  flex-shrink: 0;
+.training-public-page .training-hero-btn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--ti-gold);
+  color: var(--ti-gold);
+  transform: translateY(-2px);
 }
 
-/* Main Content Area (90% Unified Width) */
+/* Right Glass Snapshot Panel */
+.training-public-page .training-hero-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.training-public-page .training-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #ffffff;
+}
+
+.training-public-page .training-hero-panel-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: var(--ti-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.training-public-page .training-hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.training-public-page .training-panel-stat {
+  background: rgba(0, 19, 44, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.training-public-page .training-panel-stat strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ti-gold);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.training-public-page .training-panel-stat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.training-public-page .training-hero-panel-note {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.86);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* ==========================================================================
+   MAIN CONTENT AREA (90% Unified Width)
+   ========================================================================== */
 .training-public-page .training-content {
   width: 90%;
   max-width: 90%;
   margin: 0 auto;
-  box-sizing: border-box;
 }
 
 .training-public-page .training-public-container {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 26px;
 }
 
 /* Error Banner */
@@ -141,7 +301,7 @@
   border: 1px solid #fecaca;
   border-left: 4px solid #dc2626;
   border-radius: 12px;
-  padding: 14px 18px;
+  padding: 14px 20px;
   color: #991b1b;
 }
 
@@ -149,7 +309,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.92rem;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -157,15 +317,15 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #002147;
+  background: var(--ti-navy);
   color: #ffffff;
   border: none;
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-size: 0.85rem;
+  border-radius: 9px;
+  padding: 9px 18px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .training-public-page .training-retry-btn:hover {
@@ -173,40 +333,49 @@
   transform: translateY(-1px);
 }
 
-/* Shared Section Card & Typography */
+/* ==========================================================================
+   SHARED SECTION CARD & INTRODUCTION
+   ========================================================================== */
 .training-public-page .training-section {
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid #e2e8f0;
-  padding: 28px;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  background: var(--ti-surface);
+  border-radius: 18px;
+  border: 1px solid var(--ti-border);
+  border-top: 3px solid var(--ti-navy);
+  padding: 32px;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.05);
 }
 
 .training-public-page .training-section-label {
-  display: inline-block;
-  font-size: 0.76rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  color: #002147;
+  color: var(--ti-navy);
   background: rgba(253, 185, 19, 0.22);
-  padding: 4px 12px;
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  padding: 4px 13px;
   border-radius: 999px;
   margin-bottom: 10px;
 }
 
 .training-public-page .training-section h2 {
   margin: 0 0 10px;
-  font-size: 1.48rem;
-  font-weight: 700;
-  color: #002147;
+  font-size: clamp(1.38rem, 2.2vw, 1.7rem);
+  font-weight: 800;
+  color: var(--ti-navy);
+  line-height: 1.25;
 }
 
 .training-public-page .training-section p {
   margin: 0 0 12px;
-  font-size: 0.95rem;
-  line-height: 1.72;
-  color: #334155;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ti-slate);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .training-public-page .training-section-heading {
@@ -215,27 +384,36 @@
 
 .training-public-page .training-section-heading p {
   margin-bottom: 0;
-  color: #475569;
+  color: var(--ti-slate);
 }
 
 .training-public-page .training-head-row {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--ti-border);
+}
+
+.training-public-page .training-head-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .training-public-page .training-count-chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #002147;
-  color: #fdb913;
-  font-size: 0.82rem;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  background: var(--ti-navy);
+  color: var(--ti-gold);
+  font-size: 13.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -245,26 +423,47 @@
 }
 
 .training-public-page .training-count-chip strong {
-  color: #fdb913;
+  color: var(--ti-gold);
+}
+
+.training-public-page .training-sort-select {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--ti-navy);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.training-public-page .training-sort-select:focus {
+  background: #ffffff;
+  border-color: var(--ti-navy);
+  box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.1);
 }
 
 .training-public-page .training-intro-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .training-public-page .training-intro-chips span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 13px;
+  gap: 8px;
+  padding: 8px 15px;
   border-radius: 999px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  color: #002147;
-  font-size: 0.83rem;
+  background: var(--ti-navy-soft);
+  border: 1px solid #cbd8eb;
+  color: var(--ti-navy);
+  font-size: 13.5px;
   font-weight: 600;
 }
 
@@ -275,83 +474,86 @@
 .training-public-page .training-highlight-box {
   height: 100%;
   padding: 26px 24px;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #002147;
-  border-bottom: 3px solid #fdb913;
+  border-bottom: 4px solid var(--ti-gold);
   color: #ffffff;
-  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.14);
+  box-shadow: 0 12px 26px rgba(0, 33, 71, 0.14);
 }
 
 .training-public-page .training-highlight-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   margin-bottom: 14px;
   border-radius: 12px;
-  background: #fdb913;
-  color: #002147;
-  font-size: 1.25rem;
+  background: var(--ti-gold);
+  color: var(--ti-navy);
+  font-size: 1.35rem;
 }
 
 .training-public-page .training-highlight-box h3 {
   margin: 0 0 8px;
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #ffffff;
 }
 
 .training-public-page .training-highlight-box p {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.66;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-/* Search Input Box (Shared for Team & Documents) */
+/* Search Input Box */
 .training-public-page .training-search-box {
   position: relative;
   display: flex;
   align-items: center;
   width: 100%;
-  max-width: 520px;
-  margin-bottom: 20px;
+  max-width: 540px;
+  margin-bottom: 22px;
 }
 
 .training-public-page .training-search-icon {
   position: absolute;
   left: 14px;
-  color: #64748b;
-  font-size: 0.9rem;
+  color: var(--ti-muted);
+  font-size: 0.92rem;
   pointer-events: none;
 }
 
 .training-public-page .training-search-box input {
   width: 100%;
-  height: 42px;
-  padding: 9px 38px 9px 40px;
+  height: 44px;
+  padding: 10px 40px 10px 42px;
   border-radius: 10px;
   border: 1px solid #cbd5e1;
   background: #f8fafc;
-  color: #1e293b;
-  font-size: 0.9rem;
+  color: var(--ti-text);
+  font-size: 14.5px;
   outline: none;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease;
 }
 
 .training-public-page .training-search-box input:focus {
   background: #ffffff;
-  border-color: #002147;
+  border-color: var(--ti-navy);
   box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
 }
 
 .training-public-page .training-search-clear-btn {
   position: absolute;
-  right: 9px;
+  right: 10px;
   border: none;
   background: transparent;
-  color: #64748b;
+  color: var(--ti-muted);
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -359,15 +561,17 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .training-public-page .training-search-clear-btn:hover {
   background: #e2e8f0;
-  color: #0f172a;
+  color: var(--ti-text);
 }
 
-/* Team Grid */
+/* ==========================================================================
+   TEAM GRID
+   ========================================================================== */
 .training-public-page .training-team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -378,17 +582,20 @@
   display: flex;
   flex-direction: column;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--ti-border);
+  border-bottom: 3px solid var(--ti-gold);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease,
+    border-color 0.22s ease;
 }
 
 .training-public-page .training-team-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 28px rgba(0, 33, 71, 0.1);
-  border-color: #cbd5e1;
+  box-shadow: 0 14px 28px rgba(0, 33, 71, 0.11);
+  border-color: #b8c9e0;
+  border-bottom-color: var(--ti-gold);
 }
 
 .training-public-page .training-team-photo {
@@ -430,8 +637,8 @@
   border-radius: 999px;
   background: rgba(0, 33, 71, 0.92);
   border: 1px solid rgba(253, 185, 19, 0.65);
-  color: #fdb913;
-  font-size: 0.74rem;
+  color: var(--ti-gold);
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -444,7 +651,7 @@
 
 .training-public-page .training-team-content h3 {
   margin: 0 0 6px;
-  color: #002147;
+  color: var(--ti-navy);
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.3;
@@ -452,7 +659,7 @@
 
 .training-public-page .training-team-designation {
   color: #0b3366;
-  font-size: 0.89rem;
+  font-size: 14.5px;
   font-weight: 600;
   line-height: 1.45;
   margin-bottom: 10px;
@@ -463,11 +670,12 @@
   align-items: center;
   gap: 6px;
   align-self: flex-start;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #002147;
-  font-size: 0.76rem;
+  background: var(--ti-navy-soft);
+  border: 1px solid #cbd8eb;
+  color: var(--ti-navy);
+  font-size: 12.5px;
   font-weight: 600;
   margin-bottom: 10px;
 }
@@ -477,10 +685,12 @@
 }
 
 .training-public-page .training-team-details {
-  margin: 0 0 14px;
-  color: #475569;
-  font-size: 0.88rem;
-  line-height: 1.6;
+  margin: 0 0 14px !important;
+  color: var(--ti-slate) !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  text-align: justify !important;
+  text-justify: inter-word;
 }
 
 .training-public-page .training-team-contact {
@@ -489,28 +699,28 @@
   flex-direction: column;
   gap: 6px;
   padding-top: 12px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #edf2f7;
 }
 
 .training-public-page .training-team-contact a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #475569;
-  font-size: 0.84rem;
+  color: var(--ti-slate);
+  font-size: 13.5px;
   text-decoration: none;
   min-width: 0;
   transition: color 0.15s ease;
 }
 
 .training-public-page .training-team-contact a:hover {
-  color: #002147;
+  color: var(--ti-navy);
 }
 
 .training-public-page .training-team-contact a svg {
-  color: #002147;
+  color: var(--ti-navy);
   flex-shrink: 0;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
 }
 
 .training-public-page .training-team-contact a span {
@@ -519,27 +729,30 @@
   white-space: nowrap;
 }
 
-/* Training / Internship Details Grid */
+/* ==========================================================================
+   TRAINING / INTERNSHIP DETAILS GRID
+   ========================================================================== */
 .training-public-page .training-details-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .training-public-page .training-detail-card {
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-top: 3px solid #002147;
-  border-radius: 14px;
-  padding: 22px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  border: 1px solid var(--ti-border);
+  border-top: 3px solid var(--ti-navy);
+  border-radius: 16px;
+  padding: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .training-public-page .training-detail-card:hover {
   background: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0, 33, 71, 0.08);
-  border-top-color: #fdb913;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 33, 71, 0.08);
+  border-top-color: var(--ti-gold);
 }
 
 .training-public-page .training-detail-top {
@@ -555,76 +768,88 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
-  background: #002147;
-  color: #fdb913;
-  font-size: 0.82rem;
-  font-weight: 700;
+  background: var(--ti-navy);
+  color: var(--ti-gold);
+  border-bottom: 3px solid var(--ti-gold);
+  font-size: 13.5px;
+  font-weight: 800;
 }
 
 .training-public-page .training-detail-title {
-  font-size: 0.74rem;
+  font-size: 11.5px;
   font-weight: 700;
   color: #b45309;
   background: rgba(253, 185, 19, 0.2);
-  padding: 4px 11px;
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  padding: 4px 12px;
   border-radius: 999px;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
 }
 
 .training-public-page .training-detail-card h3 {
   margin: 0 0 8px;
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   font-weight: 700;
-  color: #002147;
+  color: var(--ti-navy);
 }
 
 .training-public-page .training-detail-card p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: #475569;
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  color: var(--ti-slate) !important;
+  text-align: justify !important;
+  text-justify: inter-word;
 }
 
-/* Documents Grid */
+/* ==========================================================================
+   DOCUMENTS REPOSITORY & INLINE PREVIEW
+   ========================================================================== */
 .training-public-page .training-document-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 16px;
 }
 
 .training-public-page .training-document-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 20px;
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-left: 4px solid #fdb913;
-  border-radius: 14px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  border: 1px solid var(--ti-border);
+  border-left: 4px solid var(--ti-gold);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .training-public-page .training-document-card:hover {
   background: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.08);
+  box-shadow: 0 12px 26px rgba(0, 33, 71, 0.08);
+}
+
+.training-public-page .training-document-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px 24px;
 }
 
 .training-public-page .training-document-icon {
-  flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
+  flex: 0 0 50px;
+  width: 50px;
+  height: 50px;
   border-radius: 12px;
   background: #fef2f2;
+  border: 1px solid #fecaca;
   color: #dc2626;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
 }
 
 .training-public-page .training-document-content {
@@ -636,52 +861,66 @@
   display: inline-block;
   margin-bottom: 4px;
   color: #b45309;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
 }
 
 .training-public-page .training-document-content h3 {
-  margin: 0 0 5px;
-  color: #002147;
-  font-size: 1.05rem;
+  margin: 0 0 6px;
+  color: var(--ti-navy);
+  font-size: 1.1rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .training-public-page .training-document-content p {
-  margin: 0 0 14px;
-  color: #475569;
-  font-size: 0.88rem;
-  line-height: 1.6;
+  margin: 0 0 14px !important;
+  color: var(--ti-slate) !important;
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
 }
 
 .training-public-page .training-document-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 9px;
 }
 
+.training-public-page .training-preview-btn,
 .training-public-page .training-document-btn,
 .training-public-page .training-download-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 600;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
   white-space: nowrap;
-  transition: all 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease;
+}
+
+.training-public-page .training-preview-btn {
+  background: var(--ti-navy);
+  border: 1px solid var(--ti-navy);
+  color: #ffffff;
+}
+
+.training-public-page .training-preview-btn:hover {
+  background: #0b3366;
+  transform: translateY(-1px);
 }
 
 .training-public-page .training-document-btn {
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  color: #002147;
+  color: var(--ti-navy);
 }
 
 .training-public-page .training-document-btn svg:last-child {
@@ -689,81 +928,153 @@
 }
 
 .training-public-page .training-document-btn:hover {
-  background: #002147;
-  border-color: #002147;
+  background: var(--ti-navy);
+  border-color: var(--ti-navy);
   color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .training-public-page .training-download-btn {
-  background: #fdb913;
-  border: 1px solid #fdb913;
-  color: #002147;
+  background: var(--ti-gold);
+  border: 1px solid var(--ti-gold);
+  color: var(--ti-navy-dark);
 }
 
 .training-public-page .training-download-btn:hover {
-  background: #e5a50d;
-  border-color: #e5a50d;
-  color: #002147;
+  background: #ffd04f;
+  border-color: #ffd04f;
+  color: var(--ti-navy-dark);
+  transform: translateY(-1px);
+}
+
+.training-public-page .training-preview-frame-wrap {
+  padding: 0 24px 24px;
+}
+
+.training-public-page .training-preview-iframe {
+  width: 100%;
+  height: 580px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  display: block;
+  background: #f1f5f9;
 }
 
 .training-public-page .training-empty-box {
-  padding: 28px 16px;
+  padding: 32px 16px;
   text-align: center;
-  color: #64748b;
+  color: var(--ti-muted);
   border: 1px dashed #cbd5e1;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #f8fafc;
 }
 
 .training-public-page .training-empty-box p {
-  margin: 0;
-  font-size: 0.92rem;
+  margin: 0 !important;
+  font-size: 15px !important;
+  text-align: center !important;
 }
 
-/* Bottom CTA Banner */
+/* ==========================================================================
+   BOTTOM CTA BANNER
+   ========================================================================== */
 .training-public-page .training-info-box {
   background: #002147;
   color: #ffffff;
-  border-radius: 16px;
-  border-bottom: 3px solid #fdb913;
-  padding: 28px 30px;
+  border-radius: 18px;
+  border-bottom: 4px solid var(--ti-gold);
+  padding: 30px 34px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  box-shadow: 0 10px 26px rgba(0, 33, 71, 0.14);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 12px 30px rgba(0, 33, 71, 0.14);
+}
+
+.training-public-page .training-cta-copy {
+  max-width: 660px;
 }
 
 .training-public-page .training-info-label {
   display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
+  padding: 5px 14px;
   border-radius: 999px;
   background: rgba(253, 185, 19, 0.18);
   border: 1px solid rgba(253, 185, 19, 0.45);
-  color: #fdb913;
-  font-size: 0.76rem;
+  color: var(--ti-gold);
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
+  margin-bottom: 10px;
 }
 
 .training-public-page .training-info-box h3 {
-  margin: 0;
-  font-size: 1.32rem;
-  font-weight: 700;
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  font-weight: 800;
   color: #ffffff;
 }
 
 .training-public-page .training-info-box p {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 15.5px;
   color: rgba(255, 255, 255, 0.9);
-  max-width: 780px;
-  line-height: 1.62;
+  max-width: 650px;
+  line-height: 1.72;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-/* Responsive Breakpoints (Unified 92% / 94% / calc(100% - 24px)) */
+.training-public-page .training-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.training-public-page .training-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 19px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+.training-public-page .training-cta-btn.is-gold {
+  background: var(--ti-gold);
+  color: var(--ti-navy-dark);
+}
+
+.training-public-page .training-cta-btn.is-gold:hover {
+  background: #ffd04f;
+  color: var(--ti-navy-dark);
+  transform: translateY(-2px);
+}
+
+.training-public-page .training-cta-btn.is-outline {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.training-public-page .training-cta-btn.is-outline:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--ti-gold);
+  color: var(--ti-gold);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Unified 92% / 94% / calc(100% - 24px))
+   ========================================================================== */
 @media (max-width: 992px) {
   .training-public-page .training-public-hero,
   .training-public-page .training-content,
@@ -776,13 +1087,20 @@
     padding: 36px 26px;
   }
 
-  .training-public-page .training-details-grid,
-  .training-public-page .training-document-grid {
+  .training-public-page .training-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .training-public-page .training-details-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 768px) {
+  .training-public-page {
+    padding: 20px 0 48px;
+  }
+
   .training-public-page .training-public-hero,
   .training-public-page .training-content,
   .training-public-page .training-public-loading {
@@ -791,20 +1109,33 @@
   }
 
   .training-public-page .training-public-hero {
-    margin: 18px auto 20px;
-    padding: 28px 18px;
+    padding: 32px 20px;
     border-radius: 14px;
+  }
+
+  .training-public-page .training-hero-content p,
+  .training-public-page .training-section p,
+  .training-public-page .training-info-box p {
+    font-size: 15.5px;
+    line-height: 1.72;
   }
 
   .training-public-page .training-section,
   .training-public-page .training-info-box {
-    padding: 20px 18px;
+    padding: 22px 18px;
   }
 
-  .training-public-page .training-document-card {
-    flex-direction: column;
+  .training-public-page .training-document-row {
     padding: 18px;
-    gap: 14px;
+    flex-direction: column;
+  }
+
+  .training-public-page .training-preview-frame-wrap {
+    padding: 0 18px 18px;
+  }
+
+  .training-public-page .training-preview-iframe {
+    height: 440px;
   }
 }
 
@@ -814,6 +1145,24 @@
   .training-public-page .training-public-loading {
     width: calc(100% - 24px);
     max-width: calc(100% - 24px);
+  }
+
+  .training-public-page .training-public-hero {
+    padding: 28px 16px;
+  }
+
+  .training-public-page .training-hero-panel-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .training-public-page .training-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .training-public-page .training-cta-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 

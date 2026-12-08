@@ -1,9 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Col, Container, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaBookOpen,
   FaCalendarAlt,
   FaChalkboardTeacher,
+  FaCheckCircle,
+  FaExclamationCircle,
   FaExternalLinkAlt,
   FaFacebookF,
   FaInstagram,
@@ -23,10 +27,20 @@ import "./AcademicDevelopmentProgram.css";
 const featuredProgramImage =
   "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80";
 
+const normalizeExternalUrl = (url) => {
+  const trimmed = String(url || "").trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith("http") || trimmed.startsWith("/")) {
+    return trimmed;
+  }
+  return `https://${trimmed}`;
+};
+
 const AcademicDevelopmentProgram = () => {
   const [programs, setPrograms] = useState([]);
   const [statusFilter, setStatusFilter] = useState("All");
   const [searchText, setSearchText] = useState("");
+  const [sortBy, setSortBy] = useState("default");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -47,7 +61,7 @@ const AcademicDevelopmentProgram = () => {
       console.error("Failed to fetch academic development programs:", err);
       setError(
         err?.response?.data?.message ||
-          "Unable to load Academic Development Programs.",
+          "Unable to load Academic Development Programs."
       );
     } finally {
       setLoading(false);
@@ -60,10 +74,10 @@ const AcademicDevelopmentProgram = () => {
 
   const counts = useMemo(() => {
     const upcoming = programs.filter(
-      (item) => item.status === "Upcoming",
+      (item) => item.status === "Upcoming"
     ).length;
     const completed = programs.filter(
-      (item) => item.status !== "Upcoming",
+      (item) => item.status !== "Upcoming"
     ).length;
     return {
       All: programs.length,
@@ -74,7 +88,7 @@ const AcademicDevelopmentProgram = () => {
 
   const filteredPrograms = useMemo(() => {
     const query = searchText.trim().toLowerCase();
-    return programs.filter((item) => {
+    const list = programs.filter((item) => {
       const normalizedStatus =
         item.status === "Upcoming" ? "Upcoming" : "Completed";
       const statusMatch =
@@ -89,64 +103,147 @@ const AcademicDevelopmentProgram = () => {
           .includes(query);
       return statusMatch && searchMatch;
     });
-  }, [programs, statusFilter, searchText]);
+
+    if (sortBy === "latest") {
+      return [...list].sort(
+        (a, b) =>
+          new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime()
+      );
+    }
+
+    if (sortBy === "oldest") {
+      return [...list].sort(
+        (a, b) =>
+          new Date(a.date || 0).getTime() - new Date(b.date || 0).getTime()
+      );
+    }
+
+    if (sortBy === "title-asc") {
+      return [...list].sort((a, b) =>
+        String(a.title || "").localeCompare(String(b.title || ""))
+      );
+    }
+
+    return list;
+  }, [programs, statusFilter, searchText, sortBy]);
+
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   if (loading) {
     return (
-      <div className="academicDevelopmentProgramPage">
+      <main className="academicDevelopmentProgramPage">
         <div className="adpLoadingState">
-          <Spinner animation="border" />
-          <p>Loading Academic Development Programs...</p>
+          <Spinner animation="border" role="status" />
+          <h3>Loading Academic Development Programs</h3>
+          <p>Fetching upcoming and completed faculty enrichment initiatives...</p>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="academicDevelopmentProgramPage">
-      {/* ================= HERO (90% WIDTH) ================= */}
+    <main className="academicDevelopmentProgramPage">
+      {/* ================= HERO (Solid #002147 + 2-Col Snapshot, 90% Width) ================= */}
       <section className="adp-hero">
-        <div className="adpHeroContainer text-center">
-          <span className="adpEyebrow">ACADEMICS</span>
+        <div className="adp-hero-grid">
+          <div className="adpHeroContainer">
+            <span className="adpEyebrow">ACADEMICS • FACULTY DEVELOPMENT</span>
 
-          <h1 className="text-center">Academic Development Programs</h1>
+            <h1>Academic Development Programs</h1>
 
-          <p className="text-center">
-            Enhancing teaching quality, research capability, innovation, and
-            professional excellence among faculty members and academic
-            professionals.
-          </p>
+            <p className="adp-hero-subtitle">
+              Faculty Growth, Pedagogical Innovation &amp; Leadership Excellence
+            </p>
 
-          {programs.length > 0 && (
-            <div className="adpHeroMeta">
-              <span>
-                <strong>{counts.All}</strong> Total Programs
-              </span>
-              {counts.Upcoming > 0 && (
-                <span>
-                  <strong>{counts.Upcoming}</strong> Upcoming
-                </span>
-              )}
-              {counts.Completed > 0 && (
-                <span>
-                  <strong>{counts.Completed}</strong> Completed
-                </span>
-              )}
+            <p className="adp-hero-lead">
+              Enhancing teaching quality, interdisciplinary research capability,
+              academic leadership, and industry-aligned innovation among faculty
+              members and academic professionals at IMS Engineering College.
+            </p>
+
+            <div className="adp-hero-actions">
+              <button
+                type="button"
+                className="adp-hero-btn is-primary"
+                onClick={() => scrollToSection("adp-programs-section")}
+              >
+                <span>Explore Programs</span>
+                <FaArrowRight />
+              </button>
+              <button
+                type="button"
+                className="adp-hero-btn is-secondary"
+                onClick={() => scrollToSection("adp-objectives-section")}
+              >
+                <span>Program Objectives</span>
+              </button>
+              <Link
+                to="/Research/FacultyDevelopmentPrograms"
+                className="adp-hero-btn is-secondary"
+              >
+                <span>FDP Directory</span>
+              </Link>
+              <Link
+                to="/Academics/courses"
+                className="adp-hero-btn is-secondary"
+              >
+                <span>Offered Courses</span>
+              </Link>
             </div>
-          )}
+          </div>
+
+          <aside
+            className="adp-hero-panel"
+            aria-label="Academic Development Programs Overview"
+          >
+            <div className="adp-hero-panel-head">
+              <span>PROGRAM SNAPSHOT</span>
+              <span className="adp-hero-panel-pill">LIVE ARCHIVE</span>
+            </div>
+
+            <div className="adp-hero-panel-stats">
+              <div className="adp-panel-stat">
+                <strong>{counts.All}</strong>
+                <span>Programs</span>
+              </div>
+              <div className="adp-panel-stat">
+                <strong>{counts.Upcoming}</strong>
+                <span>Upcoming</span>
+              </div>
+              <div className="adp-panel-stat">
+                <strong>{counts.Completed}</strong>
+                <span>Completed</span>
+              </div>
+            </div>
+
+            <p className="adp-hero-panel-note">
+              Structured academic workshops, mentoring initiatives, and
+              continuing education sessions promoting pedagogical excellence
+              across IMSEC.
+            </p>
+          </aside>
         </div>
       </section>
 
       <div className="adpContainer">
         {error && (
-          <div className="adpErrorCard">
-            <p>{error}</p>
+          <div className="adpErrorCard" role="alert">
+            <div className="adpErrorText">
+              <FaExclamationCircle />
+              <p>{error}</p>
+            </div>
             <button
               type="button"
               className="adpRetryBtn"
               onClick={fetchPrograms}
             >
-              <FaSyncAlt /> Retry
+              <FaSyncAlt />
+              <span>Retry</span>
             </button>
           </div>
         )}
@@ -155,16 +252,18 @@ const AcademicDevelopmentProgram = () => {
         <section className="adp-about">
           <Container fluid className="px-0">
             <Row className="align-items-center g-4">
-              <Col lg={6}>
-                <img
-                  src={featuredProgramImage}
-                  alt="Academic Development Program seminar session"
-                  className="img-fluid adp-image"
-                />
+              <Col lg={5}>
+                <div className="adp-image-frame">
+                  <img
+                    src={featuredProgramImage}
+                    alt="Academic Development Program seminar session"
+                    className="img-fluid adp-image"
+                  />
+                </div>
               </Col>
 
-              <Col lg={6}>
-                <span className="section-tag">ACADEMIC EXCELLENCE</span>
+              <Col lg={7}>
+                <span className="section-tag">01 • ACADEMIC EXCELLENCE</span>
 
                 <h2 className="section-title">
                   Faculty Growth &amp; Pedagogical Innovation
@@ -179,68 +278,109 @@ const AcademicDevelopmentProgram = () => {
 
                 <p>
                   These initiatives promote continuous learning, modern
-                  pedagogy, industry collaboration, and excellence in higher
-                  education.
+                  pedagogy, industry collaboration, and institutional excellence
+                  in engineering and management education.
                 </p>
+
+                <div className="adp-intro-chips">
+                  <span>
+                    <FaCheckCircle /> Outcome-Based Pedagogy
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Research Mentorship
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Industry Collaboration
+                  </span>
+                </div>
               </Col>
             </Row>
           </Container>
         </section>
 
         {/* ================= PROGRAMS ================= */}
-        <section className="program-section">
+        <section className="adp-section-card" id="adp-programs-section">
           <Container fluid className="px-0">
             <div className="adpProgramsTop">
               <div>
-                <span className="section-tag">PROGRAMS</span>
+                <span className="section-tag">02 • PROGRAMS DIRECTORY</span>
                 <h2 className="section-title">
                   Upcoming &amp; Completed Programs
                 </h2>
               </div>
 
               {programs.length > 0 && (
-                <div className="adpFilterToolbar">
-                  <div className="adpFilterPills" role="tablist">
-                    {["All", "Upcoming", "Completed"].map((tab) => (
-                      <button
-                        key={tab}
-                        type="button"
-                        role="tab"
-                        aria-selected={statusFilter === tab}
-                        className={`adpFilterPill ${
-                          statusFilter === tab ? "is-active" : ""
-                        }`}
-                        onClick={() => setStatusFilter(tab)}
+                <div className="adpHeadControls">
+                  {programs.length > 1 && (
+                    <label className="adpSortControl">
+                      <span>Sort</span>
+                      <select
+                        className="adpSortSelect"
+                        aria-label="Sort academic development programs"
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value)}
                       >
-                        <span>{tab}</span>
-                        <small>{counts[tab]}</small>
-                      </button>
-                    ))}
-                  </div>
+                        <option value="default">Default Order</option>
+                        <option value="latest">Latest Date</option>
+                        <option value="oldest">Earliest Date</option>
+                        <option value="title-asc">Title: A to Z</option>
+                      </select>
+                    </label>
+                  )}
 
-                  <div className="adpSearchBox">
-                    <FaSearch className="adpSearchIcon" aria-hidden="true" />
-                    <input
-                      type="text"
-                      value={searchText}
-                      onChange={(e) => setSearchText(e.target.value)}
-                      placeholder="Search by program title or venue..."
-                      aria-label="Search programs"
-                    />
-                    {searchText && (
-                      <button
-                        type="button"
-                        className="adpClearBtn"
-                        onClick={() => setSearchText("")}
-                        aria-label="Clear search"
-                      >
-                        <FaTimes />
-                      </button>
-                    )}
+                  <div className="adpCountChip">
+                    <FaChalkboardTeacher />
+                    <span>
+                      Showing <strong>{filteredPrograms.length}</strong> of{" "}
+                      {programs.length}
+                    </span>
                   </div>
                 </div>
               )}
             </div>
+
+            {programs.length > 0 && (
+              <div className="adpFilterToolbar">
+                <div className="adpFilterPills" role="tablist">
+                  {["All", "Upcoming", "Completed"].map((tab) => (
+                    <button
+                      key={tab}
+                      type="button"
+                      role="tab"
+                      aria-selected={statusFilter === tab}
+                      className={`adpFilterPill ${
+                        statusFilter === tab ? "is-active" : ""
+                      }`}
+                      onClick={() => setStatusFilter(tab)}
+                    >
+                      <span>{tab}</span>
+                      <small>{counts[tab]}</small>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="adpSearchBox">
+                  <FaSearch className="adpSearchIcon" aria-hidden="true" />
+                  <input
+                    type="text"
+                    value={searchText}
+                    onChange={(e) => setSearchText(e.target.value)}
+                    placeholder="Search by program title or venue..."
+                    aria-label="Search programs"
+                  />
+                  {searchText && (
+                    <button
+                      type="button"
+                      className="adpClearBtn"
+                      onClick={() => setSearchText("")}
+                      aria-label="Clear search"
+                    >
+                      <FaTimes />
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
 
             {programs.length === 0 ? (
               <div className="adpEmptyState">
@@ -302,7 +442,7 @@ const AcademicDevelopmentProgram = () => {
                         </span>
                       )}
 
-                      <h4>{item.title}</h4>
+                      <h3>{item.title}</h3>
 
                       <div className="program-card-meta">
                         {item.date && (
@@ -326,7 +466,7 @@ const AcademicDevelopmentProgram = () => {
                         <div className="program-card-actions">
                           {item.detailsLink && (
                             <a
-                              href={item.detailsLink}
+                              href={normalizeExternalUrl(item.detailsLink)}
                               target="_blank"
                               rel="noreferrer"
                               className="btn btn-outline-primary"
@@ -337,7 +477,7 @@ const AcademicDevelopmentProgram = () => {
 
                           {item.registrationLink && (
                             <a
-                              href={item.registrationLink}
+                              href={normalizeExternalUrl(item.registrationLink)}
                               target="_blank"
                               rel="noreferrer"
                               className="btn btn-warning"
@@ -350,7 +490,7 @@ const AcademicDevelopmentProgram = () => {
                         <div className="program-social">
                           {item.facebookLink && (
                             <a
-                              href={item.facebookLink}
+                              href={normalizeExternalUrl(item.facebookLink)}
                               target="_blank"
                               rel="noreferrer"
                               className="facebook"
@@ -362,7 +502,7 @@ const AcademicDevelopmentProgram = () => {
 
                           {item.instagramLink && (
                             <a
-                              href={item.instagramLink}
+                              href={normalizeExternalUrl(item.instagramLink)}
                               target="_blank"
                               rel="noreferrer"
                               className="instagram"
@@ -374,7 +514,7 @@ const AcademicDevelopmentProgram = () => {
 
                           {item.linkedinLink && (
                             <a
-                              href={item.linkedinLink}
+                              href={normalizeExternalUrl(item.linkedinLink)}
                               target="_blank"
                               rel="noreferrer"
                               className="linkedin"
@@ -386,7 +526,7 @@ const AcademicDevelopmentProgram = () => {
 
                           {item.youtubeLink && (
                             <a
-                              href={item.youtubeLink}
+                              href={normalizeExternalUrl(item.youtubeLink)}
                               target="_blank"
                               rel="noreferrer"
                               className="youtube"
@@ -398,7 +538,7 @@ const AcademicDevelopmentProgram = () => {
 
                           {item.twitterLink && (
                             <a
-                              href={item.twitterLink}
+                              href={normalizeExternalUrl(item.twitterLink)}
                               target="_blank"
                               rel="noreferrer"
                               className="twitter"
@@ -418,10 +558,10 @@ const AcademicDevelopmentProgram = () => {
         </section>
 
         {/* ================= OBJECTIVES ================= */}
-        <section className="objective-section">
+        <section className="adp-section-card" id="adp-objectives-section">
           <Container fluid className="px-0">
-            <div className="text-center mb-4">
-              <span className="section-tag">OBJECTIVES</span>
+            <div className="mb-4">
+              <span className="section-tag">03 • CORE OBJECTIVES</span>
               <h2 className="section-title">Program Objectives</h2>
             </div>
 
@@ -431,9 +571,10 @@ const AcademicDevelopmentProgram = () => {
                   <div className="objective-icon-box" aria-hidden="true">
                     <FaChalkboardTeacher className="objective-icon" />
                   </div>
-                  <h4>Teaching Excellence</h4>
+                  <h3>Teaching Excellence</h3>
                   <p>
-                    Enhance innovative teaching and learning methodologies.
+                    Enhance innovative teaching methodologies and
+                    student-centric classroom engagement.
                   </p>
                 </div>
               </Col>
@@ -443,9 +584,10 @@ const AcademicDevelopmentProgram = () => {
                   <div className="objective-icon-box" aria-hidden="true">
                     <FaBookOpen className="objective-icon" />
                   </div>
-                  <h4>Research</h4>
+                  <h3>Research &amp; Innovation</h3>
                   <p>
-                    Encourage quality research, innovation, and publications.
+                    Encourage quality research, interdisciplinary collaboration,
+                    and impactful scholarly publications.
                   </p>
                 </div>
               </Col>
@@ -455,9 +597,10 @@ const AcademicDevelopmentProgram = () => {
                   <div className="objective-icon-box" aria-hidden="true">
                     <FaUsers className="objective-icon" />
                   </div>
-                  <h4>Leadership</h4>
+                  <h3>Academic Leadership</h3>
                   <p>
-                    Develop academic leadership and professional competencies.
+                    Develop departmental leadership, mentoring capability, and
+                    professional competencies.
                   </p>
                 </div>
               </Col>
@@ -467,8 +610,11 @@ const AcademicDevelopmentProgram = () => {
                   <div className="objective-icon-box" aria-hidden="true">
                     <FaCalendarAlt className="objective-icon" />
                   </div>
-                  <h4>Continuous Learning</h4>
-                  <p>Promote lifelong learning and faculty development.</p>
+                  <h3>Continuous Learning</h3>
+                  <p>
+                    Promote lifelong upskilling and continuous faculty
+                    development aligned with emerging fields.
+                  </p>
                 </div>
               </Col>
             </Row>
@@ -477,18 +623,43 @@ const AcademicDevelopmentProgram = () => {
 
         {/* ================= CTA ================= */}
         <section className="adp-cta">
-          <div className="adp-cta-inner">
-            <div>
-              <h2>Join Our Academic Development Programs</h2>
-              <p>
-                Enhance your academic excellence, research capabilities, and
-                teaching skills through our development programs.
-              </p>
-            </div>
+          <div className="adp-cta-copy">
+            <span className="adp-cta-badge">IMS ENGINEERING COLLEGE</span>
+            <h2>Join Our Academic Development Programs</h2>
+            <p>
+              Enhance academic excellence, research capabilities, and teaching
+              skills through IMSEC&apos;s faculty development initiatives and
+              institutional resources.
+            </p>
+          </div>
+
+          <div className="adp-cta-actions">
+            <Link
+              to="/Research/FacultyDevelopmentPrograms"
+              className="adp-cta-btn"
+            >
+              <span>FDP Directory</span>
+              <FaArrowRight />
+            </Link>
+            <Link
+              to="/Academics/AcademicCoordinators"
+              className="adp-cta-btn-outline"
+            >
+              <span>Academic Coordinators</span>
+            </Link>
+            <Link
+              to="/Academics/teaching-learning-process"
+              className="adp-cta-btn-outline"
+            >
+              <span>Teaching-Learning</span>
+            </Link>
+            <Link to="/Academics/courses" className="adp-cta-btn-outline">
+              <span>Explore Courses</span>
+            </Link>
           </div>
         </section>
       </div>
-    </div>
+    </main>
   );
 };
 

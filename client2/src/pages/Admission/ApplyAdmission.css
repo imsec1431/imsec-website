@@ -9,7 +9,7 @@
   min-height: 100vh;
   overflow-x: hidden;
   padding: 0 0 72px;
-  background: #f8fafc;
+  background: #f4f7fb;
   color: #172033;
   font-family: "Poppins", "Segoe UI", sans-serif;
 }
@@ -29,31 +29,27 @@
   width: 90% !important;
   max-width: 90% !important;
   margin: 28px auto 30px !important;
-  min-height: 215px;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
   overflow: hidden;
   background: #002147 !important;
   background-image: none !important;
-  border-radius: 16px;
-  border-bottom: 3px solid #fdb913;
-  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
-  padding: 40px 32px;
+  border-radius: 18px;
+  border-bottom: 4px solid #fdb913;
+  box-shadow: 0 12px 32px rgba(0, 33, 71, 0.16);
+  padding: 44px 40px;
+}
+
+.apply-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 36px;
+  align-items: center;
 }
 
 .apply-admission-hero-content {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: 860px;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+  min-width: 0;
+  text-align: left;
 }
 
 .apply-admission-hero-tag {
@@ -61,12 +57,12 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 14px;
-  padding: 6px 16px;
+  padding: 6px 15px;
   border: 1px solid rgba(253, 185, 19, 0.45);
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   color: #fdb913;
   background: rgba(253, 185, 19, 0.14);
@@ -83,21 +79,156 @@
 .apply-admission-hero h1 {
   margin: 0 0 10px !important;
   color: #ffffff !important;
-  font-size: clamp(2rem, 4vw, 2.75rem) !important;
-  line-height: 1.2 !important;
+  font-size: clamp(1.95rem, 3.6vw, 2.75rem) !important;
+  line-height: 1.18 !important;
   font-weight: 800 !important;
   letter-spacing: -0.4px;
-  text-align: center !important;
-  width: 100% !important;
+  text-align: left !important;
 }
 
-.apply-admission-hero p {
-  max-width: 720px;
-  margin: 0 auto;
+.apply-hero-subtitle {
+  margin: 0 0 14px;
+  color: #fdb913;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.apply-hero-lead {
+  margin: 0 0 24px;
+  max-width: 68ch;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 16px;
-  line-height: 1.75;
-  text-align: center !important;
+  font-size: 16.5px;
+  line-height: 1.78;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.apply-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.apply-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.apply-hero-btn.is-primary {
+  background: #fdb913;
+  border: 1px solid #fdb913;
+  color: #002147;
+}
+
+.apply-hero-btn.is-primary:hover {
+  background: #ffc738;
+  border-color: #ffc738;
+  color: #002147;
+  transform: translateY(-2px);
+}
+
+.apply-hero-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.apply-hero-btn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(253, 185, 19, 0.6);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.apply-hero-btn:focus-visible,
+.apply-instructions-btn:focus-visible,
+.apply-step-pill:focus-visible {
+  outline: 2px solid #fdb913;
+  outline-offset: 2px;
+}
+
+.apply-hero-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 24px;
+  color: #ffffff;
+}
+
+.apply-hero-panel-header {
+  margin-bottom: 16px;
+}
+
+.apply-hero-panel-kicker {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: #fdb913;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.apply-hero-panel-header h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.apply-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.apply-hero-stat {
+  padding: 13px 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.apply-hero-stat strong {
+  color: #fdb913;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.apply-hero-stat span {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 11.8px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.apply-hero-panel-note {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  line-height: 1.68;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* =========================================================
@@ -742,8 +873,28 @@
 }
 
 /* =========================================================
-   RESPONSIVE — TABLET
+   RESPONSIVE — TABLET & STACKED HERO
 ========================================================= */
+
+@media (max-width: 1100px) {
+  .apply-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 992px) {
+  .apply-admission-hero {
+    width: 92% !important;
+    max-width: 92% !important;
+    padding: 36px 28px;
+  }
+
+  .apply-admission-container {
+    width: 92%;
+    max-width: 92%;
+  }
+}
 
 @media (max-width: 768px) {
   .apply-admission-page {
@@ -751,14 +902,20 @@
   }
 
   .apply-admission-hero {
-    width: calc(100% - 28px) !important;
+    width: 94% !important;
+    max-width: 94% !important;
     margin: 18px auto 22px !important;
-    padding: 32px 22px;
-    min-height: 185px;
+    padding: 30px 22px;
+  }
+
+  .apply-hero-subtitle,
+  .apply-hero-lead {
+    font-size: 15.5px;
   }
 
   .apply-admission-container {
-    width: calc(100% - 28px);
+    width: 94%;
+    max-width: 94%;
   }
 
   .apply-progress-card {
@@ -781,23 +938,31 @@
 @media (max-width: 576px) {
   .apply-admission-hero {
     width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
     margin: 14px auto 18px !important;
-    min-height: 165px;
-    padding: 28px 18px;
+    padding: 26px 18px;
     border-radius: 14px;
   }
 
   .apply-admission-container {
     width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
   }
 
   .apply-admission-hero h1 {
     font-size: 1.75rem !important;
   }
 
-  .apply-admission-hero p {
-    font-size: 14px;
-    line-height: 1.65;
+  .apply-hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .apply-hero-actions {
+    flex-direction: column;
+  }
+
+  .apply-hero-btn {
+    width: 100%;
   }
 
   .apply-progress-card {
@@ -897,6 +1062,7 @@
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  .apply-hero-btn,
   .apply-step-pill,
   .apply-progress-fill,
   .apply-instructions-btn,

@@ -1,13 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Col, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaAward,
   FaBookOpen,
-  FaChartBar,
   FaCheckCircle,
   FaDownload,
   FaExclamationCircle,
   FaExternalLinkAlt,
+  FaEye,
+  FaEyeSlash,
   FaFilePdf,
   FaFlask,
   FaGraduationCap,
@@ -16,7 +19,6 @@ import {
   FaShieldAlt,
   FaSyncAlt,
   FaTimes,
-  FaUniversity,
 } from "react-icons/fa";
 import nirfService from "../../services/nirfService";
 import "./nirf.css";
@@ -59,6 +61,8 @@ const NIRF = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState("default");
+  const [previewDocId, setPreviewDocId] = useState(null);
 
   const loadNIRF = useCallback(async () => {
     try {
@@ -91,21 +95,43 @@ const NIRF = () => {
 
   const filteredRecords = useMemo(() => {
     const query = search.trim().toLowerCase();
-    if (!query) return records;
+    const list = !query
+      ? records
+      : records.filter((record) =>
+          [record.title, record.heading]
+            .filter(Boolean)
+            .some((val) => String(val).toLowerCase().includes(query))
+        );
 
-    return records.filter((record) =>
-      [record.title, record.heading]
-        .filter(Boolean)
-        .some((val) => String(val).toLowerCase().includes(query))
-    );
-  }, [records, search]);
+    if (sortBy === "title-asc") {
+      return [...list].sort((a, b) =>
+        String(a.title || "").localeCompare(String(b.title || ""))
+      );
+    }
+
+    if (sortBy === "title-desc") {
+      return [...list].sort((a, b) =>
+        String(b.title || "").localeCompare(String(a.title || ""))
+      );
+    }
+
+    return list;
+  }, [records, search, sortBy]);
+
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   if (loading) {
     return (
       <main className="nirf-public-page">
         <div className="nirf-public-loading">
           <Spinner animation="border" role="status" />
-          <p>Loading NIRF Information...</p>
+          <h3>Loading NIRF Portal</h3>
+          <p>Fetching National Institutional Ranking Framework records...</p>
         </div>
       </main>
     );
@@ -113,29 +139,77 @@ const NIRF = () => {
 
   return (
     <main className="nirf-public-page">
-      {/* ================= Hero Banner (90% Width, Centered, Simple Navy) ================= */}
+      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
       <section className="nirf-public-hero">
-        <div className="nirf-hero-content">
-          <span className="nirf-hero-label">
-            INTERNAL QUALITY ASSURANCE CELL
-          </span>
-          <h1>{hero.title || "NIRF"}</h1>
-          <p>{hero.subtitle || "National Institutional Ranking Framework"}</p>
+        <div className="nirf-hero-grid">
+          <div className="nirf-hero-content">
+            <span className="nirf-hero-label">
+              INTERNAL QUALITY ASSURANCE CELL
+            </span>
+            <h1>{hero.title || "NIRF"}</h1>
+            <p className="nirf-hero-subtitle">
+              {hero.subtitle || "National Institutional Ranking Framework"}
+            </p>
+            <p className="nirf-hero-lead">
+              Verified institutional disclosures, annual NIRF data submissions,
+              and quality benchmarking metrics compiled by IMS Engineering
+              College under the Ministry of Education framework.
+            </p>
 
-          <div className="nirf-hero-meta">
-            <span>
-              <FaUniversity />
-              Ministry of Education Framework
-            </span>
-            <span>
-              <FaChartBar />5 Core Parameters
-            </span>
-            <span>
-              <FaFilePdf />
-              <strong>{records.length}</strong>{" "}
-              {records.length === 1 ? "Document Published" : "Documents Published"}
-            </span>
+            <div className="nirf-hero-actions">
+              <button
+                type="button"
+                className="nirf-hero-btn is-primary"
+                onClick={() => scrollToSection("nirf-documents")}
+              >
+                <span>NIRF Documents</span>
+                <FaArrowRight />
+              </button>
+              <button
+                type="button"
+                className="nirf-hero-btn is-secondary"
+                onClick={() => scrollToSection("nirf-parameters")}
+              >
+                <span>5 Evaluation Pillars</span>
+              </button>
+              <Link to="/iqac/iqac" className="nirf-hero-btn is-secondary">
+                <span>IQAC Cell</span>
+              </Link>
+              <Link to="/iqac/naac" className="nirf-hero-btn is-secondary">
+                <span>NAAC</span>
+              </Link>
+            </div>
           </div>
+
+          <aside className="nirf-hero-panel" aria-label="NIRF Snapshot">
+            <div className="nirf-hero-panel-head">
+              <span>NIRF SNAPSHOT</span>
+              <span className="nirf-hero-panel-pill">
+                {records.length > 0 ? "DISCLOSURES LIVE" : "MOE FRAMEWORK"}
+              </span>
+            </div>
+
+            <div className="nirf-hero-panel-stats">
+              <div className="nirf-panel-stat">
+                <strong>{NIRF_PARAMETERS.length}</strong>
+                <span>Parameters</span>
+              </div>
+              <div className="nirf-panel-stat">
+                <strong>{records.length}</strong>
+                <span>{records.length === 1 ? "Document" : "Documents"}</span>
+              </div>
+              <div className="nirf-panel-stat">
+                <strong>MoE</strong>
+                <span>Govt. of India</span>
+              </div>
+            </div>
+
+            <p className="nirf-hero-panel-note">
+              Transparent reporting across Teaching, Learning &amp; Resources,
+              Research &amp; Professional Practice, Graduation Outcomes, Outreach
+              &amp; Inclusivity, and Peer Perception.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -143,7 +217,7 @@ const NIRF = () => {
       <div className="nirf-content">
         <div className="nirf-container">
           {error && (
-            <div className="nirf-error-banner">
+            <div className="nirf-error-banner" role="alert">
               <div className="nirf-error-text">
                 <FaExclamationCircle />
                 <span>{error}</span>
@@ -153,17 +227,18 @@ const NIRF = () => {
                 className="nirf-retry-btn"
                 onClick={loadNIRF}
               >
-                <FaSyncAlt /> Retry
+                <FaSyncAlt />
+                <span>Retry</span>
               </button>
             </div>
           )}
 
           {/* ================= Overview Highlight Card ================= */}
-          <section className="nirf-section">
+          <section className="nirf-section nirf-intro-section">
             <Row className="align-items-center g-4">
               <Col lg={8}>
                 <span className="nirf-section-eyebrow">
-                  RANKING &amp; TRANSPARENCY
+                  01 • RANKING &amp; TRANSPARENCY
                 </span>
                 <h2>National Institutional Ranking Framework</h2>
                 <p>
@@ -208,22 +283,43 @@ const NIRF = () => {
           </section>
 
           {/* ================= NIRF Documents Repository ================= */}
-          <section className="nirf-section">
+          <section className="nirf-section" id="nirf-documents">
             <div className="nirf-doc-head">
-              <div>
-                <span className="nirf-section-eyebrow">IQAC REPOSITORY</span>
+              <div className="nirf-doc-head-copy">
+                <span className="nirf-section-eyebrow">
+                  02 • IQAC REPOSITORY
+                </span>
                 <h2>NIRF Documents &amp; Submissions</h2>
                 <p>
                   Access official NIRF data disclosures, submitted reports, and
-                  institutional ranking documentation.
+                  institutional ranking documentation with inline PDF preview.
                 </p>
               </div>
-              <div className="nirf-count-chip">
-                <FaFilePdf />
-                <span>
-                  Showing <strong>{filteredRecords.length}</strong> of{" "}
-                  {records.length}
-                </span>
+
+              <div className="nirf-head-controls">
+                {records.length > 1 && (
+                  <label className="nirf-sort-control">
+                    <span>Sort</span>
+                    <select
+                      className="nirf-sort-select"
+                      aria-label="Sort NIRF documents"
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                    >
+                      <option value="default">Default Order</option>
+                      <option value="title-asc">Title: A to Z</option>
+                      <option value="title-desc">Title: Z to A</option>
+                    </select>
+                  </label>
+                )}
+
+                <div className="nirf-count-chip">
+                  <FaFilePdf />
+                  <span>
+                    Showing <strong>{filteredRecords.length}</strong> of{" "}
+                    {records.length}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -266,7 +362,7 @@ const NIRF = () => {
                 {search && (
                   <button
                     type="button"
-                    className="nirf-retry-btn mt-2"
+                    className="nirf-retry-btn nirf-empty-reset"
                     onClick={() => setSearch("")}
                   >
                     Clear Search
@@ -274,57 +370,114 @@ const NIRF = () => {
                 )}
               </div>
             ) : (
-              <div className="nirf-document-grid">
-                {filteredRecords.map((record, index) => (
-                  <div
-                    className="nirf-document-card"
-                    key={record._id || `nirf-${index}`}
-                  >
-                    <div className="nirf-document-icon">
-                      <FaFilePdf />
-                    </div>
+              <div className="nirf-document-list">
+                {filteredRecords.map((record, index) => {
+                  const docKey = record._id || record.pdfUrl || `nirf-${index}`;
+                  const isPreviewOpen = previewDocId === docKey;
 
-                    <div className="nirf-document-content">
-                      <span className="nirf-document-badge">
-                        DOCUMENT {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <h3>{record.title}</h3>
-                      {record.heading && <p>{record.heading}</p>}
-
-                      <div className="nirf-document-actions">
-                        <a
-                          href={record.pdfUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="nirf-document-btn"
-                        >
+                  return (
+                    <div className="nirf-document-item" key={docKey}>
+                      <div className="nirf-document-card">
+                        <div className="nirf-document-icon">
                           <FaFilePdf />
-                          <span>View PDF</span>
-                          <FaExternalLinkAlt />
-                        </a>
-                        <a
-                          href={record.pdfUrl}
-                          download
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="nirf-download-btn"
-                        >
-                          <FaDownload />
-                          <span>Download</span>
-                        </a>
+                        </div>
+
+                        <div className="nirf-document-content">
+                          <span className="nirf-document-badge">
+                            DOCUMENT {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <h3>{record.title}</h3>
+                          {record.heading && <p>{record.heading}</p>}
+                        </div>
+
+                        <div className="nirf-document-actions">
+                          <button
+                            type="button"
+                            className={`nirf-preview-btn ${
+                              isPreviewOpen ? "is-active" : ""
+                            }`}
+                            onClick={() =>
+                              setPreviewDocId((prev) =>
+                                prev === docKey ? null : docKey
+                              )
+                            }
+                          >
+                            {isPreviewOpen ? <FaEyeSlash /> : <FaEye />}
+                            <span>
+                              {isPreviewOpen ? "Hide Preview" : "Preview"}
+                            </span>
+                          </button>
+
+                          <a
+                            href={record.pdfUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="nirf-document-btn"
+                          >
+                            <FaExternalLinkAlt />
+                            <span>Open PDF</span>
+                          </a>
+
+                          <a
+                            href={record.pdfUrl}
+                            download
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="nirf-download-btn"
+                          >
+                            <FaDownload />
+                            <span>Download</span>
+                          </a>
+                        </div>
                       </div>
+
+                      {isPreviewOpen && (
+                        <div className="nirf-preview-box">
+                          <div className="nirf-preview-bar">
+                            <span className="nirf-preview-title">
+                              <FaFilePdf />
+                              <span>{record.title}</span>
+                            </span>
+                            <div className="nirf-preview-bar-actions">
+                              <a
+                                href={record.pdfUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="nirf-preview-bar-link"
+                              >
+                                <FaExternalLinkAlt />
+                                <span>New Tab</span>
+                              </a>
+                              <button
+                                type="button"
+                                className="nirf-preview-close-btn"
+                                onClick={() => setPreviewDocId(null)}
+                                aria-label="Close NIRF PDF preview"
+                              >
+                                <FaTimes />
+                              </button>
+                            </div>
+                          </div>
+                          <iframe
+                            title={record.title || "NIRF Document Preview"}
+                            src={record.pdfUrl}
+                            className="nirf-preview-iframe"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </section>
 
           {/* ================= 5 NIRF Evaluation Parameters ================= */}
-          <section className="nirf-section">
+          <section className="nirf-section" id="nirf-parameters">
             <div className="nirf-section-head">
               <span className="nirf-section-eyebrow">
-                EVALUATION METHODOLOGY
+                03 • EVALUATION METHODOLOGY
               </span>
               <h2>Five Pillars of NIRF Assessment</h2>
               <p>
@@ -333,31 +486,47 @@ const NIRF = () => {
               </p>
             </div>
 
-            <Row className="g-3">
+            <div className="nirf-params-grid">
               {NIRF_PARAMETERS.map((param) => (
-                <Col lg={4} md={6} key={param.code}>
-                  <div className="nirf-param-card">
-                    <div className="nirf-param-top">
-                      <div className="nirf-param-icon">{param.icon}</div>
-                      <span className="nirf-param-code">{param.code}</span>
-                    </div>
-                    <h4>{param.title}</h4>
-                    <p>{param.desc}</p>
+                <div className="nirf-param-card" key={param.code}>
+                  <div className="nirf-param-top">
+                    <div className="nirf-param-icon">{param.icon}</div>
+                    <span className="nirf-param-code">{param.code}</span>
                   </div>
-                </Col>
+                  <h4>{param.title}</h4>
+                  <p>{param.desc}</p>
+                </div>
               ))}
-            </Row>
+            </div>
           </section>
 
           {/* ================= Bottom CTA Banner ================= */}
           <div className="nirf-cta-banner">
-            <span className="nirf-cta-badge">NIRF QUALITY BENCHMARK</span>
-            <h3>Advancing Academic, Research &amp; Outcome Excellence</h3>
-            <p>
-              Through disciplined reporting across Teaching-Learning, Research,
-              Graduation Outcomes, Outreach, and Perception, IMSEC strengthens
-              national competitiveness every year.
-            </p>
+            <div className="nirf-cta-copy">
+              <span className="nirf-cta-badge">NIRF QUALITY BENCHMARK</span>
+              <h3>Advancing Academic, Research &amp; Outcome Excellence</h3>
+              <p>
+                Through disciplined reporting across Teaching-Learning,
+                Research, Graduation Outcomes, Outreach, and Perception, IMSEC
+                strengthens national competitiveness every year.
+              </p>
+            </div>
+
+            <div className="nirf-cta-actions">
+              <Link to="/iqac/iqac" className="nirf-cta-btn is-gold">
+                <span>IQAC Portal</span>
+                <FaArrowRight />
+              </Link>
+              <Link to="/iqac/aqar" className="nirf-cta-btn is-outline">
+                <span>AQAR Reports</span>
+              </Link>
+              <Link to="/iqac/naac" className="nirf-cta-btn is-outline">
+                <span>NAAC</span>
+              </Link>
+              <Link to="/iqac/nba" className="nirf-cta-btn is-outline">
+                <span>NBA</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

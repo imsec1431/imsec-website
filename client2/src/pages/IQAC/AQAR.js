@@ -1,22 +1,24 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Col, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaAward,
   FaBookOpen,
   FaBuilding,
   FaCalendarCheck,
   FaCheckCircle,
-  FaClipboardCheck,
   FaDownload,
   FaExclamationCircle,
+  FaExternalLinkAlt,
   FaEye,
   FaEyeSlash,
   FaFilePdf,
   FaFlask,
   FaGraduationCap,
   FaLeaf,
-  FaShieldAlt,
   FaSyncAlt,
+  FaTimes,
   FaUsersCog,
 } from "react-icons/fa";
 import aqarService from "../../services/aqarService";
@@ -117,6 +119,13 @@ const AQAR = () => {
     loadAQAR();
   }, [loadAQAR]);
 
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const hasDocument = Boolean(!error && data.published && data.pdfUrl);
   const formattedDate = formatUpdatedDate(data.updatedAt);
 
@@ -125,7 +134,8 @@ const AQAR = () => {
       <main className="aqar-public-page">
         <div className="aqar-public-loading">
           <Spinner animation="border" role="status" />
-          <p>Loading Annual Quality Assurance Report...</p>
+          <h3>Loading AQAR Portal</h3>
+          <p>Fetching Annual Quality Assurance Report...</p>
         </div>
       </main>
     );
@@ -133,33 +143,77 @@ const AQAR = () => {
 
   return (
     <main className="aqar-public-page">
-      {/* ================= Hero Banner (90% Width, Centered, Simple Navy) ================= */}
+      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
       <section className="aqar-public-hero">
-        <div className="aqar-hero-content">
-          <span className="aqar-hero-label">
-            INTERNAL QUALITY ASSURANCE CELL
-          </span>
-          <h1>{data.title || "AQAR"}</h1>
-          <p>
-            Annual Quality Assurance Report (AQAR) documenting yearly academic
-            outcomes, quality benchmarks, and institutional progress under NAAC
-            guidelines.
-          </p>
+        <div className="aqar-hero-grid">
+          <div className="aqar-hero-content">
+            <span className="aqar-hero-label">
+              INTERNAL QUALITY ASSURANCE CELL
+            </span>
+            <h1>{data.title || "AQAR"}</h1>
+            <p className="aqar-hero-subtitle">
+              Annual Quality Assurance Report
+            </p>
+            <p className="aqar-hero-lead">
+              Annual Quality Assurance Report (AQAR) documenting yearly academic
+              outcomes, quality benchmarks, and institutional progress at IMS
+              Engineering College under NAAC guidelines.
+            </p>
 
-          <div className="aqar-hero-meta">
-            <span>
-              <FaShieldAlt />
-              NAAC Quality Framework
-            </span>
-            <span>
-              <FaClipboardCheck />
-              7 Assessment Criteria
-            </span>
-            <span>
-              <FaCalendarCheck />
-              {hasDocument ? "Report Published" : "Annual Review Cycle"}
-            </span>
+            <div className="aqar-hero-actions">
+              <button
+                type="button"
+                className="aqar-hero-btn is-primary"
+                onClick={() => scrollToSection("aqar-document")}
+              >
+                <span>{hasDocument ? "Official Report" : "Report Status"}</span>
+                <FaArrowRight />
+              </button>
+              <button
+                type="button"
+                className="aqar-hero-btn is-secondary"
+                onClick={() => scrollToSection("aqar-criteria")}
+              >
+                <span>7 NAAC Criteria</span>
+              </button>
+              <Link to="/iqac/iqac" className="aqar-hero-btn is-secondary">
+                <span>IQAC Cell</span>
+              </Link>
+              <Link to="/iqac/naac" className="aqar-hero-btn is-secondary">
+                <span>NAAC</span>
+              </Link>
+            </div>
           </div>
+
+          <aside className="aqar-hero-panel" aria-label="AQAR Snapshot">
+            <div className="aqar-hero-panel-head">
+              <span>AQAR SNAPSHOT</span>
+              <span className="aqar-hero-panel-pill">
+                {hasDocument ? "REPORT PUBLISHED" : "ANNUAL CYCLE"}
+              </span>
+            </div>
+
+            <div className="aqar-hero-panel-stats">
+              <div className="aqar-panel-stat">
+                <strong>{AQAR_CRITERIA.length}</strong>
+                <span>Criteria</span>
+              </div>
+              <div className="aqar-panel-stat">
+                <strong>{hasDocument ? "1 PDF" : "Pending"}</strong>
+                <span>Report File</span>
+              </div>
+              <div className="aqar-panel-stat">
+                <strong>{formattedDate ? "Live" : "Annual"}</strong>
+                <span>{formattedDate || "Review Cycle"}</span>
+              </div>
+            </div>
+
+            <p className="aqar-hero-panel-note">
+              Structured institutional self-review across all seven NAAC
+              assessment criteria covering curriculum delivery, research,
+              infrastructure, student progression, and governance.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -167,7 +221,7 @@ const AQAR = () => {
       <div className="aqar-content">
         <div className="aqar-container">
           {error && (
-            <div className="aqar-error-banner">
+            <div className="aqar-error-banner" role="alert">
               <div className="aqar-error-text">
                 <FaExclamationCircle />
                 <span>{error}</span>
@@ -177,17 +231,18 @@ const AQAR = () => {
                 className="aqar-retry-btn"
                 onClick={loadAQAR}
               >
-                <FaSyncAlt /> Retry
+                <FaSyncAlt />
+                <span>Retry</span>
               </button>
             </div>
           )}
 
           {/* ================= Overview Card ================= */}
-          <section className="aqar-section">
+          <section className="aqar-section aqar-intro-section">
             <Row className="align-items-center g-4">
               <Col lg={8}>
                 <span className="aqar-section-eyebrow">
-                  QUALITY SUSTENANCE REPORT
+                  01 • QUALITY SUSTENANCE REPORT
                 </span>
                 <h2>About Annual Quality Assurance Report</h2>
                 <p>
@@ -232,16 +287,18 @@ const AQAR = () => {
           </section>
 
           {/* ================= Official AQAR Document ================= */}
-          <section className="aqar-section">
+          <section className="aqar-section" id="aqar-document">
             <div className="aqar-doc-header">
               <div>
-                <span className="aqar-section-eyebrow">OFFICIAL REPORT</span>
+                <span className="aqar-section-eyebrow">
+                  02 • OFFICIAL REPORT
+                </span>
                 <h2>{data.title || "AQAR"} Document</h2>
               </div>
               {formattedDate && (
                 <span className="aqar-updated-pill">
                   <FaCalendarCheck />
-                  Updated {formattedDate}
+                  <span>Updated {formattedDate}</span>
                 </span>
               )}
             </div>
@@ -264,7 +321,9 @@ const AQAR = () => {
                   <div className="aqar-document-actions">
                     <button
                       type="button"
-                      className="aqar-preview-button"
+                      className={`aqar-preview-button ${
+                        showPreview ? "is-active" : ""
+                      }`}
                       onClick={() => setShowPreview((prev) => !prev)}
                     >
                       {showPreview ? <FaEyeSlash /> : <FaEye />}
@@ -279,7 +338,7 @@ const AQAR = () => {
                       rel="noopener noreferrer"
                       className="aqar-view-button"
                     >
-                      <FaEye />
+                      <FaExternalLinkAlt />
                       <span>Open PDF</span>
                     </a>
 
@@ -298,10 +357,36 @@ const AQAR = () => {
 
                 {showPreview && (
                   <div className="aqar-preview-frame-wrap">
+                    <div className="aqar-preview-bar">
+                      <span className="aqar-preview-title">
+                        <FaFilePdf />
+                        <span>{data.title || "AQAR"} — Official Report</span>
+                      </span>
+                      <div className="aqar-preview-bar-actions">
+                        <a
+                          href={data.pdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="aqar-preview-bar-link"
+                        >
+                          <FaExternalLinkAlt />
+                          <span>New Tab</span>
+                        </a>
+                        <button
+                          type="button"
+                          className="aqar-preview-close-btn"
+                          onClick={() => setShowPreview(false)}
+                          aria-label="Close AQAR PDF preview"
+                        >
+                          <FaTimes />
+                        </button>
+                      </div>
+                    </div>
                     <iframe
                       title={`${data.title || "AQAR"} PDF Preview`}
                       src={data.pdfUrl}
                       className="aqar-preview-iframe"
+                      loading="lazy"
                     />
                   </div>
                 )}
@@ -321,9 +406,11 @@ const AQAR = () => {
           </section>
 
           {/* ================= 7 Assessment Criteria ================= */}
-          <section className="aqar-section">
+          <section className="aqar-section" id="aqar-criteria">
             <div className="aqar-section-head">
-              <span className="aqar-section-eyebrow">REPORTING STRUCTURE</span>
+              <span className="aqar-section-eyebrow">
+                03 • REPORTING STRUCTURE
+              </span>
               <h2>NAAC Seven Criteria Coverage</h2>
               <p>
                 Each AQAR compiles verified institutional metrics across all
@@ -331,31 +418,47 @@ const AQAR = () => {
               </p>
             </div>
 
-            <Row className="g-3">
+            <div className="aqar-criteria-grid">
               {AQAR_CRITERIA.map((item) => (
-                <Col lg={4} md={6} key={item.code}>
-                  <div className="aqar-criterion-card">
-                    <div className="aqar-criterion-top">
-                      <div className="aqar-criterion-icon">{item.icon}</div>
-                      <span className="aqar-criterion-code">{item.code}</span>
-                    </div>
-                    <h4>{item.title}</h4>
-                    <p>{item.desc}</p>
+                <div className="aqar-criterion-card" key={item.code}>
+                  <div className="aqar-criterion-top">
+                    <div className="aqar-criterion-icon">{item.icon}</div>
+                    <span className="aqar-criterion-code">{item.code}</span>
                   </div>
-                </Col>
+                  <h4>{item.title}</h4>
+                  <p>{item.desc}</p>
+                </div>
               ))}
-            </Row>
+            </div>
           </section>
 
           {/* ================= Bottom CTA Banner ================= */}
           <div className="aqar-cta-banner">
-            <span className="aqar-cta-badge">NAAC QUALITY REPORTING</span>
-            <h3>Transparent Quality Documentation &amp; Accountability</h3>
-            <p>
-              Through annual AQAR submissions, IMS Engineering College upholds
-              measurable academic governance, continuous faculty growth, and
-              outcome-based student success.
-            </p>
+            <div className="aqar-cta-copy">
+              <span className="aqar-cta-badge">NAAC QUALITY REPORTING</span>
+              <h3>Transparent Quality Documentation &amp; Accountability</h3>
+              <p>
+                Through annual AQAR submissions, IMS Engineering College upholds
+                measurable academic governance, continuous faculty growth, and
+                outcome-based student success.
+              </p>
+            </div>
+
+            <div className="aqar-cta-actions">
+              <Link to="/iqac/iqac" className="aqar-cta-btn is-gold">
+                <span>IQAC Portal</span>
+                <FaArrowRight />
+              </Link>
+              <Link to="/iqac/naac" className="aqar-cta-btn is-outline">
+                <span>NAAC</span>
+              </Link>
+              <Link to="/iqac/nirf" className="aqar-cta-btn is-outline">
+                <span>NIRF</span>
+              </Link>
+              <Link to="/iqac/nba" className="aqar-cta-btn is-outline">
+                <span>NBA</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

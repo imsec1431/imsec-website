@@ -1,43 +1,25 @@
 import React, { useEffect, useState } from "react";
-
 import { Alert, Button, Spinner } from "react-bootstrap";
 import {
   FaDownload,
   FaExternalLinkAlt,
   FaFilePdf,
-  FaInfoCircle,
   FaSyncAlt,
 } from "react-icons/fa";
 
 import {
   getPublicGovernmentScholarshipPolicy,
   getGovernmentScholarshipPdfUrl,
+  getGovernmentScholarshipDownloadUrl,
 } from "../../services/governmentScholarshipPolicyService.js";
 
 import "./GovernmentScholarshipPolicy.css";
 
 const GovernmentScholarshipPolicy = () => {
-  /* =========================================================
-     DATA
-  ========================================================= */
-
   const [policy, setPolicy] = useState(null);
-
-  /* =========================================================
-     LOADING
-  ========================================================= */
-
   const [loading, setLoading] = useState(true);
-
-  /* =========================================================
-     ERROR
-  ========================================================= */
-
+  const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState("");
-
-  /* =========================================================
-     LOAD PUBLIC POLICY
-  ========================================================= */
 
   const loadPolicy = async () => {
     try {
@@ -48,7 +30,7 @@ const GovernmentScholarshipPolicy = () => {
 
       if (!response?.success) {
         throw new Error(
-          response?.message || "Unable to load government scholarship policy.",
+          response?.message || "Unable to load government scholarship policy."
         );
       }
 
@@ -59,77 +41,83 @@ const GovernmentScholarshipPolicy = () => {
       setError(
         err?.response?.data?.message ||
           err?.message ||
-          "Unable to load government scholarship policy.",
+          "Unable to load government scholarship policy."
       );
     } finally {
       setLoading(false);
     }
   };
 
-  /* =========================================================
-     INITIAL LOAD
-  ========================================================= */
-
   useEffect(() => {
     loadPolicy();
   }, []);
 
-  /* =========================================================
-     VIEW PDF
-  ========================================================= */
+  const rawPdfUrl = getGovernmentScholarshipPdfUrl(policy?.pdfUrl);
+  const downloadPdfUrl = getGovernmentScholarshipDownloadUrl(policy?.pdfUrl);
+
+  const safeFileName = `${(
+    policy?.title || "Government-Scholarship-Policy"
+  )
+    .trim()
+    .replace(/[^a-z0-9-_]+/gi, "-")
+    .replace(/^-+|-+$/g, "")}.pdf`;
 
   const handleViewPdf = () => {
-    const url = getGovernmentScholarshipPdfUrl(policy?.pdfUrl);
-
-    if (!url) {
+    if (!rawPdfUrl) {
       setError("Government scholarship policy PDF is not available.");
       return;
     }
 
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(rawPdfUrl, "_blank", "noopener,noreferrer");
   };
 
-  /* =========================================================
-     DOWNLOAD PDF
-  ========================================================= */
-
-  const handleDownloadPdf = () => {
-    const url = getGovernmentScholarshipPdfUrl(policy?.pdfUrl);
-
-    if (!url) {
+  const handleDownloadPdf = async () => {
+    if (!downloadPdfUrl) {
       setError("Government scholarship policy PDF is not available.");
       return;
     }
 
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.download = "Government-Scholarship-Policy.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+    try {
+      setDownloading(true);
+      const response = await fetch(downloadPdfUrl);
 
-  /* =========================================================
-     LOADING
-  ========================================================= */
+      if (!response.ok) {
+        throw new Error("Download failed");
+      }
+
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = safeFileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+    } catch {
+      const link = document.createElement("a");
+      link.href = downloadPdfUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.download = safeFileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   if (loading) {
     return (
       <div className="government-scholarship-public-page">
         <div className="government-scholarship-loading">
           <Spinner animation="border" />
-
           <p>Loading scholarship policy...</p>
         </div>
       </div>
     );
   }
-
-  /* =========================================================
-     ERROR
-  ========================================================= */
 
   if (error && !policy) {
     return (
@@ -148,10 +136,6 @@ const GovernmentScholarshipPolicy = () => {
     );
   }
 
-  /* =========================================================
-     NOT AVAILABLE
-  ========================================================= */
-
   if (!policy) {
     return (
       <div className="government-scholarship-public-page">
@@ -160,14 +144,9 @@ const GovernmentScholarshipPolicy = () => {
             <div className="government-scholarship-empty-icon">
               <FaFilePdf />
             </div>
-
-            <span>ADMISSIONS</span>
-
             <h1>Government Scholarship Policies</h1>
-
             <p>
-              The government scholarship policy document is currently not
-              available.
+              The government scholarship policy PDF is currently not available.
             </p>
           </div>
         </div>
@@ -175,81 +154,9 @@ const GovernmentScholarshipPolicy = () => {
     );
   }
 
-  /* =========================================================
-     PDF URL
-  ========================================================= */
-
-  const pdfUrl = getGovernmentScholarshipPdfUrl(policy.pdfUrl);
-
-  /* =========================================================
-     PAGE
-  ========================================================= */
-
   return (
     <div className="government-scholarship-public-page">
-      {/* =================================================
-          HERO
-      ================================================= */}
-
-      <section className="government-scholarship-hero">
-        <div className="government-scholarship-hero-container">
-          <div className="government-scholarship-hero-content">
-            <span className="government-scholarship-eyebrow">ADMISSIONS</span>
-
-            <h1>{policy.title || "Government Scholarship Policies"}</h1>
-
-            <p>
-              View the official government scholarship policy and related
-              information.
-            </p>
-
-            <div className="government-scholarship-actions">
-              <Button
-                type="button"
-                className="government-scholarship-view-btn"
-                onClick={handleViewPdf}
-                disabled={!pdfUrl}
-              >
-                <FaExternalLinkAlt /> View PDF
-              </Button>
-
-              <Button
-                type="button"
-                className="government-scholarship-download-btn"
-                onClick={handleDownloadPdf}
-                disabled={!pdfUrl}
-              >
-                <FaDownload /> Download PDF
-              </Button>
-            </div>
-          </div>
-
-          {/* =================================================
-              DOCUMENT INFORMATION
-          ================================================= */}
-
-          <div className="government-scholarship-document">
-            <div className="government-scholarship-pdf-icon">
-              <FaFilePdf />
-              <span>PDF</span>
-            </div>
-
-            <div className="government-scholarship-document-info">
-              <strong>
-                {policy.title || "Government Scholarship Policies"}
-              </strong>
-
-              <span>Official Government Scholarship Policy</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <div className="government-scholarship-container">
-        {/* =================================================
-            ERROR
-        ================================================= */}
-
         {error && (
           <Alert
             variant="warning"
@@ -261,10 +168,6 @@ const GovernmentScholarshipPolicy = () => {
           </Alert>
         )}
 
-        {/* =================================================
-            PDF VIEWER
-        ================================================= */}
-
         <section className="government-scholarship-pdf-section">
           <div className="government-scholarship-pdf-header">
             <div className="government-scholarship-pdf-title-group">
@@ -273,73 +176,39 @@ const GovernmentScholarshipPolicy = () => {
                 aria-hidden="true"
               >
                 <FaFilePdf />
+                <span>PDF</span>
               </div>
               <div>
-                <span>OFFICIAL DOCUMENT</span>
-
-                <h2>Scholarship Policy Document</h2>
+                <span>ADMISSIONS • GOVERNMENT SCHOLARSHIP POLICY</span>
+                <h1>{policy.title || "Government Scholarship Policies"}</h1>
               </div>
             </div>
 
-            {pdfUrl && (
+            {rawPdfUrl ? (
               <div className="government-scholarship-pdf-header-actions">
                 <Button
                   type="button"
                   className="government-scholarship-header-open"
                   onClick={handleViewPdf}
                 >
-                  <FaExternalLinkAlt /> Open Fullscreen
+                  <FaExternalLinkAlt /> View PDF
                 </Button>
 
                 <Button
                   type="button"
                   className="government-scholarship-header-download"
                   onClick={handleDownloadPdf}
+                  disabled={downloading}
                 >
-                  <FaDownload /> Download PDF
+                  <FaDownload />{" "}
+                  {downloading ? "Downloading..." : "Download PDF"}
                 </Button>
               </div>
+            ) : (
+              <span className="government-scholarship-unavailable-pill">
+                PDF Not Available
+              </span>
             )}
-          </div>
-
-          {pdfUrl ? (
-            <div className="government-scholarship-pdf-wrapper">
-              <iframe
-                src={pdfUrl}
-                title="Government Scholarship Policy PDF"
-                className="government-scholarship-pdf-frame"
-              />
-            </div>
-          ) : (
-            <div className="government-scholarship-pdf-unavailable">
-              <div>
-                <FaFilePdf />
-              </div>
-
-              <h3>PDF Not Available</h3>
-
-              <p>The scholarship policy PDF has not been uploaded yet.</p>
-            </div>
-          )}
-        </section>
-
-        {/* =================================================
-            INFORMATION
-        ================================================= */}
-
-        <section className="government-scholarship-information">
-          <div className="government-scholarship-information-icon">
-            <FaInfoCircle />
-          </div>
-
-          <div>
-            <h3>Government Scholarship Information</h3>
-
-            <p>
-              Please refer to the official scholarship policy document above for
-              eligibility, application requirements, important instructions and
-              other scholarship-related information.
-            </p>
           </div>
         </section>
       </div>

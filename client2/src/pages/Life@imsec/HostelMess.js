@@ -1,8 +1,11 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Accordion, Col, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaBed,
   FaBolt,
+  FaBuilding,
   FaCheckCircle,
   FaChevronLeft,
   FaChevronRight,
@@ -360,6 +363,7 @@ const getFacilityIcon = (icon) => {
   if (value.includes("power") || value.includes("bolt")) return <FaBolt />;
   if (value.includes("shirt") || value.includes("laundry")) return <FaTshirt />;
   if (value.includes("medical") || value.includes("first")) return <FaFirstAid />;
+  if (value.includes("build")) return <FaBuilding />;
   return <FaBed />;
 };
 
@@ -411,43 +415,121 @@ const HostelMess = () => {
     .map((img) => getImageUrl(img))
     .filter(Boolean);
 
-  const handlePrevImage = (event) => {
-    event.stopPropagation();
-    if (!galleryUrls.length) return;
-    setLightboxIndex((prev) =>
-      prev <= 0 ? galleryUrls.length - 1 : prev - 1
-    );
-  };
-
-  const handleNextImage = (event) => {
-    event.stopPropagation();
-    if (!galleryUrls.length) return;
-    setLightboxIndex((prev) =>
-      prev >= galleryUrls.length - 1 ? 0 : prev + 1
-    );
-  };
-
-  const renderHero = () => (
-    <section className="hm-hero">
-      <div className="hm-hero-content">
-        <span className="hm-hero-eyebrow">Life @ IMSEC</span>
-        <h1>{data.hero?.title || "Hostel & Mess"}</h1>
-        <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
-
-        <div className="hm-hero-meta">
-          <span>
-            <FaBed /> Separate Boys &amp; Girls Hostels
-          </span>
-          <span>
-            <FaUtensils /> Hygienic Mess &amp; Dining
-          </span>
-          <span>
-            <FaShieldAlt /> 24×7 Security &amp; Supervision
-          </span>
-        </div>
-      </div>
-    </section>
+  const handlePrevImage = useCallback(
+    (event) => {
+      if (event) event.stopPropagation();
+      if (!galleryUrls.length) return;
+      setLightboxIndex((prev) =>
+        prev <= 0 ? galleryUrls.length - 1 : prev - 1
+      );
+    },
+    [galleryUrls.length]
   );
+
+  const handleNextImage = useCallback(
+    (event) => {
+      if (event) event.stopPropagation();
+      if (!galleryUrls.length) return;
+      setLightboxIndex((prev) =>
+        prev >= galleryUrls.length - 1 ? 0 : prev + 1
+      );
+    },
+    [galleryUrls.length]
+  );
+
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setLightboxIndex(null);
+      if (event.key === "ArrowLeft") handlePrevImage();
+      if (event.key === "ArrowRight") handleNextImage();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxIndex, handlePrevImage, handleNextImage]);
+
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const boysHostels = data.boysHostels || [];
+  const girlsHostels = data.girlsHostels || [];
+
+  const renderHero = () => {
+    const primaryStat = data.statistics?.[0] || {
+      value: "1000+",
+      label: "Capacity",
+    };
+
+    return (
+      <section className="hm-hero">
+        <div className="hm-hero-grid">
+          <div className="hm-hero-content">
+            <span className="hm-hero-eyebrow">Life @ IMSEC</span>
+            <h1>{data.hero?.title || "Hostel & Mess"}</h1>
+            <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
+
+            <div className="hm-hero-actions">
+              <button
+                type="button"
+                className="hm-hero-btn hm-hero-btn-primary"
+                onClick={() => scrollToSection("hm-hostels")}
+              >
+                <FaBed /> Hostel Blocks
+              </button>
+              <button
+                type="button"
+                className="hm-hero-btn hm-hero-btn-outline"
+                onClick={() => scrollToSection("hm-mess")}
+              >
+                <FaUtensils /> Mess &amp; Dining
+              </button>
+              <button
+                type="button"
+                className="hm-hero-btn hm-hero-btn-outline"
+                onClick={() => scrollToSection("hm-rules-faq")}
+              >
+                <FaShieldAlt /> Rules &amp; FAQ
+              </button>
+            </div>
+          </div>
+
+          <aside className="hm-hero-panel" aria-label="Residential Snapshot">
+            <div className="hm-hero-panel-head">
+              <span>Residential Snapshot</span>
+              <span className="hm-hero-panel-pill">Campus Living</span>
+            </div>
+
+            <div className="hm-hero-panel-stats">
+              <div className="hm-panel-stat">
+                <strong>{primaryStat.value}</strong>
+                <span>{primaryStat.label}</span>
+              </div>
+              <div className="hm-panel-stat">
+                <strong>{boysHostels.length + girlsHostels.length}</strong>
+                <span>Hostel Blocks</span>
+              </div>
+              <div className="hm-panel-stat">
+                <strong>{data.facilities?.length || 0}</strong>
+                <span>Core Amenities</span>
+              </div>
+            </div>
+
+            <p className="hm-hero-panel-note">
+              Safe, supervised boys and girls hostel blocks with high-speed
+              Wi-Fi, hygienic dining, RO drinking water, and 24×7 campus
+              security.
+            </p>
+          </aside>
+        </div>
+      </section>
+    );
+  };
 
   if (loading) {
     return (
@@ -465,9 +547,6 @@ const HostelMess = () => {
       </div>
     );
   }
-
-  const boysHostels = data.boysHostels || [];
-  const girlsHostels = data.girlsHostels || [];
 
   return (
     <div className="hostel-mess-page">
@@ -501,6 +580,10 @@ const HostelMess = () => {
                       src={getImageUrl(data.about.image)}
                       alt="IMSEC Hostel Living"
                     />
+                    <div className="hm-media-badge">
+                      <strong>IMSEC Campus</strong>
+                      <span>Residential Living</span>
+                    </div>
                   </div>
                 ) : (
                   <div className="hm-media-placeholder">
@@ -550,6 +633,9 @@ const HostelMess = () => {
                 {data.statistics.map((stat, index) => (
                   <Col lg={3} md={6} key={stat._id || index}>
                     <div className="hm-stat-card">
+                      <div className="hm-stat-icon">
+                        {getFacilityIcon(stat.icon)}
+                      </div>
                       <strong>{stat.value}</strong>
                       <span>{stat.label}</span>
                     </div>
@@ -560,7 +646,7 @@ const HostelMess = () => {
           )}
 
           {/* Boys & Girls Hostels Showcase */}
-          <section className="hm-section-card">
+          <section id="hm-hostels" className="hm-section-card">
             <div className="hm-board-head">
               <div>
                 <span className="hm-section-eyebrow">
@@ -575,7 +661,11 @@ const HostelMess = () => {
                 </p>
               </div>
 
-              <div className="hm-wing-pills" role="tablist" aria-label="Hostel wing filter">
+              <div
+                className="hm-wing-pills"
+                role="tablist"
+                aria-label="Hostel wing filter"
+              >
                 <button
                   type="button"
                   className={`hm-wing-pill ${
@@ -625,6 +715,9 @@ const HostelMess = () => {
                                 <FaBed />
                               </div>
                             )}
+                            <span className="hm-hostel-index">
+                              #{String(index + 1).padStart(2, "0")}
+                            </span>
                             {hostel.capacity && (
                               <span className="hm-capacity-badge">
                                 <FaUsers /> {hostel.capacity}
@@ -675,6 +768,9 @@ const HostelMess = () => {
                                 <FaShieldAlt />
                               </div>
                             )}
+                            <span className="hm-hostel-index">
+                              #{String(index + 1).padStart(2, "0")}
+                            </span>
                             {hostel.capacity && (
                               <span className="hm-capacity-badge">
                                 <FaUsers /> {hostel.capacity}
@@ -705,7 +801,7 @@ const HostelMess = () => {
           </section>
 
           {/* Mess & Dining Card */}
-          <section className="hm-section-card hm-section-tint">
+          <section id="hm-mess" className="hm-section-card hm-section-tint">
             <Row className="align-items-center g-4">
               <Col lg={5}>
                 {getImageUrl(data.mess?.image) ? (
@@ -714,6 +810,10 @@ const HostelMess = () => {
                       src={getImageUrl(data.mess.image)}
                       alt="IMSEC Hostel Mess"
                     />
+                    <div className="hm-media-badge">
+                      <strong>Hygienic Mess</strong>
+                      <span>4 Fresh Meals Daily</span>
+                    </div>
                   </div>
                 ) : (
                   <div className="hm-media-placeholder">
@@ -818,9 +918,12 @@ const HostelMess = () => {
                       aria-label={`View hostel photo ${index + 1}`}
                     >
                       <img src={url} alt={`Hostel Gallery ${index + 1}`} />
+                      <span className="hm-gallery-index">
+                        #{String(index + 1).padStart(2, "0")}
+                      </span>
                       <div className="hm-gallery-overlay">
                         <span>
-                          <FaImages /> View
+                          <FaImages /> View Photo
                         </span>
                       </div>
                     </button>
@@ -831,7 +934,7 @@ const HostelMess = () => {
           )}
 
           {/* Rules & FAQ Split */}
-          <Row className="g-4">
+          <Row id="hm-rules-faq" className="g-4">
             <Col lg={6}>
               <section className="hm-section-card hm-card-full">
                 <span className="hm-section-eyebrow">Hostel Rules</span>
@@ -880,11 +983,31 @@ const HostelMess = () => {
             </Col>
           </Row>
 
-          {/* Bottom Institutional Callout */}
+          {/* Bottom Institutional Callout + Cross-Links */}
           <section className="hm-cta-banner">
-            <span className="hm-cta-badge">Life @ IMSEC</span>
-            <h3>{data.cta?.title || DEFAULT_DATA.cta.title}</h3>
-            <p>{data.cta?.description || DEFAULT_DATA.cta.description}</p>
+            <div className="hm-cta-content">
+              <span className="hm-cta-badge">Life @ IMSEC</span>
+              <h3>{data.cta?.title || DEFAULT_DATA.cta.title}</h3>
+              <p>{data.cta?.description || DEFAULT_DATA.cta.description}</p>
+            </div>
+
+            <div className="hm-cta-links">
+              <Link to="/Life@IMSEC/cafeteria" className="hm-cta-btn">
+                Campus Cafeteria <FaArrowRight />
+              </Link>
+              <Link
+                to="/Life@IMSEC/students-clubs"
+                className="hm-cta-btn hm-cta-btn-ghost"
+              >
+                Student Clubs <FaArrowRight />
+              </Link>
+              <Link
+                to="/Life@IMSEC/Auditorium"
+                className="hm-cta-btn hm-cta-btn-ghost"
+              >
+                Auditorium <FaArrowRight />
+              </Link>
+            </div>
           </section>
         </div>
       </div>
@@ -894,6 +1017,9 @@ const HostelMess = () => {
         <div
           className="hm-lightbox"
           onClick={() => setLightboxIndex(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Hostel and Mess photo gallery viewer"
         >
           <button
             type="button"
@@ -915,11 +1041,21 @@ const HostelMess = () => {
             </button>
           )}
 
-          <img
-            src={galleryUrls[lightboxIndex]}
-            alt={`Hostel gallery view ${lightboxIndex + 1}`}
+          <div
+            className="hm-lightbox-stage"
             onClick={(event) => event.stopPropagation()}
-          />
+          >
+            <img
+              src={galleryUrls[lightboxIndex]}
+              alt={`Hostel gallery view ${lightboxIndex + 1}`}
+            />
+            <div className="hm-lightbox-caption">
+              <span>IMSEC Hostel &amp; Mess</span>
+              <strong>
+                {lightboxIndex + 1} / {galleryUrls.length}
+              </strong>
+            </div>
+          </div>
 
           {galleryUrls.length > 1 && (
             <button

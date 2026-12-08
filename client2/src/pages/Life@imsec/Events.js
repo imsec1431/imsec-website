@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { Modal, Spinner } from "react-bootstrap";
 import {
   FaArrowRight,
@@ -9,6 +10,7 @@ import {
   FaClock,
   FaExclamationCircle,
   FaExternalLinkAlt,
+  FaEye,
   FaFacebookF,
   FaFilePdf,
   FaGlobe,
@@ -154,23 +156,30 @@ const getSectionEvents = (section) => {
   return section.events.filter((event) => event?.published !== false);
 };
 
-const matchesEventFilters = (event, searchQuery, selectedCategory, selectedStatus) => {
+const matchesEventFilters = (
+  event,
+  searchQuery,
+  selectedCategory,
+  selectedStatus
+) => {
   if (!event) {
     return false;
   }
 
   if (
     selectedCategory !== "all" &&
-    String(event.category || "General").trim().toLowerCase() !==
-      selectedCategory.toLowerCase()
+    String(event.category || "General")
+      .trim()
+      .toLowerCase() !== selectedCategory.toLowerCase()
   ) {
     return false;
   }
 
   if (
     selectedStatus !== "all" &&
-    String(event.status || "").trim().toLowerCase() !==
-      selectedStatus.toLowerCase()
+    String(event.status || "")
+      .trim()
+      .toLowerCase() !== selectedStatus.toLowerCase()
   ) {
     return false;
   }
@@ -243,12 +252,42 @@ const EventSocialLinks = ({ socialLinks }) => {
   const links = getEventSocialLinks(socialLinks);
 
   const items = [
-    { key: "facebook", url: safeHref(links.facebook), icon: <FaFacebookF />, label: "Facebook" },
-    { key: "instagram", url: safeHref(links.instagram), icon: <FaInstagram />, label: "Instagram" },
-    { key: "youtube", url: safeHref(links.youtube), icon: <FaYoutube />, label: "YouTube" },
-    { key: "linkedin", url: safeHref(links.linkedin), icon: <FaLinkedinIn />, label: "LinkedIn" },
-    { key: "twitter", url: safeHref(links.twitter), icon: <FaTwitter />, label: "Twitter" },
-    { key: "website", url: safeHref(links.website), icon: <FaGlobe />, label: "Website" },
+    {
+      key: "facebook",
+      url: safeHref(links.facebook),
+      icon: <FaFacebookF />,
+      label: "Facebook",
+    },
+    {
+      key: "instagram",
+      url: safeHref(links.instagram),
+      icon: <FaInstagram />,
+      label: "Instagram",
+    },
+    {
+      key: "youtube",
+      url: safeHref(links.youtube),
+      icon: <FaYoutube />,
+      label: "YouTube",
+    },
+    {
+      key: "linkedin",
+      url: safeHref(links.linkedin),
+      icon: <FaLinkedinIn />,
+      label: "LinkedIn",
+    },
+    {
+      key: "twitter",
+      url: safeHref(links.twitter),
+      icon: <FaTwitter />,
+      label: "Twitter",
+    },
+    {
+      key: "website",
+      url: safeHref(links.website),
+      icon: <FaGlobe />,
+      label: "Website",
+    },
   ].filter((item) => item.url);
 
   if (!items.length) {
@@ -285,7 +324,19 @@ const EventCard = ({ event, featured = false, onOpenDetails }) => {
 
   return (
     <article className={`ev-card ${featured ? "is-featured" : ""}`}>
-      <div className="ev-card-media">
+      <div
+        className="ev-card-media"
+        onClick={() => onOpenDetails(event)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onOpenDetails(event);
+          }
+        }}
+        aria-label={`Inspect ${event?.title || "IMSEC Event"}`}
+      >
         {imageUrl ? (
           <img
             src={imageUrl}
@@ -309,6 +360,10 @@ const EventCard = ({ event, featured = false, onOpenDetails }) => {
             </span>
           )}
         </div>
+
+        <span className="ev-card-quickview">
+          <FaEye /> Quick View
+        </span>
       </div>
 
       <div className="ev-card-body">
@@ -331,11 +386,13 @@ const EventCard = ({ event, featured = false, onOpenDetails }) => {
 
         <h3 className="ev-card-title">{event?.title || "IMSEC Event"}</h3>
 
-        {summaryText && (
-          <p className="ev-card-summary">{summaryText}</p>
-        )}
+        {summaryText && <p className="ev-card-summary">{summaryText}</p>}
 
-        {(dateRange || event?.time || event?.venue || event?.participants || event?.academicYear) && (
+        {(dateRange ||
+          event?.time ||
+          event?.venue ||
+          event?.participants ||
+          event?.academicYear) && (
           <div className="ev-meta-list">
             {dateRange && (
               <div className="ev-meta-item">
@@ -411,7 +468,9 @@ const EventCard = ({ event, featured = false, onOpenDetails }) => {
 
             <button
               type="button"
-              className={`ev-details-btn ${registrationUrl ? "is-secondary" : ""}`}
+              className={`ev-details-btn ${
+                registrationUrl ? "is-secondary" : ""
+              }`}
               onClick={() => onOpenDetails(event)}
             >
               <FaInfoCircle />
@@ -516,7 +575,13 @@ const EventSection = ({
     return allSectionEvents.filter((event) =>
       matchesEventFilters(event, searchQuery, selectedCategory, selectedStatus)
     );
-  }, [allSectionEvents, isFiltering, searchQuery, selectedCategory, selectedStatus]);
+  }, [
+    allSectionEvents,
+    isFiltering,
+    searchQuery,
+    selectedCategory,
+    selectedStatus,
+  ]);
 
   const adminDisplayCount = Math.max(0, Number(section?.displayCount || 0));
   const initialCount = isFiltering
@@ -527,7 +592,13 @@ const EventSection = ({
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [sectionKey, events.length, searchQuery, selectedCategory, selectedStatus]);
+  }, [
+    sectionKey,
+    events.length,
+    searchQuery,
+    selectedCategory,
+    selectedStatus,
+  ]);
 
   const totalPages = Math.max(
     1,
@@ -615,7 +686,10 @@ const EventSection = ({
 const AboutSection = ({ about }) => {
   if (
     !about ||
-    (!about.title && !about.description1 && !about.description2 && !about.image?.url)
+    (!about.title &&
+      !about.description1 &&
+      !about.description2 &&
+      !about.image?.url)
   ) {
     return null;
   }
@@ -633,13 +707,13 @@ const AboutSection = ({ about }) => {
 
           <div className="ev-highlight-chips">
             <span>
-              <FaAward /> Technical & Cultural Fests
+              <FaAward /> Technical &amp; Cultural Fests
             </span>
             <span>
-              <FaMicrophoneAlt /> Expert Talks & Seminars
+              <FaMicrophoneAlt /> Expert Talks &amp; Seminars
             </span>
             <span>
-              <FaUsers /> Student-Led Clubs & Societies
+              <FaUsers /> Student-Led Clubs &amp; Societies
             </span>
           </div>
         </div>
@@ -732,7 +806,9 @@ const CtaSection = ({ cta }) => {
 
   const rawLink = String(cta.buttonLink || "").trim();
   const isDefaultAnchor = !rawLink || rawLink === "/events" || rawLink === "#";
-  const resolvedHref = isDefaultAnchor ? "#events-directory" : safeHref(rawLink);
+  const resolvedHref = isDefaultAnchor
+    ? "#events-directory"
+    : safeHref(rawLink);
   const isExternal = /^https?:\/\//i.test(resolvedHref);
 
   return (
@@ -743,17 +819,25 @@ const CtaSection = ({ cta }) => {
         {cta.description && <p>{cta.description}</p>}
       </div>
 
-      {cta.buttonText && (
-        <a
-          href={resolvedHref}
-          target={isExternal ? "_blank" : undefined}
-          rel={isExternal ? "noopener noreferrer" : undefined}
-          className="ev-cta-btn"
-        >
-          <span>{cta.buttonText}</span>
-          <FaArrowRight />
-        </a>
-      )}
+      <div className="ev-cta-actions">
+        {cta.buttonText && (
+          <a
+            href={resolvedHref}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            className="ev-cta-btn is-gold"
+          >
+            <span>{cta.buttonText}</span>
+            <FaArrowRight />
+          </a>
+        )}
+        <Link to="/Life@IMSEC/students-clubs" className="ev-cta-btn is-outline">
+          Student Clubs
+        </Link>
+        <Link to="/Life@IMSEC/Auditorium" className="ev-cta-btn is-outline">
+          Auditorium
+        </Link>
+      </div>
     </section>
   );
 };
@@ -877,6 +961,32 @@ const Events = () => {
     selectedStatus,
   ]);
 
+  const activeFilterTags = useMemo(() => {
+    const tags = [];
+    if (searchTerm.trim()) {
+      tags.push({
+        key: "search",
+        label: `Search: "${searchTerm.trim()}"`,
+        onRemove: () => setSearchTerm(""),
+      });
+    }
+    if (selectedCategory !== "all") {
+      tags.push({
+        key: "category",
+        label: `Category: ${selectedCategory}`,
+        onRemove: () => setSelectedCategory("all"),
+      });
+    }
+    if (selectedStatus !== "all") {
+      tags.push({
+        key: "status",
+        label: `Status: ${selectedStatus}`,
+        onRemove: () => setSelectedStatus("all"),
+      });
+    }
+    return tags;
+  }, [searchTerm, selectedCategory, selectedStatus]);
+
   const resetFilters = () => {
     setSearchTerm("");
     setSelectedCategory("all");
@@ -888,21 +998,79 @@ const Events = () => {
     data.hero?.subtitle ||
     "Discover events, activities and memorable moments at IMSEC";
 
+  const renderHero = () => (
+    <section className="ev-hero">
+      <div className="ev-hero-grid">
+        <div className="ev-hero-content">
+          <span className="ev-hero-eyebrow">Life @ IMSEC</span>
+          <h1>{heroTitle}</h1>
+          <p>{heroSubtitle}</p>
+
+          <div className="ev-hero-actions">
+            {totalPublishedCount > 0 && (
+              <a href="#events-directory" className="ev-hero-btn is-primary">
+                Explore Events <FaArrowRight />
+              </a>
+            )}
+            {latestList.length > 0 && (
+              <a href="#events-latest" className="ev-hero-btn is-secondary">
+                Latest Events
+              </a>
+            )}
+            {memorableList.length > 0 && (
+              <a href="#events-memorable" className="ev-hero-btn is-secondary">
+                Memorable Moments
+              </a>
+            )}
+            {signatureList.length > 0 && (
+              <a href="#events-signature" className="ev-hero-btn is-secondary">
+                Signature Events
+              </a>
+            )}
+          </div>
+        </div>
+
+        <aside className="ev-hero-panel" aria-label="Campus Events Snapshot">
+          <div className="ev-hero-panel-head">
+            <span>Campus Calendar</span>
+            <span className="ev-hero-panel-pill">IMSEC Events</span>
+          </div>
+
+          <div className="ev-hero-panel-stats">
+            <div className="ev-panel-stat">
+              <strong>{totalPublishedCount}</strong>
+              <span>Published</span>
+            </div>
+            <div className="ev-panel-stat">
+              <strong>{latestList.length}</strong>
+              <span>Latest</span>
+            </div>
+            <div className="ev-panel-stat">
+              <strong>{categories.length}</strong>
+              <span>Categories</span>
+            </div>
+          </div>
+
+          <p className="ev-hero-panel-note">
+            Technical fests, cultural celebrations, keynote lectures, and
+            student-led symposiums shaping vibrant campus life.
+          </p>
+        </aside>
+      </div>
+    </section>
+  );
+
   if (loading) {
     return (
       <div className="events-page">
-        <section className="ev-hero">
-          <div className="ev-hero-content">
-            <span className="ev-hero-eyebrow">LIFE @ IMSEC</span>
-            <h1>{heroTitle}</h1>
-            <p>{heroSubtitle}</p>
-          </div>
-        </section>
+        {renderHero()}
 
         <div className="ev-status">
           <Spinner animation="border" role="status" className="ev-spinner" />
           <h2>Loading Campus Events</h2>
-          <p>Please wait while we fetch the latest IMSEC events and highlights...</p>
+          <p>
+            Please wait while we fetch the latest IMSEC events and highlights...
+          </p>
         </div>
       </div>
     );
@@ -911,34 +1079,7 @@ const Events = () => {
   return (
     <div className="events-page">
       {/* Hero Banner */}
-      <section className="ev-hero">
-        <div className="ev-hero-content">
-          <span className="ev-hero-eyebrow">LIFE @ IMSEC</span>
-          <h1>{heroTitle}</h1>
-          <p>{heroSubtitle}</p>
-
-          <div className="ev-hero-meta">
-            <span>
-              <FaCalendarAlt /> {totalPublishedCount} Published Events
-            </span>
-            {latestList.length > 0 && (
-              <a href="#events-latest" className="ev-hero-link">
-                Latest Events
-              </a>
-            )}
-            {memorableList.length > 0 && (
-              <a href="#events-memorable" className="ev-hero-link">
-                Memorable Moments
-              </a>
-            )}
-            {signatureList.length > 0 && (
-              <a href="#events-signature" className="ev-hero-link">
-                Signature Events
-              </a>
-            )}
-          </div>
-        </div>
-      </section>
+      {renderHero()}
 
       <main className="ev-content">
         <div className="ev-container">
@@ -948,7 +1089,11 @@ const Events = () => {
                 <FaExclamationCircle />
                 <span>{error}</span>
               </div>
-              <button type="button" className="ev-retry-btn" onClick={loadEvents}>
+              <button
+                type="button"
+                className="ev-retry-btn"
+                onClick={loadEvents}
+              >
                 <FaSyncAlt /> Retry
               </button>
             </div>
@@ -968,6 +1113,20 @@ const Events = () => {
           {/* Directory Controls */}
           {totalPublishedCount > 0 && (
             <section className="ev-filter-card" id="events-directory">
+              <div className="ev-filter-head">
+                <div>
+                  <span className="ev-section-eyebrow">Event Directory</span>
+                  <h2>Browse &amp; Filter Campus Events</h2>
+                </div>
+
+                <div className="ev-filter-count-chip">
+                  <span>
+                    Showing <strong>{filteredTotalCount}</strong> of{" "}
+                    {totalPublishedCount}
+                  </span>
+                </div>
+              </div>
+
               <div className="ev-filter-top">
                 <div className="ev-search-box">
                   <FaSearch className="ev-search-icon" />
@@ -1020,19 +1179,64 @@ const Events = () => {
                 </div>
               </div>
 
-              {isFiltering && (
-                <div className="ev-filter-summary">
-                  <span>
-                    Showing <strong>{filteredTotalCount}</strong> matching{" "}
-                    {filteredTotalCount === 1 ? "event" : "events"}
-                  </span>
+              {categories.length > 1 && (
+                <div className="ev-cat-pills">
                   <button
                     type="button"
-                    className="ev-reset-btn"
-                    onClick={resetFilters}
+                    className={`ev-cat-pill ${
+                      selectedCategory === "all" ? "is-active" : ""
+                    }`}
+                    onClick={() => setSelectedCategory("all")}
                   >
-                    Reset Filters
+                    All Categories
                   </button>
+                  {categories.map((category) => (
+                    <button
+                      key={category}
+                      type="button"
+                      className={`ev-cat-pill ${
+                        selectedCategory === category ? "is-active" : ""
+                      }`}
+                      onClick={() => setSelectedCategory(category)}
+                    >
+                      {category}
+                    </button>
+                  ))}
+
+                  {isFiltering && (
+                    <button
+                      type="button"
+                      className="ev-reset-btn"
+                      onClick={resetFilters}
+                    >
+                      <FaTimes /> Reset Filters
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {activeFilterTags.length > 0 && (
+                <div className="ev-active-tags" aria-label="Active filters">
+                  {activeFilterTags.map((tag) => (
+                    <button
+                      key={tag.key}
+                      type="button"
+                      className="ev-active-tag"
+                      onClick={tag.onRemove}
+                    >
+                      <span>{tag.label}</span>
+                      <FaTimes />
+                    </button>
+                  ))}
+                  {categories.length <= 1 && (
+                    <button
+                      type="button"
+                      className="ev-reset-btn"
+                      onClick={resetFilters}
+                    >
+                      <FaTimes /> Reset Filters
+                    </button>
+                  )}
                 </div>
               )}
             </section>
@@ -1132,7 +1336,9 @@ const Events = () => {
             <Modal.Header closeButton className="ev-modal-header">
               <div>
                 {activeEvent.category && (
-                  <span className="ev-modal-category">{activeEvent.category}</span>
+                  <span className="ev-modal-category">
+                    {activeEvent.category}
+                  </span>
                 )}
                 <Modal.Title className="ev-modal-title">
                   {activeEvent.title}
@@ -1225,6 +1431,16 @@ const Events = () => {
 
               <EventSocialLinks socialLinks={activeEvent.socialLinks} />
             </Modal.Body>
+
+            <Modal.Footer className="ev-modal-footer">
+              <button
+                type="button"
+                className="ev-modal-close-btn"
+                onClick={() => setActiveEvent(null)}
+              >
+                Close
+              </button>
+            </Modal.Footer>
           </>
         )}
       </Modal>

@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Col, Form, Pagination, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaAward,
   FaCalendarAlt,
   FaCheckCircle,
@@ -35,6 +37,7 @@ const Patents = () => {
   const [content, setContent] = useState(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
+  const [sortBy, setSortBy] = useState("default");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -102,7 +105,7 @@ const Patents = () => {
   const filteredPatents = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    return patents.filter((item) => {
+    const list = patents.filter((item) => {
       const matchesSearch =
         !query ||
         [
@@ -122,7 +125,31 @@ const Patents = () => {
 
       return matchesSearch && matchesStatus;
     });
-  }, [patents, search, statusFilter]);
+
+    if (sortBy === "title-asc") {
+      return [...list].sort((a, b) =>
+        String(a.title || "").localeCompare(String(b.title || ""))
+      );
+    }
+
+    if (sortBy === "status") {
+      return [...list].sort((a, b) =>
+        String(a.status || "Filed").localeCompare(
+          String(b.status || "Filed")
+        )
+      );
+    }
+
+    if (sortBy === "app-asc") {
+      return [...list].sort((a, b) =>
+        String(a.applicationNo || "").localeCompare(
+          String(b.applicationNo || "")
+        )
+      );
+    }
+
+    return list;
+  }, [patents, search, statusFilter, sortBy]);
 
   const totalPages = Math.ceil(filteredPatents.length / itemsPerPage);
   const indexOfLastItem = currentPage * itemsPerPage;
@@ -140,42 +167,42 @@ const Patents = () => {
     }
   };
 
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const dynamicStats = [
     {
       id: 1,
       icon: <FaFileSignature />,
-      number: stats.filed ? `${stats.filed}+` : "150+",
+      number: String(stats.filed || statusCounts.Filed),
       title: "Patents Filed",
     },
     {
       id: 2,
       icon: <FaAward />,
-      number: stats.granted ? `${stats.granted}+` : "40+",
+      number: String(stats.granted || statusCounts.Granted),
       title: "Patents Granted",
     },
     {
       id: 3,
       icon: <FaShieldAlt />,
-      number: stats.published ? `${stats.published}` : "12",
+      number: String(stats.published || statusCounts.Published),
       title: "Published Patents",
     },
     {
       id: 4,
       icon: <FaLightbulb />,
-      number: stats.total ? `${stats.total}` : `${patents.length || 18}`,
+      number: String(stats.total || patents.length),
       title: "Total Innovations",
     },
   ];
 
   const timelineItems =
-    content?.timeline && content.timeline.length > 0
-      ? content.timeline
-      : [
-          { year: "2022", count: "15 Filed" },
-          { year: "2023", count: "28 Filed" },
-          { year: "2024", count: "42 Filed" },
-          { year: "2025", count: "55 Filed" },
-        ];
+    content?.timeline && content.timeline.length > 0 ? content.timeline : [];
 
   const aboutImage = content?.aboutImage || DEFAULT_ABOUT_IMAGE;
 
@@ -183,8 +210,9 @@ const Patents = () => {
     return (
       <main className="patents-page">
         <div className="patents-status">
-          <Spinner animation="border" />
-          <p>Loading Patents...</p>
+          <Spinner animation="border" role="status" />
+          <h3>Loading Patents Registry</h3>
+          <p>Fetching intellectual property disclosures and patent records...</p>
         </div>
       </main>
     );
@@ -192,32 +220,84 @@ const Patents = () => {
 
   return (
     <main className="patents-page">
-      {/* ================= Hero Banner (90% Width) ================= */}
+      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
       <section className="patents-hero">
-        <div className="patents-hero-content">
-          <span className="patent-hero-eyebrow">
-            {content?.sectionTag || "RESEARCH & INNOVATION"}
-          </span>
-          <h1>Patents &amp; Intellectual Property</h1>
-          <p>
-            Protecting novel inventions, engineering prototypes, and applied
-            breakthroughs by IMSEC faculty members and student inventors.
-          </p>
+        <div className="patent-hero-grid">
+          <div className="patents-hero-content">
+            <span className="patent-hero-eyebrow">
+              {content?.sectionTag || "RESEARCH & INNOVATION"}
+            </span>
+            <h1>Patents &amp; Intellectual Property</h1>
+            <p className="patent-hero-subtitle">
+              Inventions, IPR Protection &amp; Technology Commercialization
+            </p>
+            <p className="patent-hero-lead">
+              Protecting novel inventions, engineering prototypes, and applied
+              technological breakthroughs by IMS Engineering College faculty
+              members and student inventors.
+            </p>
 
-          <div className="patent-hero-meta">
-            <span>
-              <FaLightbulb />
-              <strong>{patents.length}</strong> Patent Records
-            </span>
-            <span>
-              <FaAward />
-              <strong>{statusCounts.Granted}</strong> Granted
-            </span>
-            <span>
-              <FaShieldAlt />
-              <strong>{statusCounts.Published}</strong> Published
-            </span>
+            <div className="patent-hero-actions">
+              <button
+                type="button"
+                className="patent-hero-btn is-primary"
+                onClick={() => scrollToSection("patents-table-view")}
+              >
+                <span>Patents Registry</span>
+                <FaArrowRight />
+              </button>
+              <button
+                type="button"
+                className="patent-hero-btn is-secondary"
+                onClick={() => scrollToSection("patents-metrics")}
+              >
+                <span>IPR Metrics</span>
+              </button>
+              <Link
+                to="/Research/ResearchPolicy"
+                className="patent-hero-btn is-secondary"
+              >
+                <span>IPR Policy</span>
+              </Link>
+              <Link
+                to="/Research/About"
+                className="patent-hero-btn is-secondary"
+              >
+                <span>Research @ IMSEC</span>
+              </Link>
+            </div>
           </div>
+
+          <aside
+            className="patent-hero-panel"
+            aria-label="Patents Registry Snapshot"
+          >
+            <div className="patent-hero-panel-head">
+              <span>IPR SNAPSHOT</span>
+              <span className="patent-hero-panel-pill">LIVE REGISTRY</span>
+            </div>
+
+            <div className="patent-hero-panel-stats">
+              <div className="patent-panel-stat">
+                <strong>{patents.length}</strong>
+                <span>Patents</span>
+              </div>
+              <div className="patent-panel-stat">
+                <strong>{statusCounts.Granted}</strong>
+                <span>Granted</span>
+              </div>
+              <div className="patent-panel-stat">
+                <strong>{statusCounts.Published}</strong>
+                <span>Published</span>
+              </div>
+            </div>
+
+            <p className="patent-hero-panel-note">
+              Dedicated R&amp;D and IPR Cell mentorship supporting prior-art
+              searches, patent drafting, prosecution, and industry technology
+              transfer.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -225,7 +305,7 @@ const Patents = () => {
       <section className="patents-content">
         <div className="patents-container">
           {error && (
-            <div className="patent-error-banner">
+            <div className="patent-error-banner" role="alert">
               <div className="patent-error-text">
                 <FaExclamationCircle />
                 <span>{error}</span>
@@ -235,7 +315,8 @@ const Patents = () => {
                 className="patent-retry-btn"
                 onClick={fetchData}
               >
-                <FaSyncAlt /> Retry
+                <FaSyncAlt />
+                <span>Retry</span>
               </button>
             </div>
           )}
@@ -257,7 +338,7 @@ const Patents = () => {
 
               <Col lg={aboutImage ? 7 : 12}>
                 <span className="patent-section-eyebrow">
-                  {content?.sectionTag || "RESEARCH & INNOVATION"}
+                  01 • {content?.sectionTag || "RESEARCH & INNOVATION"}
                 </span>
                 <h2>{content?.title || "Intellectual Property & Patents"}</h2>
                 <p>
@@ -284,9 +365,9 @@ const Patents = () => {
           </div>
 
           {/* ================= Statistics ================= */}
-          <section className="patents-section">
+          <section className="patents-section" id="patents-metrics">
             <div className="patent-section-header">
-              <span className="patent-section-eyebrow">KEY METRICS</span>
+              <span className="patent-section-eyebrow">02 • KEY METRICS</span>
               <h2>Intellectual Property Highlights</h2>
             </div>
             <Row className="g-3">
@@ -302,40 +383,69 @@ const Patents = () => {
             </Row>
           </section>
 
-          {/* ================= Patent Timeline ================= */}
-          <section className="patents-section">
-            <div className="patent-section-header">
-              <span className="patent-section-eyebrow">YEARLY PROGRESS</span>
-              <h2>Patent Filing Timeline</h2>
-            </div>
-            <Row className="g-3">
-              {timelineItems.map((item, index) => (
-                <Col lg={3} md={6} sm={6} key={index}>
-                  <div className="patent-timeline-card">
-                    <div className="patent-timeline-icon">
-                      <FaCalendarAlt />
+          {/* ================= Patent Timeline (only when provided) ================= */}
+          {timelineItems.length > 0 && (
+            <section className="patents-section">
+              <div className="patent-section-header">
+                <span className="patent-section-eyebrow">
+                  03 • YEARLY PROGRESS
+                </span>
+                <h2>Patent Filing Timeline</h2>
+              </div>
+              <Row className="g-3">
+                {timelineItems.map((item, index) => (
+                  <Col lg={3} md={6} sm={6} key={index}>
+                    <div className="patent-timeline-card">
+                      <div className="patent-timeline-icon">
+                        <FaCalendarAlt />
+                      </div>
+                      <h4>{item.year}</h4>
+                      <p>{item.count}</p>
                     </div>
-                    <h4>{item.year}</h4>
-                    <p>{item.count}</p>
-                  </div>
-                </Col>
-              ))}
-            </Row>
-          </section>
+                  </Col>
+                ))}
+              </Row>
+            </section>
+          )}
 
           {/* ================= Patent Directory Table ================= */}
           <section className="patents-section" id="patents-table-view">
             <div className="patent-directory-head">
               <div className="patent-section-header mb-0">
-                <span className="patent-section-eyebrow">IPR REGISTRY</span>
+                <span className="patent-section-eyebrow">
+                  {timelineItems.length > 0 ? "04" : "03"} • IPR REGISTRY
+                </span>
                 <h2>Patents Directory</h2>
               </div>
-              <div className="patent-count-chip">
-                <FaAward />
-                <span>
-                  Showing <strong>{filteredPatents.length}</strong> of{" "}
-                  {patents.length}
-                </span>
+
+              <div className="patent-head-controls">
+                {patents.length > 1 && (
+                  <label className="patent-sort-control">
+                    <span>Sort</span>
+                    <select
+                      className="patent-sort-select"
+                      aria-label="Sort patents"
+                      value={sortBy}
+                      onChange={(e) => {
+                        setSortBy(e.target.value);
+                        setCurrentPage(1);
+                      }}
+                    >
+                      <option value="default">Default Order</option>
+                      <option value="title-asc">Title: A to Z</option>
+                      <option value="status">Status</option>
+                      <option value="app-asc">Application No.</option>
+                    </select>
+                  </label>
+                )}
+
+                <div className="patent-count-chip">
+                  <FaAward />
+                  <span>
+                    Showing <strong>{filteredPatents.length}</strong> of{" "}
+                    {patents.length}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -411,8 +521,10 @@ const Patents = () => {
                       setCurrentPage(1);
                     }}
                   >
-                    {st}
-                    <span>{statusCounts[st] || 0}</span>
+                    <span>{st}</span>
+                    <span className="patent-pill-count">
+                      {statusCounts[st] || 0}
+                    </span>
                   </button>
                 ))}
 
@@ -603,13 +715,42 @@ const Patents = () => {
 
           {/* ================= CTA Banner ================= */}
           <div className="patent-cta-banner">
-            <span className="patent-cta-badge">INTELLECTUAL PROPERTY CELL</span>
-            <h3>Innovate. Protect. Commercialize.</h3>
-            <p>
-              IMSEC&apos;s R&amp;D and IPR Cell supports inventors from idea
-              disclosure and prior-art search to patent prosecution and
-              technology transfer.
-            </p>
+            <div className="patent-cta-copy">
+              <span className="patent-cta-badge">
+                INTELLECTUAL PROPERTY CELL
+              </span>
+              <h3>Innovate. Protect. Commercialize.</h3>
+              <p>
+                IMSEC&apos;s R&amp;D and IPR Cell supports inventors from idea
+                disclosure and prior-art search to patent prosecution and
+                technology transfer.
+              </p>
+            </div>
+
+            <div className="patent-cta-actions">
+              <Link
+                to="/Research/ResearchPolicy"
+                className="patent-cta-btn is-gold"
+              >
+                <span>Research Policy</span>
+                <FaArrowRight />
+              </Link>
+              <Link
+                to="/Research/ResearchPublications"
+                className="patent-cta-btn is-outline"
+              >
+                <span>Journals</span>
+              </Link>
+              <Link
+                to="/Research/ConferencePublications"
+                className="patent-cta-btn is-outline"
+              >
+                <span>Conferences</span>
+              </Link>
+              <Link to="/Research/About" className="patent-cta-btn is-outline">
+                <span>Research @ IMSEC</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

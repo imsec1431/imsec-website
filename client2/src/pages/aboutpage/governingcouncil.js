@@ -95,25 +95,94 @@ const GoverningCouncil = () => {
       .map((part) => part[0]?.toUpperCase())
       .join("") || "GB";
 
+  const scrollToSection = (sectionId) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const HeroSection = () => (
-    <section className="governing-hero">
-      <div className="governing-hero-container">
-        <div className="hero-content">
+    <section className="governing-hero" aria-labelledby="governing-hero-title">
+      <div className="governing-hero-grid">
+        <div className="governing-hero-content">
           <span className="governing-hero-eyebrow">
-            INSTITUTIONAL GOVERNANCE
+            About IMSEC • Statutory Board
           </span>
-          <h1>Governing Body</h1>
+          <h1 id="governing-hero-title">Governing Body</h1>
           <p>
             Providing strategic direction, policy oversight, and academic
             stewardship to uphold the highest standards of engineering and
-            management education at IMSEC.
+            management education at IMS Engineering College, Ghaziabad.
           </p>
-          {/* Home / About / Governing Body */}
+
+          {!loading && (
+            <div className="governing-hero-actions">
+              <button
+                type="button"
+                className="governing-hero-btn is-primary"
+                onClick={() => scrollToSection("governing-members-section")}
+              >
+                <span>Board Members</span>
+                <FaArrowRight aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                className="governing-hero-btn is-secondary"
+                onClick={() =>
+                  scrollToSection("governing-responsibilities-section")
+                }
+              >
+                Responsibilities
+              </button>
+
+              <Link
+                to="/about/ExecutiveCouncil"
+                className="governing-hero-btn is-secondary"
+              >
+                Executive Council
+              </Link>
+
+              <Link
+                to="/about/OrganizationalChart"
+                className="governing-hero-btn is-secondary"
+              >
+                Org Chart
+              </Link>
+            </div>
+          )}
         </div>
 
-        <div className="governing-hero-icon">
-          <FaUniversity />
-        </div>
+        <aside
+          className="governing-hero-panel"
+          aria-label="Governing Body Snapshot"
+        >
+          <div className="governing-hero-panel-head">
+            <span>Governance Overview</span>
+            <span className="governing-hero-panel-pill">Statutory Board</span>
+          </div>
+
+          <div className="governing-hero-panel-stats">
+            <div className="governing-hero-stat">
+              <strong>{loading ? "..." : members.length}</strong>
+              <span>Members</span>
+            </div>
+            <div className="governing-hero-stat">
+              <strong>{responsibilities.length}</strong>
+              <span>Functions</span>
+            </div>
+            <div className="governing-hero-stat">
+              <strong>3</strong>
+              <span>Mandates</span>
+            </div>
+          </div>
+
+          <p className="governing-hero-panel-note">
+            Distinguished academicians, industry leaders, university nominees,
+            and institutional representatives guiding quality benchmarks.
+          </p>
+        </aside>
       </div>
     </section>
   );
@@ -174,7 +243,7 @@ const GoverningCouncil = () => {
       </section>
 
       {/* ================= Governing Members ================= */}
-      <section className="governing-members">
+      <section id="governing-members-section" className="governing-members">
         <Container fluid="lg">
           <div className="governing-members-card">
             <div className="governing-section-header text-center">
@@ -280,7 +349,10 @@ const GoverningCouncil = () => {
       </section>
 
       {/* ================= Roles & Responsibilities ================= */}
-      <section className="governing-responsibilities">
+      <section
+        id="governing-responsibilities-section"
+        className="governing-responsibilities"
+      >
         <Container fluid="lg">
           <div className="governing-responsibilities-card">
             <div className="governing-section-header text-center">

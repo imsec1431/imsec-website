@@ -1,6 +1,9 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Col, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
+  FaBookOpen,
   FaBookReader,
   FaChalkboardTeacher,
   FaCheckCircle,
@@ -9,6 +12,7 @@ import {
   FaHeadphones,
   FaLanguage,
   FaMicrophone,
+  FaPenNib,
   FaSyncAlt,
   FaUserCheck,
   FaUsers,
@@ -65,23 +69,54 @@ const DEFAULT_DATA = {
 const PRACTICE_PILLARS = [
   {
     icon: FaHeadphones,
+    tag: "Audio & Speech",
     title: "Listening & Phonetics",
     desc: "Audio-assisted pronunciation drills, accent neutralization, and comprehension exercises.",
   },
   {
     icon: FaUsers,
+    tag: "Peer Collaboration",
     title: "Group Discussions",
     desc: "Moderated peer discussions focusing on structured thinking, articulation, and active listening.",
   },
   {
     icon: FaChalkboardTeacher,
+    tag: "Stage Delivery",
     title: "Presentations & Public Speaking",
     desc: "Stage delivery practice, slide storytelling, and constructive faculty feedback.",
   },
   {
     icon: FaBookReader,
+    tag: "Corporate Writing",
     title: "Technical & Business Writing",
     desc: "Email etiquette, executive summaries, resume phrasing, and professional documentation.",
+  },
+];
+
+const LSRW_MODULES = [
+  {
+    code: "01",
+    icon: FaHeadphones,
+    label: "Listening Precision",
+    desc: "Focused audio comprehension, workplace tone awareness, and active response drills.",
+  },
+  {
+    code: "02",
+    icon: FaMicrophone,
+    label: "Speaking Fluency",
+    desc: "Phonetic clarity, group discussion articulation, and confident interview delivery.",
+  },
+  {
+    code: "03",
+    icon: FaBookOpen,
+    label: "Analytical Reading",
+    desc: "Critical passage interpretation, technical comprehension, and structured vocabulary.",
+  },
+  {
+    code: "04",
+    icon: FaPenNib,
+    label: "Professional Writing",
+    desc: "Formal business correspondence, project briefs, and crisp technical reporting.",
   },
 ];
 
@@ -149,24 +184,74 @@ const LanguageCommunicationLab = () => {
     loadData();
   }, [loadData]);
 
+  const scrollToSection = (sectionId) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const renderHero = () => (
     <section className="lcl-public-hero">
-      <div className="lcl-hero-content">
-        <span className="lcl-hero-eyebrow">Life @ IMSEC</span>
-        <h1>{data.hero?.title || DEFAULT_DATA.hero.title}</h1>
-        <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
+      <div className="lcl-hero-grid">
+        <div className="lcl-hero-content">
+          <span className="lcl-hero-eyebrow">Life @ IMSEC</span>
+          <h1>{data.hero?.title || DEFAULT_DATA.hero.title}</h1>
+          <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
 
-        <div className="lcl-hero-meta">
-          <span>
-            <FaComments /> Verbal &amp; Written Fluency
-          </span>
-          <span>
-            <FaMicrophone /> Presentation &amp; GD Practice
-          </span>
-          <span>
-            <FaHeadphones /> Interactive Audio-Visual Lab
-          </span>
+          <div className="lcl-hero-actions">
+            <button
+              type="button"
+              className="lcl-hero-btn lcl-hero-btn-primary"
+              onClick={() => scrollToSection("lcl-features")}
+            >
+              <FaComments /> Key Modules
+            </button>
+            <button
+              type="button"
+              className="lcl-hero-btn lcl-hero-btn-outline"
+              onClick={() => scrollToSection("lcl-practice")}
+            >
+              <FaMicrophone /> Practice Activities
+            </button>
+            <Link
+              to="/Placements/CDCTeam"
+              className="lcl-hero-btn lcl-hero-btn-outline"
+            >
+              Career Development <FaArrowRight />
+            </Link>
+          </div>
         </div>
+
+        <aside
+          className="lcl-hero-panel"
+          aria-label="Language Lab Snapshot"
+        >
+          <div className="lcl-hero-panel-head">
+            <span>Communication Hub</span>
+            <span className="lcl-hero-panel-pill">LSRW Lab</span>
+          </div>
+
+          <div className="lcl-hero-panel-stats">
+            <div className="lcl-panel-stat">
+              <strong>{data.features.length}</strong>
+              <span>Core Modules</span>
+            </div>
+            <div className="lcl-panel-stat">
+              <strong>{PRACTICE_PILLARS.length}</strong>
+              <span>Practice Tracks</span>
+            </div>
+            <div className="lcl-panel-stat">
+              <strong>4</strong>
+              <span>LSRW Pillars</span>
+            </div>
+          </div>
+
+          <p className="lcl-hero-panel-note">
+            Interactive audio-visual workstations designed for spoken fluency,
+            pronunciation refinement, group discussions, and corporate readiness.
+          </p>
+        </aside>
       </div>
     </section>
   );
@@ -259,8 +344,43 @@ const LanguageCommunicationLab = () => {
             </Row>
           </section>
 
+          {/* LSRW Competency Framework Band */}
+          <section
+            className="lcl-lsrw-band"
+            aria-label="LSRW Communication Competency Framework"
+          >
+            <div className="lcl-lsrw-head">
+              <div>
+                <span className="lcl-lsrw-eyebrow">Competency Framework</span>
+                <h2>Four Pillars of Professional Language Training</h2>
+              </div>
+              <p>
+                Structured practice across Listening, Speaking, Reading, and
+                Writing helps students communicate with clarity and confidence.
+              </p>
+            </div>
+
+            <div className="lcl-lsrw-grid">
+              {LSRW_MODULES.map((mod) => {
+                const Icon = mod.icon;
+                return (
+                  <article className="lcl-lsrw-card" key={mod.code}>
+                    <div className="lcl-lsrw-card-top">
+                      <span className="lcl-lsrw-code">{mod.code}</span>
+                      <span className="lcl-lsrw-icon">
+                        <Icon />
+                      </span>
+                    </div>
+                    <h3>{mod.label}</h3>
+                    <p>{mod.desc}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
           {/* Key Features Card */}
-          <section className="lcl-section-card">
+          <section id="lcl-features" className="lcl-section-card">
             <div className="lcl-section-head">
               <span className="lcl-section-eyebrow">Key Features</span>
               <h2>Building Better Communication</h2>
@@ -280,8 +400,13 @@ const LanguageCommunicationLab = () => {
                     key={`${feature.title || "feature"}-${index}`}
                   >
                     <article className="lcl-feature-card">
-                      <div className="lcl-feature-icon">
-                        <Icon />
+                      <div className="lcl-feature-top">
+                        <div className="lcl-feature-icon">
+                          <Icon />
+                        </div>
+                        <span className="lcl-feature-index">
+                          #{String(index + 1).padStart(2, "0")}
+                        </span>
                       </div>
                       <h3>{feature.title}</h3>
                       <p>{feature.description}</p>
@@ -293,7 +418,10 @@ const LanguageCommunicationLab = () => {
           </section>
 
           {/* Practical Learning Pillars */}
-          <section className="lcl-section-card lcl-section-tint">
+          <section
+            id="lcl-practice"
+            className="lcl-section-card lcl-section-tint"
+          >
             <div className="lcl-section-head">
               <span className="lcl-section-eyebrow">Training Focus</span>
               <h2>Practical Communication Activities</h2>
@@ -313,7 +441,9 @@ const LanguageCommunicationLab = () => {
                         <span className="lcl-pillar-icon">
                           <Icon />
                         </span>
-                        <FaCheckCircle className="lcl-pillar-check" />
+                        <span className="lcl-pillar-tag">
+                          <FaCheckCircle /> {item.tag}
+                        </span>
                       </div>
                       <h4>{item.title}</h4>
                       <p>{item.desc}</p>
@@ -324,13 +454,33 @@ const LanguageCommunicationLab = () => {
             </Row>
           </section>
 
-          {/* Bottom Callout */}
+          {/* Bottom Callout + Cross-Links */}
           <section className="lcl-cta-banner">
-            <span className="lcl-cta-badge">
-              Language &amp; Communication
-            </span>
-            <h3>{data.cta?.title || DEFAULT_DATA.cta.title}</h3>
-            <p>{data.cta?.description || DEFAULT_DATA.cta.description}</p>
+            <div className="lcl-cta-content">
+              <span className="lcl-cta-badge">
+                Language &amp; Communication
+              </span>
+              <h3>{data.cta?.title || DEFAULT_DATA.cta.title}</h3>
+              <p>{data.cta?.description || DEFAULT_DATA.cta.description}</p>
+            </div>
+
+            <div className="lcl-cta-links">
+              <Link to="/Life@IMSEC/students-clubs" className="lcl-cta-btn">
+                Student Clubs <FaArrowRight />
+              </Link>
+              <Link
+                to="/Life@IMSEC/Auditorium"
+                className="lcl-cta-btn lcl-cta-btn-ghost"
+              >
+                Auditorium <FaArrowRight />
+              </Link>
+              <Link
+                to="/Placements/CDCTeam"
+                className="lcl-cta-btn lcl-cta-btn-ghost"
+              >
+                CDC Placement Team <FaArrowRight />
+              </Link>
+            </div>
           </section>
         </div>
       </div>

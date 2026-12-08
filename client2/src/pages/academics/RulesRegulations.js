@@ -8,7 +8,9 @@ import {
   Row,
   Spinner,
 } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaBalanceScale,
   FaBook,
   FaCheckCircle,
@@ -20,7 +22,6 @@ import {
   FaFolderOpen,
   FaQuestionCircle,
   FaSearch,
-  FaShieldAlt,
   FaSyncAlt,
   FaTimes,
   FaUserShield,
@@ -174,46 +175,105 @@ const RulesRegulations = () => {
       });
   }, [rulesData, search, category]);
 
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   if (loading) {
     return (
-      <div className="rulesRegulationsPage">
+      <main className="rulesRegulationsPage">
         <div className="rulesLoadingState">
           <Spinner animation="border" />
           <p>Loading institute rules &amp; regulations...</p>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="rulesRegulationsPage">
-      {/* ================= Hero (90% Width) ================= */}
+    <main className="rulesRegulationsPage">
+      {/* ================= Hero (Solid #002147 + 2-Col Policy Snapshot, 90% Width) ================= */}
       <section className="rules-hero">
-        <div className="rulesHeroContainer">
-          <span className="rulesEyebrow">ACADEMICS</span>
-          <h1>Rules &amp; Regulations</h1>
-          <p>
-            Comprehensive policies, code of conduct, academic guidelines, and
-            institutional regulations of IMSEC.
-          </p>
+        <div className="rules-hero-grid">
+          <div className="rulesHeroContainer">
+            <span className="rulesEyebrow">
+              ACADEMICS • GOVERNANCE &amp; CONDUCT
+            </span>
+            <h1>Rules &amp; Regulations</h1>
+            <p className="rules-hero-subtitle">
+              Institutional Policies, Code of Conduct &amp; Compliance Standards
+            </p>
+            <p className="rules-hero-lead">
+              Comprehensive institutional policies, academic attendance norms,
+              examination regulations, library discipline, and anti-ragging
+              directives upholding a safe and focused learning ecosystem at IMS
+              Engineering College.
+            </p>
 
-          <div className="rulesHeroMeta">
-            <span>
-              <FaBalanceScale />
-              <strong>{rulesData.length}</strong> Active Policies
-            </span>
-            {importantCount > 0 && (
-              <span>
-                <FaExclamationCircle />
-                <strong>{importantCount}</strong> Priority Directives
-              </span>
-            )}
-            <span>
-              <FaShieldAlt />
-              <strong>{Math.max(categories.length - 1, 0)}</strong> Policy
-              Categories
-            </span>
+            <div className="rules-hero-actions">
+              <button
+                type="button"
+                className="rules-hero-btn is-primary"
+                onClick={() => scrollToSection("rules-directory-section")}
+              >
+                <span>Regulations Directory</span>
+                <FaArrowRight />
+              </button>
+              <button
+                type="button"
+                className="rules-hero-btn is-secondary"
+                onClick={() => scrollToSection("rules-guidelines-section")}
+              >
+                <span>Core Guidelines</span>
+              </button>
+              <button
+                type="button"
+                className="rules-hero-btn is-secondary"
+                onClick={() => scrollToSection("rules-faq-section")}
+              >
+                <span>Policy FAQs</span>
+              </button>
+              <Link
+                to="/Academics/AcademicCalendar"
+                className="rules-hero-btn is-secondary"
+              >
+                <span>Academic Calendar</span>
+              </Link>
+            </div>
           </div>
+
+          <aside
+            className="rules-hero-panel"
+            aria-label="Rules and Regulations Overview"
+          >
+            <div className="rules-hero-panel-head">
+              <span>POLICY SNAPSHOT</span>
+              <span className="rules-hero-panel-pill">ACTIVE MANDATES</span>
+            </div>
+
+            <div className="rules-hero-panel-stats">
+              <div className="rules-panel-stat">
+                <strong>{rulesData.length}</strong>
+                <span>Policies</span>
+              </div>
+              <div className="rules-panel-stat">
+                <strong>{importantCount}</strong>
+                <span>Important</span>
+              </div>
+              <div className="rules-panel-stat">
+                <strong>{Math.max(categories.length - 1, 0)}</strong>
+                <span>Categories</span>
+              </div>
+            </div>
+
+            <p className="rules-hero-panel-note">
+              Filter by category or search keywords below to review institutional
+              rules, preview official circulars inline, or download PDFs.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -358,7 +418,7 @@ const RulesRegulations = () => {
             </section>
 
             {/* ================= Rules Accordion Directory ================= */}
-            <section className="rules-section">
+            <section className="rules-section" id="rules-directory-section">
               <Container fluid className="px-0">
                 <div className="rules-section-header text-center">
                   <span className="section-tag">REGULATION DIRECTORY</span>
@@ -495,7 +555,7 @@ const RulesRegulations = () => {
         )}
 
         {/* ================= Important General Guidelines ================= */}
-        <section className="guidelines-section">
+        <section className="guidelines-section" id="rules-guidelines-section">
           <Container fluid className="px-0">
             <div className="rules-section-header text-center">
               <span className="section-tag">CORE STANDARDS</span>
@@ -522,7 +582,7 @@ const RulesRegulations = () => {
         </section>
 
         {/* ================= FAQ Section ================= */}
-        <section className="faq-section">
+        <section className="faq-section" id="rules-faq-section">
           <Container fluid className="px-0">
             <div className="rules-section-header text-center">
               <span className="section-tag">FREQUENTLY ASKED QUESTIONS</span>
@@ -623,7 +683,7 @@ const RulesRegulations = () => {
           </button>
         </Modal.Footer>
       </Modal>
-    </div>
+    </main>
   );
 };
 

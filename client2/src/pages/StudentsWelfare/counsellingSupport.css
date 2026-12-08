@@ -1,134 +1,281 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+/* ==========================================================================
+   Counselling Support Page Styles — IMSEC Theme (Navy #002147, Gold #fdb913)
+   Scoped strictly to .counselling-public-page
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 
 .counselling-public-page {
   --cs-navy: #002147;
-  --cs-navy-dark: #001733;
+  --cs-navy-dark: #001530;
+  --cs-navy-soft: #eef3fa;
   --cs-gold: #fdb913;
   --cs-gold-soft: #fef7e0;
-  --cs-bg: #f8fafc;
+  --cs-bg: #f4f7fb;
   --cs-surface: #ffffff;
-  --cs-border: #e2e8f0;
-  --cs-text: #1e293b;
-  --cs-muted: #475569;
+  --cs-border: #dce4f0;
+  --cs-text: #0f172a;
+  --cs-slate: #334155;
+  --cs-muted: #64748b;
 
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
   background-color: var(--cs-bg);
   color: var(--cs-text);
   min-height: 100vh;
   padding: 28px 0 64px;
   overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.counselling-public-page *,
+.counselling-public-page *::before,
+.counselling-public-page *::after {
+  box-sizing: border-box;
 }
 
 /* Loading State */
 .counselling-public-page .cs-status {
   width: 90%;
   max-width: 90%;
-  margin: 40px auto;
-  padding: 64px 24px;
+  margin: 0 auto;
+  padding: 68px 24px;
   background: var(--cs-surface);
   border: 1px solid var(--cs-border);
-  border-radius: 16px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   text-align: center;
-  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.06);
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.06);
 }
 
 .counselling-public-page .cs-spinner {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.6rem;
+  height: 2.6rem;
   color: var(--cs-navy);
-  margin-bottom: 16px;
+  border-width: 0.24em;
 }
 
 .counselling-public-page .cs-status h2 {
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--cs-navy);
-  margin: 0 0 8px;
+  margin: 0;
 }
 
 .counselling-public-page .cs-status p {
-  font-size: 0.95rem;
+  font-size: 15px;
   color: var(--cs-muted);
   margin: 0;
 }
 
-/* Hero Banner — 90% Unified Width, Centered Solid #002147 Navy */
+/* ==========================================================================
+   HERO BANNER (Solid #002147 Navy + 2-Col Snapshot Panel)
+   ========================================================================== */
 .counselling-public-page .cs-hero {
+  position: relative;
   width: 90%;
   max-width: 90%;
-  margin: 0 auto 28px;
-  background-color: var(--cs-navy);
+  margin: 0 auto 26px;
+  background: #002147;
   background-image: none;
   color: #ffffff;
-  border-radius: 16px;
-  border-bottom: 3px solid var(--cs-gold);
-  padding: 48px 32px;
-  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.14);
+  border-radius: 18px;
+  border-bottom: 4px solid var(--cs-gold);
+  padding: 44px 42px;
+  box-shadow: 0 14px 34px rgba(0, 33, 71, 0.16);
+  overflow: hidden;
+}
+
+.counselling-public-page .cs-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 36px;
+  align-items: center;
 }
 
 .counselling-public-page .cs-hero-content {
-  max-width: 820px;
-  margin: 0 auto;
-  text-align: center;
+  min-width: 0;
+  text-align: left;
 }
 
 .counselling-public-page .cs-hero-eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   color: var(--cs-gold);
   background: rgba(253, 185, 19, 0.14);
-  border: 1px solid rgba(253, 185, 19, 0.4);
-  padding: 5px 14px;
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  padding: 6px 16px;
   border-radius: 999px;
   margin-bottom: 14px;
 }
 
+.counselling-public-page .cs-hero-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cs-gold);
+}
+
 .counselling-public-page .cs-hero-content h1 {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
+  font-weight: 800;
   color: #ffffff;
   margin: 0 0 12px;
-  line-height: 1.2;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
 .counselling-public-page .cs-hero-content p {
-  font-size: 1rem;
-  line-height: 1.65;
-  color: #e2e8f0;
-  margin: 0 auto 22px;
-  max-width: 720px;
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 24px;
+  max-width: 660px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.counselling-public-page .cs-hero-meta {
+.counselling-public-page .cs-hero-actions {
   display: flex;
+  align-items: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
 }
 
-.counselling-public-page .cs-hero-meta span {
+.counselling-public-page .cs-hero-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 7px 14px;
-  border-radius: 999px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.counselling-public-page .cs-hero-meta svg {
+.counselling-public-page .cs-hero-btn.is-primary {
+  background: var(--cs-gold);
+  color: var(--cs-navy-dark);
+  box-shadow: 0 8px 20px rgba(253, 185, 19, 0.25);
+}
+
+.counselling-public-page .cs-hero-btn.is-primary:hover {
+  background: #ffd04f;
+  color: var(--cs-navy-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(253, 185, 19, 0.34);
+}
+
+.counselling-public-page .cs-hero-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.counselling-public-page .cs-hero-btn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--cs-gold);
   color: var(--cs-gold);
-  font-size: 0.92rem;
-  flex-shrink: 0;
+  transform: translateY(-2px);
 }
 
-/* Main Content Wrapper — 90% Unified Width */
+/* Right Glass Snapshot Panel */
+.counselling-public-page .cs-hero-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.counselling-public-page .cs-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #ffffff;
+}
+
+.counselling-public-page .cs-hero-panel-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: var(--cs-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.counselling-public-page .cs-hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.counselling-public-page .cs-panel-stat {
+  background: rgba(0, 19, 44, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.counselling-public-page .cs-panel-stat strong {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--cs-gold);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.counselling-public-page .cs-panel-stat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.counselling-public-page .cs-hero-panel-note {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.86);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* ==========================================================================
+   MAIN CONTENT WRAPPER (90% Unified Width)
+   ========================================================================== */
 .counselling-public-page .cs-content {
   width: 90%;
   max-width: 90%;
@@ -138,7 +285,7 @@
 .counselling-public-page .cs-container {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 26px;
 }
 
 /* Non-Blocking Error Banner */
@@ -147,6 +294,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  flex-wrap: wrap;
   background: #fef2f2;
   border: 1px solid #fecaca;
   border-left: 4px solid #dc2626;
@@ -159,7 +307,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.92rem;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -167,12 +315,12 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #dc2626;
+  background: var(--cs-navy);
   color: #ffffff;
   border: none;
-  border-radius: 8px;
-  padding: 8px 14px;
-  font-size: 0.85rem;
+  border-radius: 9px;
+  padding: 9px 18px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
@@ -180,54 +328,60 @@
 }
 
 .counselling-public-page .cs-retry-btn:hover {
-  background: #b91c1c;
+  background: #0b3366;
   transform: translateY(-1px);
 }
 
-/* Section Card */
+/* ==========================================================================
+   SECTION CARD & OVERVIEW
+   ========================================================================== */
 .counselling-public-page .cs-section-card {
   background: var(--cs-surface);
   border: 1px solid var(--cs-border);
-  border-radius: 16px;
-  padding: 28px 30px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  border-top: 3px solid var(--cs-navy);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.05);
 }
 
 .counselling-public-page .cs-section-tint {
-  background: #f1f5f9;
+  background: #eef3fa;
 }
 
 .counselling-public-page .cs-section-eyebrow {
-  display: inline-block;
-  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 1px;
   color: var(--cs-navy);
-  background: var(--cs-gold-soft);
+  background: rgba(253, 185, 19, 0.22);
   border: 1px solid rgba(253, 185, 19, 0.45);
-  padding: 4px 12px;
+  padding: 4px 13px;
   border-radius: 999px;
   margin-bottom: 10px;
 }
 
 .counselling-public-page .cs-section-card h2 {
-  font-size: 1.48rem;
-  font-weight: 700;
+  font-size: clamp(1.38rem, 2.2vw, 1.7rem);
+  font-weight: 800;
   color: var(--cs-navy);
   margin: 0 0 14px;
+  line-height: 1.25;
 }
 
 .counselling-public-page .cs-section-head {
   text-align: center;
-  max-width: 680px;
-  margin: 0 auto 24px;
+  max-width: 720px;
+  margin: 0 auto 26px;
 }
 
 .counselling-public-page .cs-section-head p {
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: var(--cs-muted);
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--cs-slate);
   margin: 0;
 }
 
@@ -236,32 +390,34 @@
   display: flex;
   align-items: flex-start;
   gap: 18px;
-  padding: 18px 20px;
+  padding: 20px 22px;
   background: #f8fafc;
   border: 1px solid var(--cs-border);
   border-left: 4px solid var(--cs-gold);
-  border-radius: 12px;
+  border-radius: 14px;
   margin-bottom: 18px;
 }
 
 .counselling-public-page .cs-overview-icon {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 12px;
   background: var(--cs-navy);
   color: var(--cs-gold);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   flex-shrink: 0;
 }
 
 .counselling-public-page .cs-overview-box p {
-  font-size: 0.96rem;
-  line-height: 1.7;
-  color: var(--cs-muted);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--cs-slate);
   margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .counselling-public-page .cs-intro-chips {
@@ -273,51 +429,93 @@
 .counselling-public-page .cs-intro-chips span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 0.84rem;
-  font-weight: 500;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--cs-navy);
-  background: #f1f5f9;
-  border: 1px solid var(--cs-border);
-  padding: 6px 13px;
+  background: var(--cs-navy-soft);
+  border: 1px solid #cbd8eb;
+  padding: 8px 15px;
   border-radius: 999px;
 }
 
 .counselling-public-page .cs-intro-chips svg {
   color: #d97706;
-  font-size: 0.85rem;
 }
 
-/* Counsellor Card */
+.counselling-public-page .cs-highlight-box {
+  height: 100%;
+  padding: 26px 24px;
+  border-radius: 16px;
+  background: #002147;
+  border-bottom: 4px solid var(--cs-gold);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(0, 33, 71, 0.14);
+}
+
+.counselling-public-page .cs-highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--cs-gold);
+  color: var(--cs-navy);
+  font-size: 1.35rem;
+}
+
+.counselling-public-page .cs-highlight-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.counselling-public-page .cs-highlight-box p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* ==========================================================================
+   COUNSELLOR DESK CARD
+   ========================================================================== */
 .counselling-public-page .cs-counsellor-card {
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 28px 30px;
+  padding: 30px 32px;
   background: var(--cs-surface);
   border: 1px solid var(--cs-border);
   border-left: 5px solid var(--cs-navy);
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .counselling-public-page .cs-counsellor-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.1);
+  border-left-color: var(--cs-gold);
+  box-shadow: 0 14px 30px rgba(0, 33, 71, 0.1);
 }
 
 .counselling-public-page .cs-person-icon {
-  width: 84px;
-  height: 84px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   background: var(--cs-navy);
   color: var(--cs-gold);
-  border: 3px solid rgba(253, 185, 19, 0.45);
+  border: 3px solid rgba(253, 185, 19, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.1rem;
+  font-size: 2.2rem;
   flex-shrink: 0;
 }
 
@@ -327,15 +525,15 @@
 }
 
 .counselling-public-page .cs-person-content h3 {
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.45rem;
+  font-weight: 800;
   color: var(--cs-navy);
   margin: 0 0 4px;
 }
 
 .counselling-public-page .cs-designation {
-  font-size: 0.94rem;
-  font-weight: 500;
+  font-size: 15.5px;
+  font-weight: 600;
   color: var(--cs-muted);
   margin: 0 0 14px;
 }
@@ -350,15 +548,16 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 9px 15px;
-  border-radius: 9px;
+  padding: 10px 16px;
+  border-radius: 10px;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   color: var(--cs-navy);
-  font-size: 0.88rem;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .counselling-public-page .cs-contact-item:hover {
@@ -368,43 +567,52 @@
 }
 
 .counselling-public-page .cs-contact-note {
-  font-size: 0.9rem;
-  color: var(--cs-muted);
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--cs-slate);
   margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-/* Support Areas Grid */
+/* ==========================================================================
+   SUPPORT AREAS GRID
+   ========================================================================== */
 .counselling-public-page .cs-area-card {
   height: 100%;
   background: #ffffff;
   border: 1px solid var(--cs-border);
+  border-top: 3px solid var(--cs-navy);
   border-bottom: 3px solid transparent;
-  border-radius: 14px;
-  padding: 24px 18px;
+  border-radius: 16px;
+  padding: 26px 20px;
   text-align: center;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.05);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .counselling-public-page .cs-area-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  border-top-color: var(--cs-gold);
   border-bottom-color: var(--cs-gold);
-  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.08);
+  box-shadow: 0 12px 26px rgba(0, 33, 71, 0.1);
 }
 
 .counselling-public-page .cs-area-icon {
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   margin: 0 auto 14px;
   border-radius: 14px;
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
+  background: var(--cs-navy-soft);
+  border: 1px solid #cbd8eb;
   color: var(--cs-navy);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  font-size: 1.4rem;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .counselling-public-page .cs-area-card:hover .cs-area-icon {
@@ -414,27 +622,32 @@
 }
 
 .counselling-public-page .cs-area-card h4 {
-  font-size: 1rem;
+  font-size: 1.06rem;
   font-weight: 700;
   color: var(--cs-navy);
   margin: 0 0 8px;
 }
 
 .counselling-public-page .cs-area-card p {
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: var(--cs-muted);
+  font-size: 14.2px;
+  line-height: 1.65;
+  color: var(--cs-slate);
   margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-/* FAQ Accordion */
+/* ==========================================================================
+   FAQ ACCORDION
+   ========================================================================== */
 .counselling-public-page .cs-faq-wrapper {
-  max-width: 900px;
+  max-width: 920px;
   margin: 0 auto;
 }
 
 .counselling-public-page .accordion-item {
   border: 1px solid var(--cs-border);
+  border-left: 4px solid var(--cs-navy);
   border-radius: 12px !important;
   overflow: hidden;
   margin-bottom: 12px;
@@ -442,73 +655,143 @@
 }
 
 .counselling-public-page .accordion-button {
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 15.5px;
+  font-weight: 700;
   color: var(--cs-navy);
   background: #ffffff;
-  padding: 15px 18px;
+  padding: 16px 20px;
   box-shadow: none !important;
 }
 
 .counselling-public-page .accordion-button:not(.collapsed) {
-  background: #eff6ff;
+  background: var(--cs-navy-soft);
   color: var(--cs-navy);
 }
 
 .counselling-public-page .accordion-body {
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: var(--cs-muted);
-  padding: 15px 18px;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--cs-slate);
+  padding: 16px 20px;
   border-top: 1px solid var(--cs-border);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-/* Bottom CTA Banner */
+/* ==========================================================================
+   BOTTOM CTA BANNER
+   ========================================================================== */
 .counselling-public-page .cs-cta-banner {
-  background: var(--cs-navy);
+  background: #002147;
   color: #ffffff;
-  border-radius: 16px;
-  border-bottom: 3px solid var(--cs-gold);
-  padding: 28px 30px;
-  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.12);
+  border-radius: 18px;
+  border-bottom: 4px solid var(--cs-gold);
+  padding: 30px 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 12px 30px rgba(0, 33, 71, 0.14);
+}
+
+.counselling-public-page .cs-cta-copy {
+  max-width: 660px;
 }
 
 .counselling-public-page .cs-cta-badge {
-  display: inline-block;
-  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.8px;
   color: var(--cs-gold);
-  background: rgba(253, 185, 19, 0.14);
-  border: 1px solid rgba(253, 185, 19, 0.4);
-  padding: 4px 12px;
+  background: rgba(253, 185, 19, 0.18);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  padding: 5px 14px;
   border-radius: 999px;
   margin-bottom: 10px;
 }
 
 .counselling-public-page .cs-cta-banner h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.45rem;
+  font-weight: 800;
   color: #ffffff;
   margin: 0 0 8px;
 }
 
 .counselling-public-page .cs-cta-banner p {
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: #e2e8f0;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.9);
   margin: 0;
-  max-width: 860px;
+  max-width: 650px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-/* Responsive Breakpoints */
+.counselling-public-page .cs-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.counselling-public-page .cs-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 19px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+.counselling-public-page .cs-cta-btn.is-gold {
+  background: var(--cs-gold);
+  color: var(--cs-navy-dark);
+}
+
+.counselling-public-page .cs-cta-btn.is-gold:hover {
+  background: #ffd04f;
+  color: var(--cs-navy-dark);
+  transform: translateY(-2px);
+}
+
+.counselling-public-page .cs-cta-btn.is-outline {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.counselling-public-page .cs-cta-btn.is-outline:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--cs-gold);
+  color: var(--cs-gold);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Unified 92% / 94% / calc(100% - 24px))
+   ========================================================================== */
 @media (max-width: 992px) {
   .counselling-public-page .cs-status,
   .counselling-public-page .cs-hero,
   .counselling-public-page .cs-content {
     width: 92%;
     max-width: 92%;
+  }
+
+  .counselling-public-page .cs-hero {
+    padding: 36px 26px;
+  }
+
+  .counselling-public-page .cs-hero-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -525,7 +808,16 @@
   }
 
   .counselling-public-page .cs-hero {
-    padding: 36px 20px;
+    padding: 32px 20px;
+    border-radius: 14px;
+  }
+
+  .counselling-public-page .cs-hero-content p,
+  .counselling-public-page .cs-overview-box p,
+  .counselling-public-page .cs-section-head p,
+  .counselling-public-page .cs-cta-banner p {
+    font-size: 15.5px;
+    line-height: 1.72;
   }
 
   .counselling-public-page .cs-section-card,
@@ -551,13 +843,27 @@
   }
 
   .counselling-public-page .cs-hero {
-    padding: 30px 16px;
+    padding: 28px 16px;
+  }
+
+  .counselling-public-page .cs-hero-panel-stats {
+    grid-template-columns: 1fr;
   }
 
   .counselling-public-page .cs-section-card,
   .counselling-public-page .cs-counsellor-card,
   .counselling-public-page .cs-cta-banner {
-    padding: 18px 14px;
+    padding: 20px 16px;
+  }
+
+  .counselling-public-page .cs-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .counselling-public-page .cs-cta-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 

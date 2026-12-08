@@ -3,6 +3,7 @@ import { Modal, Spinner } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import {
   FaArrowRight,
+  FaDownload,
   FaExclamationCircle,
   FaExpand,
   FaExternalLinkAlt,
@@ -14,13 +15,14 @@ import {
   FaUndo,
   FaUniversity,
   FaUsersCog,
+  FaUserTie,
 } from "react-icons/fa";
 
 import "./IMSGroupImage.css";
 import { fetchIMSGroupImage } from "../../services/imsGroupImageService";
 
 const MIN_ZOOM = 0.75;
-const MAX_ZOOM = 2.25;
+const MAX_ZOOM = 3;
 const ZOOM_STEP = 0.25;
 
 const GOVERNANCE_LINKS = [
@@ -48,6 +50,14 @@ const GOVERNANCE_LINKS = [
     to: "/about/ExecutiveCouncil",
     cta: "View Executive Council",
   },
+  {
+    icon: <FaUserTie />,
+    title: "Director's Message",
+    description:
+      "Read the Director's perspective on outcome-based engineering education and innovation.",
+    to: "/about/DirectorsMessage",
+    cta: "Read Message",
+  },
 ];
 
 const IMSGroupImage = () => {
@@ -55,6 +65,7 @@ const IMSGroupImage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [zoom, setZoom] = useState(1);
+  const [modalZoom, setModalZoom] = useState(1);
   const [showFullModal, setShowFullModal] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -79,15 +90,36 @@ const IMSGroupImage = () => {
   }, [loadPage]);
 
   const handleZoomIn = () => {
-    setZoom((prev) => Math.min(MAX_ZOOM, Number((prev + ZOOM_STEP).toFixed(2))));
+    setZoom((prev) =>
+      Math.min(MAX_ZOOM, Number((prev + ZOOM_STEP).toFixed(2)))
+    );
   };
 
   const handleZoomOut = () => {
-    setZoom((prev) => Math.max(MIN_ZOOM, Number((prev - ZOOM_STEP).toFixed(2))));
+    setZoom((prev) =>
+      Math.max(MIN_ZOOM, Number((prev - ZOOM_STEP).toFixed(2)))
+    );
   };
 
   const handleZoomReset = () => {
     setZoom(1);
+  };
+
+  const handleOpenModal = () => {
+    setModalZoom(1);
+    setShowFullModal(true);
+  };
+
+  const handleModalZoomIn = () => {
+    setModalZoom((prev) =>
+      Math.min(MAX_ZOOM, Number((prev + ZOOM_STEP).toFixed(2)))
+    );
+  };
+
+  const handleModalZoomOut = () => {
+    setModalZoom((prev) =>
+      Math.max(MIN_ZOOM, Number((prev - ZOOM_STEP).toFixed(2)))
+    );
   };
 
   const pageTitle = page?.title || "Organizational Chart";
@@ -96,19 +128,57 @@ const IMSGroupImage = () => {
     .map((p) => p.trim())
     .filter(Boolean);
 
+  const scrollToSection = (sectionId) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   if (loading) {
     return (
       <main className="ims-group-image-page">
-        <section className="oc-hero">
-          <div className="oc-hero-content">
-            <span className="oc-hero-eyebrow">
-              About IMSEC • Governance Structure
-            </span>
-            <h1>Organizational Chart</h1>
-            <p>
-              Institutional hierarchy, leadership structure, and academic
-              governance framework of IMS Engineering College.
-            </p>
+        <section className="oc-hero" aria-labelledby="oc-hero-title">
+          <div className="oc-hero-grid">
+            <div className="oc-hero-content">
+              <span className="oc-hero-eyebrow">About IMSEC • Governance</span>
+              <h1 id="oc-hero-title">Organizational Chart</h1>
+              <p>
+                Institutional hierarchy, administrative leadership, and academic
+                governance framework of IMS Engineering College under the IMS
+                Society.
+              </p>
+            </div>
+
+            <aside
+              className="oc-hero-panel"
+              aria-label="Governance Structure Snapshot"
+            >
+              <div className="oc-hero-panel-head">
+                <span>Governance Structure</span>
+                <span className="oc-hero-panel-pill">IMSEC Governance</span>
+              </div>
+
+              <div className="oc-hero-stats">
+                <div className="oc-hero-stat">
+                  <strong>{GOVERNANCE_LINKS.length}</strong>
+                  <span>Bodies</span>
+                </div>
+                <div className="oc-hero-stat">
+                  <strong>Loading</strong>
+                  <span>Chart</span>
+                </div>
+                <div className="oc-hero-stat">
+                  <strong>{Math.round(zoom * 100)}%</strong>
+                  <span>Zoom</span>
+                </div>
+              </div>
+
+              <p className="oc-hero-panel-note">
+                Statutory councils, academic leadership, and administrative
+                reporting channels shaping institutional governance.
+              </p>
+            </aside>
           </div>
         </section>
 
@@ -123,29 +193,95 @@ const IMSGroupImage = () => {
 
   return (
     <main className="ims-group-image-page">
-      {/* Hero Banner */}
-      <section className="oc-hero">
-        <div className="oc-hero-content">
-          <span className="oc-hero-eyebrow">
-            About IMSEC • Governance Structure
-          </span>
-          <h1>{pageTitle}</h1>
-          <p>
-            Institutional hierarchy, administrative leadership, and academic
-            governance framework of IMS Engineering College.
-          </p>
+      {/* Hero / First Section */}
+      <section className="oc-hero" aria-labelledby="oc-hero-title">
+        <div className="oc-hero-grid">
+          <div className="oc-hero-content">
+            <span className="oc-hero-eyebrow">About IMSEC • Governance</span>
+            <h1 id="oc-hero-title">{pageTitle}</h1>
+            <p>
+              Institutional hierarchy, administrative leadership, and academic
+              governance framework of IMS Engineering College under the IMS
+              Society.
+            </p>
 
-          <div className="oc-hero-meta">
-            <span>
-              <FaSitemap /> Institutional Organogram
-            </span>
-            <span>
-              <FaLandmark /> IMS Society
-            </span>
-            <span>
-              <FaUsersCog /> Transparent Governance
-            </span>
+            <div className="oc-hero-actions">
+              {page?.image && !imageFailed ? (
+                <>
+                  <button
+                    type="button"
+                    className="oc-hero-btn is-primary"
+                    onClick={() => scrollToSection("oc-chart-section")}
+                  >
+                    <span>Inspect Chart</span>
+                    <FaArrowRight aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="oc-hero-btn is-secondary"
+                    onClick={handleOpenModal}
+                  >
+                    Full Screen
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  className="oc-hero-btn is-primary"
+                  onClick={() => scrollToSection("oc-governance-section")}
+                >
+                  <span>Governance Bodies</span>
+                  <FaArrowRight aria-hidden="true" />
+                </button>
+              )}
+
+              <Link
+                to="/about/GoverningBody"
+                className="oc-hero-btn is-secondary"
+              >
+                Governing Body
+              </Link>
+
+              <Link
+                to="/about/ExecutiveCouncil"
+                className="oc-hero-btn is-secondary"
+              >
+                Executive Council
+              </Link>
+            </div>
           </div>
+
+          <aside
+            className="oc-hero-panel"
+            aria-label="Governance Structure Snapshot"
+          >
+            <div className="oc-hero-panel-head">
+              <span>Governance Structure</span>
+              <span className="oc-hero-panel-pill">IMSEC Governance</span>
+            </div>
+
+            <div className="oc-hero-stats">
+              <div className="oc-hero-stat">
+                <strong>{GOVERNANCE_LINKS.length}</strong>
+                <span>Bodies</span>
+              </div>
+              <div className="oc-hero-stat">
+                <strong>
+                  {page?.image && !imageFailed ? "Ready" : "Pending"}
+                </strong>
+                <span>Chart</span>
+              </div>
+              <div className="oc-hero-stat">
+                <strong>{Math.round(zoom * 100)}%</strong>
+                <span>Zoom</span>
+              </div>
+            </div>
+
+            <p className="oc-hero-panel-note">
+              Statutory councils, academic leadership, and administrative
+              reporting channels guiding institutional excellence.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -192,16 +328,26 @@ const IMSGroupImage = () => {
               )}
 
               {/* Interactive Chart Viewer */}
-              <section className="oc-section-card oc-chart-card">
+              <section id="oc-chart-section" className="oc-section-card oc-chart-card">
                 <div className="oc-chart-head">
                   <div>
-                    <span className="oc-section-eyebrow">Official Organogram</span>
+                    <span className="oc-section-eyebrow">
+                      Official Organogram
+                    </span>
                     <h2>{pageTitle}</h2>
+                    <p className="oc-chart-hint">
+                      Use zoom controls or click the chart to inspect roles and
+                      reporting lines in full view.
+                    </p>
                   </div>
 
                   {page.image && !imageFailed && (
                     <div className="oc-chart-controls">
-                      <div className="oc-zoom-group" role="group" aria-label="Chart zoom controls">
+                      <div
+                        className="oc-zoom-group"
+                        role="group"
+                        aria-label="Chart zoom controls"
+                      >
                         <button
                           type="button"
                           onClick={handleZoomOut}
@@ -228,7 +374,7 @@ const IMSGroupImage = () => {
                             type="button"
                             onClick={handleZoomReset}
                             aria-label="Reset zoom"
-                            title="Reset zoom"
+                            title="Reset to 100%"
                           >
                             <FaUndo />
                           </button>
@@ -238,7 +384,7 @@ const IMSGroupImage = () => {
                       <button
                         type="button"
                         className="oc-action-btn"
-                        onClick={() => setShowFullModal(true)}
+                        onClick={handleOpenModal}
                       >
                         <FaExpand />
                         <span>Full View</span>
@@ -246,11 +392,13 @@ const IMSGroupImage = () => {
 
                       <a
                         href={page.image}
+                        download="IMSEC-Organizational-Chart"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="oc-action-btn is-gold"
                       >
-                        <span>Open Image</span>
+                        <FaDownload />
+                        <span>Open / Download</span>
                         <FaExternalLinkAlt />
                       </a>
                     </div>
@@ -263,11 +411,21 @@ const IMSGroupImage = () => {
                       className="oc-chart-canvas"
                       style={{ width: `${Math.round(zoom * 100)}%` }}
                     >
-                      <img
-                        src={page.image}
-                        alt={page.imageAlt || pageTitle}
-                        onError={() => setImageFailed(true)}
-                      />
+                      <button
+                        type="button"
+                        className="oc-chart-trigger"
+                        onClick={handleOpenModal}
+                        aria-label="Expand organizational chart in full screen"
+                      >
+                        <img
+                          src={page.image}
+                          alt={page.imageAlt || pageTitle}
+                          onError={() => setImageFailed(true)}
+                        />
+                        <span className="oc-expand-pill">
+                          <FaExpand /> Click for Full Screen
+                        </span>
+                      </button>
                     </div>
                   </div>
                 ) : (
@@ -285,9 +443,11 @@ const IMSGroupImage = () => {
           )}
 
           {/* Related Governance Bodies */}
-          <section className="oc-section-card">
+          <section id="oc-governance-section" className="oc-section-card">
             <div className="oc-section-head">
-              <span className="oc-section-eyebrow">Leadership &amp; Councils</span>
+              <span className="oc-section-eyebrow">
+                Leadership &amp; Councils
+              </span>
               <h2>Related Governance Bodies</h2>
               <p>
                 Explore the statutory bodies and leadership councils guiding
@@ -296,9 +456,14 @@ const IMSGroupImage = () => {
             </div>
 
             <div className="oc-pillars-grid">
-              {GOVERNANCE_LINKS.map((item) => (
+              {GOVERNANCE_LINKS.map((item, index) => (
                 <article className="oc-pillar-card" key={item.title}>
-                  <div className="oc-pillar-icon">{item.icon}</div>
+                  <div className="oc-pillar-top">
+                    <div className="oc-pillar-icon">{item.icon}</div>
+                    <span className="oc-pillar-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                   <Link to={item.to} className="oc-pillar-link">
@@ -343,16 +508,60 @@ const IMSGroupImage = () => {
         dialogClassName="oc-full-modal"
       >
         <Modal.Header closeButton className="oc-modal-header">
-          <div>
-            <span className="oc-modal-eyebrow">Official Organogram</span>
-            <Modal.Title className="oc-modal-title">{pageTitle}</Modal.Title>
+          <div className="oc-modal-head-wrap">
+            <div>
+              <span className="oc-modal-eyebrow">Official Organogram</span>
+              <Modal.Title className="oc-modal-title">{pageTitle}</Modal.Title>
+            </div>
+
+            {page?.image && (
+              <div
+                className="oc-zoom-group is-modal"
+                role="group"
+                aria-label="Modal chart zoom controls"
+              >
+                <button
+                  type="button"
+                  onClick={handleModalZoomOut}
+                  disabled={modalZoom <= MIN_ZOOM}
+                  aria-label="Zoom out in modal"
+                >
+                  <FaSearchMinus />
+                </button>
+                <span className="oc-zoom-label">
+                  {Math.round(modalZoom * 100)}%
+                </span>
+                <button
+                  type="button"
+                  onClick={handleModalZoomIn}
+                  disabled={modalZoom >= MAX_ZOOM}
+                  aria-label="Zoom in in modal"
+                >
+                  <FaSearchPlus />
+                </button>
+                {modalZoom !== 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setModalZoom(1)}
+                    aria-label="Reset modal zoom"
+                  >
+                    <FaUndo />
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </Modal.Header>
 
         <Modal.Body className="oc-modal-body">
           {page?.image && (
-            <div className="oc-modal-image">
-              <img src={page.image} alt={page.imageAlt || pageTitle} />
+            <div className="oc-modal-viewport">
+              <div
+                className="oc-modal-image"
+                style={{ width: `${Math.round(modalZoom * 100)}%` }}
+              >
+                <img src={page.image} alt={page.imageAlt || pageTitle} />
+              </div>
             </div>
           )}
 

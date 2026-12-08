@@ -2,125 +2,283 @@
    NIRF Page Styles — IMSEC Institutional Theme (Navy #002147, Gold #fdb913)
    ========================================================================== */
 
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
 .nirf-public-page {
+  --nirf-navy: #002147;
+  --nirf-navy-dark: #001530;
+  --nirf-gold: #fdb913;
+  --nirf-gold-soft: #fef7e0;
+  --nirf-bg: #f4f7fb;
+  --nirf-surface: #ffffff;
+  --nirf-border: #e2e8f0;
+  --nirf-text: #0f172a;
+  --nirf-muted: #475569;
+
   min-height: 100vh;
-  background: #f8fafc;
-  color: #1e293b;
+  background: var(--nirf-bg);
+  color: var(--nirf-text);
   font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
-  padding-bottom: 56px;
+  padding: 28px 0 64px;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.nirf-public-page * {
+  box-sizing: border-box;
 }
 
 /* Loading State */
 .nirf-public-page .nirf-public-loading {
-  min-height: 60vh;
   width: 90%;
   max-width: 90%;
-  margin: 0 auto;
+  margin: 36px auto;
+  padding: 68px 24px;
+  background: var(--nirf-surface);
+  border: 1px solid var(--nirf-border);
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  color: #475569;
-  font-size: 0.98rem;
-  font-weight: 500;
+  gap: 12px;
+  color: var(--nirf-muted);
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.06);
 }
 
 .nirf-public-page .nirf-public-loading .spinner-border {
-  width: 2.5rem;
-  height: 2.5rem;
-  color: #002147;
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--nirf-navy);
   border-width: 0.24em;
 }
 
-/* Hero Banner (90% Unified Width, Centered Content, Simple Solid Navy) */
+.nirf-public-page .nirf-public-loading h3 {
+  margin: 0;
+  color: var(--nirf-navy);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.nirf-public-page .nirf-public-loading p {
+  margin: 0;
+  font-size: 15px;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   HERO BANNER (Solid #002147 Navy + 2-Col Snapshot Panel)
+   ========================================================================== */
 .nirf-public-page .nirf-public-hero {
+  position: relative;
   width: 90%;
   max-width: 90%;
-  margin: 28px auto 28px;
+  margin: 0 auto 26px;
   background: #002147;
   background-image: none;
   color: #ffffff;
-  border-radius: 16px;
-  border-bottom: 3px solid #fdb913;
-  padding: 44px 36px;
-  box-shadow: 0 12px 30px rgba(0, 33, 71, 0.14);
-  position: relative;
+  border-radius: 18px;
+  border-bottom: 4px solid var(--nirf-gold);
+  padding: 44px 42px;
+  box-shadow: 0 14px 34px rgba(0, 33, 71, 0.16);
   overflow: hidden;
-  box-sizing: border-box;
+}
+
+.nirf-public-page .nirf-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 36px;
+  align-items: center;
 }
 
 .nirf-public-page .nirf-hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
+  text-align: left;
 }
 
 .nirf-public-page .nirf-hero-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 14px;
+  padding: 6px 16px;
   border-radius: 999px;
-  background: rgba(253, 185, 19, 0.16);
-  border: 1px solid rgba(253, 185, 19, 0.4);
-  color: #fdb913;
-  font-size: 0.78rem;
+  background: rgba(253, 185, 19, 0.14);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: var(--nirf-gold);
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
 
+.nirf-public-page .nirf-hero-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nirf-gold);
+}
+
 .nirf-public-page .nirf-hero-content h1 {
-  margin: 0 0 12px;
-  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
-  font-weight: 700;
+  margin: 0 0 8px;
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
+  font-weight: 800;
   color: #ffffff;
-  line-height: 1.2;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
-.nirf-public-page .nirf-hero-content p {
-  margin: 0 auto 22px;
-  font-size: 1rem;
-  line-height: 1.68;
+.nirf-public-page .nirf-hero-subtitle {
+  margin: 0 0 12px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--nirf-gold);
+  line-height: 1.5;
+}
+
+.nirf-public-page .nirf-hero-lead {
+  margin: 0 0 24px;
+  font-size: 16.5px;
+  line-height: 1.78;
   color: rgba(255, 255, 255, 0.9);
-  max-width: 760px;
+  max-width: 680px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.nirf-public-page .nirf-hero-meta {
+.nirf-public-page .nirf-hero-actions {
   display: flex;
+  align-items: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
 }
 
-.nirf-public-page .nirf-hero-meta span {
+.nirf-public-page .nirf-hero-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 13.8px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nirf-public-page .nirf-hero-btn.is-primary {
+  background: var(--nirf-gold);
+  color: var(--nirf-navy-dark);
+  box-shadow: 0 8px 20px rgba(253, 185, 19, 0.24);
+}
+
+.nirf-public-page .nirf-hero-btn.is-primary:hover {
+  background: #ffd04f;
+  color: var(--nirf-navy-dark);
+  transform: translateY(-2px);
+}
+
+.nirf-public-page .nirf-hero-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
   color: #ffffff;
-  font-size: 0.84rem;
-  font-weight: 500;
 }
 
-.nirf-public-page .nirf-hero-meta span svg {
-  color: #fdb913;
-  flex-shrink: 0;
+.nirf-public-page .nirf-hero-btn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--nirf-gold);
+  color: var(--nirf-gold);
+  transform: translateY(-2px);
 }
 
-/* Main Content Area (90% Unified Width) */
+/* Right Glass NIRF Snapshot Panel */
+.nirf-public-page .nirf-hero-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nirf-public-page .nirf-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #ffffff;
+}
+
+.nirf-public-page .nirf-hero-panel-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: var(--nirf-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.nirf-public-page .nirf-hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.nirf-public-page .nirf-panel-stat {
+  background: rgba(0, 19, 44, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.nirf-public-page .nirf-panel-stat strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--nirf-gold);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.nirf-public-page .nirf-panel-stat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.nirf-public-page .nirf-hero-panel-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* ==========================================================================
+   MAIN CONTENT AREA (90% Unified Width)
+   ========================================================================== */
 .nirf-public-page .nirf-content {
   width: 90%;
   max-width: 90%;
   margin: 0 auto;
-  box-sizing: border-box;
 }
 
 .nirf-public-page .nirf-container {
@@ -149,7 +307,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.92rem;
+  font-size: 14.5px;
   font-weight: 500;
 }
 
@@ -157,12 +315,12 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #002147;
+  background: var(--nirf-navy);
   color: #ffffff;
   border: none;
   border-radius: 8px;
   padding: 8px 16px;
-  font-size: 0.85rem;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
@@ -173,40 +331,65 @@
   transform: translateY(-1px);
 }
 
-/* Shared Section Card & Typography */
+.nirf-public-page .nirf-empty-reset {
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   SHARED SECTION CARD & TYPOGRAPHY
+   ========================================================================== */
 .nirf-public-page .nirf-section {
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid #e2e8f0;
-  padding: 28px;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  background: var(--nirf-surface);
+  border-radius: 18px;
+  border: 1px solid var(--nirf-border);
+  padding: 28px 30px;
+  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.05);
+}
+
+.nirf-public-page .nirf-intro-section {
+  border-top: 4px solid var(--nirf-navy);
 }
 
 .nirf-public-page .nirf-section-eyebrow {
-  display: inline-block;
-  font-size: 0.76rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: #002147;
-  background: rgba(253, 185, 19, 0.22);
+  color: var(--nirf-navy);
+  background: var(--nirf-gold-soft);
+  border: 1px solid rgba(253, 185, 19, 0.45);
   padding: 4px 12px;
   border-radius: 999px;
   margin-bottom: 10px;
 }
 
 .nirf-public-page .nirf-section h2 {
-  margin: 0 0 10px;
-  font-size: 1.48rem;
-  font-weight: 700;
-  color: #002147;
+  margin: 0 0 12px;
+  font-size: clamp(1.3rem, 2.3vw, 1.62rem);
+  font-weight: 800;
+  color: var(--nirf-navy);
+  line-height: 1.25;
+}
+
+.nirf-public-page .nirf-section h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 8px;
+  background: var(--nirf-gold);
+  border-radius: 999px;
 }
 
 .nirf-public-page .nirf-section p {
   margin: 0 0 12px;
-  font-size: 0.95rem;
-  line-height: 1.72;
+  font-size: 16px;
+  line-height: 1.82;
   color: #334155;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .nirf-public-page .nirf-section-head {
@@ -215,7 +398,9 @@
 
 .nirf-public-page .nirf-section-head p {
   margin-bottom: 0;
-  color: #475569;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #334155;
 }
 
 .nirf-public-page .nirf-intro-chips {
@@ -229,25 +414,26 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 13px;
+  padding: 7px 14px;
   border-radius: 999px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  color: #002147;
-  font-size: 0.83rem;
+  background: #f8fafc;
+  border: 1px solid var(--nirf-border);
+  color: var(--nirf-navy);
+  font-size: 13.5px;
   font-weight: 600;
 }
 
 .nirf-public-page .nirf-intro-chips span svg {
   color: #d97706;
+  flex-shrink: 0;
 }
 
 .nirf-public-page .nirf-highlight-box {
   height: 100%;
   padding: 26px 24px;
-  border-radius: 14px;
-  background: #002147;
-  border-bottom: 3px solid #fdb913;
+  border-radius: 16px;
+  background: var(--nirf-navy);
+  border-bottom: 3px solid var(--nirf-gold);
   color: #ffffff;
   box-shadow: 0 10px 24px rgba(0, 33, 71, 0.14);
 }
@@ -260,26 +446,30 @@
   height: 46px;
   margin-bottom: 14px;
   border-radius: 12px;
-  background: #fdb913;
-  color: #002147;
-  font-size: 1.25rem;
+  background: var(--nirf-gold);
+  color: var(--nirf-navy);
+  font-size: 20px;
 }
 
 .nirf-public-page .nirf-highlight-box h3 {
   margin: 0 0 8px;
-  font-size: 1.18rem;
+  font-size: 18.5px;
   font-weight: 700;
   color: #ffffff;
 }
 
 .nirf-public-page .nirf-highlight-box p {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.66;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.92);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-/* Documents Header, Count Chip & Search Box */
+/* ==========================================================================
+   DOCUMENTS HEADER, SORT, COUNT CHIP & SEARCH
+   ========================================================================== */
 .nirf-public-page .nirf-doc-head {
   display: flex;
   align-items: flex-start;
@@ -289,20 +479,57 @@
   margin-bottom: 18px;
 }
 
+.nirf-public-page .nirf-doc-head-copy {
+  flex: 1 1 520px;
+}
+
 .nirf-public-page .nirf-doc-head p {
   margin-bottom: 0;
-  color: #475569;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #334155;
+}
+
+.nirf-public-page .nirf-head-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nirf-public-page .nirf-sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nirf-muted);
+}
+
+.nirf-public-page .nirf-sort-select {
+  border: none;
+  background: transparent;
+  color: var(--nirf-navy);
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
 }
 
 .nirf-public-page .nirf-count-chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 14px;
+  padding: 7px 15px;
   border-radius: 999px;
-  background: #002147;
-  color: #fdb913;
-  font-size: 0.82rem;
+  background: var(--nirf-navy);
+  color: var(--nirf-gold);
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -312,7 +539,7 @@
 }
 
 .nirf-public-page .nirf-count-chip strong {
-  color: #fdb913;
+  color: var(--nirf-gold);
 }
 
 .nirf-public-page .nirf-search-box {
@@ -320,7 +547,7 @@
   display: flex;
   align-items: center;
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   margin-bottom: 20px;
 }
 
@@ -328,26 +555,27 @@
   position: absolute;
   left: 14px;
   color: #64748b;
-  font-size: 0.9rem;
+  font-size: 14px;
   pointer-events: none;
 }
 
 .nirf-public-page .nirf-search-box input {
   width: 100%;
-  height: 42px;
-  padding: 9px 38px 9px 40px;
+  height: 44px;
+  padding: 10px 38px 10px 40px;
   border-radius: 10px;
   border: 1px solid #cbd5e1;
   background: #f8fafc;
-  color: #1e293b;
-  font-size: 0.9rem;
+  color: var(--nirf-text);
+  font-size: 14.5px;
   outline: none;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+    background 0.18s ease;
 }
 
 .nirf-public-page .nirf-search-box input:focus {
   background: #ffffff;
-  border-color: #002147;
+  border-color: var(--nirf-navy);
   box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
 }
 
@@ -372,121 +600,234 @@
   color: #0f172a;
 }
 
-/* NIRF Document Grid */
-.nirf-public-page .nirf-document-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+/* ==========================================================================
+   NIRF DOCUMENT LIST + INLINE PDF PREVIEW
+   ========================================================================== */
+.nirf-public-page .nirf-document-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nirf-public-page .nirf-document-item {
+  border: 1px solid var(--nirf-border);
+  border-left: 4px solid var(--nirf-navy);
+  border-radius: 14px;
+  background: #f8fafc;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease,
+    border-left-color 0.2s ease;
+}
+
+.nirf-public-page .nirf-document-item:hover {
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 33, 71, 0.08);
+  border-left-color: var(--nirf-gold);
 }
 
 .nirf-public-page .nirf-document-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  padding: 20px 22px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-left: 4px solid #fdb913;
-  border-radius: 14px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.nirf-public-page .nirf-document-card:hover {
-  background: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.08);
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
 }
 
 .nirf-public-page .nirf-document-icon {
-  flex: 0 0 50px;
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
   background: #fef2f2;
   color: #dc2626;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  font-size: 20px;
 }
 
 .nirf-public-page .nirf-document-content {
-  flex: 1;
   min-width: 0;
 }
 
 .nirf-public-page .nirf-document-badge {
   display: inline-block;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   color: #b45309;
-  font-size: 0.72rem;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.9px;
 }
 
 .nirf-public-page .nirf-document-content h3 {
-  margin: 0 0 6px;
-  color: #002147;
-  font-size: 1.06rem;
+  margin: 0;
+  color: var(--nirf-navy);
+  font-size: 16.5px;
   font-weight: 700;
   line-height: 1.35;
 }
 
 .nirf-public-page .nirf-document-content p {
-  margin: 0 0 14px;
-  color: #475569;
-  font-size: 0.88rem;
-  line-height: 1.6;
+  margin: 4px 0 0;
+  color: var(--nirf-muted);
+  font-size: 15px;
+  line-height: 1.65;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .nirf-public-page .nirf-document-actions {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
 
+.nirf-public-page .nirf-preview-btn,
 .nirf-public-page .nirf-document-btn,
 .nirf-public-page .nirf-download-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 36px;
+  min-height: 38px;
   padding: 0 14px;
   border-radius: 8px;
-  font-size: 0.82rem;
+  font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition: all 0.18s ease;
+}
+
+.nirf-public-page .nirf-preview-btn {
+  background: #eaf3fb;
+  border: 1px solid #bfdbfe;
+  color: var(--nirf-navy);
+}
+
+.nirf-public-page .nirf-preview-btn:hover,
+.nirf-public-page .nirf-preview-btn.is-active {
+  background: var(--nirf-navy);
+  border-color: var(--nirf-navy);
+  color: var(--nirf-gold);
 }
 
 .nirf-public-page .nirf-document-btn {
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  color: #002147;
-}
-
-.nirf-public-page .nirf-document-btn svg:last-child {
-  font-size: 0.72rem;
+  color: var(--nirf-navy);
 }
 
 .nirf-public-page .nirf-document-btn:hover {
-  background: #002147;
-  border-color: #002147;
+  background: var(--nirf-navy);
+  border-color: var(--nirf-navy);
   color: #ffffff;
 }
 
 .nirf-public-page .nirf-download-btn {
-  background: #fdb913;
-  border: 1px solid #fdb913;
-  color: #002147;
+  background: var(--nirf-gold);
+  border: 1px solid var(--nirf-gold);
+  color: var(--nirf-navy);
 }
 
 .nirf-public-page .nirf-download-btn:hover {
-  background: #e5a50d;
-  border-color: #e5a50d;
-  color: #002147;
+  background: var(--nirf-navy);
+  border-color: var(--nirf-navy);
+  color: #ffffff;
+}
+
+/* Expandable PDF Preview Frame */
+.nirf-public-page .nirf-preview-box {
+  border-top: 1px solid var(--nirf-border);
+  background: #ffffff;
+}
+
+.nirf-public-page .nirf-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--nirf-border);
+}
+
+.nirf-public-page .nirf-preview-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--nirf-navy);
+  min-width: 0;
+}
+
+.nirf-public-page .nirf-preview-title svg {
+  color: #dc2626;
+  flex-shrink: 0;
+}
+
+.nirf-public-page .nirf-preview-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nirf-public-page .nirf-preview-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nirf-public-page .nirf-preview-bar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--nirf-navy);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.16s ease;
+}
+
+.nirf-public-page .nirf-preview-bar-link:hover {
+  background: var(--nirf-navy);
+  border-color: var(--nirf-navy);
+  color: #ffffff;
+}
+
+.nirf-public-page .nirf-preview-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--nirf-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.nirf-public-page .nirf-preview-close-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.nirf-public-page .nirf-preview-iframe {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: none;
+  background: #f8fafc;
 }
 
 /* Empty State */
@@ -500,40 +841,52 @@
 
 .nirf-public-page .nirf-no-records svg {
   color: #b45309;
-  font-size: 2rem;
+  font-size: 32px;
   margin-bottom: 10px;
 }
 
 .nirf-public-page .nirf-no-records h4 {
   margin: 0 0 6px;
-  color: #002147;
-  font-size: 1.1rem;
+  color: var(--nirf-navy);
+  font-size: 18px;
   font-weight: 700;
 }
 
 .nirf-public-page .nirf-no-records p {
   margin: 0 auto;
   color: #64748b;
-  font-size: 0.91rem;
+  font-size: 15px;
   max-width: 520px;
+  text-align: center;
 }
 
-/* Five NIRF Parameters Cards */
+/* ==========================================================================
+   FIVE NIRF PARAMETERS CSS GRID
+   ========================================================================== */
+.nirf-public-page .nirf-params-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .nirf-public-page .nirf-param-card {
+  display: flex;
+  flex-direction: column;
   height: 100%;
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-top: 3px solid #002147;
+  border: 1px solid var(--nirf-border);
+  border-top: 3px solid var(--nirf-navy);
   border-radius: 14px;
   padding: 20px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease,
+    border-top-color 0.2s ease;
 }
 
 .nirf-public-page .nirf-param-card:hover {
   background: #ffffff;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: 0 10px 22px rgba(0, 33, 71, 0.08);
-  border-top-color: #fdb913;
+  border-top-color: var(--nirf-gold);
 }
 
 .nirf-public-page .nirf-param-top {
@@ -545,91 +898,154 @@
 }
 
 .nirf-public-page .nirf-param-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: rgba(0, 33, 71, 0.08);
-  color: #002147;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #eaf3fb;
+  color: var(--nirf-navy);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.05rem;
+  font-size: 17px;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .nirf-public-page .nirf-param-card:hover .nirf-param-icon {
-  background: #002147;
-  color: #fdb913;
+  background: var(--nirf-navy);
+  color: var(--nirf-gold);
 }
 
 .nirf-public-page .nirf-param-code {
-  font-size: 0.74rem;
+  font-size: 12px;
   font-weight: 700;
-  color: #b45309;
-  background: rgba(253, 185, 19, 0.2);
+  color: var(--nirf-navy);
+  background: var(--nirf-gold-soft);
+  border: 1px solid rgba(253, 185, 19, 0.45);
   padding: 3px 10px;
   border-radius: 999px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.6px;
 }
 
 .nirf-public-page .nirf-param-card h4 {
-  margin: 0 0 6px;
-  font-size: 1.02rem;
+  margin: 0 0 8px;
+  font-size: 16.5px;
   font-weight: 700;
-  color: #002147;
+  color: var(--nirf-navy);
+  line-height: 1.35;
 }
 
 .nirf-public-page .nirf-param-card p {
   margin: 0;
-  font-size: 0.89rem;
-  line-height: 1.62;
-  color: #475569;
+  font-size: 15px;
+  line-height: 1.72;
+  color: #334155;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-/* Bottom CTA Banner */
+/* ==========================================================================
+   BOTTOM CTA BANNER
+   ========================================================================== */
 .nirf-public-page .nirf-cta-banner {
-  background: #002147;
+  background: var(--nirf-navy);
   color: #ffffff;
-  border-radius: 16px;
-  border-bottom: 3px solid #fdb913;
-  padding: 28px 30px;
+  border-radius: 18px;
+  border-bottom: 4px solid var(--nirf-gold);
+  padding: 30px 32px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  box-shadow: 0 10px 26px rgba(0, 33, 71, 0.14);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.14);
 }
 
 .nirf-public-page .nirf-cta-badge {
   display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
+  padding: 5px 14px;
+  margin-bottom: 8px;
   border-radius: 999px;
   background: rgba(253, 185, 19, 0.18);
   border: 1px solid rgba(253, 185, 19, 0.45);
-  color: #fdb913;
-  font-size: 0.76rem;
+  color: var(--nirf-gold);
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
 .nirf-public-page .nirf-cta-banner h3 {
-  margin: 0;
-  font-size: 1.32rem;
+  margin: 0 0 6px;
+  font-size: clamp(1.25rem, 2.2vw, 1.52rem);
   font-weight: 700;
   color: #ffffff;
 }
 
 .nirf-public-page .nirf-cta-banner p {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 15.5px;
   color: rgba(255, 255, 255, 0.9);
-  max-width: 780px;
-  line-height: 1.62;
+  max-width: 640px;
+  line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-/* Responsive Breakpoints (Unified 92% / 94% / calc(100% - 24px)) */
+.nirf-public-page .nirf-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.nirf-public-page .nirf-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+.nirf-public-page .nirf-cta-btn.is-gold {
+  background: var(--nirf-gold);
+  color: var(--nirf-navy);
+}
+
+.nirf-public-page .nirf-cta-btn.is-gold:hover {
+  background: #ffffff;
+  color: var(--nirf-navy);
+  transform: translateY(-2px);
+}
+
+.nirf-public-page .nirf-cta-btn.is-outline {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.nirf-public-page .nirf-cta-btn.is-outline:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--nirf-gold);
+  color: var(--nirf-gold);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Unified 92% / 94% / calc(100% - 24px))
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .nirf-public-page .nirf-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
 @media (max-width: 992px) {
   .nirf-public-page .nirf-public-hero,
   .nirf-public-page .nirf-content,
@@ -642,12 +1058,16 @@
     padding: 36px 26px;
   }
 
-  .nirf-public-page .nirf-document-grid {
-    grid-template-columns: 1fr;
+  .nirf-public-page .nirf-params-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 768px) {
+  .nirf-public-page {
+    padding: 18px 0 48px;
+  }
+
   .nirf-public-page .nirf-public-hero,
   .nirf-public-page .nirf-content,
   .nirf-public-page .nirf-public-loading {
@@ -656,7 +1076,7 @@
   }
 
   .nirf-public-page .nirf-public-hero {
-    margin: 18px auto 20px;
+    margin: 0 auto 20px;
     padding: 28px 18px;
     border-radius: 14px;
   }
@@ -666,10 +1086,37 @@
     padding: 20px 18px;
   }
 
+  .nirf-public-page .nirf-hero-subtitle,
+  .nirf-public-page .nirf-hero-lead {
+    font-size: 15.5px;
+    line-height: 1.72;
+  }
+
+  .nirf-public-page .nirf-section p,
+  .nirf-public-page .nirf-cta-banner p {
+    font-size: 15.5px;
+    line-height: 1.78;
+  }
+
+  .nirf-public-page .nirf-params-grid {
+    grid-template-columns: 1fr;
+  }
+
   .nirf-public-page .nirf-document-card {
-    flex-direction: column;
-    padding: 18px;
-    gap: 14px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .nirf-public-page .nirf-document-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .nirf-public-page .nirf-preview-iframe {
+    height: 400px;
   }
 }
 
@@ -679,6 +1126,24 @@
   .nirf-public-page .nirf-public-loading {
     width: calc(100% - 24px);
     max-width: calc(100% - 24px);
+  }
+
+  .nirf-public-page .nirf-hero-panel-stats {
+    gap: 8px;
+  }
+
+  .nirf-public-page .nirf-document-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .nirf-public-page .nirf-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .nirf-public-page .nirf-cta-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 

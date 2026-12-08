@@ -1,14 +1,14 @@
 /* =========================================================
-   IMSEC — GOVERNMENT SCHOLARSHIP POLICY (PUBLIC PAGE)
+   IMSEC — GOVERNMENT SCHOLARSHIP POLICY (TITLE, VIEW & DOWNLOAD)
 ========================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 
 .government-scholarship-public-page {
   width: 100%;
-  min-height: 100vh;
+  min-height: 60vh;
   overflow-x: hidden;
-  padding: 0 0 60px;
+  padding: 40px 0 64px;
   background: #f8fafc;
   color: #172033;
   font-family: "Poppins", "Segoe UI", sans-serif;
@@ -21,281 +21,93 @@
 }
 
 /* =========================================================
-   HERO (Rounded Navy #002147 + Gold Accent)
-========================================================= */
-
-.government-scholarship-hero {
-  width: 90%;
-  max-width: 90%;
-  margin: 28px auto 30px;
-  padding: 42px 36px;
-  background: #002147;
-  border-bottom: 3px solid #fdb913;
-  border-radius: 16px;
-  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
-  color: #ffffff;
-}
-
-.government-scholarship-hero-container {
-  width: 100%;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-}
-
-.government-scholarship-hero-content {
-  min-width: 0;
-  flex: 1;
-}
-
-.government-scholarship-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  padding: 6px 15px;
-  color: #fdb913;
-  background: rgba(253, 185, 19, 0.14);
-  border: 1px solid rgba(253, 185, 19, 0.45);
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.government-scholarship-eyebrow::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fdb913;
-}
-
-.government-scholarship-hero h1 {
-  max-width: 780px;
-  margin: 0;
-  color: #ffffff;
-  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
-  font-weight: 800;
-  line-height: 1.18;
-  letter-spacing: -0.4px;
-}
-
-.government-scholarship-hero p {
-  max-width: 680px;
-  margin: 12px 0 0;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 16px;
-  line-height: 1.75;
-}
-
-/* =========================================================
-   ACTIONS
-========================================================= */
-
-.government-scholarship-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.government-scholarship-view-btn,
-.government-scholarship-download-btn {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 22px !important;
-  border-radius: 10px !important;
-  font-size: 14.5px;
-  font-weight: 700;
-  box-shadow: none !important;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    opacity 0.2s ease;
-}
-
-.government-scholarship-view-btn {
-  color: #002147 !important;
-  background: #fdb913 !important;
-  border: 1px solid #fdb913 !important;
-}
-
-.government-scholarship-view-btn:hover,
-.government-scholarship-view-btn:focus {
-  background: #ffffff !important;
-  color: #002147 !important;
-  border-color: #ffffff !important;
-  transform: translateY(-1px);
-}
-
-.government-scholarship-download-btn {
-  color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.12) !important;
-  border: 1px solid rgba(255, 255, 255, 0.3) !important;
-}
-
-.government-scholarship-download-btn:hover,
-.government-scholarship-download-btn:focus {
-  background: #ffffff !important;
-  color: #002147 !important;
-  border-color: #ffffff !important;
-  transform: translateY(-1px);
-}
-
-.government-scholarship-view-btn:disabled,
-.government-scholarship-download-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-  transform: none;
-}
-
-/* =========================================================
-   DOCUMENT CARD
-========================================================= */
-
-.government-scholarship-document {
-  display: flex;
-  flex: 0 0 340px;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 14px;
-}
-
-.government-scholarship-pdf-icon {
-  display: flex;
-  flex: 0 0 54px;
-  flex-direction: column;
-  width: 54px;
-  height: 62px;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  color: #002147;
-  background: #fdb913;
-  border-radius: 10px;
-  font-size: 20px;
-  box-shadow: 0 4px 12px rgba(253, 185, 19, 0.25);
-}
-
-.government-scholarship-pdf-icon span {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  line-height: 1;
-}
-
-.government-scholarship-document-info {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.government-scholarship-document-info strong {
-  color: #ffffff;
-  font-size: 15.5px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.government-scholarship-document-info span {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 12.5px;
-  line-height: 1.45;
-}
-
-/* =========================================================
    ALERT
 ========================================================= */
 
 .government-scholarship-alert {
-  margin-bottom: 22px;
+  margin-bottom: 18px;
   border-radius: 12px;
   border-left: 4px solid #d97706;
   font-size: 14.5px;
 }
 
 /* =========================================================
-   PDF SECTION
+   PDF CARD (NAVY #002147 + GOLD ACCENT)
 ========================================================= */
 
 .government-scholarship-pdf-section {
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-top: 3px solid #002147;
+  background: #002147;
+  border-bottom: 3px solid #fdb913;
   border-radius: 16px;
-  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
+  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.14);
 }
-
-/* =========================================================
-   PDF HEADER
-========================================================= */
 
 .government-scholarship-pdf-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 24px;
   flex-wrap: wrap;
-  padding: 20px 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 32px 34px;
+  color: #ffffff;
 }
 
 .government-scholarship-pdf-title-group {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 18px;
+  min-width: 0;
+  flex: 1;
 }
 
 .government-scholarship-header-icon {
   flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
+  width: 58px;
+  height: 66px;
   border-radius: 12px;
-  background: #eaf3fb;
+  background: #fdb913;
   color: #002147;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 19px;
+  gap: 3px;
+  font-size: 22px;
+  box-shadow: 0 6px 16px rgba(253, 185, 19, 0.3);
 }
 
-.government-scholarship-pdf-header span {
-  display: block;
-  margin-bottom: 2px;
-  color: #b45309;
-  font-size: 11.5px;
+.government-scholarship-header-icon span {
+  font-size: 10px;
   font-weight: 800;
+  letter-spacing: 0.8px;
+  line-height: 1;
+  color: #002147;
+  margin: 0;
+}
+
+.government-scholarship-pdf-title-group > div > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #fdb913;
+  font-size: 11.5px;
+  font-weight: 700;
   letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 
-.government-scholarship-pdf-header h2 {
+.government-scholarship-pdf-header h1 {
   margin: 0;
-  color: #002147;
-  font-size: 21px;
+  color: #ffffff;
+  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
   font-weight: 700;
+  line-height: 1.25;
 }
 
 .government-scholarship-pdf-header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -304,11 +116,11 @@
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 8px 18px !important;
-  border-radius: 9px !important;
-  font-size: 13.5px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px !important;
+  border-radius: 10px !important;
+  font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
   box-shadow: none !important;
@@ -320,134 +132,47 @@
 }
 
 .government-scholarship-header-open {
-  color: #002147 !important;
-  background: #f8fafc !important;
-  border: 1px solid #cbd5e1 !important;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
 }
 
 .government-scholarship-header-open:hover,
 .government-scholarship-header-open:focus {
   transform: translateY(-1px);
-  color: #ffffff !important;
-  background: #002147 !important;
-  border-color: #002147 !important;
+  color: #002147 !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
 }
 
 .government-scholarship-header-download {
-  color: #ffffff !important;
-  background: #002147 !important;
-  border: 1px solid #002147 !important;
+  color: #002147 !important;
+  background: #fdb913 !important;
+  border: 1px solid #fdb913 !important;
 }
 
 .government-scholarship-header-download:hover,
 .government-scholarship-header-download:focus {
   transform: translateY(-1px);
   color: #002147 !important;
-  background: #fdb913 !important;
-  border-color: #fdb913 !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
 }
 
-/* =========================================================
-   PDF VIEWER
-========================================================= */
-
-.government-scholarship-pdf-wrapper {
-  width: 100%;
-  height: 760px;
-  background: #e2e8f0;
+.government-scholarship-header-download:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
 }
 
-.government-scholarship-pdf-frame {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #ffffff;
-}
-
-/* =========================================================
-   PDF UNAVAILABLE
-========================================================= */
-
-.government-scholarship-pdf-unavailable {
-  display: flex;
-  min-height: 360px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  padding: 36px 24px;
-  text-align: center;
-}
-
-.government-scholarship-pdf-unavailable > div {
-  display: flex;
-  width: 64px;
-  height: 64px;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-  color: #002147;
-  background: #eaf3fb;
-  border-radius: 16px;
-  font-size: 26px;
-}
-
-.government-scholarship-pdf-unavailable h3 {
-  margin: 0 0 6px;
-  color: #002147;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.government-scholarship-pdf-unavailable p {
-  margin: 0;
-  color: #64748b;
-  font-size: 15px;
-}
-
-/* =========================================================
-   INFORMATION
-========================================================= */
-
-.government-scholarship-information {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-top: 24px;
-  padding: 22px 24px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-left: 4px solid #fdb913;
-  border-radius: 14px;
-  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.04);
-}
-
-.government-scholarship-information-icon {
-  display: flex;
-  flex: 0 0 38px;
-  width: 38px;
-  height: 38px;
-  align-items: center;
-  justify-content: center;
-  color: #002147;
-  background: #eaf3fb;
-  border-radius: 10px;
-  font-size: 17px;
-}
-
-.government-scholarship-information h3 {
-  margin: 2px 0 5px;
-  color: #002147;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.government-scholarship-information p {
-  max-width: 960px;
-  margin: 0;
-  color: #475569;
-  font-size: 15px;
-  line-height: 1.75;
+.government-scholarship-unavailable-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #e2e8f0;
+  font-size: 13.5px;
+  font-weight: 600;
 }
 
 /* =========================================================
@@ -456,7 +181,7 @@
 
 .government-scholarship-loading {
   display: flex;
-  min-height: 65vh;
+  min-height: 55vh;
   align-items: center;
   justify-content: center;
   flex-direction: column;
@@ -478,7 +203,7 @@
 
 .government-scholarship-error {
   width: min(760px, calc(100% - 40px));
-  margin: 72px auto;
+  margin: 40px auto;
   padding: 32px 24px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -513,11 +238,10 @@
 
 .government-scholarship-empty {
   display: flex;
-  min-height: 55vh;
+  min-height: 48vh;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  margin-top: 40px;
   padding: 48px 28px;
   text-align: center;
   background: #ffffff;
@@ -540,18 +264,10 @@
   font-size: 28px;
 }
 
-.government-scholarship-empty > span {
-  margin-bottom: 6px;
-  color: #b45309;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.8px;
-}
-
 .government-scholarship-empty h1 {
   margin: 0 0 10px;
   color: #002147;
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 800;
 }
 
@@ -564,80 +280,30 @@
 }
 
 /* =========================================================
-   TABLET
+   TABLET & MOBILE
 ========================================================= */
 
 @media (max-width: 1000px) {
-  .government-scholarship-hero {
-    width: calc(100% - 32px);
-    padding: 34px 26px;
-  }
-
   .government-scholarship-container {
-    width: calc(100% - 32px);
-  }
-
-  .government-scholarship-hero-container {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 22px;
-  }
-
-  .government-scholarship-document {
-    width: 100%;
-    flex: none;
-  }
-
-  .government-scholarship-pdf-wrapper {
-    height: 680px;
+    width: 92%;
+    max-width: 92%;
   }
 }
 
-/* =========================================================
-   MOBILE
-========================================================= */
-
 @media (max-width: 700px) {
   .government-scholarship-public-page {
-    padding: 0 0 42px;
-  }
-
-  .government-scholarship-hero {
-    width: calc(100% - 24px);
-    margin: 18px auto 22px;
-    padding: 28px 18px;
-    border-radius: 14px;
+    padding: 24px 0 48px;
   }
 
   .government-scholarship-container {
-    width: calc(100% - 24px);
-  }
-
-  .government-scholarship-hero h1 {
-    font-size: 1.7rem;
-  }
-
-  .government-scholarship-hero p {
-    font-size: 14px;
-  }
-
-  .government-scholarship-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .government-scholarship-actions button {
-    width: 100%;
-  }
-
-  .government-scholarship-document {
-    padding: 15px;
+    width: 94%;
+    max-width: 94%;
   }
 
   .government-scholarship-pdf-header {
     align-items: flex-start;
     flex-direction: column;
-    padding: 16px 18px;
+    padding: 24px 20px;
   }
 
   .government-scholarship-pdf-header-actions {
@@ -648,25 +314,14 @@
   .government-scholarship-header-download {
     flex: 1;
   }
-
-  .government-scholarship-pdf-header h2 {
-    font-size: 18px;
-  }
-
-  .government-scholarship-pdf-wrapper {
-    height: 580px;
-  }
-
-  .government-scholarship-information {
-    padding: 18px;
-  }
 }
 
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
+@media (max-width: 480px) {
+  .government-scholarship-container {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+  }
 
-@media (max-width: 420px) {
   .government-scholarship-pdf-header-actions {
     flex-direction: column;
   }
@@ -675,24 +330,9 @@
   .government-scholarship-header-download {
     width: 100%;
   }
-
-  .government-scholarship-pdf-wrapper {
-    height: 520px;
-  }
-
-  .government-scholarship-information {
-    gap: 12px;
-    flex-direction: column;
-  }
 }
 
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
-
 @media (prefers-reduced-motion: reduce) {
-  .government-scholarship-view-btn,
-  .government-scholarship-download-btn,
   .government-scholarship-header-open,
   .government-scholarship-header-download,
   .government-scholarship-retry-btn {

@@ -1,16 +1,18 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { Col, Row, Spinner } from "react-bootstrap";
 import {
+  FaArrowRight,
   FaBriefcase,
   FaCheckCircle,
-  FaClipboardList,
   FaDownload,
   FaEnvelope,
   FaExclamationCircle,
   FaExternalLinkAlt,
+  FaEye,
+  FaEyeSlash,
   FaFilePdf,
   FaGraduationCap,
-  FaIndustry,
   FaPhone,
   FaSearch,
   FaSyncAlt,
@@ -42,7 +44,9 @@ const TrainingInternship = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [teamSearch, setTeamSearch] = useState("");
+  const [teamSort, setTeamSort] = useState("order");
   const [docSearch, setDocSearch] = useState("");
+  const [previewDocId, setPreviewDocId] = useState(null);
 
   const loadData = useCallback(async () => {
     try {
@@ -95,14 +99,22 @@ const TrainingInternship = () => {
 
   const filteredTeam = useMemo(() => {
     const query = teamSearch.trim().toLowerCase();
-    if (!query) return teamMembers;
 
-    return teamMembers.filter((member) =>
-      [member.name, member.designation, member.qualification, member.email]
-        .filter(Boolean)
-        .some((val) => String(val).toLowerCase().includes(query))
-    );
-  }, [teamMembers, teamSearch]);
+    const matched = !query
+      ? teamMembers
+      : teamMembers.filter((member) =>
+          [member.name, member.designation, member.qualification, member.email]
+            .filter(Boolean)
+            .some((val) => String(val).toLowerCase().includes(query))
+        );
+
+    if (teamSort === "name-asc") {
+      return [...matched].sort((a, b) =>
+        String(a.name || "").localeCompare(String(b.name || ""))
+      );
+    }
+    return matched;
+  }, [teamMembers, teamSearch, teamSort]);
 
   const detailItems = useMemo(() => {
     return [...(data.details || [])]
@@ -127,12 +139,99 @@ const TrainingInternship = () => {
     );
   }, [documents, docSearch]);
 
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const renderHero = () => (
+    <section className="training-public-hero">
+      <div className="training-hero-grid">
+        <div className="training-hero-content">
+          <span className="training-hero-eyebrow">
+            Career &amp; Industry Readiness
+          </span>
+          <h1>{data.hero.title}</h1>
+          <p>{data.hero.subtitle}</p>
+
+          <div className="training-hero-actions">
+            {detailItems.length > 0 && (
+              <button
+                type="button"
+                className="training-hero-btn is-primary"
+                onClick={() => scrollToSection("training-opportunities")}
+              >
+                Explore Programs <FaArrowRight />
+              </button>
+            )}
+            {documents.length > 0 && (
+              <button
+                type="button"
+                className="training-hero-btn is-secondary"
+                onClick={() => scrollToSection("training-documents")}
+              >
+                Documents &amp; Circulars
+              </button>
+            )}
+            <Link
+              to="/Placements/PlacementsRecords"
+              className="training-hero-btn is-secondary"
+            >
+              Placement Records <FaArrowRight />
+            </Link>
+            <Link
+              to="/Placements/T&PActivities"
+              className="training-hero-btn is-secondary"
+            >
+              T&amp;P Activities
+            </Link>
+          </div>
+        </div>
+
+        <aside
+          className="training-hero-panel"
+          aria-label="Training and Internship Cell Snapshot"
+        >
+          <div className="training-hero-panel-head">
+            <span>Cell Snapshot</span>
+            <span className="training-hero-panel-pill">Industry Bridge</span>
+          </div>
+
+          <div className="training-hero-panel-stats">
+            <div className="training-panel-stat">
+              <strong>{teamMembers.length}</strong>
+              <span>Coordinators</span>
+            </div>
+            <div className="training-panel-stat">
+              <strong>{detailItems.length}</strong>
+              <span>Programs</span>
+            </div>
+            <div className="training-panel-stat">
+              <strong>{documents.length}</strong>
+              <span>Guides</span>
+            </div>
+          </div>
+
+          <p className="training-hero-panel-note">
+            Coordinating industrial training, summer internships, NOC processes,
+            and corporate project mentoring across engineering departments.
+          </p>
+        </aside>
+      </div>
+    </section>
+  );
+
   if (loading) {
     return (
       <main className="training-public-page">
+        {renderHero()}
+
         <div className="training-public-loading">
           <Spinner animation="border" role="status" />
-          <p>Loading Training &amp; Internship Information...</p>
+          <h3>Loading Training &amp; Internship...</h3>
+          <p>Fetching coordinator profiles, programs, and resources.</p>
         </div>
       </main>
     );
@@ -140,47 +239,14 @@ const TrainingInternship = () => {
 
   return (
     <main className="training-public-page">
-      {/* ================= Hero Banner (90% Width, Centered, Simple Solid Navy) ================= */}
-      <section className="training-public-hero">
-        <div className="training-hero-content">
-          <span className="training-hero-eyebrow">
-            CAREER &amp; INDUSTRY READINESS
-          </span>
-          <h1>{data.hero.title}</h1>
-          <p>{data.hero.subtitle}</p>
-
-          <div className="training-hero-meta">
-            <span>
-              <FaIndustry />
-              Corporate &amp; Technical Exposure
-            </span>
-            {teamMembers.length > 0 && (
-              <span>
-                <FaUsers />
-                <strong>{teamMembers.length}</strong> Coordinators
-              </span>
-            )}
-            {detailItems.length > 0 && (
-              <span>
-                <FaClipboardList />
-                <strong>{detailItems.length}</strong> Training Programs
-              </span>
-            )}
-            {documents.length > 0 && (
-              <span>
-                <FaFilePdf />
-                <strong>{documents.length}</strong> Resource Guides
-              </span>
-            )}
-          </div>
-        </div>
-      </section>
+      {/* ================= Hero Banner (Solid #002147 Navy + 2-Col Snapshot Panel) ================= */}
+      {renderHero()}
 
       {/* ================= Main Content Area (90% Width) ================= */}
       <div className="training-content">
         <div className="training-public-container">
           {error && (
-            <div className="training-error-banner">
+            <div className="training-error-banner" role="alert">
               <div className="training-error-text">
                 <FaExclamationCircle />
                 <span>{error}</span>
@@ -199,7 +265,7 @@ const TrainingInternship = () => {
           <section className="training-section">
             <Row className="align-items-center g-4">
               <Col lg={8}>
-                <span className="training-section-label">ABOUT THE CELL</span>
+                <span className="training-section-label">About The Cell</span>
                 <h2>{data.introduction.heading}</h2>
                 <p>
                   {data.introduction.description || DEFAULT_DESCRIPTION}
@@ -235,10 +301,10 @@ const TrainingInternship = () => {
 
           {/* ================= Team Coordinators Section ================= */}
           {teamMembers.length > 0 && (
-            <section className="training-section">
+            <section className="training-section" id="training-coordinators">
               <div className="training-head-row">
                 <div className="training-section-heading mb-0">
-                  <span className="training-section-label">OUR TEAM</span>
+                  <span className="training-section-label">Our Team</span>
                   <h2>Training &amp; Internship Team</h2>
                   <p>
                     Meet the faculty coordinators guiding industrial training,
@@ -246,12 +312,26 @@ const TrainingInternship = () => {
                   </p>
                 </div>
 
-                <div className="training-count-chip">
-                  <FaUsers />
-                  <span>
-                    Showing <strong>{filteredTeam.length}</strong> of{" "}
-                    {teamMembers.length}
-                  </span>
+                <div className="training-head-controls">
+                  <div className="training-count-chip">
+                    <FaUsers />
+                    <span>
+                      Showing <strong>{filteredTeam.length}</strong> of{" "}
+                      {teamMembers.length}
+                    </span>
+                  </div>
+
+                  {teamMembers.length > 1 && (
+                    <select
+                      className="training-sort-select"
+                      aria-label="Sort team coordinators"
+                      value={teamSort}
+                      onChange={(e) => setTeamSort(e.target.value)}
+                    >
+                      <option value="order">Sort: Default Order</option>
+                      <option value="name-asc">Name: A to Z</option>
+                    </select>
+                  )}
                 </div>
               </div>
 
@@ -354,10 +434,10 @@ const TrainingInternship = () => {
 
           {/* ================= Training / Internship Details ================= */}
           {detailItems.length > 0 && (
-            <section className="training-section">
+            <section className="training-section" id="training-opportunities">
               <div className="training-section-heading">
                 <span className="training-section-label">
-                  PROGRAM FRAMEWORK
+                  Program Framework
                 </span>
                 <h2>Training &amp; Internship Opportunities</h2>
                 <p>
@@ -392,10 +472,10 @@ const TrainingInternship = () => {
 
           {/* ================= Documents Repository ================= */}
           {documents.length > 0 && (
-            <section className="training-section">
+            <section className="training-section" id="training-documents">
               <div className="training-head-row">
                 <div className="training-section-heading mb-0">
-                  <span className="training-section-label">RESOURCES</span>
+                  <span className="training-section-label">Resources</span>
                   <h2>Important Documents &amp; Circulars</h2>
                   <p>
                     Access internship guidelines, NOC formats, training manuals,
@@ -435,47 +515,78 @@ const TrainingInternship = () => {
 
               {filteredDocuments.length > 0 ? (
                 <div className="training-document-grid">
-                  {filteredDocuments.map((document, index) => (
-                    <article
-                      className="training-document-card"
-                      key={document._id || `doc-${index}`}
-                    >
-                      <div className="training-document-icon">
-                        <FaFilePdf />
-                      </div>
+                  {filteredDocuments.map((document, index) => {
+                    const docKey = document._id || `doc-${index}`;
+                    const isPreviewOpen = previewDocId === docKey;
 
-                      <div className="training-document-content">
-                        <span className="training-document-number">
-                          DOCUMENT {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <h3>{document.title}</h3>
-                        {document.heading && <p>{document.heading}</p>}
-
-                        <div className="training-document-actions">
-                          <a
-                            href={document.pdfUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="training-document-btn"
-                          >
+                    return (
+                      <article className="training-document-card" key={docKey}>
+                        <div className="training-document-row">
+                          <div className="training-document-icon">
                             <FaFilePdf />
-                            <span>View Document</span>
-                            <FaExternalLinkAlt />
-                          </a>
-                          <a
-                            href={document.pdfUrl}
-                            download
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="training-download-btn"
-                          >
-                            <FaDownload />
-                            <span>Download</span>
-                          </a>
+                          </div>
+
+                          <div className="training-document-content">
+                            <span className="training-document-number">
+                              DOCUMENT {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <h3>{document.title}</h3>
+                            {document.heading && <p>{document.heading}</p>}
+
+                            <div className="training-document-actions">
+                              <button
+                                type="button"
+                                className="training-preview-btn"
+                                onClick={() =>
+                                  setPreviewDocId(
+                                    isPreviewOpen ? null : docKey
+                                  )
+                                }
+                              >
+                                {isPreviewOpen ? <FaEyeSlash /> : <FaEye />}
+                                <span>
+                                  {isPreviewOpen ? "Hide Preview" : "Preview"}
+                                </span>
+                              </button>
+
+                              <a
+                                href={document.pdfUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="training-document-btn"
+                              >
+                                <FaFilePdf />
+                                <span>View Document</span>
+                                <FaExternalLinkAlt />
+                              </a>
+                              <a
+                                href={document.pdfUrl}
+                                download
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="training-download-btn"
+                              >
+                                <FaDownload />
+                                <span>Download</span>
+                              </a>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </article>
-                  ))}
+
+                        {isPreviewOpen && (
+                          <div className="training-preview-frame-wrap">
+                            <iframe
+                              title={
+                                document.title || "Training Document PDF"
+                              }
+                              src={document.pdfUrl}
+                              className="training-preview-iframe"
+                            />
+                          </div>
+                        )}
+                      </article>
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="training-empty-box">
@@ -487,15 +598,38 @@ const TrainingInternship = () => {
 
           {/* ================= Bottom CTA Banner ================= */}
           <div className="training-info-box">
-            <span className="training-info-label">
-              TRAINING &amp; INTERNSHIP CELL
-            </span>
-            <h3>Building Industry-Ready Professionals</h3>
-            <p>
-              The Training and Internship Cell empowers students with practical
-              workplace exposure, technical proficiency, and career confidence
-              before graduation.
-            </p>
+            <div className="training-cta-copy">
+              <span className="training-info-label">
+                Training &amp; Internship Cell
+              </span>
+              <h3>Building Industry-Ready Professionals</h3>
+              <p>
+                The Training and Internship Cell empowers students with
+                practical workplace exposure, technical proficiency, and career
+                confidence before graduation.
+              </p>
+            </div>
+
+            <div className="training-cta-actions">
+              <Link
+                to="/Placements/PlacementsRecords"
+                className="training-cta-btn is-gold"
+              >
+                Placement Records <FaArrowRight />
+              </Link>
+              <Link
+                to="/Placements/OurRecruiters"
+                className="training-cta-btn is-outline"
+              >
+                Our Recruiters
+              </Link>
+              <Link
+                to="/Placements/T&PActivities"
+                className="training-cta-btn is-outline"
+              >
+                T&amp;P Activities
+              </Link>
+            </div>
           </div>
         </div>
       </div>

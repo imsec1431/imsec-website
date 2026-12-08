@@ -1,11 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Button, Col, Modal, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
   FaArrowRight,
   FaBriefcase,
   FaBuilding,
   FaChalkboardTeacher,
   FaCheckCircle,
+  FaChevronLeft,
+  FaChevronRight,
   FaEnvelope,
   FaExclamationCircle,
   FaGraduationCap,
@@ -17,7 +20,6 @@ import {
   FaTimes,
   FaUser,
   FaUsers,
-  FaUserTie,
 } from "react-icons/fa";
 import { fetchCDCTeam } from "../../services/cdcTeamService";
 import "./CDCTeam.css";
@@ -78,7 +80,7 @@ const normalizeExternalUrl = (url) => {
   return url.startsWith("http") ? url : `https://${url}`;
 };
 
-const TeamCard = ({ member, onViewProfile }) => {
+const TeamCard = ({ member, index, onViewProfile }) => {
   const roleText = getRoleLabel(member.role);
 
   return (
@@ -91,6 +93,9 @@ const TeamCard = ({ member, onViewProfile }) => {
             <FaUsers />
           </div>
         )}
+        <span className="cdc-member-index">
+          #{String(index + 1).padStart(2, "0")}
+        </span>
         <span className="cdc-member-role-badge">{roleText}</span>
       </div>
 
@@ -169,6 +174,7 @@ function CDCTeam() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("All");
+  const [sortBy, setSortBy] = useState("priority");
   const [selectedMember, setSelectedMember] = useState(null);
   const [showModal, setShowModal] = useState(false);
 
@@ -207,6 +213,30 @@ function CDCTeam() {
       });
   }, [members]);
 
+  const teamStats = useMemo(() => {
+    let leadership = 0;
+    let linkedin = 0;
+
+    sortedMembers.forEach((m) => {
+      if (
+        ["Sr. Head - CDC", "Head - CDC", "Sr. Manager", "Manager"].includes(
+          m.role
+        )
+      ) {
+        leadership += 1;
+      }
+      if (m.linkedin) {
+        linkedin += 1;
+      }
+    });
+
+    return {
+      total: sortedMembers.length,
+      leadership,
+      linkedin,
+    };
+  }, [sortedMembers]);
+
   const roleOptions = useMemo(() => {
     const counts = {};
     for (const m of sortedMembers) {
@@ -225,7 +255,7 @@ function CDCTeam() {
   const filteredMembers = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    return sortedMembers.filter((member) => {
+    const list = sortedMembers.filter((member) => {
       const roleLabel = getRoleLabel(member.role);
       const matchesRole = roleFilter === "All" || roleLabel === roleFilter;
       const matchesQuery =
@@ -236,19 +266,40 @@ function CDCTeam() {
           roleLabel,
           member.qualification,
           member.email,
+          member.phone,
         ]
           .filter(Boolean)
           .some((val) => String(val).toLowerCase().includes(query));
 
       return matchesRole && matchesQuery;
     });
-  }, [sortedMembers, search, roleFilter]);
 
-  const hasActiveFilters = Boolean(search.trim()) || roleFilter !== "All";
+    if (sortBy === "name-asc") {
+      return [...list].sort((a, b) =>
+        String(a?.name || "").localeCompare(String(b?.name || ""))
+      );
+    }
+
+    return list;
+  }, [sortedMembers, search, roleFilter, sortBy]);
+
+  const selectedIndex = useMemo(() => {
+    if (!selectedMember) return -1;
+    return filteredMembers.findIndex(
+      (item) =>
+        item === selectedMember ||
+        (item._id && item._id === selectedMember._id) ||
+        (item.id && item.id === selectedMember.id)
+    );
+  }, [filteredMembers, selectedMember]);
+
+  const hasActiveFilters =
+    Boolean(search.trim()) || roleFilter !== "All" || sortBy !== "priority";
 
   const clearFilters = () => {
     setSearch("");
     setRoleFilter("All");
+    setSortBy("priority");
   };
 
   const handleViewProfile = (member) => {
@@ -261,9 +312,109 @@ function CDCTeam() {
     setSelectedMember(null);
   };
 
+  const handlePrevMember = useCallback(() => {
+    if (filteredMembers.length <= 1 || selectedIndex === -1) return;
+    const prevIdx =
+      (selectedIndex - 1 + filteredMembers.length) % filteredMembers.length;
+    setSelectedMember(filteredMembers[prevIdx]);
+  }, [filteredMembers, selectedIndex]);
+
+  const handleNextMember = useCallback(() => {
+    if (filteredMembers.length <= 1 || selectedIndex === -1) return;
+    const nextIdx = (selectedIndex + 1) % filteredMembers.length;
+    setSelectedMember(filteredMembers[nextIdx]);
+  }, [filteredMembers, selectedIndex]);
+
+  useEffect(() => {
+    if (!showModal || !selectedMember) return undefined;
+
+    const onKeyDown = (e) => {
+      if (e.key === "ArrowLeft") handlePrevMember();
+      if (e.key === "ArrowRight") handleNextMember();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showModal, selectedMember, handlePrevMember, handleNextMember]);
+
+  const scrollToDirectory = () => {
+    const el = document.getElementById("cdc-team-directory");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const renderHero = () => (
+    <section className="cdc-hero">
+      <div className="cdc-hero-grid">
+        <div className="cdc-hero-content">
+          <span className="cdc-hero-eyebrow">Career &amp; Placements</span>
+          <h1>Corporate Development Cell</h1>
+          <p>
+            Empowering IMSEC students through industry mentorship, career
+            readiness training, internships, corporate collaborations, and
+            campus placements.
+          </p>
+
+          <div className="cdc-hero-actions">
+            <button
+              type="button"
+              className="cdc-hero-btn cdc-hero-btn-primary"
+              onClick={scrollToDirectory}
+            >
+              <FaUsers /> Meet the Team
+            </button>
+            <Link
+              to="/Placements/PlacementsRecords"
+              className="cdc-hero-btn cdc-hero-btn-outline"
+            >
+              Placement Records <FaArrowRight />
+            </Link>
+            <Link
+              to="/Placements/OurRecruiters"
+              className="cdc-hero-btn cdc-hero-btn-outline"
+            >
+              Our Recruiters <FaArrowRight />
+            </Link>
+          </div>
+        </div>
+
+        <aside className="cdc-hero-panel" aria-label="CDC Leadership Snapshot">
+          <div className="cdc-hero-panel-head">
+            <span>CDC Snapshot</span>
+            <span className="cdc-hero-panel-pill">Placement Cell</span>
+          </div>
+
+          <div className="cdc-hero-panel-stats">
+            <div className="cdc-panel-stat">
+              <strong>{teamStats.total}</strong>
+              <span>Team Members</span>
+            </div>
+            <div className="cdc-panel-stat">
+              <strong>{teamStats.leadership}</strong>
+              <span>Leadership</span>
+            </div>
+            <div className="cdc-panel-stat">
+              <strong>{teamStats.linkedin}</strong>
+              <span>LinkedIn</span>
+            </div>
+          </div>
+
+          <p className="cdc-hero-panel-note">
+            Dedicated corporate relations leaders and placement officers
+            coordinating campus recruitment, internships, and career readiness
+            programmes.
+          </p>
+        </aside>
+      </div>
+    </section>
+  );
+
   if (loading) {
     return (
       <main className="cdc-team-page">
+        {renderHero()}
+
         <div className="cdc-team-status">
           <Spinner animation="border" role="status" />
           <h3>Loading CDC Team...</h3>
@@ -275,33 +426,8 @@ function CDCTeam() {
 
   return (
     <main className="cdc-team-page">
-      {/* ================= Hero Banner (90% Width, Centered, Simple Solid Navy) ================= */}
-      <section className="cdc-hero">
-        <div className="cdc-hero-content">
-          <span className="cdc-hero-eyebrow">CAREER &amp; PLACEMENTS</span>
-          <h1>Corporate Development Cell</h1>
-          <p>
-            Empowering IMSEC students through industry mentorship, career
-            readiness training, internships, corporate collaborations, and
-            campus placements.
-          </p>
-
-          <div className="cdc-hero-meta">
-            <span>
-              <FaUserTie />
-              <strong>{sortedMembers.length}</strong> CDC Team Members
-            </span>
-            <span>
-              <FaHandshake />
-              Corporate Collaborations
-            </span>
-            <span>
-              <FaBriefcase />
-              Training &amp; Campus Placements
-            </span>
-          </div>
-        </div>
-      </section>
+      {/* ================= Hero Banner (Solid #002147 Navy) ================= */}
+      {renderHero()}
 
       {/* ================= Main Content Area (90% Width) ================= */}
       <div className="cdc-content">
@@ -322,19 +448,151 @@ function CDCTeam() {
             </div>
           )}
 
+          {/* ================= Team Directory Section (First Content Section) ================= */}
+          <section
+            id="cdc-team-directory"
+            className="cdc-section"
+            aria-labelledby="cdc-team-heading"
+          >
+            <div className="cdc-directory-head">
+              <div>
+                <span className="cdc-section-eyebrow">
+                  Leadership &amp; Team
+                </span>
+                <h2 id="cdc-team-heading">CDC Team Directory</h2>
+                <p className="cdc-directory-desc">
+                  Connect with our Corporate Development Cell leaders and
+                  placement officers for campus recruitment, internships, and
+                  corporate partnerships.
+                </p>
+              </div>
+
+              <div className="cdc-count-chip">
+                <FaUsers />
+                <span>
+                  Showing <strong>{filteredMembers.length}</strong> of{" "}
+                  {sortedMembers.length}
+                </span>
+              </div>
+            </div>
+
+            {sortedMembers.length > 0 && (
+              <div className="cdc-filter-bar">
+                <div className="cdc-toolbar-top">
+                  <div className="cdc-search-box">
+                    <FaSearch className="cdc-search-icon" />
+                    <input
+                      type="text"
+                      placeholder="Search by member name, designation, role, or email..."
+                      aria-label="Search CDC team members"
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                    />
+                    {search && (
+                      <button
+                        type="button"
+                        className="cdc-search-clear-btn"
+                        onClick={() => setSearch("")}
+                        aria-label="Clear search"
+                      >
+                        <FaTimes />
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="cdc-toolbar-actions">
+                    <select
+                      className="cdc-sort-select"
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                      aria-label="Sort CDC team members"
+                    >
+                      <option value="priority">Role Priority</option>
+                      <option value="name-asc">Name (A–Z)</option>
+                    </select>
+
+                    {hasActiveFilters && (
+                      <button
+                        type="button"
+                        className="cdc-reset-pills-btn"
+                        onClick={clearFilters}
+                      >
+                        <FaTimes /> Clear All
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {roleOptions.length > 2 && (
+                  <div className="cdc-role-pills">
+                    {roleOptions.map((opt) => (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        className={`cdc-role-pill ${
+                          roleFilter === opt.label ? "is-active" : ""
+                        }`}
+                        onClick={() => setRoleFilter(opt.label)}
+                      >
+                        {opt.label}
+                        <span>{opt.count}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {filteredMembers.length > 0 ? (
+              <div className="cdc-members-grid">
+                {filteredMembers.map((member, index) => (
+                  <TeamCard
+                    key={member._id || member.id || `cdc-${index}`}
+                    member={member}
+                    index={index}
+                    onViewProfile={handleViewProfile}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="cdc-empty-box">
+                <FaUsers />
+                <h4>
+                  {sortedMembers.length === 0
+                    ? "CDC Team Information Unavailable"
+                    : "No Matching Team Members Found"}
+                </h4>
+                <p>
+                  {sortedMembers.length === 0
+                    ? "Corporate Development Cell member profiles will be displayed here once updated."
+                    : "Try clearing your search query or switching the role filter."}
+                </p>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    className="cdc-retry-btn mt-2"
+                    onClick={clearFilters}
+                  >
+                    Clear Filters
+                  </button>
+                )}
+              </div>
+            )}
+          </section>
+
           {/* ================= Overview & Focus Pillars ================= */}
           <section className="cdc-section">
             <Row className="align-items-center g-4 mb-4">
               <Col lg={8}>
                 <span className="cdc-section-eyebrow">
-                  INDUSTRY CONNECT &amp; CAREERS
+                  Industry Connect &amp; Careers
                 </span>
                 <h2>Bridging Academia &amp; Industry</h2>
                 <p>
-                  The Corporate Development Cell (CDC) at IMS Engineering College
-                  serves as the dedicated interface between graduating talent
-                  and leading organizations across technology, core engineering,
-                  consulting, and management sectors.
+                  The Corporate Development Cell (CDC) at IMS Engineering
+                  College serves as the dedicated interface between graduating
+                  talent and leading organizations across technology, core
+                  engineering, consulting, and management sectors.
                 </p>
                 <div className="cdc-intro-chips">
                   <span>
@@ -377,126 +635,39 @@ function CDCTeam() {
             </Row>
           </section>
 
-          {/* ================= Team Directory Section ================= */}
-          <section className="cdc-section" aria-labelledby="cdc-team-heading">
-            <div className="cdc-directory-head">
-              <div>
-                <span className="cdc-section-eyebrow">LEADERSHIP &amp; TEAM</span>
-                <h2 id="cdc-team-heading">CDC Team Directory</h2>
-                <p className="cdc-directory-desc">
-                  Connect with our Corporate Development Cell leaders and
-                  placement officers for campus recruitment, internships, and
-                  corporate partnerships.
-                </p>
-              </div>
-
-              <div className="cdc-count-chip">
-                <FaUsers />
-                <span>
-                  Showing <strong>{filteredMembers.length}</strong> of{" "}
-                  {sortedMembers.length}
-                </span>
-              </div>
+          {/* ================= Bottom CTA Banner + Cross-Links ================= */}
+          <section className="cdc-cta-banner">
+            <div className="cdc-cta-content">
+              <span className="cdc-cta-badge">Corporate Partnerships</span>
+              <h3>Partner With IMSEC for Campus Recruitment</h3>
+              <p>
+                We welcome recruiters and industry leaders for campus hiring,
+                summer internships, technical workshops, and Center of
+                Excellence collaborations.
+              </p>
             </div>
 
-            {sortedMembers.length > 0 && (
-              <div className="cdc-filter-bar">
-                <div className="cdc-search-box">
-                  <FaSearch className="cdc-search-icon" />
-                  <input
-                    type="text"
-                    placeholder="Search by member name, designation, role, or email..."
-                    aria-label="Search CDC team members"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                  {search && (
-                    <button
-                      type="button"
-                      className="cdc-search-clear-btn"
-                      onClick={() => setSearch("")}
-                      aria-label="Clear search"
-                    >
-                      <FaTimes />
-                    </button>
-                  )}
-                </div>
-
-                {roleOptions.length > 2 && (
-                  <div className="cdc-role-pills">
-                    {roleOptions.map((opt) => (
-                      <button
-                        key={opt.label}
-                        type="button"
-                        className={`cdc-role-pill ${
-                          roleFilter === opt.label ? "is-active" : ""
-                        }`}
-                        onClick={() => setRoleFilter(opt.label)}
-                      >
-                        {opt.label}
-                        <span>{opt.count}</span>
-                      </button>
-                    ))}
-                    {hasActiveFilters && (
-                      <button
-                        type="button"
-                        className="cdc-reset-pills-btn"
-                        onClick={clearFilters}
-                      >
-                        Clear All
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {filteredMembers.length > 0 ? (
-              <div className="cdc-members-grid">
-                {filteredMembers.map((member, index) => (
-                  <TeamCard
-                    key={member._id || member.id || `cdc-${index}`}
-                    member={member}
-                    onViewProfile={handleViewProfile}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="cdc-empty-box">
-                <FaUsers />
-                <h4>
-                  {sortedMembers.length === 0
-                    ? "CDC Team Information Unavailable"
-                    : "No Matching Team Members Found"}
-                </h4>
-                <p>
-                  {sortedMembers.length === 0
-                    ? "Corporate Development Cell member profiles will be displayed here once updated."
-                    : "Try clearing your search query or switching the role filter."}
-                </p>
-                {hasActiveFilters && (
-                  <button
-                    type="button"
-                    className="cdc-retry-btn mt-2"
-                    onClick={clearFilters}
-                  >
-                    Clear Filters
-                  </button>
-                )}
-              </div>
-            )}
+            <div className="cdc-cta-links">
+              <Link
+                to="/Placements/PlacementsRecords"
+                className="cdc-cta-btn"
+              >
+                Placement Records <FaArrowRight />
+              </Link>
+              <Link
+                to="/Placements/OurRecruiters"
+                className="cdc-cta-btn cdc-cta-btn-ghost"
+              >
+                Our Recruiters <FaArrowRight />
+              </Link>
+              <Link
+                to="/Placements/PlacementPolicy"
+                className="cdc-cta-btn cdc-cta-btn-ghost"
+              >
+                Placement Policy <FaArrowRight />
+              </Link>
+            </div>
           </section>
-
-          {/* ================= Bottom CTA Banner ================= */}
-          <div className="cdc-cta-banner">
-            <span className="cdc-cta-badge">CORPORATE PARTNERSHIPS</span>
-            <h3>Partner With IMSEC for Campus Recruitment</h3>
-            <p>
-              We welcome recruiters and industry leaders for campus hiring,
-              summer internships, technical workshops, and Center of Excellence
-              collaborations.
-            </p>
-          </div>
         </div>
       </div>
 
@@ -512,7 +683,15 @@ function CDCTeam() {
         {selectedMember && (
           <>
             <Modal.Header closeButton>
-              <Modal.Title>{selectedMember.name}</Modal.Title>
+              <div>
+                <small>
+                  CDC Profile
+                  {selectedIndex >= 0 && filteredMembers.length > 0
+                    ? ` · ${selectedIndex + 1} of ${filteredMembers.length}`
+                    : ""}
+                </small>
+                <Modal.Title>{selectedMember.name}</Modal.Title>
+              </div>
             </Modal.Header>
 
             <Modal.Body>
@@ -590,20 +769,43 @@ function CDCTeam() {
               )}
             </Modal.Body>
 
-            <Modal.Footer>
-              {selectedMember.linkedin && (
-                <Button
-                  className="cdc-modal-linkedin-btn"
-                  href={normalizeExternalUrl(selectedMember.linkedin)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FaLinkedin /> LinkedIn Profile
+            <Modal.Footer className="cdc-modal-footer">
+              <div className="cdc-modal-nav-group">
+                {filteredMembers.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      className="cdc-modal-nav-btn"
+                      onClick={handlePrevMember}
+                    >
+                      <FaChevronLeft /> Previous
+                    </button>
+                    <button
+                      type="button"
+                      className="cdc-modal-nav-btn"
+                      onClick={handleNextMember}
+                    >
+                      Next <FaChevronRight />
+                    </button>
+                  </>
+                )}
+              </div>
+
+              <div className="cdc-modal-action-group">
+                {selectedMember.linkedin && (
+                  <Button
+                    className="cdc-modal-linkedin-btn"
+                    href={normalizeExternalUrl(selectedMember.linkedin)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <FaLinkedin /> LinkedIn Profile
+                  </Button>
+                )}
+                <Button variant="secondary" onClick={handleCloseModal}>
+                  Close
                 </Button>
-              )}
-              <Button variant="secondary" onClick={handleCloseModal}>
-                Close
-              </Button>
+              </div>
             </Modal.Footer>
           </>
         )}

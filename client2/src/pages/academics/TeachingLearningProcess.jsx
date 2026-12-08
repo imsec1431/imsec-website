@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaBookOpen,
   FaChevronLeft,
   FaChevronRight,
   FaExpand,
-  FaImages,
   FaSyncAlt,
   FaTimes,
 } from "react-icons/fa";
@@ -116,36 +117,99 @@ const TeachingLearningProcess = () => {
   const selectedItem =
     selectedIndex !== null ? items[selectedIndex] || null : null;
 
+  const scrollToGallery = () => {
+    const el = document.getElementById("tlp-gallery-section");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
-    <div className="publicTeachingLearningPage">
+    <main className="publicTeachingLearningPage">
       {/* =====================================================
-          HERO (90% WIDTH)
+          HERO (Solid #002147 + 2-Col Pedagogy Snapshot, 90% Width)
       ===================================================== */}
 
       <section className="publicTeachingLearningHero">
-        <div className="publicTeachingLearningHeroContainer text-center">
-          <span className="publicTeachingLearningEyebrow">ACADEMICS</span>
+        <div className="tlp-hero-grid">
+          <div className="publicTeachingLearningHeroContainer">
+            <span className="publicTeachingLearningEyebrow">
+              ACADEMICS • PEDAGOGY &amp; INNOVATION
+            </span>
 
-          <h1 className="text-center">Teaching Learning Process</h1>
+            <h1>Teaching Learning Process</h1>
 
-          <p className="text-center">
-            Explore the teaching and learning practices that support academic
-            excellence, innovation and holistic development at IMSEC.
-          </p>
+            <p className="tlp-hero-subtitle">
+              Outcome-Based Education, Experiential Labs &amp; Active Learning
+            </p>
 
-          {items.length > 0 && (
-            <div className="publicTeachingLearningHeroMeta">
-              <span>
-                <FaImages aria-hidden="true" />
-                <strong>{items.length}</strong>{" "}
-                {items.length === 1 ? "Highlight" : "Highlights"} Featured
-              </span>
+            <p className="tlp-hero-lead">
+              Explore the structured teaching and learning practices, hands-on
+              laboratory pedagogy, continuous mentoring, and outcome-based
+              academic frameworks that support student excellence and innovation
+              at IMS Engineering College.
+            </p>
+
+            <div className="tlp-hero-actions">
+              <button
+                type="button"
+                className="tlp-hero-btn is-primary"
+                onClick={scrollToGallery}
+              >
+                <span>Explore Highlights</span>
+                <FaArrowRight />
+              </button>
+              <Link to="/Academics/courses" className="tlp-hero-btn is-secondary">
+                <span>Offered Courses</span>
+              </Link>
+              <Link
+                to="/Academics/AcademicCoordinators"
+                className="tlp-hero-btn is-secondary"
+              >
+                <span>Academic Coordinators</span>
+              </Link>
+              <Link
+                to="/Academics/AcademicCalendar"
+                className="tlp-hero-btn is-secondary"
+              >
+                <span>Academic Calendar</span>
+              </Link>
             </div>
-          )}
+          </div>
+
+          <aside
+            className="tlp-hero-panel"
+            aria-label="Teaching Learning Process Overview"
+          >
+            <div className="tlp-hero-panel-head">
+              <span>PEDAGOGY SNAPSHOT</span>
+              <span className="tlp-hero-panel-pill">OBE FRAMEWORK</span>
+            </div>
+
+            <div className="tlp-hero-panel-stats">
+              <div className="tlp-panel-stat">
+                <strong>{items.length}</strong>
+                <span>Highlights</span>
+              </div>
+              <div className="tlp-panel-stat">
+                <strong>OBE</strong>
+                <span>Methodology</span>
+              </div>
+              <div className="tlp-panel-stat">
+                <strong>HD</strong>
+                <span>Gallery View</span>
+              </div>
+            </div>
+
+            <p className="tlp-hero-panel-note">
+              Click any visual showcase card below to inspect process diagrams
+              in full-screen lightbox view with keyboard navigation.
+            </p>
+          </aside>
         </div>
       </section>
 
-      <div className="publicTeachingLearningContainer">
+      <div className="publicTeachingLearningContainer" id="tlp-gallery-section">
         {/* =====================================================
             CONTENT
         ===================================================== */}
@@ -292,7 +356,7 @@ const TeachingLearningProcess = () => {
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 };
 

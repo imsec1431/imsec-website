@@ -5,11 +5,15 @@ import "./vision-mission.css";
 import {
   FaEye,
   FaBullseye,
-  FaCompass,
   FaCheckCircle,
   FaGraduationCap,
   FaArrowRight,
   FaAward,
+  FaShieldAlt,
+  FaLightbulb,
+  FaUserTie,
+  FaFlask,
+  FaUsers,
 } from "react-icons/fa";
 
 import { getVisionMission } from "../../services/visionMissionService";
@@ -48,23 +52,59 @@ const VisionMission = () => {
     loadVisionMission();
   }, []);
 
+  const scrollToSection = (sectionId) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   if (loading) {
     return (
       <div className="vm-page">
-        <section className="vm-hero">
-          <div className="vm-hero-container">
+        <section className="vm-hero" aria-labelledby="vm-hero-title">
+          <div className="vm-hero-grid">
             <div className="vm-hero-content">
-              <span className="vm-hero-eyebrow">PURPOSE &amp; DIRECTION</span>
-              <h1>Vision &amp; Mission</h1>
+              <span className="vm-hero-eyebrow">
+                About IMSEC • Purpose &amp; Direction
+              </span>
+              <h1 id="vm-hero-title">Vision &amp; Mission</h1>
               <p>
                 Shaping technically competent, innovative, and socially
                 responsible leaders through outcome-based technical and
                 management education.
               </p>
             </div>
-            <div className="vm-hero-icon">
-              <FaCompass />
-            </div>
+
+            <aside
+              className="vm-hero-panel"
+              aria-label="Vision and Mission Snapshot"
+            >
+              <div className="vm-hero-panel-head">
+                <span>Guiding Principles</span>
+                <span className="vm-hero-panel-pill">Est. 2002</span>
+              </div>
+
+              <div className="vm-hero-panel-stats">
+                <div className="vm-hero-stat">
+                  <strong>...</strong>
+                  <span>Mission Goals</span>
+                </div>
+                <div className="vm-hero-stat">
+                  <strong>...</strong>
+                  <span>Pillars</span>
+                </div>
+                <div className="vm-hero-stat">
+                  <strong>...</strong>
+                  <span>Core Values</span>
+                </div>
+              </div>
+
+              <p className="vm-hero-panel-note">
+                Institutional vision, outcome-based mission objectives, and
+                foundational values guiding academic excellence at IMSEC.
+              </p>
+            </aside>
           </div>
         </section>
 
@@ -144,28 +184,178 @@ const VisionMission = () => {
     return item?.text || item?.value || item?.title || item?.name || "";
   };
 
+  const getValueMeta = (item) => {
+    const label = getValueText(item);
+    const key = label.trim().toLowerCase();
+    const apiDesc =
+      typeof item === "object" && item
+        ? item.description || item.desc || ""
+        : "";
+
+    if (key.includes("integrity") || key.includes("ethic")) {
+      return {
+        label,
+        icon: <FaShieldAlt />,
+        desc:
+          apiDesc ||
+          "Upholding honesty, transparency, and strong moral character in every endeavor.",
+      };
+    }
+
+    if (key.includes("innovation") || key.includes("creativ")) {
+      return {
+        label,
+        icon: <FaLightbulb />,
+        desc:
+          apiDesc ||
+          "Encouraging creative problem-solving, modern thinking, and technological curiosity.",
+      };
+    }
+
+    if (key.includes("leadership")) {
+      return {
+        label,
+        icon: <FaUserTie />,
+        desc:
+          apiDesc ||
+          "Nurturing confident, socially responsible leaders ready to inspire positive change.",
+      };
+    }
+
+    if (key.includes("excellence") || key.includes("quality")) {
+      return {
+        label,
+        icon: <FaAward />,
+        desc:
+          apiDesc ||
+          "Striving for the highest standards across teaching, learning, and outcomes.",
+      };
+    }
+
+    if (key.includes("research")) {
+      return {
+        label,
+        icon: <FaFlask />,
+        desc:
+          apiDesc ||
+          "Advancing interdisciplinary inquiry, experimentation, and impactful discovery.",
+      };
+    }
+
+    if (key.includes("team") || key.includes("collab")) {
+      return {
+        label,
+        icon: <FaUsers />,
+        desc:
+          apiDesc ||
+          "Fostering mutual respect, shared purpose, and collaborative achievement.",
+      };
+    }
+
+    return {
+      label,
+      icon: <FaAward />,
+      desc:
+        apiDesc ||
+        "Guided by purpose-driven principles that shape well-rounded professionals.",
+    };
+  };
+
+  const resolvedValues = (
+    values.length > 0
+      ? values
+      : [
+          "Integrity",
+          "Innovation",
+          "Leadership",
+          "Excellence",
+          "Research",
+          "Team Work",
+        ]
+  ).map(getValueMeta);
+
+  const pillarsCount = missionCards.length || 6;
+
   return (
     <div className="vm-page">
       {/* =====================================================
           HERO
       ====================================================== */}
 
-      <section className="vm-hero">
-        <div className="vm-hero-container">
+      <section className="vm-hero" aria-labelledby="vm-hero-title">
+        <div className="vm-hero-grid">
           <div className="vm-hero-content">
-            <span className="vm-hero-eyebrow">PURPOSE &amp; DIRECTION</span>
-            <h1>{data.heroTitle || "Vision & Mission"}</h1>
+            <span className="vm-hero-eyebrow">
+              About IMSEC • Purpose &amp; Direction
+            </span>
+            <h1 id="vm-hero-title">{data.heroTitle || "Vision & Mission"}</h1>
             <p>
               Our commitment to academic excellence, impactful research,
               ethical leadership, and empowering students to thrive in a global
               technological ecosystem.
             </p>
-            {/* {data.heroBreadcrumb || "Home / About / Vision & Mission"} */}
+
+            <div className="vm-hero-actions">
+              <button
+                type="button"
+                className="vm-hero-btn is-primary"
+                onClick={() => scrollToSection("vm-vision-mission")}
+              >
+                <span>Vision &amp; Mission</span>
+                <FaArrowRight aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                className="vm-hero-btn is-secondary"
+                onClick={() => scrollToSection("vm-mission-pillars")}
+              >
+                Mission Pillars
+              </button>
+
+              <button
+                type="button"
+                className="vm-hero-btn is-secondary"
+                onClick={() => scrollToSection("vm-core-values")}
+              >
+                Core Values
+              </button>
+
+              <Link to="/about/aboutimsec" className="vm-hero-btn is-secondary">
+                About IMSEC
+              </Link>
+            </div>
           </div>
 
-          <div className="vm-hero-icon">
-            <FaCompass />
-          </div>
+          <aside
+            className="vm-hero-panel"
+            aria-label="Vision and Mission Snapshot"
+          >
+            <div className="vm-hero-panel-head">
+              <span>Guiding Principles</span>
+              <span className="vm-hero-panel-pill">Est. 2002</span>
+            </div>
+
+            <div className="vm-hero-panel-stats">
+              <div className="vm-hero-stat">
+                <strong>{missionItems.length || 1}</strong>
+                <span>Mission Goals</span>
+              </div>
+              <div className="vm-hero-stat">
+                <strong>{pillarsCount}</strong>
+                <span>Pillars</span>
+              </div>
+              <div className="vm-hero-stat">
+                <strong>{resolvedValues.length}</strong>
+                <span>Core Values</span>
+              </div>
+            </div>
+
+            <p className="vm-hero-panel-note">
+              Outcome-based technical education, ethics, innovation, and strong
+              industry partnerships driving institutional excellence.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -206,7 +396,7 @@ const VisionMission = () => {
           VISION & MISSION
       ====================================================== */}
 
-      <section className="vision-section">
+      <section id="vm-vision-mission" className="vision-section">
         <Container>
           <Row className="g-4">
             {/* VISION */}
@@ -264,7 +454,7 @@ const VisionMission = () => {
           MISSION CARDS (NAVY SHOWCASE)
       ====================================================== */}
 
-      <section className="mission-section">
+      <section id="vm-mission-pillars" className="mission-section">
         <Container>
           <div className="vm-section-header text-center mb-4">
             <span className="vm-hero-eyebrow">
@@ -352,7 +542,7 @@ const VisionMission = () => {
           CORE VALUES
       ====================================================== */}
 
-      <section className="vm-values-section">
+      <section id="vm-core-values" className="vm-values-section">
         <Container>
           <div className="vm-card-shell">
             <div className="vm-section-header text-center mb-4">
@@ -360,26 +550,24 @@ const VisionMission = () => {
               <h2 className="section-title centered">
                 {data.valuesSectionTitle || "Core Values"}
               </h2>
+              <p className="vm-values-subtitle">
+                Foundational principles that guide our academic culture, ethical
+                conduct, and pursuit of excellence at IMSEC.
+              </p>
             </div>
 
             <Row className="g-3 g-md-4 justify-content-center">
-              {(values.length > 0
-                ? values.map((item) => getValueText(item))
-                : [
-                  "Integrity",
-                  "Innovation",
-                  "Leadership",
-                  "Excellence",
-                  "Research",
-                  "Team Work",
-                ]
-              ).map((label, index) => (
-                <Col lg={2} md={4} sm={6} xs={6} key={index}>
+              {resolvedValues.map((valueItem, index) => (
+                <Col lg={4} md={6} sm={6} xs={12} key={index}>
                   <div className="value-card">
-                    <span className="value-icon">
-                      <FaAward />
-                    </span>
-                    <span className="value-label">{label}</span>
+                    <div className="value-card-top">
+                      <span className="value-icon">{valueItem.icon}</span>
+                      <span className="value-index">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="value-label">{valueItem.label}</h3>
+                    <p className="value-desc">{valueItem.desc}</p>
                   </div>
                 </Col>
               ))}

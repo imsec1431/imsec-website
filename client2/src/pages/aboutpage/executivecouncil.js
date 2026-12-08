@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Container, Row, Col } from "react-bootstrap";
-import { FaLinkedinIn, FaUsers, FaGraduationCap } from "react-icons/fa6";
+import { FaLinkedinIn, FaGraduationCap } from "react-icons/fa6";
 import {
-  FaCheckCircle,
   FaQuoteLeft,
   FaArrowRight,
-  FaUserTie,
   FaFlask,
   FaHandshake,
   FaChalkboardTeacher,
@@ -91,25 +89,94 @@ const ExecutiveCouncil = () => {
       .map((part) => part[0]?.toUpperCase())
       .join("") || "EC";
 
+  const scrollToSection = (sectionId) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const HeroSection = () => (
-    <section className="executive-hero">
-      <div className="executive-hero-container">
-        <div className="hero-content">
+    <section className="executive-hero" aria-labelledby="executive-hero-title">
+      <div className="executive-hero-grid">
+        <div className="executive-hero-content">
           <span className="executive-hero-eyebrow">
-            LEADERSHIP &amp; GOVERNANCE
+            About IMSEC • Leadership &amp; Governance
           </span>
-          <h1>Executive Council</h1>
+          <h1 id="executive-hero-title">Executive Council</h1>
           <p>
             Experienced academicians, mentors, and administrators guiding IMS
             Engineering College toward academic rigor, research excellence, and
             holistic student growth.
           </p>
-          {/* Home / About / Executive Council */}
+
+          {!loading && (
+            <div className="executive-hero-actions">
+              <button
+                type="button"
+                className="executive-hero-btn is-primary"
+                onClick={() => scrollToSection("executive-members-section")}
+              >
+                <span>Council Members</span>
+                <FaArrowRight aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                className="executive-hero-btn is-secondary"
+                onClick={() =>
+                  scrollToSection("executive-responsibilities-section")
+                }
+              >
+                Responsibilities
+              </button>
+
+              <Link
+                to="/about/GoverningBody"
+                className="executive-hero-btn is-secondary"
+              >
+                Governing Body
+              </Link>
+
+              <Link
+                to="/about/OrganizationalChart"
+                className="executive-hero-btn is-secondary"
+              >
+                Org Chart
+              </Link>
+            </div>
+          )}
         </div>
 
-        <div className="executive-hero-icon">
-          <FaUserTie />
-        </div>
+        <aside
+          className="executive-hero-panel"
+          aria-label="Executive Council Snapshot"
+        >
+          <div className="executive-hero-panel-head">
+            <span>Leadership Council</span>
+            <span className="executive-hero-panel-pill">IMSEC Leadership</span>
+          </div>
+
+          <div className="executive-hero-panel-stats">
+            <div className="executive-hero-stat">
+              <strong>{loading ? "..." : members.length}</strong>
+              <span>Members</span>
+            </div>
+            <div className="executive-hero-stat">
+              <strong>{councilResponsibilities.length}</strong>
+              <span>Functions</span>
+            </div>
+            <div className="executive-hero-stat">
+              <strong>3</strong>
+              <span>Mandates</span>
+            </div>
+          </div>
+
+          <p className="executive-hero-panel-note">
+            Academic leaders and administrators fostering innovation, industry
+            partnerships, and outcome-based student development.
+          </p>
+        </aside>
       </div>
     </section>
   );
@@ -132,47 +199,8 @@ const ExecutiveCouncil = () => {
       {/* ================= Hero ================= */}
       <HeroSection />
 
-      {/* ================= Introduction ================= */}
-      <section className="executive-intro">
-        <Container>
-          <div className="executive-intro-card">
-            <div className="executive-section-header text-center">
-              <span className="executive-section-badge">COUNCIL MANDATE</span>
-              <h2 className="section-title centered">Executive Council</h2>
-            </div>
-
-            <div className="executive-intro-copy">
-              <p>
-                The Executive Council of IMS Engineering College comprises
-                experienced academicians and administrators committed to
-                academic excellence, innovation, institutional growth and
-                student success.
-              </p>
-
-              <p>
-                Their collective vision and leadership guide the institution
-                towards continuous improvement, quality education and global
-                recognition.
-              </p>
-            </div>
-
-            <div className="executive-mandate-pills">
-              <span>
-                <FaCheckCircle /> Academic Governance
-              </span>
-              <span>
-                <FaCheckCircle /> Institutional Strategy
-              </span>
-              <span>
-                <FaCheckCircle /> Quality &amp; Innovation
-              </span>
-            </div>
-          </div>
-        </Container>
-      </section>
-
       {/* ================= Members ================= */}
-      <section className="executive-members">
+      <section id="executive-members-section" className="executive-members">
         <Container fluid="lg">
           <div className="executive-members-card">
             <div className="executive-section-header text-center">
@@ -180,11 +208,6 @@ const ExecutiveCouncil = () => {
               <h2 className="section-title centered">
                 Meet Our Executive Council
               </h2>
-              {members.length > 0 && (
-                <div className="executive-member-count">
-                  <FaUsers /> {members.length} Council Members
-                </div>
-              )}
             </div>
 
             {error ? (
@@ -266,7 +289,10 @@ const ExecutiveCouncil = () => {
       </section>
 
       {/* ================= Roles & Responsibilities ================= */}
-      <section className="executive-responsibilities">
+      <section
+        id="executive-responsibilities-section"
+        className="executive-responsibilities"
+      >
         <Container fluid="lg">
           <div className="executive-responsibilities-card">
             <div className="executive-section-header text-center">

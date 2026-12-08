@@ -1,14 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Col, Form, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaBookOpen,
-  FaBuilding,
   FaCalendarAlt,
   FaChartBar,
   FaCheckCircle,
   FaExclamationCircle,
   FaExternalLinkAlt,
-  FaFileAlt,
   FaGlobe,
   FaSearch,
   FaSyncAlt,
@@ -49,6 +49,7 @@ const ResearchPublications = () => {
   const [departmentFilter, setDepartmentFilter] = useState("All");
   const [yearFilter, setYearFilter] = useState("All");
   const [indexingFilter, setIndexingFilter] = useState("All");
+  const [sortBy, setSortBy] = useState("newest");
   const [publications, setPublications] = useState([]);
   const [content, setContent] = useState(defaultContent);
   const [loading, setLoading] = useState(true);
@@ -116,7 +117,9 @@ const ResearchPublications = () => {
         new Set(
           publications
             .map((item) => item.publicationYear)
-            .filter((year) => year !== undefined && year !== null && year !== "")
+            .filter(
+              (year) => year !== undefined && year !== null && year !== ""
+            )
             .map(String)
         )
       ).sort((a, b) => Number(b) - Number(a)),
@@ -150,54 +153,97 @@ const ResearchPublications = () => {
   const filteredPublications = useMemo(() => {
     const searchText = search.trim().toLowerCase();
 
-    return publications
-      .filter((item) => {
-        const matchesSearch =
-          !searchText ||
-          [
-            item.researchPaperTitle,
-            item.authors,
-            item.journal,
-            item.department,
-            item.indexingDatabase,
-            item.publicationYear,
-            item.issn,
-          ]
-            .filter((val) => val !== undefined && val !== null && val !== "")
-            .some((value) => String(value).toLowerCase().includes(searchText));
+    const list = publications.filter((item) => {
+      const matchesSearch =
+        !searchText ||
+        [
+          item.researchPaperTitle,
+          item.authors,
+          item.journal,
+          item.department,
+          item.indexingDatabase,
+          item.publicationYear,
+          item.issn,
+        ]
+          .filter((val) => val !== undefined && val !== null && val !== "")
+          .some((value) => String(value).toLowerCase().includes(searchText));
 
-        const matchesDepartment =
-          departmentFilter === "All" || item.department === departmentFilter;
+      const matchesDepartment =
+        departmentFilter === "All" || item.department === departmentFilter;
 
-        const matchesYear =
-          yearFilter === "All" ||
-          String(item.publicationYear || "") === yearFilter;
+      const matchesYear =
+        yearFilter === "All" ||
+        String(item.publicationYear || "") === yearFilter;
 
-        const matchesIndexing =
-          indexingFilter === "All" ||
-          item.indexingDatabase === indexingFilter;
+      const matchesIndexing =
+        indexingFilter === "All" ||
+        item.indexingDatabase === indexingFilter;
 
-        return (
-          matchesSearch &&
-          matchesDepartment &&
-          matchesYear &&
-          matchesIndexing
-        );
-      })
-      .sort((a, b) => {
+      return (
+        matchesSearch &&
+        matchesDepartment &&
+        matchesYear &&
+        matchesIndexing
+      );
+    });
+
+    if (sortBy === "oldest") {
+      return [...list].sort((a, b) => {
         const yearDiff =
-          Number(b.publicationYear || 0) - Number(a.publicationYear || 0);
+          Number(a.publicationYear || 0) - Number(b.publicationYear || 0);
         if (yearDiff !== 0) return yearDiff;
         return Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
       });
-  }, [publications, search, departmentFilter, yearFilter, indexingFilter]);
+    }
+
+    if (sortBy === "title-asc") {
+      return [...list].sort((a, b) =>
+        String(a.researchPaperTitle || "").localeCompare(
+          String(b.researchPaperTitle || "")
+        )
+      );
+    }
+
+    if (sortBy === "author-asc") {
+      return [...list].sort((a, b) =>
+        String(a.authors || "").localeCompare(String(b.authors || ""))
+      );
+    }
+
+    return [...list].sort((a, b) => {
+      const yearDiff =
+        Number(b.publicationYear || 0) - Number(a.publicationYear || 0);
+      if (yearDiff !== 0) return yearDiff;
+      return Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
+    });
+  }, [
+    publications,
+    search,
+    departmentFilter,
+    yearFilter,
+    indexingFilter,
+    sortBy,
+  ]);
+
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const indexingCount = Math.max(
+    content.indexingDatabases?.length || indexingOptions.length - 1,
+    0
+  );
 
   if (loading) {
     return (
       <main className="research-publications-page">
         <div className="research-publications-status">
-          <Spinner animation="border" />
-          <p>Loading research publications...</p>
+          <Spinner animation="border" role="status" />
+          <h3>Loading Research Publications</h3>
+          <p>Fetching peer-reviewed publications and indexing records...</p>
         </div>
       </main>
     );
@@ -205,40 +251,95 @@ const ResearchPublications = () => {
 
   return (
     <main className="research-publications-page">
-      {/* ================= Hero Banner (90% Width) ================= */}
+      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
       <section className="research-publications-hero">
-        <div className="research-publications-hero-content">
-          <span className="pub-hero-eyebrow">
-            {content.sectionTag || "RESEARCH EXCELLENCE"}
-          </span>
-          <h1>{content.heroTitle || "Research Publications"}</h1>
-          <p>
-            Peer-reviewed journal articles, indexed research output, and
-            scholarly contributions from IMSEC faculty, scholars, and students.
-          </p>
+        <div className="pub-hero-grid">
+          <div className="research-publications-hero-content">
+            <span className="pub-hero-eyebrow">
+              {content.sectionTag || "RESEARCH EXCELLENCE"}
+            </span>
+            <h1>{content.heroTitle || "Research Publications"}</h1>
+            <p className="pub-hero-subtitle">
+              Peer-Reviewed Journals &amp; Indexed Scholarly Contributions
+            </p>
+            <p className="pub-hero-lead">
+              Peer-reviewed journal articles, indexed research output, and
+              scholarly contributions from IMS Engineering College faculty,
+              research scholars, and students.
+            </p>
 
-          <div className="pub-hero-meta">
-            <span>
-              <FaFileAlt />
-              <strong>{publications.length}</strong> Active Publications
-            </span>
-            <span>
-              <FaBuilding />
-              <strong>{Math.max(departmentOptions.length - 1, 0)}</strong>{" "}
-              Departments
-            </span>
-            <span>
-              <FaGlobe />
-              <strong>
-                {Math.max(
-                  content.indexingDatabases?.length ||
-                    indexingOptions.length - 1,
-                  0
-                )}
-              </strong>{" "}
-              Indexing Databases
-            </span>
+            <div className="pub-hero-actions">
+              <button
+                type="button"
+                className="pub-hero-btn is-primary"
+                onClick={() => scrollToSection("pub-directory")}
+              >
+                <span>Publications Directory</span>
+                <FaArrowRight />
+              </button>
+              {content.statistics?.length > 0 && (
+                <button
+                  type="button"
+                  className="pub-hero-btn is-secondary"
+                  onClick={() => scrollToSection("pub-metrics")}
+                >
+                  <span>Impact Metrics</span>
+                </button>
+              )}
+              {content.indexingDatabases?.length > 0 && (
+                <button
+                  type="button"
+                  className="pub-hero-btn is-secondary"
+                  onClick={() => scrollToSection("pub-indexing")}
+                >
+                  <span>Indexing</span>
+                </button>
+              )}
+              <Link
+                to="/Research/ConferencePublications"
+                className="pub-hero-btn is-secondary"
+              >
+                <span>Conferences</span>
+              </Link>
+              <Link
+                to="/Research/ResearchPolicy"
+                className="pub-hero-btn is-secondary"
+              >
+                <span>Research Policy</span>
+              </Link>
+            </div>
           </div>
+
+          <aside
+            className="pub-hero-panel"
+            aria-label="Publications Snapshot"
+          >
+            <div className="pub-hero-panel-head">
+              <span>PUBLICATION SNAPSHOT</span>
+              <span className="pub-hero-panel-pill">LIVE ARCHIVE</span>
+            </div>
+
+            <div className="pub-hero-panel-stats">
+              <div className="pub-panel-stat">
+                <strong>{publications.length}</strong>
+                <span>Publications</span>
+              </div>
+              <div className="pub-panel-stat">
+                <strong>{Math.max(departmentOptions.length - 1, 0)}</strong>
+                <span>Departments</span>
+              </div>
+              <div className="pub-panel-stat">
+                <strong>{indexingCount}</strong>
+                <span>Indexings</span>
+              </div>
+            </div>
+
+            <p className="pub-hero-panel-note">
+              Indexed research across Scopus, Web of Science, UGC CARE, and
+              recognized global databases reflecting sustained departmental
+              scholarship at IMSEC.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -246,7 +347,7 @@ const ResearchPublications = () => {
       <section className="research-publications-content">
         <div className="research-publications-container">
           {error && (
-            <div className="pub-error-banner">
+            <div className="pub-error-banner" role="alert">
               <div className="pub-error-text">
                 <FaExclamationCircle />
                 <span>{error}</span>
@@ -256,7 +357,8 @@ const ResearchPublications = () => {
                 className="pub-retry-btn"
                 onClick={loadResearchPublications}
               >
-                <FaSyncAlt /> Retry
+                <FaSyncAlt />
+                <span>Retry</span>
               </button>
             </div>
           )}
@@ -304,7 +406,7 @@ const ResearchPublications = () => {
 
           {/* ================= Statistics (if available) ================= */}
           {content.statistics?.length > 0 && (
-            <section className="research-publications-section">
+            <section className="research-publications-section" id="pub-metrics">
               <div className="pub-section-header">
                 <span className="pub-section-eyebrow">KEY METRICS</span>
                 <h2>Publication Impact at a Glance</h2>
@@ -350,7 +452,7 @@ const ResearchPublications = () => {
 
           {/* ================= Indexing Databases (if available) ================= */}
           {content.indexingDatabases?.length > 0 && (
-            <section className="research-publications-section">
+            <section className="research-publications-section" id="pub-indexing">
               <div className="pub-section-header">
                 <span className="pub-section-eyebrow">GLOBAL REACH</span>
                 <h2>Research Visibility &amp; Indexing</h2>
@@ -374,18 +476,38 @@ const ResearchPublications = () => {
           )}
 
           {/* ================= Publications Directory ================= */}
-          <section className="research-publications-section">
+          <section className="research-publications-section" id="pub-directory">
             <div className="pub-directory-head">
               <div className="pub-section-header mb-0">
                 <span className="pub-section-eyebrow">SCHOLARLY OUTPUT</span>
                 <h2>Research Publications Directory</h2>
               </div>
-              <div className="pub-count-chip">
-                <FaBookOpen />
-                <span>
-                  Showing <strong>{filteredPublications.length}</strong> of{" "}
-                  {publications.length}
-                </span>
+
+              <div className="pub-head-controls">
+                {publications.length > 1 && (
+                  <label className="pub-sort-control">
+                    <span>Sort</span>
+                    <select
+                      className="pub-sort-select"
+                      aria-label="Sort research publications"
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                    >
+                      <option value="newest">Latest Year First</option>
+                      <option value="oldest">Oldest Year First</option>
+                      <option value="title-asc">Title: A to Z</option>
+                      <option value="author-asc">Authors: A to Z</option>
+                    </select>
+                  </label>
+                )}
+
+                <div className="pub-count-chip">
+                  <FaBookOpen />
+                  <span>
+                    Showing <strong>{filteredPublications.length}</strong> of{" "}
+                    {publications.length}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -463,20 +585,21 @@ const ResearchPublications = () => {
                 </Col>
               </Row>
 
-              {indexingOptions.length > 2 && (
+              {(indexingOptions.length > 2 || hasActiveFilters) && (
                 <div className="pub-indexing-pills">
-                  {indexingOptions.map((db) => (
-                    <button
-                      key={db}
-                      type="button"
-                      className={`pub-indexing-pill ${
-                        indexingFilter === db ? "is-active" : ""
-                      }`}
-                      onClick={() => setIndexingFilter(db)}
-                    >
-                      {db}
-                    </button>
-                  ))}
+                  {indexingOptions.length > 2 &&
+                    indexingOptions.map((db) => (
+                      <button
+                        key={db}
+                        type="button"
+                        className={`pub-indexing-pill ${
+                          indexingFilter === db ? "is-active" : ""
+                        }`}
+                        onClick={() => setIndexingFilter(db)}
+                      >
+                        {db}
+                      </button>
+                    ))}
 
                   {hasActiveFilters && (
                     <button
@@ -606,9 +729,39 @@ const ResearchPublications = () => {
           {/* ================= CTA Banner ================= */}
           {content.ctaTitle && (
             <div className="pub-cta-banner">
-              <span className="pub-cta-badge">SCHOLARLY EXCELLENCE</span>
-              <h3>{content.ctaTitle}</h3>
-              {content.ctaDescription && <p>{content.ctaDescription}</p>}
+              <div className="pub-cta-copy">
+                <span className="pub-cta-badge">SCHOLARLY EXCELLENCE</span>
+                <h3>{content.ctaTitle}</h3>
+                {content.ctaDescription && <p>{content.ctaDescription}</p>}
+              </div>
+
+              <div className="pub-cta-actions">
+                <Link
+                  to="/Research/ConferencePublications"
+                  className="pub-cta-btn is-gold"
+                >
+                  <span>Conferences</span>
+                  <FaArrowRight />
+                </Link>
+                <Link
+                  to="/Research/BooksBookChapters"
+                  className="pub-cta-btn is-outline"
+                >
+                  <span>Books &amp; Chapters</span>
+                </Link>
+                <Link
+                  to="/Research/Patents"
+                  className="pub-cta-btn is-outline"
+                >
+                  <span>Patents</span>
+                </Link>
+                <Link
+                  to="/Research/About"
+                  className="pub-cta-btn is-outline"
+                >
+                  <span>Research @ IMSEC</span>
+                </Link>
+              </div>
             </div>
           )}
         </div>

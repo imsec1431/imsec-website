@@ -8,7 +8,7 @@
 .approvals-page {
   width: 100%;
   min-height: 100vh;
-  background: #f8fafc;
+  background: #f4f7fb;
   color: #172033;
   overflow-x: hidden;
   font-family: "Poppins", "Segoe UI", sans-serif;
@@ -16,7 +16,7 @@
 }
 
 /* ===========================================
-   HERO (SOLID FOOTER THEME #002147)
+   HERO (SOLID #002147 + SNAPSHOT PANEL)
 =========================================== */
 
 .approvals-hero {
@@ -26,26 +26,25 @@
   margin: 28px auto 32px !important;
   background: #002147 !important;
   background-image: none !important;
-  border-radius: 14px;
-  border-bottom: 3px solid #fdb913;
-  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  border-radius: 18px;
+  border-bottom: 4px solid #fdb913;
+  box-shadow: 0 14px 34px rgba(0, 33, 71, 0.16);
+  padding: 44px 42px;
   color: #ffffff;
   overflow: hidden;
 }
 
-.approvals-hero-container {
+.approvals-hero-grid {
   position: relative;
-  z-index: 2;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
   gap: 36px;
-  padding: 38px 42px;
+  align-items: center;
 }
 
 .approvals-hero-content {
-  max-width: 820px;
+  min-width: 0;
   text-align: left;
 }
 
@@ -53,15 +52,15 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   padding: 6px 16px;
   border-radius: 999px;
   background: rgba(253, 185, 19, 0.14);
   border: 1px solid rgba(253, 185, 19, 0.45);
   color: #fdb913;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 
@@ -75,43 +74,167 @@
 
 .approvals-hero-content h1 {
   margin: 0 0 12px;
-  font-size: clamp(28px, 3.6vw, 40px);
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.18;
   color: #ffffff;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.015em;
 }
 
 .approvals-hero-content p {
-  max-width: 780px;
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.92);
+  max-width: 660px;
+  margin: 0 0 24px;
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.9);
   text-align: justify;
+  text-justify: inter-word;
 }
 
-.approvals-hero-icon {
-  width: 84px;
-  height: 84px;
-  flex: 0 0 84px;
+.approvals-hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(253, 185, 19, 0.35);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #fdb913;
-  font-size: 34px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-  transition: all 0.25s ease;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.approvals-hero:hover .approvals-hero-icon {
-  background: rgba(253, 185, 19, 0.14);
-  border-color: #fdb913;
-  color: #ffffff;
+.approvals-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.approvals-hero-btn span {
+  color: inherit;
+  margin: 0;
+}
+
+.approvals-hero-btn.is-primary {
+  background: #fdb913;
+  color: #001530;
+  box-shadow: 0 8px 20px rgba(253, 185, 19, 0.25);
+}
+
+.approvals-hero-btn.is-primary:hover {
+  background: #ffd04f;
+  color: #001530;
   transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(253, 185, 19, 0.34);
+}
+
+.approvals-hero-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.approvals-hero-btn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fdb913;
+  color: #fdb913;
+  transform: translateY(-2px);
+}
+
+.approvals-hero-btn:focus-visible,
+.approvals-filter-btn:focus-visible,
+.approvals-search-clear:focus-visible,
+.approvals-reset-btn:focus-visible,
+.approval-pdf-btn:focus-visible,
+.approvals-cta-btn:focus-visible {
+  outline: 2px solid #fdb913;
+  outline-offset: 2px;
+}
+
+.approvals-hero-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.approvals-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #ffffff;
+}
+
+.approvals-hero-panel-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: #fdb913;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.approvals-hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.approvals-hero-stat {
+  background: rgba(0, 19, 44, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.approvals-hero-stat strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fdb913;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.approvals-hero-stat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.approvals-hero-panel-note {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.86);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* ===========================================
@@ -128,6 +251,7 @@
 }
 
 .approvals-content-section {
+  scroll-margin-top: 90px;
   padding: 0 0 32px;
 }
 
@@ -610,6 +734,26 @@
    RESPONSIVE
 =========================================== */
 
+@media (max-width: 1100px) {
+  .approvals-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 992px) {
+  .approvals-hero,
+  .approvals-content-section,
+  .approvals-cta {
+    width: 92% !important;
+    max-width: 92% !important;
+  }
+
+  .approvals-hero {
+    padding: 36px 28px;
+  }
+}
+
 @media (max-width: 900px) {
   .approvals-hero,
   .approvals-content-section,
@@ -618,30 +762,19 @@
     max-width: 94% !important;
   }
 
-  .approvals-hero-container {
-    flex-direction: column;
-    text-align: center;
-    padding: 30px 24px;
-    gap: 20px;
+  .approvals-grid {
+    grid-template-columns: 1fr;
   }
+}
 
-  .approvals-hero-content {
-    text-align: center;
+@media (max-width: 768px) {
+  .approvals-hero {
+    padding: 30px 22px;
+    border-radius: 14px;
   }
 
   .approvals-hero-content p {
-    text-align: center;
-  }
-
-  .approvals-hero-icon {
-    width: 68px;
-    height: 68px;
-    flex: 0 0 68px;
-    font-size: 28px;
-  }
-
-  .approvals-grid {
-    grid-template-columns: 1fr;
+    font-size: 15.5px;
   }
 }
 
@@ -655,18 +788,24 @@
 
   .approvals-hero {
     margin: 18px auto 22px !important;
-  }
-
-  .approvals-hero-container {
-    padding: 24px 18px;
+    padding: 26px 18px;
   }
 
   .approvals-hero-content h1 {
     font-size: 26px;
   }
 
-  .approvals-hero-content p {
-    font-size: 15px;
+  .approvals-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .approvals-hero-btn {
+    width: 100%;
+  }
+
+  .approvals-hero-panel-stats {
+    grid-template-columns: 1fr;
   }
 
   .approvals-controls-card {
@@ -690,5 +829,16 @@
   .approvals-cta-btn {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .approvals-hero-btn,
+  .approvals-filter-btn,
+  .approval-doc-card,
+  .approval-pdf-btn,
+  .approvals-cta-btn {
+    transition: none;
+    transform: none;
   }
 }

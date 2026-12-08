@@ -1,74 +1,94 @@
 /* =========================================================
    IMSEC — PUBLIC STUDENT HANDBOOK
-========================================================= */
+   Scoped strictly to .publicStudentHandbookPage
+   ========================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
-
-.publicStudentHandbookPage,
-.publicStudentHandbookPage * {
-  box-sizing: border-box;
-}
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 
 .publicStudentHandbookPage {
+  --sh-navy: #002147;
+  --sh-navy-dark: #001530;
+  --sh-navy-soft: #eef3fa;
+  --sh-gold: #fdb913;
+  --sh-gold-soft: #fef7e0;
+  --sh-bg: #f4f7fb;
+  --sh-surface: #ffffff;
+  --sh-border: #dce4f0;
+  --sh-text: #0f172a;
+  --sh-slate: #334155;
+  --sh-muted: #64748b;
+
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-  padding: 0 0 60px;
-  background: #f8fafc;
-  font-family: "Poppins", "Segoe UI", sans-serif;
-  color: #172033;
+  padding: 28px 0 64px;
+  background: var(--sh-bg);
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--sh-text);
+  box-sizing: border-box;
+}
+
+.publicStudentHandbookPage *,
+.publicStudentHandbookPage *::before,
+.publicStudentHandbookPage *::after {
+  box-sizing: border-box;
 }
 
 .publicStudentHandbookContainer {
   width: 90%;
   max-width: 90%;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
 }
 
 /* =========================================================
-   HERO (Rounded Navy #002147 + Gold Accent, 90% Width)
-========================================================= */
+   HERO BANNER (Solid #002147 Navy + 2-Col Snapshot Panel)
+   ========================================================= */
 
 .publicStudentHandbookHero {
+  position: relative;
   width: 90%;
   max-width: 90%;
-  margin: 28px auto 28px;
-  padding: 42px 32px;
+  margin: 0 auto 26px;
+  padding: 44px 42px;
   background: #002147;
-  border-bottom: 3px solid #fdb913;
-  border-radius: 16px;
-  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  background-image: none;
+  border-bottom: 4px solid var(--sh-gold);
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0, 33, 71, 0.16);
   color: #ffffff;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+  overflow: hidden;
+}
+
+.handbook-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 36px;
+  align-items: center;
 }
 
 .publicStudentHandbookHeroContainer {
-  width: 100%;
-  max-width: 860px;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+  min-width: 0;
+  text-align: left;
 }
 
 .publicStudentHandbookEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 0 auto 14px auto !important;
+  margin-bottom: 14px;
   padding: 6px 16px;
-  color: #fdb913;
+  color: var(--sh-gold);
   background: rgba(253, 185, 19, 0.14);
   border: 1px solid rgba(253, 185, 19, 0.45);
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 
@@ -77,78 +97,401 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fdb913;
+  background: var(--sh-gold);
 }
 
 .publicStudentHandbookHero h1 {
-  margin: 0 auto 10px;
+  margin: 0 0 12px;
   padding: 0;
   color: #ffffff;
-  font-size: clamp(1.95rem, 3.8vw, 2.7rem);
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.4px;
-  text-align: center !important;
-  width: 100%;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
 .publicStudentHandbookHero p {
-  max-width: 720px;
-  margin: 0 auto !important;
+  max-width: 660px;
+  margin: 0 0 24px;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 16px;
-  line-height: 1.75;
-  text-align: center !important;
+  font-size: 16.5px;
+  line-height: 1.78;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.publicStudentHandbookHeroMeta {
+.handbook-hero-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.handbook-hero-btn {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.handbook-hero-btn.is-primary {
+  background: var(--sh-gold);
+  color: var(--sh-navy-dark);
+  box-shadow: 0 8px 20px rgba(253, 185, 19, 0.25);
+}
+
+.handbook-hero-btn.is-primary:hover {
+  background: #ffd04f;
+  color: var(--sh-navy-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(253, 185, 19, 0.34);
+}
+
+.handbook-hero-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.handbook-hero-btn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--sh-gold);
+  color: var(--sh-gold);
+  transform: translateY(-2px);
+}
+
+/* Right Glass Snapshot Panel */
+.handbook-hero-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.handbook-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #ffffff;
+}
+
+.handbook-hero-panel-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: var(--sh-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.handbook-hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.handbook-panel-stat {
+  background: rgba(0, 19, 44, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.handbook-panel-stat strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--sh-gold);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.handbook-panel-stat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.handbook-hero-panel-note {
+  margin: 0 !important;
+  font-size: 13.8px !important;
+  line-height: 1.68 !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  text-align: justify !important;
+  text-justify: inter-word;
+}
+
+/* =========================================================
+   SECTION CARDS & OVERVIEW
+   ========================================================= */
+
+.handbook-section-card {
+  background: var(--sh-surface);
+  border-radius: 18px;
+  border: 1px solid var(--sh-border);
+  border-top: 3px solid var(--sh-navy);
+  padding: 32px;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.05);
+}
+
+.handbook-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--sh-navy);
+  background: rgba(253, 185, 19, 0.22);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  padding: 4px 13px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.handbook-section-card h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.38rem, 2.2vw, 1.7rem);
+  font-weight: 800;
+  color: var(--sh-navy);
+  line-height: 1.25;
+}
+
+.handbook-section-card p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--sh-slate);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.handbook-intro-chips {
+  display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 18px;
 }
 
-.publicStudentHandbookHeroMeta span {
+.handbook-intro-chips span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
+  gap: 8px;
+  padding: 8px 15px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 13px;
+  background: var(--sh-navy-soft);
+  border: 1px solid #cbd8eb;
+  color: var(--sh-navy);
+  font-size: 13.5px;
+  font-weight: 600;
 }
 
-.publicStudentHandbookHeroMeta svg,
-.publicStudentHandbookHeroMeta strong {
-  color: #fdb913;
+.handbook-intro-chips span svg {
+  color: #d97706;
+}
+
+.handbook-highlight-box {
+  height: 100%;
+  padding: 26px 24px;
+  border-radius: 16px;
+  background: #002147;
+  border-bottom: 4px solid var(--sh-gold);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(0, 33, 71, 0.14);
+}
+
+.handbook-highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--sh-gold);
+  color: var(--sh-navy);
+  font-size: 1.35rem;
+}
+
+.handbook-highlight-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.handbook-highlight-box p {
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  text-align: justify !important;
+  text-justify: inter-word;
+}
+
+.handbook-pillar-card {
+  height: 100%;
+  background: #f8fafc;
+  border: 1px solid var(--sh-border);
+  border-top: 3px solid var(--sh-navy);
+  border-radius: 14px;
+  padding: 22px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.handbook-pillar-card:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 33, 71, 0.08);
+  border-top-color: var(--sh-gold);
+}
+
+.handbook-pillar-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(0, 33, 71, 0.08);
+  color: var(--sh-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.handbook-pillar-card:hover .handbook-pillar-icon {
+  background: var(--sh-navy);
+  color: var(--sh-gold);
+}
+
+.handbook-pillar-card h4 {
+  margin: 0 0 8px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--sh-navy);
+}
+
+.handbook-pillar-card p {
+  margin: 0 !important;
+  font-size: 14.2px !important;
+  line-height: 1.65 !important;
+  color: var(--sh-slate) !important;
+  text-align: justify !important;
+  text-justify: inter-word;
 }
 
 /* =========================================================
-   TOOLBAR
-========================================================= */
+   DIRECTORY HEADER & TOOLBAR
+   ========================================================= */
+
+.handbook-directory-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--sh-border);
+}
+
+.handbook-directory-head p {
+  margin-bottom: 0;
+  color: var(--sh-slate);
+}
+
+.handbook-head-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.publicStudentHandbookCountChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  background: var(--sh-navy);
+  color: var(--sh-gold);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.publicStudentHandbookCountChip span {
+  color: #ffffff;
+}
+
+.publicStudentHandbookCountChip strong {
+  color: var(--sh-gold);
+}
+
+.handbook-sort-select {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--sh-navy);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.handbook-sort-select:focus {
+  background: #ffffff;
+  border-color: var(--sh-navy);
+  box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.1);
+}
 
 .publicStudentHandbookToolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-  padding: 14px 18px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid var(--sh-border);
   border-radius: 14px;
-  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.04);
 }
 
 .publicStudentHandbookSearchBox {
   position: relative;
   flex: 1;
-  min-width: 240px;
   display: flex;
   align-items: center;
 }
@@ -156,31 +499,27 @@
 .publicStudentHandbookSearchIcon {
   position: absolute;
   left: 14px;
-  color: #64748b;
-  font-size: 14px;
+  color: var(--sh-muted);
+  font-size: 0.92rem;
   pointer-events: none;
 }
 
 .publicStudentHandbookSearchBox input {
   width: 100%;
   height: 44px;
-  padding: 0 40px 0 40px;
+  padding: 0 40px 0 42px;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
-  background: #f8fafc;
-  color: #172033;
+  background: #ffffff;
+  color: var(--sh-text);
   font-family: inherit;
   font-size: 14.5px;
   outline: none;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .publicStudentHandbookSearchBox input:focus {
-  background: #ffffff;
-  border-color: #002147;
+  border-color: var(--sh-navy);
   box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
 }
 
@@ -191,55 +530,28 @@
 .publicStudentHandbookClearBtn {
   position: absolute;
   right: 10px;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 0;
   border-radius: 50%;
-  background: #e2e8f0;
-  color: #334155;
-  font-size: 12px;
+  background: transparent;
+  color: var(--sh-muted);
+  font-size: 13px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .publicStudentHandbookClearBtn:hover {
-  background: #002147;
-  color: #ffffff;
-}
-
-.publicStudentHandbookCountChip {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: #eaf3fb;
-  border: 1px solid #cfe2f5;
-  color: #002147;
-  font-size: 14px;
-}
-
-.publicStudentHandbookCountChip strong {
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.publicStudentHandbookCountChip span {
-  color: #475569;
-  font-weight: 600;
+  background: #e2e8f0;
+  color: var(--sh-text);
 }
 
 /* =========================================================
-   HANDBOOK LIST & CARD
-========================================================= */
-
-.publicStudentHandbookSection {
-  width: 100%;
-  padding: 0;
-}
+   HANDBOOK LIST & CARDS
+   ========================================================= */
 
 .publicStudentHandbookList {
   width: 100%;
@@ -251,28 +563,20 @@
 .publicStudentHandbookCard {
   width: 100%;
   overflow: hidden;
-  border: 1px solid #e2e8f0;
-  border-left: 4px solid #002147;
+  border: 1px solid var(--sh-border);
+  border-left: 4px solid var(--sh-navy);
   border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
-  transition:
-    transform 0.22s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
+  background: #f8fafc;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .publicStudentHandbookCard:hover {
+  background: #ffffff;
   transform: translateY(-2px);
-  border-color: #cbd5e1;
-  border-left-color: #fdb913;
-  box-shadow: 0 10px 26px rgba(0, 33, 71, 0.09);
-}
-
-.publicStudentHandbookCard.is-preview-open {
-  border-color: #002147;
-  border-left-color: #fdb913;
-  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.11);
+  border-color: #b8c9e0;
+  border-left-color: var(--sh-gold);
+  box-shadow: 0 12px 26px rgba(0, 33, 71, 0.08);
 }
 
 .publicStudentHandbookRow {
@@ -280,7 +584,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 18px 24px;
+  padding: 20px 24px;
 }
 
 .publicStudentHandbookLeft {
@@ -292,16 +596,17 @@
 }
 
 .publicStudentHandbookNumber {
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: #f1f5f9;
-  color: #002147;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--sh-navy);
+  color: var(--sh-gold);
+  border-bottom: 3px solid var(--sh-gold);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 800;
 }
 
@@ -313,8 +618,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: #eaf3fb;
-  color: #002147;
+  background: var(--sh-navy-soft);
+  border: 1px solid #cbd8eb;
+  color: var(--sh-navy);
   font-size: 19px;
 }
 
@@ -323,33 +629,53 @@
   flex: 1;
 }
 
-.publicStudentHandbookInfo > span {
+.handbook-card-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.handbook-card-badge {
   display: inline-flex;
   align-items: center;
-  margin-bottom: 5px;
   color: #b45309;
   background: #fffbeb;
   border: 1px solid #fde68a;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.9px;
+  letter-spacing: 0.7px;
   text-transform: uppercase;
+}
+
+.handbook-updated-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--sh-slate);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .publicStudentHandbookInfo h3 {
   margin: 0;
-  color: #002147;
-  font-size: 17.5px;
-  line-height: 1.45;
-  font-weight: 650;
+  color: var(--sh-navy);
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
   word-break: break-word;
 }
 
 /* =========================================================
-   ACTIONS & INLINE PREVIEW
-========================================================= */
+   ACTIONS & INLINE PDF PREVIEW
+   ========================================================= */
 
 .publicStudentHandbookActions {
   display: flex;
@@ -360,31 +686,7 @@
   flex-wrap: wrap;
 }
 
-.publicStudentHandbookPreview {
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 15px;
-  border: 1px solid #cbd5e1;
-  border-radius: 9px;
-  background: #f8fafc;
-  color: #002147;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.publicStudentHandbookPreview:hover,
-.publicStudentHandbookPreview.is-open {
-  background: #eaf3fb;
-  border-color: #002147;
-  color: #002147;
-}
-
+.publicStudentHandbookPreview,
 .publicStudentHandbookActions a {
   min-height: 40px;
   display: inline-flex;
@@ -394,78 +696,91 @@
   padding: 8px 16px;
   border-radius: 9px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
-  transition: all 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.2s ease;
+}
+
+.publicStudentHandbookPreview {
+  background: var(--sh-navy);
+  border: 1px solid var(--sh-navy);
+  color: #ffffff;
+}
+
+.publicStudentHandbookPreview:hover {
+  background: #0b3366;
+  transform: translateY(-1px);
 }
 
 .publicStudentHandbookView {
-  border: 1px solid #002147;
-  background: #002147;
-  color: #ffffff;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--sh-navy);
 }
 
 .publicStudentHandbookView:hover {
-  background: #fdb913;
-  border-color: #fdb913;
-  color: #002147;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(253, 185, 19, 0.28);
-}
-
-.publicStudentHandbookDownload {
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #002147;
-}
-
-.publicStudentHandbookDownload:hover {
-  background: #002147;
-  border-color: #002147;
+  background: var(--sh-navy);
+  border-color: var(--sh-navy);
   color: #ffffff;
   transform: translateY(-1px);
 }
 
-.publicStudentHandbookPreviewFrame {
-  border-top: 1px solid #e2e8f0;
-  background: #e2e8f0;
-  height: 600px;
+.publicStudentHandbookDownload {
+  border: 1px solid var(--sh-gold);
+  background: var(--sh-gold);
+  color: var(--sh-navy-dark);
 }
 
-.publicStudentHandbookPreviewFrame iframe {
-  display: block;
+.publicStudentHandbookDownload:hover {
+  background: #ffd04f;
+  border-color: #ffd04f;
+  color: var(--sh-navy-dark);
+  transform: translateY(-1px);
+}
+
+.handbook-preview-frame-wrap {
+  padding: 0 24px 24px;
+}
+
+.handbook-preview-iframe {
   width: 100%;
-  height: 100%;
-  border: 0;
-  background: #ffffff;
+  height: 580px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  display: block;
+  background: #f1f5f9;
 }
 
 /* =========================================================
    LOADING / ERROR / EMPTY
-========================================================= */
+   ========================================================= */
 
 .publicStudentHandbookLoading {
-  min-height: 45vh;
+  min-height: 36vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #64748b;
+  color: var(--sh-muted);
   gap: 14px;
 }
 
 .publicStudentHandbookLoading .spinner-border {
   width: 42px;
   height: 42px;
-  color: #002147;
+  color: var(--sh-navy);
 }
 
 .publicStudentHandbookLoading p {
-  margin: 0;
-  color: #64748b;
-  font-size: 15px;
+  margin: 0 !important;
+  color: var(--sh-muted) !important;
+  font-size: 15px !important;
   font-weight: 500;
+  text-align: center !important;
 }
 
 .publicStudentHandbookError {
@@ -475,10 +790,9 @@
   border: 1px solid #fecaca;
   border-top: 4px solid #dc2626;
   border-radius: 16px;
-  background: #ffffff;
+  background: #fff5f5;
   color: #b91c1c;
   text-align: center;
-  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
 .publicStudentHandbookError > svg {
@@ -494,9 +808,10 @@
 }
 
 .publicStudentHandbookError p {
-  margin: 0 0 18px;
-  color: #64748b;
-  font-size: 14.5px;
+  margin: 0 0 18px !important;
+  color: var(--sh-slate) !important;
+  font-size: 15px !important;
+  text-align: center !important;
 }
 
 .publicStudentHandbookRetryBtn {
@@ -506,17 +821,17 @@
   border: 0;
   padding: 10px 22px;
   border-radius: 9px;
-  background: #002147;
+  background: var(--sh-navy);
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .publicStudentHandbookRetryBtn:hover {
-  background: #fdb913;
-  color: #002147;
+  background: var(--sh-gold);
+  color: var(--sh-navy);
 }
 
 .publicStudentHandbookEmpty {
@@ -526,12 +841,10 @@
   justify-content: center;
   margin: 0 auto;
   padding: 48px 24px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-top: 4px solid #002147;
-  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
   text-align: center;
-  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
 }
 
 .publicStudentHandbookEmptyIcon {
@@ -542,35 +855,142 @@
   justify-content: center;
   margin-bottom: 16px;
   border-radius: 18px;
-  background: #eaf3fb;
-  color: #002147;
+  background: var(--sh-navy-soft);
+  color: var(--sh-navy);
   font-size: 26px;
 }
 
 .publicStudentHandbookEmpty h3 {
   margin: 0 0 8px;
-  color: #002147;
-  font-size: 21px;
+  color: var(--sh-navy);
+  font-size: 20px;
   font-weight: 700;
 }
 
 .publicStudentHandbookEmpty p {
   max-width: 520px;
-  margin: 0 0 18px;
-  color: #64748b;
-  font-size: 15px;
+  margin: 0 auto 18px !important;
+  color: var(--sh-muted) !important;
+  font-size: 15px !important;
   line-height: 1.7;
+  text-align: center !important;
 }
 
 /* =========================================================
-   RESPONSIVE
-========================================================= */
+   BOTTOM CTA BANNER
+   ========================================================= */
+
+.handbook-cta-banner {
+  background: #002147;
+  color: #ffffff;
+  border-radius: 18px;
+  border-bottom: 4px solid var(--sh-gold);
+  padding: 30px 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 12px 30px rgba(0, 33, 71, 0.14);
+}
+
+.handbook-cta-copy {
+  max-width: 660px;
+}
+
+.handbook-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.18);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: var(--sh-gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.handbook-cta-banner h3 {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.handbook-cta-banner p {
+  margin: 0;
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 650px;
+  line-height: 1.72;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.handbook-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.handbook-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 19px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+.handbook-cta-btn.is-gold {
+  background: var(--sh-gold);
+  color: var(--sh-navy-dark);
+}
+
+.handbook-cta-btn.is-gold:hover {
+  background: #ffd04f;
+  color: var(--sh-navy-dark);
+  transform: translateY(-2px);
+}
+
+.handbook-cta-btn.is-outline {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.handbook-cta-btn.is-outline:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--sh-gold);
+  color: var(--sh-gold);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS (Unified 92% / 94% / calc(100% - 24px))
+   ========================================================= */
 
 @media (max-width: 992px) {
   .publicStudentHandbookHero,
   .publicStudentHandbookContainer {
     width: 92%;
     max-width: 92%;
+  }
+
+  .publicStudentHandbookHero {
+    padding: 36px 26px;
+  }
+
+  .handbook-hero-grid {
+    grid-template-columns: 1fr;
   }
 
   .publicStudentHandbookRow {
@@ -586,38 +1006,35 @@
 }
 
 @media (max-width: 768px) {
-  .publicStudentHandbookHero {
-    width: 94%;
-    max-width: 94%;
-    margin: 18px auto 20px;
-    padding: 28px 18px;
-    border-radius: 14px;
+  .publicStudentHandbookPage {
+    padding: 20px 0 48px;
   }
 
+  .publicStudentHandbookHero,
   .publicStudentHandbookContainer {
     width: 94%;
     max-width: 94%;
   }
 
-  .publicStudentHandbookHero h1 {
-    font-size: 1.75rem;
+  .publicStudentHandbookHero {
+    padding: 32px 20px;
+    border-radius: 14px;
   }
 
-  .publicStudentHandbookHero p {
-    font-size: 14px;
+  .publicStudentHandbookHero p,
+  .handbook-section-card p,
+  .handbook-cta-banner p {
+    font-size: 15.5px;
+    line-height: 1.72;
   }
 
-  .publicStudentHandbookToolbar {
-    padding: 14px;
-  }
-
-  .publicStudentHandbookCountChip {
-    width: 100%;
-    justify-content: center;
+  .handbook-section-card,
+  .handbook-cta-banner {
+    padding: 22px 18px;
   }
 
   .publicStudentHandbookRow {
-    padding: 16px 18px;
+    padding: 18px;
   }
 
   .publicStudentHandbookIcon {
@@ -625,16 +1042,15 @@
   }
 
   .publicStudentHandbookInfo h3 {
-    font-size: 15.5px;
+    font-size: 16px;
   }
 
-  .publicStudentHandbookPreview,
-  .publicStudentHandbookActions a {
-    flex: 1;
+  .handbook-preview-frame-wrap {
+    padding: 0 18px 18px;
   }
 
-  .publicStudentHandbookPreviewFrame {
-    height: 460px;
+  .handbook-preview-iframe {
+    height: 440px;
   }
 }
 
@@ -644,20 +1060,44 @@
     width: calc(100% - 24px);
     max-width: calc(100% - 24px);
   }
+
+  .publicStudentHandbookHero {
+    padding: 28px 16px;
+  }
+
+  .handbook-hero-panel-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .publicStudentHandbookActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .publicStudentHandbookPreview,
+  .publicStudentHandbookActions a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .handbook-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .handbook-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 /* =========================================================
    REDUCED MOTION
-========================================================= */
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .publicStudentHandbookCard,
-  .publicStudentHandbookSearchBox input,
-  .publicStudentHandbookClearBtn,
-  .publicStudentHandbookPreview,
-  .publicStudentHandbookActions a,
-  .publicStudentHandbookRetryBtn {
-    transition: none;
-    transform: none;
+  .publicStudentHandbookPage * {
+    transition: none !important;
+    animation: none !important;
   }
 }

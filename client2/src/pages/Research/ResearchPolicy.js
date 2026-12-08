@@ -1,11 +1,12 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Col, Modal, Row, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaBalanceScale,
   FaBook,
   FaBullseye,
   FaCheckCircle,
-  FaCopyright,
   FaDownload,
   FaExclamationCircle,
   FaExternalLinkAlt,
@@ -13,8 +14,10 @@ import {
   FaFilePdf,
   FaFlask,
   FaLightbulb,
+  FaSearch,
   FaShieldAlt,
   FaSyncAlt,
+  FaTimes,
   FaUniversity,
   FaUserTie,
   FaUsers,
@@ -120,6 +123,8 @@ const ResearchPolicy = () => {
   const [loadingPolicies, setLoadingPolicies] = useState(true);
   const [policyError, setPolicyError] = useState("");
   const [previewPolicy, setPreviewPolicy] = useState(null);
+  const [docSearch, setDocSearch] = useState("");
+  const [docSort, setDocSort] = useState("default");
 
   const fetchPolicies = useCallback(async () => {
     try {
@@ -145,33 +150,123 @@ const ResearchPolicy = () => {
     fetchPolicies();
   }, [fetchPolicies]);
 
+  const filteredPolicies = useMemo(() => {
+    const query = docSearch.trim().toLowerCase();
+    const list = !query
+      ? policies
+      : policies.filter((policy) =>
+          String(policy.title || "")
+            .toLowerCase()
+            .includes(query)
+        );
+
+    if (docSort === "title-asc") {
+      return [...list].sort((a, b) =>
+        String(a.title || "").localeCompare(String(b.title || ""))
+      );
+    }
+
+    if (docSort === "title-desc") {
+      return [...list].sort((a, b) =>
+        String(b.title || "").localeCompare(String(a.title || ""))
+      );
+    }
+
+    return list;
+  }, [policies, docSearch, docSort]);
+
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <main className="research-policy-page">
-      {/* ================= Hero Banner (90% Width) ================= */}
+      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
       <section className="research-policy-hero">
-        <div className="research-policy-hero-content">
-          <span className="research-policy-eyebrow">RESEARCH GOVERNANCE</span>
-          <h1>Research Policy</h1>
-          <p>
-            Institutional framework governing research ethics, sponsored
-            projects, intellectual property protection, and academic integrity
-            at IMSEC.
-          </p>
+        <div className="policy-hero-grid">
+          <div className="research-policy-hero-content">
+            <span className="research-policy-eyebrow">
+              RESEARCH GOVERNANCE
+            </span>
+            <h1>Research Policy</h1>
+            <p className="policy-hero-subtitle">
+              Ethics, Sponsored Projects &amp; Intellectual Property Framework
+            </p>
+            <p className="policy-hero-lead">
+              Institutional framework governing research ethics, sponsored
+              projects, intellectual property protection, and academic
+              integrity at IMS Engineering College.
+            </p>
 
-          <div className="research-policy-hero-meta">
-            <span>
-              <FaFilePdf />
-              <strong>{policies.length}</strong> Policy Documents
-            </span>
-            <span>
-              <FaBalanceScale />
-              <strong>{ethics.length}</strong> Ethics Standards
-            </span>
-            <span>
-              <FaCopyright />
-              <strong>{iprAreas.length}</strong> IPR Pillars
-            </span>
+            <div className="policy-hero-actions">
+              <button
+                type="button"
+                className="policy-hero-btn is-primary"
+                onClick={() => scrollToSection("policy-documents")}
+              >
+                <span>Policy Documents</span>
+                <FaArrowRight />
+              </button>
+              <button
+                type="button"
+                className="policy-hero-btn is-secondary"
+                onClick={() => scrollToSection("policy-objectives")}
+              >
+                <span>Objectives</span>
+              </button>
+              <button
+                type="button"
+                className="policy-hero-btn is-secondary"
+                onClick={() => scrollToSection("policy-ethics")}
+              >
+                <span>Ethics &amp; Integrity</span>
+              </button>
+              <Link
+                to="/Research/About"
+                className="policy-hero-btn is-secondary"
+              >
+                <span>Research @ IMSEC</span>
+              </Link>
+            </div>
           </div>
+
+          <aside
+            className="policy-hero-panel"
+            aria-label="Research Governance Snapshot"
+          >
+            <div className="policy-hero-panel-head">
+              <span>GOVERNANCE SNAPSHOT</span>
+              <span className="policy-hero-panel-pill">
+                {loadingPolicies ? "LOADING" : "ACTIVE POLICY"}
+              </span>
+            </div>
+
+            <div className="policy-hero-panel-stats">
+              <div className="policy-panel-stat">
+                <strong>{policies.length}</strong>
+                <span>
+                  {policies.length === 1 ? "Document" : "Documents"}
+                </span>
+              </div>
+              <div className="policy-panel-stat">
+                <strong>{ethics.length}</strong>
+                <span>Ethics Norms</span>
+              </div>
+              <div className="policy-panel-stat">
+                <strong>{iprAreas.length}</strong>
+                <span>IPR Pillars</span>
+              </div>
+            </div>
+
+            <p className="policy-hero-panel-note">
+              Clear institutional protocols spanning zero-plagiarism norms,
+              faculty seed grants, patent protection, technology transfer, and
+              R&amp;D governance accountability.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -180,37 +275,60 @@ const ResearchPolicy = () => {
         <div className="research-policy-container">
           {/* ================= Introduction Box ================= */}
           <div className="research-policy-introduction">
-            <span className="policy-section-eyebrow">POLICY FRAMEWORK</span>
-            <h2>Fostering Ethical &amp; Impactful Research</h2>
-            <p>
-              The Research Policy of IMS Engineering College establishes a
-              structured foundation for cultivating innovation,
-              interdisciplinary collaboration, industrial consultancy,
-              peer-reviewed publications, patents, and socially relevant
-              research.
-            </p>
-            <p>
-              These guidelines empower faculty members, scholars, and students
-              to pursue transparent, ethical, and sustainable research aligned
-              with statutory standards and global academic benchmarks.
-            </p>
-            <div className="policy-intro-chips">
-              <span>
-                <FaCheckCircle /> Zero-Plagiarism Mandate
-              </span>
-              <span>
-                <FaCheckCircle /> Institutional Seed Grants
-              </span>
-              <span>
-                <FaCheckCircle /> IPR &amp; Patent Support
-              </span>
-            </div>
+            <Row className="align-items-center g-4">
+              <Col lg={8}>
+                <span className="policy-section-eyebrow">
+                  01 • POLICY FRAMEWORK
+                </span>
+                <h2>Fostering Ethical &amp; Impactful Research</h2>
+                <p>
+                  The Research Policy of IMS Engineering College establishes a
+                  structured foundation for cultivating innovation,
+                  interdisciplinary collaboration, industrial consultancy,
+                  peer-reviewed publications, patents, and socially relevant
+                  research.
+                </p>
+                <p>
+                  These guidelines empower faculty members, scholars, and
+                  students to pursue transparent, ethical, and sustainable
+                  research aligned with statutory standards and global academic
+                  benchmarks.
+                </p>
+                <div className="policy-intro-chips">
+                  <span>
+                    <FaCheckCircle /> Zero-Plagiarism Mandate
+                  </span>
+                  <span>
+                    <FaCheckCircle /> Institutional Seed Grants
+                  </span>
+                  <span>
+                    <FaCheckCircle /> IPR &amp; Patent Support
+                  </span>
+                </div>
+              </Col>
+
+              <Col lg={4}>
+                <div className="policy-highlight-box">
+                  <div className="policy-highlight-icon">
+                    <FaShieldAlt />
+                  </div>
+                  <h3>Academic Integrity</h3>
+                  <p>
+                    Structured institutional governance safeguards ethical
+                    inquiry, responsible data stewardship, and equitable IPR
+                    commercialization for inventors.
+                  </p>
+                </div>
+              </Col>
+            </Row>
           </div>
 
           {/* ================= Objectives ================= */}
-          <section className="research-policy-section">
+          <section className="research-policy-section" id="policy-objectives">
             <div className="policy-section-header">
-              <span className="policy-section-eyebrow">CORE OBJECTIVES</span>
+              <span className="policy-section-eyebrow">
+                02 • CORE OBJECTIVES
+              </span>
               <h2>Research Policy Objectives</h2>
             </div>
             <Row className="g-3">
@@ -235,7 +353,7 @@ const ResearchPolicy = () => {
           <section className="research-policy-section">
             <div className="policy-section-header">
               <span className="policy-section-eyebrow">
-                INSTITUTIONAL SUPPORT
+                03 • INSTITUTIONAL SUPPORT
               </span>
               <h2>Key Features &amp; Highlights</h2>
             </div>
@@ -258,9 +376,11 @@ const ResearchPolicy = () => {
           </section>
 
           {/* ================= Ethical Research Practices ================= */}
-          <section className="research-policy-section">
+          <section className="research-policy-section" id="policy-ethics">
             <div className="policy-section-header">
-              <span className="policy-section-eyebrow">ETHICAL STANDARDS</span>
+              <span className="policy-section-eyebrow">
+                04 • ETHICAL STANDARDS
+              </span>
               <h2>Ethical Research Practices</h2>
             </div>
             <Row className="align-items-center g-4">
@@ -299,7 +419,7 @@ const ResearchPolicy = () => {
           <section className="research-policy-section">
             <div className="policy-section-header">
               <span className="policy-section-eyebrow">
-                INTELLECTUAL PROPERTY
+                05 • INTELLECTUAL PROPERTY
               </span>
               <h2>Intellectual Property Rights (IPR)</h2>
             </div>
@@ -322,7 +442,7 @@ const ResearchPolicy = () => {
           <section className="research-policy-section">
             <div className="policy-section-header">
               <span className="policy-section-eyebrow">
-                GOVERNANCE STRUCTURE
+                06 • GOVERNANCE STRUCTURE
               </span>
               <h2>Roles &amp; Responsibilities</h2>
             </div>
@@ -347,20 +467,41 @@ const ResearchPolicy = () => {
           </section>
 
           {/* ================= Downloads / Policy Documents ================= */}
-          <section className="research-policy-section">
+          <section className="research-policy-section" id="policy-documents">
             <div className="policy-docs-head">
               <div className="policy-section-header mb-0">
                 <span className="policy-section-eyebrow">
-                  OFFICIAL DOCUMENTS
+                  07 • OFFICIAL DOCUMENTS
                 </span>
                 <h2>Policy Documents &amp; Downloads</h2>
               </div>
+
               {!loadingPolicies && !policyError && (
-                <span className="policy-docs-count">
-                  <FaFilePdf />
-                  <strong>{policies.length}</strong> Active{" "}
-                  {policies.length === 1 ? "Document" : "Documents"}
-                </span>
+                <div className="policy-head-controls">
+                  {policies.length > 1 && (
+                    <label className="policy-sort-control">
+                      <span>Sort</span>
+                      <select
+                        className="policy-sort-select"
+                        aria-label="Sort policy documents"
+                        value={docSort}
+                        onChange={(e) => setDocSort(e.target.value)}
+                      >
+                        <option value="default">Default Order</option>
+                        <option value="title-asc">Title: A to Z</option>
+                        <option value="title-desc">Title: Z to A</option>
+                      </select>
+                    </label>
+                  )}
+
+                  <span className="policy-docs-count">
+                    <FaFilePdf />
+                    <span>
+                      Showing <strong>{filteredPolicies.length}</strong> of{" "}
+                      {policies.length}
+                    </span>
+                  </span>
+                </div>
               )}
             </div>
 
@@ -368,6 +509,29 @@ const ResearchPolicy = () => {
               Preview or download the official institutional research policies,
               IPR guidelines, plagiarism norms, and research ethics framework.
             </p>
+
+            {!loadingPolicies && !policyError && policies.length > 0 && (
+              <div className="policy-search-box">
+                <FaSearch className="policy-search-icon" />
+                <input
+                  type="text"
+                  placeholder="Search policy documents by title or guideline..."
+                  aria-label="Search policy documents"
+                  value={docSearch}
+                  onChange={(e) => setDocSearch(e.target.value)}
+                />
+                {docSearch && (
+                  <button
+                    type="button"
+                    className="policy-search-clear-btn"
+                    onClick={() => setDocSearch("")}
+                    aria-label="Clear policy search"
+                  >
+                    <FaTimes />
+                  </button>
+                )}
+              </div>
+            )}
 
             {loadingPolicies && (
               <div className="policy-loading-box">
@@ -377,7 +541,7 @@ const ResearchPolicy = () => {
             )}
 
             {!loadingPolicies && policyError && (
-              <div className="policy-error-box">
+              <div className="policy-error-box" role="alert">
                 <div className="policy-error-msg">
                   <FaExclamationCircle />
                   <span>{policyError}</span>
@@ -387,99 +551,159 @@ const ResearchPolicy = () => {
                   className="policy-retry-btn"
                   onClick={fetchPolicies}
                 >
-                  <FaSyncAlt /> Retry
+                  <FaSyncAlt />
+                  <span>Retry</span>
                 </button>
               </div>
             )}
 
-            {!loadingPolicies && !policyError && policies.length > 0 && (
-              <div className="policy-table-container">
-                <table className="policy-table">
-                  <thead>
-                    <tr>
-                      <th className="text-center" style={{ width: "70px" }}>
-                        S.N.
-                      </th>
-                      <th>Document Title</th>
-                      <th className="text-center" style={{ width: "110px" }}>
-                        Format
-                      </th>
-                      <th className="text-center" style={{ width: "310px" }}>
-                        Actions
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {policies.map((policy, index) => {
-                      const hasPdf = Boolean(
-                        policy.pdfUrl && policy.pdfUrl.trim()
-                      );
-                      return (
-                        <tr key={policy._id || index}>
-                          <td className="text-center policy-sn-cell">
-                            {String(index + 1).padStart(2, "0")}
-                          </td>
-                          <td>
-                            <div className="policy-doc-title">
-                              <FaFilePdf />
-                              <span>{policy.title}</span>
-                            </div>
-                          </td>
-                          <td className="text-center">
-                            <span className="policy-badge">PDF</span>
-                          </td>
-                          <td className="text-center">
-                            {hasPdf ? (
-                              <div className="policy-row-actions">
-                                <button
-                                  type="button"
-                                  className="policy-preview-btn"
-                                  onClick={() => setPreviewPolicy(policy)}
-                                >
-                                  <FaEye /> Preview
-                                </button>
-                                <a
-                                  href={policy.pdfUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="policy-open-btn"
-                                >
-                                  <FaExternalLinkAlt /> Open
-                                </a>
-                                <a
-                                  href={policy.pdfUrl}
-                                  download
-                                  className="policy-pdf-btn"
-                                >
-                                  <FaDownload /> Download
-                                </a>
+            {!loadingPolicies &&
+              !policyError &&
+              filteredPolicies.length > 0 && (
+                <div className="policy-table-container">
+                  <table className="policy-table">
+                    <thead>
+                      <tr>
+                        <th className="text-center" style={{ width: "70px" }}>
+                          S.N.
+                        </th>
+                        <th>Document Title</th>
+                        <th className="text-center" style={{ width: "110px" }}>
+                          Format
+                        </th>
+                        <th className="text-center" style={{ width: "320px" }}>
+                          Actions
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredPolicies.map((policy, index) => {
+                        const hasPdf = Boolean(
+                          policy.pdfUrl && policy.pdfUrl.trim()
+                        );
+                        return (
+                          <tr key={policy._id || index}>
+                            <td className="text-center policy-sn-cell">
+                              {String(index + 1).padStart(2, "0")}
+                            </td>
+                            <td>
+                              <div className="policy-doc-title">
+                                <FaFilePdf />
+                                <span>{policy.title}</span>
                               </div>
-                            ) : (
-                              <span className="text-muted small">
-                                Unavailable
-                              </span>
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            )}
-
-            {!loadingPolicies && !policyError && policies.length === 0 && (
-              <div className="policy-empty-box">
-                <div className="policy-empty-icon">
-                  <FaFilePdf />
+                            </td>
+                            <td className="text-center">
+                              <span className="policy-badge">PDF</span>
+                            </td>
+                            <td className="text-center">
+                              {hasPdf ? (
+                                <div className="policy-row-actions">
+                                  <button
+                                    type="button"
+                                    className="policy-preview-btn"
+                                    onClick={() => setPreviewPolicy(policy)}
+                                  >
+                                    <FaEye />
+                                    <span>Preview</span>
+                                  </button>
+                                  <a
+                                    href={policy.pdfUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="policy-open-btn"
+                                  >
+                                    <FaExternalLinkAlt />
+                                    <span>Open</span>
+                                  </a>
+                                  <a
+                                    href={policy.pdfUrl}
+                                    download
+                                    className="policy-pdf-btn"
+                                  >
+                                    <FaDownload />
+                                    <span>Download</span>
+                                  </a>
+                                </div>
+                              ) : (
+                                <span className="text-muted small">
+                                  Unavailable
+                                </span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
                 </div>
-                <h5>No Policy Documents Available</h5>
-                <p>
-                  Official research policy documents will be published here as
-                  they become available.
-                </p>
-              </div>
-            )}
+              )}
+
+            {!loadingPolicies &&
+              !policyError &&
+              filteredPolicies.length === 0 && (
+                <div className="policy-empty-box">
+                  <div className="policy-empty-icon">
+                    <FaFilePdf />
+                  </div>
+                  <h5>
+                    {policies.length === 0
+                      ? "No Policy Documents Available"
+                      : "No Matching Policy Documents Found"}
+                  </h5>
+                  <p>
+                    {policies.length === 0
+                      ? "Official research policy documents will be published here as they become available."
+                      : "Try adjusting or clearing your search query."}
+                  </p>
+                  {docSearch && (
+                    <button
+                      type="button"
+                      className="policy-retry-btn policy-empty-reset"
+                      onClick={() => setDocSearch("")}
+                    >
+                      Clear Search
+                    </button>
+                  )}
+                </div>
+              )}
+          </section>
+
+          {/* ================= Bottom Research CTA Banner ================= */}
+          <section className="policy-cta-banner">
+            <div className="policy-cta-copy">
+              <span className="policy-cta-badge">IMSEC RESEARCH PORTAL</span>
+              <h3>Explore Institutional Research &amp; IPR Outputs</h3>
+              <p>
+                Review faculty journal publications, granted patents,
+                conference proceedings, and faculty development programs across
+                IMSEC departments.
+              </p>
+            </div>
+
+            <div className="policy-cta-actions">
+              <Link
+                to="/Research/ResearchPublications"
+                className="policy-cta-btn is-gold"
+              >
+                <span>Publications</span>
+                <FaArrowRight />
+              </Link>
+              <Link
+                to="/Research/Patents"
+                className="policy-cta-btn is-outline"
+              >
+                <span>Patents</span>
+              </Link>
+              <Link
+                to="/Research/FacultyDevelopmentPrograms"
+                className="policy-cta-btn is-outline"
+              >
+                <span>FDPs</span>
+              </Link>
+              <Link to="/Research/About" className="policy-cta-btn is-outline">
+                <span>Research @ IMSEC</span>
+              </Link>
+            </div>
           </section>
         </div>
       </section>
@@ -505,6 +729,7 @@ const ResearchPolicy = () => {
               src={previewPolicy.pdfUrl}
               title={previewPolicy.title || "Research Policy PDF Preview"}
               className="policy-pdf-frame"
+              loading="lazy"
             />
           )}
         </Modal.Body>
@@ -518,14 +743,16 @@ const ResearchPolicy = () => {
                 rel="noopener noreferrer"
                 className="policy-open-btn"
               >
-                <FaExternalLinkAlt /> Open in New Tab
+                <FaExternalLinkAlt />
+                <span>Open in New Tab</span>
               </a>
               <a
                 href={previewPolicy.pdfUrl}
                 download
                 className="policy-pdf-btn"
               >
-                <FaDownload /> Download PDF
+                <FaDownload />
+                <span>Download PDF</span>
               </a>
             </>
           )}

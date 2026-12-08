@@ -5,14 +5,27 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 .circularNoticePage {
+  --ntc-navy: #002147;
+  --ntc-navy-dark: #001530;
+  --ntc-gold: #fdb913;
+  --ntc-bg: #f4f7fb;
+
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-  padding: 0 0 60px;
-  background: #f8fafc;
-  font-family: "Poppins", "Segoe UI", sans-serif;
-  color: #172033;
+  padding: 28px 0 64px;
+  background: var(--ntc-bg);
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #0f172a;
   box-sizing: border-box;
+}
+
+.circularNoticePage a:focus-visible,
+.circularNoticePage button:focus-visible,
+.circularNoticePage select:focus-visible,
+.circularNoticePage input:focus-visible {
+  outline: 2px solid var(--ntc-gold);
+  outline-offset: 2px;
 }
 
 .circularNoticePage * {
@@ -26,41 +39,42 @@
 }
 
 /* =========================================================
-   HERO (Rounded Navy #002147 + Gold Accent, 90% Width)
+   HERO (Solid Navy #002147 + 2-Col Snapshot Panel, 90% Width)
 ========================================================= */
 
 .circularNoticePage .notice-hero {
+  position: relative;
   width: 90%;
   max-width: 90%;
-  margin: 28px auto 28px;
-  padding: 42px 32px;
+  margin: 0 auto 26px;
+  padding: 44px 42px;
   background: #002147;
-  border-bottom: 3px solid #fdb913;
-  border-radius: 16px;
-  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
+  background-image: none;
+  border-bottom: 4px solid #fdb913;
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0, 33, 71, 0.16);
   color: #ffffff;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+  overflow: hidden;
+}
+
+.circularNoticePage .notice-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 36px;
+  align-items: center;
 }
 
 .circularNoticePage .noticeHeroContainer {
-  width: 100%;
-  max-width: 860px;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+  text-align: left;
 }
 
 .circularNoticePage .noticeEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 0 auto 14px auto !important;
+  margin-bottom: 14px;
   padding: 6px 16px;
   color: #fdb913;
   background: rgba(253, 185, 19, 0.14);
@@ -68,7 +82,7 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 
@@ -81,50 +95,154 @@
 }
 
 .circularNoticePage .notice-hero h1 {
-  margin: 0 auto 10px;
+  margin: 0 0 8px;
   padding: 0;
   color: #ffffff;
-  font-size: clamp(1.95rem, 3.8vw, 2.7rem);
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.4px;
-  text-align: center !important;
-  width: 100%;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
-.circularNoticePage .notice-hero p {
-  max-width: 720px;
-  margin: 0 auto !important;
+.circularNoticePage .notice-hero-subtitle {
+  margin: 0 0 12px;
+  color: #fdb913;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.circularNoticePage .notice-hero-lead {
+  max-width: 680px;
+  margin: 0 0 24px;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 16px;
-  line-height: 1.75;
-  text-align: center !important;
+  font-size: 16.5px;
+  line-height: 1.78;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.circularNoticePage .noticeHeroMeta {
+.circularNoticePage .notice-hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
 }
 
-.circularNoticePage .noticeHeroMeta span {
+.circularNoticePage .notice-hero-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 13px;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 13.8px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.circularNoticePage .noticeHeroMeta svg,
-.circularNoticePage .noticeHeroMeta strong {
+.circularNoticePage .notice-hero-btn.is-primary {
+  background: #fdb913;
+  color: #001530;
+  box-shadow: 0 8px 20px rgba(253, 185, 19, 0.24);
+}
+
+.circularNoticePage .notice-hero-btn.is-primary:hover {
+  background: #ffd04f;
+  color: #001530;
+  transform: translateY(-2px);
+}
+
+.circularNoticePage .notice-hero-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.circularNoticePage .notice-hero-btn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fdb913;
   color: #fdb913;
+  transform: translateY(-2px);
+}
+
+/* Right Glass Noticeboard Snapshot Panel */
+.circularNoticePage .notice-hero-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.circularNoticePage .notice-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #ffffff;
+}
+
+.circularNoticePage .notice-hero-panel-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: #fdb913;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.circularNoticePage .notice-hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.circularNoticePage .notice-panel-stat {
+  background: rgba(0, 19, 44, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.circularNoticePage .notice-panel-stat strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #fdb913;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.circularNoticePage .notice-panel-stat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.circularNoticePage .notice-hero-panel-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* =========================================================
@@ -333,67 +451,156 @@
 }
 
 /* =========================================================
-   NOTICE CARD
+   NOTICE TABLE
 ========================================================= */
 
-.circularNoticePage .notice-card {
-  position: relative;
-  display: flex;
-  gap: 18px;
+.circularNoticePage .notice-table-card {
   background: #ffffff;
-  padding: 22px 24px;
-  border-radius: 16px;
   border: 1px solid #e2e8f0;
   border-top: 3px solid #002147;
+  border-radius: 16px;
   box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
-  height: 100%;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  overflow: hidden;
 }
 
-.circularNoticePage .notice-card.is-important {
-  border-top-color: #fdb913;
-  background: linear-gradient(180deg, #fffdf7 0%, #ffffff 42%);
+.circularNoticePage .notice-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
-.circularNoticePage .notice-card:hover {
-  transform: translateY(-3px);
-  border-color: #cbd5e1;
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.1);
+.circularNoticePage .notice-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  text-align: left;
 }
 
-.circularNoticePage .notice-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+.circularNoticePage .notice-table thead {
+  background: #002147;
+  color: #ffffff;
+  border-bottom: 3px solid #fdb913;
+}
+
+.circularNoticePage .notice-table th {
+  padding: 15px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #fdb913;
+  white-space: nowrap;
+}
+
+.circularNoticePage .notice-table tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 0.2s ease;
+}
+
+.circularNoticePage .notice-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.circularNoticePage .notice-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.circularNoticePage .notice-table tbody tr.is-important {
+  background: #fffdf5;
+  box-shadow: inset 4px 0 0 #fdb913;
+}
+
+.circularNoticePage .notice-table tbody tr.is-important:hover {
+  background: #fef9e7;
+}
+
+.circularNoticePage .notice-table td {
+  padding: 16px 18px;
+  vertical-align: middle;
+  font-size: 14px;
+  color: #334155;
+}
+
+.circularNoticePage .notice-table .col-sno {
+  width: 74px;
+  text-align: center;
+}
+
+.circularNoticePage .notice-table .col-category {
+  width: 150px;
+  white-space: nowrap;
+}
+
+.circularNoticePage .notice-table .col-date {
+  width: 155px;
+  white-space: nowrap;
+}
+
+.circularNoticePage .notice-table .col-actions {
+  width: 280px;
+  white-space: nowrap;
+}
+
+.circularNoticePage .notice-sno-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
   background: #eaf3fb;
   color: #002147;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 19px;
-  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 800;
 }
 
-.circularNoticePage .notice-card.is-important .notice-icon {
+.circularNoticePage .notice-table-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.circularNoticePage .notice-row-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #eaf3fb;
+  color: #002147;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.circularNoticePage tr.is-important .notice-row-icon {
   background: #fffbeb;
   border: 1px solid #fde68a;
   color: #b45309;
 }
 
-.circularNoticePage .notice-content {
-  width: 100%;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.circularNoticePage .notice-card-badges {
+.circularNoticePage .notice-table-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 10px;
+}
+
+.circularNoticePage .notice-table-heading h4 {
+  color: #002147;
+  font-weight: 700;
+  font-size: 15.5px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.circularNoticePage .notice-table-desc {
+  color: #475569;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 4px 0 0;
 }
 
 .circularNoticePage .notice-category {
@@ -404,7 +611,7 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.7px;
   text-transform: uppercase;
 }
 
@@ -412,66 +619,49 @@
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: #dc2626;
-  padding: 4px 11px;
+  padding: 2px 9px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-}
-
-.circularNoticePage .notice-content h4 {
-  color: #002147;
-  font-weight: 700;
-  font-size: 18px;
-  margin-bottom: 8px;
-  line-height: 1.4;
-  word-break: break-word;
-}
-
-.circularNoticePage .notice-content p {
-  color: #475569;
-  font-size: 15px;
-  line-height: 1.75;
-  margin-bottom: 12px;
-  word-break: break-word;
-  text-align: justify !important;
-  text-justify: inter-word;
+  gap: 4px;
 }
 
 .circularNoticePage .notice-date {
-  color: #64748b;
+  color: #475569;
   font-size: 13px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   font-weight: 600;
-  margin-bottom: 16px;
 }
 
 .circularNoticePage .notice-date svg {
   color: #b45309;
 }
 
+.circularNoticePage .notice-na {
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .circularNoticePage .notice-buttons {
   display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid #edf2f7;
+  gap: 7px;
+  flex-wrap: nowrap;
 }
 
 .circularNoticePage .notice-buttons .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 5px;
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 8px 15px;
-  border-radius: 9px !important;
+  padding: 7px 12px;
+  border-radius: 8px !important;
   text-decoration: none;
   transition: all 0.2s ease;
 }
@@ -513,6 +703,73 @@
   border-color: #002147;
   color: #ffffff;
   transform: translateY(-1px);
+}
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.circularNoticePage .notice-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.circularNoticePage .notice-pagination-info {
+  font-size: 13.5px;
+  color: #475569;
+}
+
+.circularNoticePage .notice-pagination-info strong {
+  color: #002147;
+}
+
+.circularNoticePage .notice-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.circularNoticePage .notice-page-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #002147;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.circularNoticePage .notice-page-btn:hover:not(:disabled) {
+  background: #eaf3fb;
+  border-color: #002147;
+}
+
+.circularNoticePage .notice-page-btn.is-active {
+  background: #002147;
+  border-color: #002147;
+  color: #fdb913;
+}
+
+.circularNoticePage .notice-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.circularNoticePage .notice-page-ellipsis {
+  padding: 0 4px;
+  color: #64748b;
+  font-weight: 700;
 }
 
 /* =========================================================
@@ -755,19 +1012,34 @@
    RESPONSIVE
 ========================================================= */
 
+@media (max-width: 1100px) {
+  .circularNoticePage .notice-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
 @media (max-width: 992px) {
   .circularNoticePage .notice-hero,
   .circularNoticePage .circularNoticeContainer {
     width: 92%;
     max-width: 92%;
   }
+
+  .circularNoticePage .notice-hero {
+    padding: 36px 26px;
+  }
 }
 
 @media (max-width: 768px) {
+  .circularNoticePage {
+    padding: 18px 0 48px;
+  }
+
   .circularNoticePage .notice-hero {
     width: 94%;
     max-width: 94%;
-    margin: 18px auto 20px;
+    margin: 0 auto 20px;
     padding: 28px 18px;
     border-radius: 14px;
   }
@@ -777,35 +1049,19 @@
     max-width: 94%;
   }
 
-  .circularNoticePage .notice-hero h1 {
-    font-size: 1.75rem;
-  }
-
-  .circularNoticePage .notice-hero p {
-    font-size: 14px;
+  .circularNoticePage .notice-hero-subtitle,
+  .circularNoticePage .notice-hero-lead {
+    font-size: 15.5px;
+    line-height: 1.72;
   }
 
   .circularNoticePage .search-section {
     padding: 14px;
   }
 
-  .circularNoticePage .notice-card {
-    padding: 18px;
-    gap: 14px;
-  }
-
-  .circularNoticePage .notice-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
-  }
-
-  .circularNoticePage .notice-content h4 {
-    font-size: 16px;
-  }
-
-  .circularNoticePage .notice-buttons .btn {
-    flex: 1;
+  .circularNoticePage .notice-table th,
+  .circularNoticePage .notice-table td {
+    padding: 13px 14px;
   }
 
   .circularNoticePage .notice-cta {
@@ -820,8 +1076,8 @@
     max-width: calc(100% - 24px);
   }
 
-  .circularNoticePage .notice-card {
-    flex-direction: column;
+  .circularNoticePage .notice-hero-panel-stats {
+    gap: 8px;
   }
 }
 
@@ -830,13 +1086,8 @@
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .circularNoticePage .notice-card,
-  .circularNoticePage .notice-category-pill,
-  .circularNoticePage .notice-buttons .btn,
-  .circularNoticePage .noticeRetryBtn,
-  .circularNoticePage .search-box,
-  .notice-pdf-modal .notice-pdf-modal-close {
-    transition: none;
-    transform: none;
+  .circularNoticePage * {
+    transition: none !important;
+    animation: none !important;
   }
 }

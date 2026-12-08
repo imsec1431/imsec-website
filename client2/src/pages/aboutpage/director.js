@@ -4,7 +4,11 @@ import { Link } from "react-router-dom";
 import {
   FaArrowRight,
   FaAward,
+  FaBookOpen,
+  FaBriefcase,
+  FaCheckCircle,
   FaExclamationCircle,
+  FaFlask,
   FaGlobe,
   FaGraduationCap,
   FaHandshake,
@@ -18,6 +22,29 @@ import {
 
 import { getDirector } from "../../services/directorService";
 import "./directorPage.css";
+
+const DIRECTOR_FOCUS_PILLARS = [
+  {
+    icon: <FaBookOpen />,
+    label: "Outcome-Based Education",
+    sub: "Structured technical curriculum",
+  },
+  {
+    icon: <FaFlask />,
+    label: "Research & Innovation",
+    sub: "Interdisciplinary labs & patents",
+  },
+  {
+    icon: <FaBriefcase />,
+    label: "Industry Readiness",
+    sub: "Corporate mentorship & placements",
+  },
+  {
+    icon: <FaUsers />,
+    label: "Holistic Growth",
+    sub: "Ethics, leadership & campus life",
+  },
+];
 
 const GUIDING_PRINCIPLES = [
   {
@@ -56,6 +83,13 @@ const GUIDING_PRINCIPLES = [
     description:
       "Inspiring confident, socially responsible engineers and leaders of tomorrow.",
   },
+];
+
+const MESSAGE_FOCUS_TAGS = [
+  "Outcome-Based Education",
+  "Industry Partnerships",
+  "Research & Patents",
+  "Holistic Mentorship",
 ];
 
 const safeHref = (url) => {
@@ -209,6 +243,22 @@ const DirectorMessage = () => {
             </div>
           )}
 
+          {/* Academic Focus Strip */}
+          <section
+            className="dm-focus-strip"
+            aria-label="Academic leadership priorities"
+          >
+            {DIRECTOR_FOCUS_PILLARS.map((pillar) => (
+              <div className="dm-focus-card" key={pillar.label}>
+                <div className="dm-focus-icon">{pillar.icon}</div>
+                <div>
+                  <span className="dm-focus-title">{pillar.label}</span>
+                  <span className="dm-focus-sub">{pillar.sub}</span>
+                </div>
+              </div>
+            ))}
+          </section>
+
           {/* Profile & Message Section */}
           <section className="dm-section-card">
             <div className="dm-profile-grid">
@@ -237,7 +287,7 @@ const DirectorMessage = () => {
 
                 <div className="dm-badge-strip">
                   <FaAward />
-                  <span>Director, IMS Engineering College</span>
+                  <span>Academic Leadership • IMS Engineering College</span>
                 </div>
 
                 {linkedinUrl && (
@@ -276,9 +326,12 @@ const DirectorMessage = () => {
                   {renderMessage(director?.message)}
                 </div>
 
-                <div className="dm-signature">
-                  <strong>{directorName}</strong>
-                  <span>Director, IMS Engineering College</span>
+                <div className="dm-focus-tags">
+                  {MESSAGE_FOCUS_TAGS.map((tag) => (
+                    <span key={tag} className="dm-focus-tag">
+                      <FaCheckCircle /> {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
@@ -296,9 +349,14 @@ const DirectorMessage = () => {
             </div>
 
             <div className="dm-principles-grid">
-              {GUIDING_PRINCIPLES.map((item) => (
+              {GUIDING_PRINCIPLES.map((item, index) => (
                 <article className="dm-principle-card" key={item.title}>
-                  <div className="dm-principle-icon">{item.icon}</div>
+                  <div className="dm-principle-top">
+                    <div className="dm-principle-icon">{item.icon}</div>
+                    <span className="dm-principle-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                 </article>
@@ -333,6 +391,9 @@ const DirectorMessage = () => {
               <Link to="/Admissions/ApplyforAdmission" className="dm-cta-btn">
                 <span>Apply for Admission</span>
                 <FaArrowRight />
+              </Link>
+              <Link to="/about/vision-mission" className="dm-cta-btn-outline">
+                <span>Vision &amp; Mission</span>
               </Link>
               <Link to="/about/aboutimsec" className="dm-cta-btn-outline">
                 <span>About IMSEC</span>

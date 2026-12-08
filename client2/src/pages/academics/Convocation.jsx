@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
   FaExternalLinkAlt,
   FaFacebookF,
   FaGraduationCap,
@@ -123,41 +125,102 @@ const Convocation = () => {
     );
   };
 
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
-    <div className="convocationPage">
+    <main className="convocationPage">
       {/* ==========================================
-          Hero (90% WIDTH)
+          Hero (Solid #002147 + 2-Col Convocation Snapshot, 90% WIDTH)
       ========================================== */}
       <section className="convocationHero">
-        <div className="convocationHeroContainer text-center">
-          <span className="convocationEyebrow">ACADEMICS</span>
+        <div className="conv-hero-grid">
+          <div className="convocationHeroContainer">
+            <span className="convocationEyebrow">
+              ACADEMICS • ANNUAL CONVOCATION
+            </span>
 
-          <h1 className="text-center">Convocation</h1>
+            <h1>Convocation</h1>
 
-          <p className="text-center">
-            Celebrating academic excellence, graduating scholars, and proud
-            milestones at IMSEC.
-          </p>
+            <p className="conv-hero-subtitle">
+              Celebrating Graduating Scholars, Academic Distinction &amp;
+              Milestones
+            </p>
 
-          {convocations.length > 0 && (
-            <div className="convocationHeroMeta">
-              <span>
-                <FaGraduationCap aria-hidden="true" />
-                <strong>{convocations.length}</strong>{" "}
-                {convocations.length === 1 ? "Edition" : "Editions"} Featured
-              </span>
-              {priorityConvocation?.year && (
-                <span>
-                  Latest Convocation:{" "}
-                  <strong>{priorityConvocation.year}</strong>
-                </span>
-              )}
+            <p className="conv-hero-lead">
+              Honoring the dedication of graduating scholars, academic rank
+              holders, and proud institutional milestones celebrated during IMS
+              Engineering College&apos;s annual convocation ceremonies.
+            </p>
+
+            <div className="conv-hero-actions">
+              <button
+                type="button"
+                className="conv-hero-btn is-primary"
+                onClick={() => scrollToSection("convocation-content-section")}
+              >
+                <span>Convocation Highlights</span>
+                <FaArrowRight />
+              </button>
+              <button
+                type="button"
+                className="conv-hero-btn is-secondary"
+                onClick={() => scrollToSection("convocation-archive-section")}
+              >
+                <span>Previous Editions</span>
+              </button>
+              <Link
+                to="/Academics/courses"
+                className="conv-hero-btn is-secondary"
+              >
+                <span>Offered Courses</span>
+              </Link>
+              <Link
+                to="/Academics/AcademicCalendar"
+                className="conv-hero-btn is-secondary"
+              >
+                <span>Academic Calendar</span>
+              </Link>
             </div>
-          )}
+          </div>
+
+          <aside
+            className="conv-hero-panel"
+            aria-label="Convocation Overview Snapshot"
+          >
+            <div className="conv-hero-panel-head">
+              <span>CONVOCATION SNAPSHOT</span>
+              <span className="conv-hero-panel-pill">ANNUAL CEREMONY</span>
+            </div>
+
+            <div className="conv-hero-panel-stats">
+              <div className="conv-panel-stat">
+                <strong>{convocations.length}</strong>
+                <span>Editions</span>
+              </div>
+              <div className="conv-panel-stat">
+                <strong>{priorityConvocation?.year || "—"}</strong>
+                <span>Latest Year</span>
+              </div>
+              <div className="conv-panel-stat">
+                <strong>{previousConvocations.length}</strong>
+                <span>Archived</span>
+              </div>
+            </div>
+
+            <p className="conv-hero-panel-note">
+              Explore featured convocation ceremony highlights, official event
+              photographs, and historical editions archived below.
+            </p>
+          </aside>
         </div>
       </section>
 
-      <div className="convocationContainer">
+      <div className="convocationContainer" id="convocation-content-section">
         <div className="convocationContent">
           {/* Loading */}
           {loading && (
@@ -265,7 +328,10 @@ const Convocation = () => {
 
               {/* Previous Convocations */}
               {previousConvocations.length > 0 && (
-                <section className="convocationArchiveSection">
+                <section
+                  className="convocationArchiveSection"
+                  id="convocation-archive-section"
+                >
                   <div className="convocationArchiveTop">
                     <div>
                       <span className="convocationSectionEyebrow">ARCHIVE</span>
@@ -366,7 +432,7 @@ const Convocation = () => {
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

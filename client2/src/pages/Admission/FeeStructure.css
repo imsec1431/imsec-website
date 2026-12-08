@@ -8,7 +8,7 @@
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-  background: #f8fafc;
+  background: #f4f7fb;
   color: #172033;
   font-family: "Poppins", "Segoe UI", sans-serif;
   box-sizing: border-box;
@@ -44,43 +44,42 @@
   overflow: hidden;
   color: #ffffff;
   background: #002147;
-  border-radius: 16px;
-  border-bottom: 3px solid #fdb913;
-  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.14);
-  padding: 42px 38px;
+  background-image: none;
+  border-radius: 18px;
+  border-bottom: 4px solid #fdb913;
+  box-shadow: 0 14px 34px rgba(0, 33, 71, 0.16);
+  padding: 44px 42px;
 }
 
 .publicFeeHeroContainer {
+  position: relative;
+  z-index: 1;
   width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(260px, 0.72fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 36px;
   align-items: center;
 }
 
 .publicFeeHeroContent {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  min-width: 0;
+  text-align: left;
 }
 
 .publicFeeEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
-  padding: 6px 15px;
+  margin-bottom: 14px;
+  padding: 6px 16px;
   color: #fdb913;
   background: rgba(253, 185, 19, 0.14);
   border: 1px solid rgba(253, 185, 19, 0.45);
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 
@@ -93,98 +92,166 @@
 }
 
 .publicFeeHero h1 {
-  max-width: 760px;
-  margin: 0;
+  margin: 0 0 12px;
   color: #ffffff;
-  font-size: clamp(1.95rem, 3.8vw, 2.75rem);
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.5px;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
 .publicFeeHeroContent > p {
-  max-width: 690px;
-  margin: 12px 0 0;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 16px;
-  line-height: 1.75;
+  max-width: 660px;
+  margin: 0 0 24px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16.5px;
+  line-height: 1.78;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.publicFeeSession {
+.publicFeeHeroActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.publicFeeHeroBtn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-  padding: 7px 14px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 9px;
-}
-
-.publicFeeSession span {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-}
-
-.publicFeeSession strong {
-  color: #fdb913;
-  font-size: 15px;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
   font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.publicFeeHeroBtn.is-primary {
+  background: #fdb913;
+  color: #001530;
+  box-shadow: 0 8px 20px rgba(253, 185, 19, 0.25);
+}
+
+.publicFeeHeroBtn.is-primary:hover {
+  background: #ffd04f;
+  color: #001530;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(253, 185, 19, 0.34);
+}
+
+.publicFeeHeroBtn.is-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.publicFeeHeroBtn.is-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fdb913;
+  color: #fdb913;
+  transform: translateY(-2px);
+}
+
+.publicFeeHeroBtn:focus-visible,
+.publicFeeQuickPill:focus-visible,
+.publicFeePrintBtn:focus-visible,
+.publicCourseFilterBtn:focus-visible,
+.publicFeeRetryBtn:focus-visible {
+  outline: 2px solid #fdb913;
+  outline-offset: 2px;
 }
 
 /* =========================================================
-   HERO CARD
+   HERO SNAPSHOT PANEL
 ========================================================= */
 
-.publicFeeHeroCard {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  min-height: 165px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 22px 18px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.08);
+.publicFeeHeroPanel {
+  background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 14px;
-}
-
-.publicFeeHeroIcon {
-  display: flex;
-  width: 52px;
-  height: 52px;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 11px;
-  color: #002147;
-  background: #fdb913;
-  border-radius: 50%;
-  font-size: 20px;
-  box-shadow: 0 4px 14px rgba(253, 185, 19, 0.35);
-}
-
-.publicFeeHeroCard > span {
-  margin-bottom: 4px;
-  color: #fdb913;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.publicFeeHeroCard > strong {
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  font-size: 17.5px;
-  font-weight: 700;
 }
 
-.publicFeeHeroCard > small {
-  margin-top: 4px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 13px;
+.publicFeeHeroPanelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #ffffff;
+}
+
+.publicFeeHeroPanelPill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(253, 185, 19, 0.16);
+  border: 1px solid rgba(253, 185, 19, 0.45);
+  color: #fdb913;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.publicFeeHeroPanelStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.publicFeePanelStat {
+  background: rgba(0, 19, 44, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.publicFeePanelStat strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fdb913;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.publicFeePanelStat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.publicFeeHeroPanelNote {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.86);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* =========================================================
@@ -923,26 +990,26 @@
 }
 
 /* =========================================================
-   TABLET
+   TABLET & STACKED HERO
 ========================================================= */
+
+@media (max-width: 1100px) {
+  .publicFeeHeroContainer {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
 
 @media (max-width: 992px) {
   .publicFeeHero {
-    width: calc(100% - 32px);
-    padding: 34px 28px;
+    width: 92%;
+    max-width: 92%;
+    padding: 36px 28px;
   }
 
   .publicFeeContainer {
-    width: calc(100% - 32px);
-  }
-
-  .publicFeeHeroContainer {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .publicFeeHeroCard {
-    min-height: 145px;
+    width: 92%;
+    max-width: 92%;
   }
 
   .publicHostelGrid,
@@ -961,14 +1028,16 @@
 
 @media (max-width: 768px) {
   .publicFeeHero {
-    width: calc(100% - 24px);
+    width: 94%;
+    max-width: 94%;
     margin: 18px auto 22px;
-    padding: 28px 20px;
+    padding: 30px 22px;
     border-radius: 14px;
   }
 
   .publicFeeContainer {
-    width: calc(100% - 24px);
+    width: 94%;
+    max-width: 94%;
   }
 
   .publicFeeHero h1 {
@@ -976,7 +1045,7 @@
   }
 
   .publicFeeHeroContent > p {
-    font-size: 14.5px;
+    font-size: 15.5px;
   }
 
   .publicFeeQuickBar {
@@ -1036,10 +1105,28 @@
 ========================================================= */
 
 @media (max-width: 480px) {
-  .publicFeeSession {
-    align-items: flex-start;
+  .publicFeeHero {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    padding: 26px 18px;
+  }
+
+  .publicFeeContainer {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+  }
+
+  .publicFeeHeroActions {
     flex-direction: column;
-    gap: 3px;
+    align-items: stretch;
+  }
+
+  .publicFeeHeroBtn {
+    width: 100%;
+  }
+
+  .publicFeeHeroPanelStats {
+    grid-template-columns: 1fr;
   }
 
   .publicFeeNotice {
@@ -1075,6 +1162,7 @@
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  .publicFeeHeroBtn,
   .publicFeeQuickPill,
   .publicFeePrintBtn,
   .publicCourseFilterBtn,
@@ -1097,6 +1185,7 @@
     width: 100% !important;
   }
 
+  .publicFeeHeroActions,
   .publicFeeQuickBar,
   .publicCourseFilterBar {
     display: none !important;

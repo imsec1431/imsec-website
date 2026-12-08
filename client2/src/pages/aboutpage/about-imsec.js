@@ -4,7 +4,6 @@ import { Container, Row, Col, Card } from "react-bootstrap";
 import {
   FaGraduationCap,
   FaArrowRight,
-  FaUniversity,
   FaCheckCircle,
   FaExpandAlt,
   FaTimes,
@@ -70,6 +69,13 @@ const AboutImsec = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedFacility]);
 
+  const scrollToSection = (sectionId) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   /* =========================================================
      LOADING
   ========================================================= */
@@ -77,19 +83,49 @@ const AboutImsec = () => {
   if (loading) {
     return (
       <div className="about-imsec-page">
-        <section className="overview-hero">
-          <div className="overview-hero-container">
-            <div className="hero-content">
-              <span className="about-hero-eyebrow">ABOUT THE INSTITUTION</span>
-              <h1>About IMSEC</h1>
+        <section className="overview-hero" aria-labelledby="about-imsec-title">
+          <div className="overview-hero-grid">
+            <div className="overview-hero-content">
+              <span className="about-hero-eyebrow">
+                About IMSEC • Est. 2002
+              </span>
+              <h1 id="about-imsec-title">About IMSEC</h1>
               <p>
                 Discover our legacy of engineering excellence, industry
-                partnerships, innovation ecosystem, and modern campus life.
+                partnerships, innovation ecosystem, and modern campus life in
+                Ghaziabad.
               </p>
             </div>
-            <div className="overview-hero-icon">
-              <FaUniversity />
-            </div>
+
+            <aside
+              className="overview-hero-panel"
+              aria-label="IMSEC Institutional Snapshot"
+            >
+              <div className="overview-hero-panel-head">
+                <span>Institutional Profile</span>
+                <span className="overview-hero-panel-pill">Est. 2002</span>
+              </div>
+
+              <div className="overview-hero-panel-stats">
+                <div className="overview-hero-stat">
+                  <strong>...</strong>
+                  <span>Highlights</span>
+                </div>
+                <div className="overview-hero-stat">
+                  <strong>...</strong>
+                  <span>Strengths</span>
+                </div>
+                <div className="overview-hero-stat">
+                  <strong>...</strong>
+                  <span>Facilities</span>
+                </div>
+              </div>
+
+              <p className="overview-hero-panel-note">
+                AICTE approved and AKTU affiliated institution committed to
+                outcome-based engineering education on NH-09, Ghaziabad.
+              </p>
+            </aside>
           </div>
         </section>
 
@@ -140,37 +176,82 @@ const AboutImsec = () => {
           HERO BANNER
       ===================================================== */}
 
-      <section className="overview-hero">
-        <div className="overview-hero-container">
-          <div className="hero-content">
-            <span className="about-hero-eyebrow">ABOUT THE INSTITUTION</span>
-            <h1>{about.heroTitle}</h1>
+      <section className="overview-hero" aria-labelledby="about-imsec-title">
+        <div className="overview-hero-grid">
+          <div className="overview-hero-content">
+            <span className="about-hero-eyebrow">About IMSEC • Est. 2002</span>
+            <h1 id="about-imsec-title">{about.heroTitle || "About IMSEC"}</h1>
             <p>
               Nurturing technically competent leaders, innovators, and
-              entrepreneurs since 2002 with quality education and strong
-              industry collaborations.
+              entrepreneurs since 2002 with quality engineering education, NAAC
+              accreditation, and strong industry collaborations.
             </p>
-            {/* <p
-              className="text-center"
-              style={{
-                color: "white",
-                margin: 0,
-                textAlign: "center",
-              }}
-            >
-              {about.heroBreadcrumb?.split("/").map((item, index, arr) => (
-                <React.Fragment key={index}>
-                  {item.trim()}
 
-                  {index < arr.length - 1 && <span> / </span>}
-                </React.Fragment>
-              ))}
-            </p> */}
+            <div className="overview-hero-actions">
+              <button
+                type="button"
+                className="overview-hero-btn is-primary"
+                onClick={() => scrollToSection("about-overview-section")}
+              >
+                <span>Institutional Overview</span>
+                <FaArrowRight aria-hidden="true" />
+              </button>
+
+              {highlights.length > 0 && (
+                <button
+                  type="button"
+                  className="overview-hero-btn is-secondary"
+                  onClick={() => scrollToSection("about-highlights-section")}
+                >
+                  Highlights
+                </button>
+              )}
+
+              <Link
+                to="/about/Campus"
+                className="overview-hero-btn is-secondary"
+              >
+                Explore Campus
+              </Link>
+
+              <Link
+                to="/about/Approvals"
+                className="overview-hero-btn is-secondary"
+              >
+                Approvals
+              </Link>
+            </div>
           </div>
 
-          <div className="overview-hero-icon">
-            <FaUniversity />
-          </div>
+          <aside
+            className="overview-hero-panel"
+            aria-label="IMSEC Institutional Snapshot"
+          >
+            <div className="overview-hero-panel-head">
+              <span>Institutional Profile</span>
+              <span className="overview-hero-panel-pill">Est. 2002</span>
+            </div>
+
+            <div className="overview-hero-panel-stats">
+              <div className="overview-hero-stat">
+                <strong>{highlights.length}</strong>
+                <span>Highlights</span>
+              </div>
+              <div className="overview-hero-stat">
+                <strong>{whyChooseItems.length}</strong>
+                <span>Strengths</span>
+              </div>
+              <div className="overview-hero-stat">
+                <strong>{facilities.length}</strong>
+                <span>Facilities</span>
+              </div>
+            </div>
+
+            <p className="overview-hero-panel-note">
+              AICTE approved and AKTU affiliated institution dedicated to
+              outcome-based engineering education on NH-09, Ghaziabad.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -178,7 +259,7 @@ const AboutImsec = () => {
           ABOUT IMSEC
       ===================================================== */}
 
-      <section className="about-section">
+      <section id="about-overview-section" className="about-section">
         <Container>
           <div className="about-intro-card">
             <Row className="align-items-center g-4 g-lg-5">
@@ -230,7 +311,7 @@ const AboutImsec = () => {
       ===================================================== */}
 
       {highlights.length > 0 && (
-        <section className="highlight-section">
+        <section id="about-highlights-section" className="highlight-section">
           <Container>
             <div className="about-section-header text-center mb-4">
               <span className="about-hero-eyebrow">KEY PILLARS</span>
