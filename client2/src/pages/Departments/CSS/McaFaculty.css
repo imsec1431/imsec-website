@@ -1,0 +1,474 @@
+/* =========================================================
+   MCA FACULTY
+   Used only by MCA/Faculty.js. Faculty.css is shared by all
+   departments, so MCA-only styles stay here under .mcaFac
+   Font variables come from src/index.css
+========================================================= */
+
+.mcaFac {
+  --fac-navy: #002147;
+  --fac-gold: #fdb913;
+  --fac-text: #334155;
+  --fac-muted: #5b6b80;
+  --fac-line: #e2e8f0;
+  --fac-tint: #eef3f9;
+
+  container-type: inline-size;
+  color: var(--fac-text);
+}
+
+.mcaFac .facultyHeroContent h2 {
+  font-size: var(--imsec-fs-h1);
+  line-height: 1.2;
+}
+
+.mcaFac .facultyHeroContent p {
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* =========================================================
+   SHARED TEXT
+========================================================= */
+
+.mcaFac-role {
+  margin: 4px 0 0;
+  color: var(--fac-muted);
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.mcaFac-details {
+  margin: 16px 0 0;
+}
+
+.mcaFac-details dt {
+  color: var(--fac-muted);
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-small);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.mcaFac-details dd {
+  margin: 0;
+  color: var(--fac-navy);
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PHOTO (never cropped) + INITIALS
+========================================================= */
+
+.mcaFac-photo,
+.mcaFac-hodPhoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fac-tint);
+  overflow: hidden;
+}
+
+.mcaFac .mcaFac-photo img,
+.mcaFac .mcaFac-hodPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mcaFac-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--fac-navy);
+  color: var(--fac-gold);
+  font-family: var(--imsec-font-heading);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* =========================================================
+   HOD
+========================================================= */
+
+.mcaFac-hod {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  margin-bottom: 40px;
+  background: #ffffff;
+  border: 1px solid var(--fac-line);
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.08);
+  overflow: hidden;
+}
+
+.mcaFac-hodPhoto {
+  padding: 24px;
+}
+
+.mcaFac .mcaFac-hodPhoto img {
+  height: auto;
+  max-height: 380px;
+  border-radius: 8px;
+}
+
+.mcaFac-hodBody {
+  min-width: 0;
+  padding: 32px;
+}
+
+.mcaFac-badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: var(--fac-gold);
+  color: var(--fac-navy);
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-small);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mcaFac-hodBody h3 {
+  margin: 0;
+  color: var(--fac-navy);
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-h2);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mcaFac-about {
+  max-width: 68ch;
+  margin: 16px 0 0;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.mcaFac-hodBody .mcaFac-details {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 24px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--fac-line);
+}
+
+/* =========================================================
+   FACULTY GRID
+========================================================= */
+
+.mcaFac-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.mcaFac-heading h3 {
+  margin: 0;
+  color: var(--fac-navy);
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-h2);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mcaFac-heading span {
+  flex-shrink: 0;
+  color: var(--fac-muted);
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-small);
+}
+
+.mcaFac-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.mcaFac-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid var(--fac-line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mcaFac-card:hover,
+.mcaFac-card:focus-within {
+  border-color: var(--fac-navy);
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.12);
+}
+
+.mcaFac-photo {
+  height: 240px;
+  padding: 16px 16px 0;
+}
+
+.mcaFac-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.mcaFac-body h4 {
+  margin: 0;
+  color: var(--fac-navy);
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-card-title);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.mcaFac-body .mcaFac-details > div {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--fac-line);
+}
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.mcaFac-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+
+.mcaFac-body .mcaFac-contact {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.mcaFac-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.mcaFac-contact svg {
+  flex-shrink: 0;
+}
+
+.mcaFac-email {
+  color: var(--fac-navy);
+}
+
+.mcaFac-email span {
+  min-width: 0;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mcaFac-email:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mcaFac-linkedin {
+  justify-content: center;
+  padding: 0 18px;
+  border: 1px solid var(--fac-navy);
+  border-radius: 8px;
+  background: var(--fac-navy);
+  color: #ffffff;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.mcaFac-linkedin span {
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-small);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mcaFac-body .mcaFac-linkedin {
+  background: #ffffff;
+  color: var(--fac-navy);
+}
+
+.mcaFac .mcaFac-linkedin:hover {
+  background: var(--fac-gold);
+  color: var(--fac-navy);
+}
+
+.mcaFac-arrow {
+  font-size: 12px;
+}
+
+.mcaFac a:focus-visible,
+.mcaFac button:focus-visible {
+  outline: 3px solid var(--fac-gold);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   LOADING / ERROR / EMPTY
+========================================================= */
+
+.mcaFac-skeleton {
+  height: 420px;
+  border-radius: 12px;
+  background: #e3eaf2;
+  animation: mcaFacPulse 1.4s ease-in-out infinite alternate;
+}
+
+.mcaFac-skeletonHod {
+  height: 320px;
+  margin-bottom: 40px;
+}
+
+@keyframes mcaFacPulse {
+  to {
+    opacity: 0.5;
+  }
+}
+
+.mcaFac-message {
+  padding: 48px 24px;
+  background: #ffffff;
+  border: 1px solid var(--fac-line);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.mcaFac-message p {
+  margin: 0;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  line-height: 1.6;
+}
+
+.mcaFac-message button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--fac-navy);
+  color: #ffffff;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-small);
+  font-weight: 600;
+}
+
+/* =========================================================
+   RESPONSIVE
+   Based on the content width, because the sidebar takes
+   270px on desktop and nothing on tablet/mobile.
+========================================================= */
+
+@container (max-width: 860px) {
+  .mcaFac-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mcaFac-hod {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .mcaFac-hodBody {
+    padding: 24px;
+  }
+
+  .mcaFac-hodBody .mcaFac-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mcaFac-hodBody .mcaFac-details > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 580px) {
+  .mcaFac-grid,
+  .mcaFac-hod {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mcaFac-grid {
+    gap: 16px;
+  }
+
+  .mcaFac .mcaFac-hodPhoto img {
+    max-height: 300px;
+    object-fit: contain;
+  }
+
+  .mcaFac-hodBody {
+    padding: 20px;
+  }
+
+  .mcaFac-hodBody .mcaFac-contact {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Faculty.css adds a second padding and square corners to the hero here */
+@media (max-width: 480px) {
+  .mcaFac .facultyHero {
+    padding: 0;
+    border-radius: 10px;
+  }
+
+  .mcaFac .facultyHeroIcon {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcaFac-skeleton {
+    animation: none;
+  }
+
+  .mcaFac-card,
+  .mcaFac-linkedin {
+    transition: none;
+  }
+}

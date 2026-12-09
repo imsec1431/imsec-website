@@ -72,10 +72,12 @@
   background: rgba(253, 185, 19, 0.14);
   border: 1px solid rgba(253, 185, 19, 0.45);
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
   letter-spacing: 1.4px;
   text-transform: uppercase;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-label);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .research-policy-page .research-policy-eyebrow::before {
@@ -88,18 +90,20 @@
 
 .research-policy-page .research-policy-hero-content h1 {
   margin: 0 0 8px;
-  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
-  line-height: 1.18;
-  font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.015em;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-h1);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .research-policy-page .policy-hero-subtitle {
   margin: 0 0 12px;
-  font-size: 16.5px;
-  font-weight: 600;
   color: var(--pol-gold);
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-card-title);
+  font-weight: 600;
   line-height: 1.5;
 }
 
@@ -107,10 +111,12 @@
   max-width: 680px;
   margin: 0 0 24px;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 16.5px;
-  line-height: 1.78;
   text-align: justify;
   text-justify: inter-word;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .research-policy-page .policy-hero-actions {
@@ -128,13 +134,15 @@
   min-height: 42px;
   padding: 9px 18px;
   border-radius: 10px;
-  font-size: 13.8px;
-  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
   transition: transform 0.2s ease, background-color 0.2s ease,
     border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-small);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .research-policy-page .policy-hero-btn.is-primary {
@@ -190,10 +198,12 @@
   background: rgba(253, 185, 19, 0.16);
   border: 1px solid rgba(253, 185, 19, 0.45);
   color: var(--pol-gold);
-  font-size: 11px;
-  font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-label);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .research-policy-page .policy-hero-panel-stats {
@@ -222,18 +232,19 @@
 
 .research-policy-page .policy-panel-stat span {
   display: block;
-  font-size: 11.5px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.85);
+  font-size: var(--imsec-fs-label);
 }
 
 .research-policy-page .policy-hero-panel-note {
   margin: 0;
   font-size: 14px;
-  line-height: 1.7;
   color: rgba(255, 255, 255, 0.88);
   text-align: justify;
   text-justify: inter-word;
+  font-family: var(--imsec-font-body);
+  line-height: 1.6;
 }
 
 /* =========================================================
@@ -268,10 +279,12 @@
   background: var(--pol-gold-soft);
   border: 1px solid rgba(253, 185, 19, 0.45);
   color: var(--pol-navy);
-  font-size: 11px;
-  font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-label);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .research-policy-page .policy-section-header {
@@ -295,9 +308,10 @@
 .research-policy-page .research-policy-introduction h2 {
   margin: 0 0 12px;
   color: var(--pol-navy);
-  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
-  font-weight: 800;
-  line-height: 1.28;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-h2);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .research-policy-page .research-policy-introduction h2::after {
@@ -313,10 +327,12 @@
 .research-policy-page .research-policy-introduction p {
   margin: 0 0 12px;
   color: #334155;
-  font-size: 16px;
-  line-height: 1.82;
   text-align: justify;
   text-justify: inter-word;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .research-policy-page .research-policy-introduction p:last-of-type {
@@ -373,18 +389,22 @@
 
 .research-policy-page .policy-highlight-box h3 {
   margin: 0 0 8px;
-  font-size: 18.5px;
-  font-weight: 700;
   color: #ffffff;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-card-title);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .research-policy-page .policy-highlight-box p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.75;
   color: rgba(255, 255, 255, 0.92);
   text-align: justify;
   text-justify: inter-word;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 /* =========================================================
@@ -403,9 +423,10 @@
 .research-policy-page .research-policy-section h2 {
   margin: 0;
   color: var(--pol-navy);
-  font-size: clamp(1.3rem, 2.3vw, 1.62rem);
-  line-height: 1.25;
-  font-weight: 800;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-h2);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .research-policy-page .research-policy-section h2::after {
@@ -489,20 +510,23 @@
 .research-policy-page .policy-grid-card h5,
 .research-policy-page .policy-role-card h5 {
   color: var(--pol-navy);
-  font-weight: 700;
   margin: 0 0 8px;
-  font-size: 17px;
-  line-height: 1.35;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-card-title);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .research-policy-page .policy-grid-card p,
 .research-policy-page .policy-role-card p {
   color: #334155;
-  font-size: 15px;
-  line-height: 1.72;
   margin: 0;
   text-align: justify;
   text-justify: inter-word;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .research-policy-page .policy-pill-tag {
@@ -536,11 +560,13 @@
 
 .research-policy-page .policy-ethics-lead {
   color: #334155;
-  font-size: 16px;
-  line-height: 1.82;
   margin: 0 0 18px;
   text-align: justify;
   text-justify: inter-word;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .research-policy-page .policy-ethics-list {
@@ -649,11 +675,13 @@
 
 .research-policy-page .policy-docs-subtitle {
   color: #334155;
-  font-size: 16px;
-  line-height: 1.8;
   margin: 0 0 18px;
   text-align: justify;
   text-justify: inter-word;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .research-policy-page .policy-search-box {
@@ -797,11 +825,13 @@
 
 .research-policy-page .policy-table th {
   padding: 14px 18px;
-  font-size: 13.5px;
-  font-weight: 700;
   text-align: left;
   letter-spacing: 0.3px;
   border: none;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-small);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .research-policy-page .policy-table th.text-center,
@@ -811,10 +841,12 @@
 
 .research-policy-page .policy-table td {
   padding: 15px 18px;
-  font-size: 15px;
   color: #334155;
   border-top: 1px solid var(--pol-border);
   vertical-align: middle;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  line-height: 1.5;
 }
 
 .research-policy-page .policy-table tbody tr:hover {
@@ -830,8 +862,14 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 600;
   color: var(--pol-navy);
+}
+
+.research-policy-page .policy-doc-title span {
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .research-policy-page .policy-doc-title svg {
@@ -843,11 +881,11 @@
 .research-policy-page .policy-badge {
   display: inline-block;
   padding: 4px 10px;
-  font-size: 11.5px;
   font-weight: 700;
   color: var(--pol-navy);
   background: #eaf3fb;
   border-radius: 999px;
+  font-size: var(--imsec-fs-label);
 }
 
 .research-policy-page .policy-row-actions {
@@ -979,28 +1017,34 @@
   border-radius: 999px;
   background: rgba(253, 185, 19, 0.18);
   border: 1px solid rgba(253, 185, 19, 0.45);
-  font-size: 11.5px;
-  font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--pol-gold);
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-label);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .research-policy-page .policy-cta-banner h3 {
-  font-size: clamp(1.25rem, 2.2vw, 1.52rem);
-  font-weight: 700;
   color: #ffffff;
   margin: 0 0 6px;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-h2);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .research-policy-page .policy-cta-banner p {
-  font-size: 15.5px;
-  line-height: 1.75;
   color: rgba(255, 255, 255, 0.9);
   margin: 0;
   max-width: 640px;
   text-align: justify;
   text-justify: inter-word;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .research-policy-page .policy-cta-actions {
@@ -1016,11 +1060,13 @@
   gap: 8px;
   padding: 11px 18px;
   border-radius: 10px;
-  font-size: 14px;
-  font-weight: 700;
   text-decoration: none;
   transition: transform 0.2s ease, background-color 0.2s ease,
     border-color 0.2s ease, color 0.2s ease;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-small);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .research-policy-page .policy-cta-btn.is-gold {
@@ -1181,25 +1227,11 @@
     max-width: 94%;
   }
 
-  .research-policy-page .policy-hero-subtitle,
-  .research-policy-page .policy-hero-lead {
-    font-size: 15.5px;
-    line-height: 1.72;
-  }
-
   .research-policy-page .research-policy-introduction,
   .research-policy-page .research-policy-section,
   .research-policy-page .policy-cta-banner {
     margin-bottom: 18px;
     padding: 20px 16px;
-  }
-
-  .research-policy-page .research-policy-introduction p,
-  .research-policy-page .policy-ethics-lead,
-  .research-policy-page .policy-docs-subtitle,
-  .research-policy-page .policy-cta-banner p {
-    font-size: 15.5px;
-    line-height: 1.78;
   }
 
   .research-policy-page .policy-ethics-image {

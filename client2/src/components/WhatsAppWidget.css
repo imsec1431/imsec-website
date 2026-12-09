@@ -1,0 +1,71 @@
+/* =========================================================
+   FLOATING WHATSAPP WIDGET (SGU STYLE)
+   ========================================================= */
+
+.wa-floating-link {
+  position: fixed;
+  bottom: 56px;
+  left: 1%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #16943c;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(17, 119, 48, 0.35);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  animation: waBounce 4s infinite;
+  z-index: 1040;
+}
+
+.wa-floating-link:hover,
+.wa-floating-link:focus-visible {
+  background-color: #117730;
+  box-shadow: 0 8px 22px rgba(17, 119, 48, 0.45);
+  color: #ffffff;
+}
+
+.wa-floating-link:focus-visible {
+  outline: 2px solid #fdb913;
+  outline-offset: 2px;
+}
+
+.wa-floating-icon {
+  font-size: 27px;
+  line-height: 1;
+  color: #ffffff;
+}
+
+@keyframes waBounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-30px);
+  }
+
+  60% {
+    transform: translateY(-15px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-floating-link {
+    animation: none;
+  }
+}
+
+@media print {
+  .wa-floating-link {
+    display: none !important;
+  }
+}

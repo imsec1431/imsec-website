@@ -106,7 +106,10 @@ const NewsTicker = () => {
 
           color:#002147;
 
-          font-weight:600;
+          font-family:var(--imsec-font-body);
+          font-size:var(--imsec-fs-news);
+          font-weight:500;
+          line-height:1.5;
 
           cursor:pointer;
 
@@ -358,8 +361,6 @@ const NewsTicker = () => {
           }
 
           .ticker-item{
-
-            font-size:13px;
 
             margin-right:40px;
           }

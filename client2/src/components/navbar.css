@@ -259,15 +259,16 @@
   justify-content: center;
   padding: 0 clamp(2px, 0.35vw, 5px) !important;
   color: #ffffff !important;
-  font-size: clamp(10.5px, 0.72vw, 11.5px);
-  font-weight: 650;
   letter-spacing: 0.15px;
-  line-height: 36px;
   height: 36px;
   white-space: nowrap;
   text-decoration: none !important;
   border-radius: 3px;
   transition: color 0.2s ease, transform 0.2s ease;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-label);
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .top-links .nav-link:hover,
@@ -415,12 +416,12 @@
 
 .mid-nav-logo-estd {
   font-family: "Times New Roman", "Georgia", serif;
-  font-size: clamp(9px, 0.72vw, 10.5px);
   font-weight: 700;
   color: #002147;
-  line-height: 1;
   letter-spacing: 0.2px;
   white-space: nowrap;
+  font-size: var(--imsec-fs-label);
+  line-height: 1.2;
 }
 
 .mid-nav-title-block {
@@ -436,11 +437,11 @@
 
 .mid-nav-name-main {
   font-family: "Times New Roman", "Merriweather", "Georgia", serif;
-  font-size: clamp(16.5px, 1.5vw, 22px);
   font-weight: 700;
   color: #002147;
-  line-height: 1.1;
   letter-spacing: -0.2px;
+  font-size: var(--imsec-fs-college-name);
+  line-height: 1.2;
 }
 
 .mid-nav-name-subtitle {
@@ -537,14 +538,14 @@
 }
 
 .mid-badge-label {
-  font-family: "Poppins", "Segoe UI", sans-serif;
-  font-size: clamp(7.5px, 0.6vw, 9px);
-  font-weight: 600;
   color: #334155;
-  line-height: 1.15;
   margin-top: 1px;
   white-space: nowrap;
   letter-spacing: 0.1px;
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-label);
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .main-nav-home-icon {
@@ -558,7 +559,7 @@
 ========================================================= */
 
 .navbar-dark-blue {
-  min-height: 34px;
+  min-height: 40px;
 
   padding: 0;
 
@@ -616,9 +617,9 @@
 
 .main-nav-container {
   width: 100%;
-  max-width: 1550px;
+  max-width: 1620px;
   margin: 0 auto;
-  min-height: 34px;
+  min-height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -650,20 +651,16 @@
 .navbar-dark-blue .nav-link,
 .navbar-dark-blue .dropdown-toggle {
   position: relative;
-  min-height: 34px;
+  min-height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 clamp(4px, 0.6vw, 9px) !important;
+  padding: 0 clamp(5px, 0.65vw, 10px) !important;
   color: #ffffff !important;
-  font-family: "Poppins", "Segoe UI", sans-serif;
-  font-size: clamp(12px, 0.88vw, 14.5px);
 
-  font-weight: 600;
 
   letter-spacing: 0.08px;
 
-  line-height: 1.2;
 
   white-space: nowrap;
 
@@ -674,6 +671,10 @@
   transition:
     color 0.25s ease,
     background 0.25s ease;
+  font-family: var(--imsec-font-heading);
+  font-size: clamp(14.5px, 1.05vw, 16px);
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 /* =========================================================
@@ -833,7 +834,7 @@
 
   font-family: "Poppins", "Segoe UI", sans-serif;
 
-  font-size: 15.5px;
+  font-size: 16px;
 
   font-weight: 500;
 
@@ -957,15 +958,11 @@
     min-height: 34px;
 
     padding: 0 10px !important;
-
-    font-size: 14.5px;
   }
 
   .top-links .nav-link,
   .top-virtual-tour-link {
-    font-size: 11.5px;
     padding: 0 5px !important;
-    line-height: 36px;
     height: 36px;
   }
 
@@ -994,9 +991,7 @@
 
   .top-links .nav-link,
   .top-virtual-tour-link {
-    font-size: 11px;
     padding: 0 4px !important;
-    line-height: 36px;
     height: 36px;
   }
 
@@ -1008,11 +1003,9 @@
 
   .navbar-dark-blue .nav-link,
   .navbar-dark-blue .dropdown-toggle {
-    min-height: 34px;
+    min-height: 38px;
 
-    padding: 0 8px !important;
-
-    font-size: 13px;
+    padding: 0 7px !important;
   }
 }
 
@@ -1020,7 +1013,7 @@
    LAPTOP
 ========================================================= */
 
-@media (min-width: 992px) and (max-width: 1199px) {
+@media (min-width: 992px) and (max-width: 1199.98px) {
   .imsec-top-container {
     max-width: 100%;
     padding-left: 5% !important;
@@ -1034,11 +1027,11 @@
   }
 
   .desktop-top-right {
-    gap: 8px;
+    gap: 3px;
   }
 
   .top-links {
-    padding-right: 8px;
+    padding-right: 2px;
 
     gap: 0;
   }
@@ -1046,8 +1039,6 @@
   .top-links .nav-link,
   .top-virtual-tour-link {
     padding: 0 3px !important;
-    font-size: 10.5px;
-    line-height: 36px;
     height: 36px;
   }
 
@@ -1059,23 +1050,6 @@
     width: 24px;
     height: 24px;
     font-size: 12px;
-  }
-
-  .navbar-dark-blue .nav-link,
-  .navbar-dark-blue .dropdown-toggle {
-    min-height: 33px;
-
-    padding: 0 6px !important;
-
-    font-size: 13px;
-  }
-
-  .navbar-dark-blue .dropdown-toggle::after {
-    margin-left: 3px;
-
-    border-top-width: 3px;
-    border-right-width: 3px;
-    border-left-width: 3px;
   }
 }
 
@@ -1106,7 +1080,6 @@
   .top-links .nav-link,
   .top-virtual-tour-link {
     padding: 5px 6px !important;
-    font-size: 11.5px;
     letter-spacing: 0;
   }
 
@@ -1120,9 +1093,29 @@
     height: 28px;
     font-size: 11.5px;
   }
+}
 
+/* Top bar social icons need about 1250px beside 12px links.
+   The same icons stay available in the footer. */
+@media (max-width: 1279.98px) {
+  .desktop-top-right .social-icons,
+  .desktop-top-right > .top-info-divider.d-lg-inline {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   HAMBURGER MENU (below 1200px, 14px menu text needs the room)
+========================================================= */
+
+@media (max-width: 1199.98px) {
   .navbar-dark-blue {
     min-height: 42px;
+  }
+
+  .navbar-dark-blue .navbar-toggler {
+    margin: 0;
+    padding: 3px 9px;
   }
 
   .main-nav-container {
@@ -1160,8 +1153,6 @@
     padding: 0 14px !important;
 
     border-radius: 7px;
-
-    font-size: 14px;
   }
 
   .navbar-dark-blue .nav-link::before,
@@ -1221,14 +1212,6 @@
     height: clamp(40px, 9vw, 48px);
   }
 
-  .mid-nav-logo-estd {
-    font-size: 9px;
-  }
-
-  .mid-nav-name-main {
-    font-size: clamp(15px, 4.1vw, 19px);
-  }
-
   .mid-nav-name-subtitle {
     font-size: clamp(9.5px, 2.5vw, 11.5px);
   }
@@ -1285,8 +1268,6 @@
   .navbar-dark-blue .nav-link,
   .navbar-dark-blue .dropdown-toggle {
     min-height: 40px;
-
-    font-size: 12.5px;
   }
 
   .navbar-dark-blue .dropdown-item {
@@ -1330,7 +1311,7 @@
    Starts from the extreme LEFT edge
 ========================================================= */
 
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   .navbar-dark-blue {
     position: relative;
   }
@@ -1416,10 +1397,10 @@
 
     color: #fff !important;
 
-    font-size: 18px !important;
-    font-weight: 600;
+    font-size: 16px !important;
+    font-weight: 500;
 
-    line-height: 1.25;
+    line-height: 1.4;
 
     text-align: left;
 
@@ -1591,8 +1572,6 @@
     min-height: 46px !important;
 
     padding: 0 14px !important;
-
-    font-size: 16.5px !important;
   }
 
   .navbar-dark-blue .dropdown-item {
@@ -1633,7 +1612,7 @@
 }
 
 /* Mobile sidebar active parent */
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
 
   .navbar-dark-blue .nav-item.active>.dropdown-toggle,
   .navbar-dark-blue .nav-item.active>.nav-link {
@@ -1656,4 +1635,35 @@
 
     transform: translateY(50%) !important;
   }
+}
+
+/* =========================================================
+   TOP BAR LINKS INSIDE THE HAMBURGER MENU (top bar is hidden here)
+========================================================= */
+
+.drawer-top-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin-top: 10px;
+  padding: 10px 4px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.drawer-top-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  color: #ffffff;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-small);
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.drawer-top-links a:hover,
+.drawer-top-links a:focus-visible {
+  color: var(--imsec-gold);
 }

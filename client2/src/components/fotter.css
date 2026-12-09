@@ -46,13 +46,15 @@
 /* Headings */
 .footer-heading {
   color: #FDB913;
-  font-weight: 700;
-  font-size: 19px;
   border-bottom: 2px solid #FDB913;
   display: inline-block;
   padding-bottom: 6px;
   margin-bottom: 18px;
   letter-spacing: 0.3px;
+  font-family: var(--imsec-font-heading);
+  font-size: var(--imsec-fs-card-title);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 /* Links List & Items */
@@ -68,8 +70,6 @@
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  font-size: 15.5px;
-  line-height: 1.45;
   transition: all 0.25s ease;
 }
 
@@ -81,13 +81,21 @@
 .footer-link-arrow {
   color: #FDB913;
   font-size: 13px;
-  margin-top: 3px;
   flex-shrink: 0;
   line-height: 1;
+  margin-top: 6px;
 }
 
 .footer-link-text {
   flex: 1;
+}
+
+.footer-link-text,
+.footer-contact-item span {
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-body);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 /* Contact Items */
@@ -102,16 +110,14 @@
   display: flex;
   align-items: flex-start;
   gap: 11px;
-  font-size: 15.5px;
-  line-height: 1.45;
   margin-bottom: 0;
 }
 
 .footer-contact-icon {
   color: #FDB913;
   font-size: 16px;
-  margin-top: 3px;
   flex-shrink: 0;
+  margin-top: 5px;
 }
 
 /* Social Icon */
@@ -150,10 +156,22 @@
   gap: 8px;
 }
 
+.footer-group-text span,
+.footer-group-link,
+.imsec-main-footer small {
+  font-family: var(--imsec-font-body);
+  font-size: var(--imsec-fs-small);
+  line-height: 1.5;
+}
+
+.imsec-main-footer small {
+  font-weight: 400;
+}
+
 .footer-group-link {
   color: #FDB913;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   transition: all 0.25s ease;
 }
 
@@ -173,7 +191,6 @@
   }
 
   .footer-heading {
-    font-size: 17.5px;
     margin-bottom: 14px;
   }
 
@@ -181,13 +198,7 @@
     gap: 10px;
   }
 
-  .footer-link-item {
-    font-size: 14.5px;
-    line-height: 1.4;
-  }
-
   .footer-contact-item {
-    font-size: 14.5px;
     gap: 9px;
   }
 }
@@ -199,31 +210,21 @@
   }
 
   .footer-heading {
-    font-size: 16.5px;
     margin-bottom: 12px;
   }
 
   .footer-link-item {
-    font-size: 14px;
     gap: 7px;
   }
 
   .footer-link-arrow {
     font-size: 11.5px;
-    margin-top: 3px;
-  }
-
-  .footer-contact-item {
-    font-size: 14px;
+    margin-top: 7px;
   }
 
   .footer-social-icon {
     width: 38px;
     height: 38px;
     font-size: 16px;
-  }
-
-  .footer-group-text {
-    font-size: 13.5px;
   }
 }

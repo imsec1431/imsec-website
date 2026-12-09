@@ -2017,6 +2017,18 @@
   width: 100%;
 }
 
+@media (min-width: 992px) {
+  .homepage-ticker-wrapper > .container-fluid,
+  .quick-access-wrapper > .container-fluid {
+    width: 89%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
 .quick-access-bar {
   background: rgb(0, 33, 71);
   border-radius: 8px;

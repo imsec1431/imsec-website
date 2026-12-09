@@ -1,6 +1,10 @@
 import React from "react";
 import NavigationBar from "./components/navbar";
 import Footer from "./components/fotter";
+import WhatsAppWidget from "./components/WhatsAppWidget";
+import ImportantLinksWidget from "./components/ImportantLinksWidget";
+import EnquireNowWidget from "./components/EnquireNowWidget";
+import ChatbotWidget from "./components/ChatbotWidget";
 import {
   BrowserRouter,
   Route,
@@ -389,6 +393,10 @@ function Layout() {
       </Routes>
 
       {!isAdmin && <Footer />}
+      {!isAdmin && <ImportantLinksWidget />}
+      {!isAdmin && <EnquireNowWidget />}
+      {!isAdmin && <WhatsAppWidget />}
+      {!isAdmin && <ChatbotWidget />}
     </>
   );
 }

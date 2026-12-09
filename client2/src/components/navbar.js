@@ -496,7 +496,7 @@ const NavigationBar = () => {
         ===================================================== */}
 
         <Navbar
-          expand="lg"
+          expand="xl"
           expanded={mainNavExpanded}
           onToggle={setMainNavExpanded}
           className="navbar-dark-blue"
@@ -538,10 +538,10 @@ const NavigationBar = () => {
                     className={isAboutActive ? "active" : ""}
                     show={activeDropdown === "about"}
                     onMouseEnter={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown("about");
+                      if (window.innerWidth >= 1200) setActiveDropdown("about");
                     }}
                     onMouseLeave={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown(null);
+                      if (window.innerWidth >= 1200) setActiveDropdown(null);
                     }}
                     onToggle={(isOpen) => {
                       setActiveDropdown(isOpen ? "about" : null);
@@ -663,11 +663,11 @@ const NavigationBar = () => {
                     className={isAdmissionsActive ? "active" : ""}
                     show={activeDropdown === "Admissions"}
                     onMouseEnter={() => {
-                      if (window.innerWidth >= 992)
+                      if (window.innerWidth >= 1200)
                         setActiveDropdown("Admissions");
                     }}
                     onMouseLeave={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown(null);
+                      if (window.innerWidth >= 1200) setActiveDropdown(null);
                     }}
                     onToggle={(isOpen) => {
                       setActiveDropdown(isOpen ? "Admissions" : null);
@@ -741,11 +741,11 @@ const NavigationBar = () => {
                     className={isAcademicsActive ? "active" : ""}
                     show={activeDropdown === "Academics"}
                     onMouseEnter={() => {
-                      if (window.innerWidth >= 992)
+                      if (window.innerWidth >= 1200)
                         setActiveDropdown("Academics");
                     }}
                     onMouseLeave={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown(null);
+                      if (window.innerWidth >= 1200) setActiveDropdown(null);
                     }}
                     onToggle={(isOpen) => {
                       setActiveDropdown(isOpen ? "Academics" : null);
@@ -848,11 +848,11 @@ const NavigationBar = () => {
                     className={isDepartmentsActive ? "active" : ""}
                     show={activeDropdown === "Departments"}
                     onMouseEnter={() => {
-                      if (window.innerWidth >= 992)
+                      if (window.innerWidth >= 1200)
                         setActiveDropdown("Departments");
                     }}
                     onMouseLeave={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown(null);
+                      if (window.innerWidth >= 1200) setActiveDropdown(null);
                     }}
                     onToggle={(isOpen) => {
                       setActiveDropdown(isOpen ? "Departments" : null);
@@ -887,11 +887,11 @@ const NavigationBar = () => {
                     className={isResearchActive ? "active" : ""}
                     show={activeDropdown === "Research"}
                     onMouseEnter={() => {
-                      if (window.innerWidth >= 992)
+                      if (window.innerWidth >= 1200)
                         setActiveDropdown("Research");
                     }}
                     onMouseLeave={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown(null);
+                      if (window.innerWidth >= 1200) setActiveDropdown(null);
                     }}
                     onToggle={(isOpen) => {
                       setActiveDropdown(isOpen ? "Research" : null);
@@ -965,10 +965,10 @@ const NavigationBar = () => {
                     className={isIqacActive ? "active" : ""}
                     show={activeDropdown === "IQAC"}
                     onMouseEnter={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown("IQAC");
+                      if (window.innerWidth >= 1200) setActiveDropdown("IQAC");
                     }}
                     onMouseLeave={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown(null);
+                      if (window.innerWidth >= 1200) setActiveDropdown(null);
                     }}
                     onToggle={(isOpen) => {
                       setActiveDropdown(isOpen ? "IQAC" : null);
@@ -1026,11 +1026,11 @@ const NavigationBar = () => {
                     className={isPlacementsActive ? "active" : ""}
                     show={activeDropdown === "Placements"}
                     onMouseEnter={() => {
-                      if (window.innerWidth >= 992)
+                      if (window.innerWidth >= 1200)
                         setActiveDropdown("Placements");
                     }}
                     onMouseLeave={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown(null);
+                      if (window.innerWidth >= 1200) setActiveDropdown(null);
                     }}
                     onToggle={(isOpen) => {
                       setActiveDropdown(isOpen ? "Placements" : null);
@@ -1134,10 +1134,10 @@ const NavigationBar = () => {
                     className={isCoeActive ? "active" : ""}
                     show={activeDropdown === "COE"}
                     onMouseEnter={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown("COE");
+                      if (window.innerWidth >= 1200) setActiveDropdown("COE");
                     }}
                     onMouseLeave={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown(null);
+                      if (window.innerWidth >= 1200) setActiveDropdown(null);
                     }}
                     onToggle={(isOpen) => {
                       setActiveDropdown(isOpen ? "COE" : null);
@@ -1171,11 +1171,11 @@ const NavigationBar = () => {
                     className={isStudentWelfareActive ? "active" : ""}
                     show={activeDropdown === "Student Welfare"}
                     onMouseEnter={() => {
-                      if (window.innerWidth >= 992)
+                      if (window.innerWidth >= 1200)
                         setActiveDropdown("Student Welfare");
                     }}
                     onMouseLeave={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown(null);
+                      if (window.innerWidth >= 1200) setActiveDropdown(null);
                     }}
                     onToggle={(isOpen) => {
                       setActiveDropdown(isOpen ? "Student Welfare" : null);
@@ -1249,11 +1249,11 @@ const NavigationBar = () => {
                     className={isLifeImsecActive ? "active" : ""}
                     show={activeDropdown === "Life@IMSEC"}
                     onMouseEnter={() => {
-                      if (window.innerWidth >= 992)
+                      if (window.innerWidth >= 1200)
                         setActiveDropdown("Life@IMSEC");
                     }}
                     onMouseLeave={() => {
-                      if (window.innerWidth >= 992) setActiveDropdown(null);
+                      if (window.innerWidth >= 1200) setActiveDropdown(null);
                     }}
                     onToggle={(isOpen) => {
                       setActiveDropdown(isOpen ? "Life@IMSEC" : null);
@@ -1309,6 +1309,42 @@ const NavigationBar = () => {
                     </NavDropdown.Item>
                   </NavDropdown>
                 </Nav>
+
+                {/* Top bar links, shown here when the top bar is hidden */}
+                <div className="drawer-top-links d-lg-none">
+                  <Link to="/coe/MOUs" onClick={handleNavClick}>
+                    MoU
+                  </Link>
+                  <Link to="/Alumni" onClick={handleNavClick}>
+                    Alumni
+                  </Link>
+                  <Link to="/career" onClick={handleNavClick}>
+                    Careers
+                  </Link>
+                  <Link to="/Announcements" onClick={handleNavClick}>
+                    Announcements
+                  </Link>
+                  <Link to="/IMSEC-NewsLetters" onClick={handleNavClick}>
+                    Newsletter
+                  </Link>
+                  <a
+                    href="https://erp.imsec.ac.in/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    ERP Login
+                  </a>
+                  <a
+                    href="https://imsec.ac.in/assets/images/virtual-tour/index.htm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Virtual Tour
+                  </a>
+                  <Link to="/about/ContactUs" onClick={handleNavClick}>
+                    Contact Us
+                  </Link>
+                </div>
               </Navbar.Collapse>
             </Container>
           </Container>
