@@ -12,7 +12,7 @@
   min-height: 100vh;
   background: #f5f7fb;
   font-family: "Segoe UI", sans-serif;
-  padding: 8px 24px 24px;
+  padding: 8px 24px 24px 0;
   gap: 20px;
   position: relative;
   overflow: visible !important;
@@ -27,8 +27,8 @@
 .mcaPanel .tabBarWrapper,
 .mbaPanel .tabBarWrapper,
 .csPanel .tabBarWrapper {
-  width: 270px;
-  min-width: 270px;
+  width: 235px;
+  min-width: 235px;
   flex-shrink: 0;
   position: -webkit-sticky;
   position: sticky;
@@ -36,7 +36,7 @@
   align-self: flex-start;
   padding: 0;
   margin-top: 0;
-  background: transparent;
+  background: #002147;
   z-index: 100;
 }
 
@@ -46,16 +46,16 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
-  background: #ffffff;
+  gap: 3px;
+  background: #002147;
   border: none;
   border-radius: 0;
-  padding: 12px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  padding: 8px 10px;
+  box-shadow: 3px 0 12px rgba(0, 0, 0, 0.10);
   max-height: calc(100vh - var(--nav-height, 106px) - 24px);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(27, 69, 104, 0.25) transparent;
+  scrollbar-color: #55718f #002147;
 }
 
 .mcaPanel .mcaPanelHeader,
@@ -109,34 +109,68 @@
 .csPanel .tabItem {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   width: 100%;
   justify-content: flex-start;
   text-align: left;
   border: none;
   background: transparent;
-  color: #475569;
-  padding: 12px 18px;
+  color: #ffffff;
+  padding: 8px 12px;
   border-radius: 0;
-  font-size: 14.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 1.35;
   transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+  position: relative;
+}
+
+.mcaPanel .tabLabel,
+.mbaPanel .tabLabel,
+.csPanel .tabLabel {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* White horizontal separators between sidebar menu sections */
+.mcaPanel .tabBar .tabItem:nth-of-type(5)::after,
+.mbaPanel .tabBar .tabItem:nth-of-type(5)::after,
+.csPanel .tabBar .tabItem:nth-of-type(5)::after,
+.mcaPanel .tabBar .tabItem:nth-of-type(11)::after,
+.mbaPanel .tabBar .tabItem:nth-of-type(11)::after,
+.csPanel .tabBar .tabItem:nth-of-type(11)::after,
+.mcaPanel .tabBar .tabItem:nth-of-type(17)::after,
+.mbaPanel .tabBar .tabItem:nth-of-type(17)::after,
+.csPanel .tabBar .tabItem:nth-of-type(17)::after,
+.mcaPanel .tabBar .tabItem:nth-of-type(22)::after,
+.mbaPanel .tabBar .tabItem:nth-of-type(22)::after,
+.csPanel .tabBar .tabItem:nth-of-type(22)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.75);
+  pointer-events: none;
 }
 
 .mcaPanel .tabItem:hover,
 .mbaPanel .tabItem:hover,
 .csPanel .tabItem:hover {
-  background: #f15b20;
+  background: #f58220;
   color: #ffffff;
+  border-left-color: #ffb800;
 }
 
 .mcaPanel .tabIcon,
 .mbaPanel .tabIcon,
 .csPanel .tabIcon {
-  font-size: 17px;
-  color: #64748b;
+  font-size: 16px;
+  color: #dce8f5;
   flex-shrink: 0;
   transition: all 0.2s ease;
 }
@@ -145,21 +179,69 @@
 .mbaPanel .tabItem:hover .tabIcon,
 .csPanel .tabItem:hover .tabIcon {
   color: #ffffff;
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
 .mcaPanel .tabItem.active,
 .mbaPanel .tabItem.active,
 .csPanel .tabItem.active {
-  background: linear-gradient(135deg, #002147, #1b4568);
+  background: #f58220;
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.25);
+  border-left-color: #ffb800;
+  box-shadow: none;
+  font-weight: 700;
 }
 
 .mcaPanel .tabItem.active .tabIcon,
 .mbaPanel .tabItem.active .tabIcon,
 .csPanel .tabItem.active .tabIcon {
+  color: #ffffff;
+}
+
+/* Non-clickable section header matching Academics > bar */
+.mcaPanel .tabGroupHeading,
+.mbaPanel .tabGroupHeading,
+.csPanel .tabGroupHeading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid #fdb913;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   color: #fdb913;
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mcaPanel .tabGroupIcon,
+.mbaPanel .tabGroupIcon,
+.csPanel .tabGroupIcon {
+  font-size: 16px;
+  color: #fdb913;
+  flex-shrink: 0;
+}
+
+.mcaPanel .tabGroupTitle,
+.mbaPanel .tabGroupTitle,
+.csPanel .tabGroupTitle {
+  flex: 1;
+  font-size: 14px !important;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #fdb913;
+  line-height: 1.35 !important;
+}
+
+.mcaPanel .tabGroupArrow,
+.mbaPanel .tabGroupArrow,
+.csPanel .tabGroupArrow {
+  font-size: 11px;
+  color: #fdb913;
+  flex-shrink: 0;
 }
 
 .mcaPanel .contentPanel,
@@ -175,17 +257,18 @@
 .mcaPanel .overviewContainer,
 .mbaPanel .overviewContainer,
 .csPanel .overviewContainer,
-.mcaPanel .contentPanel > div,
-.mbaPanel .contentPanel > div,
-.csPanel .contentPanel > div,
-.mcaPanel .contentPanel > section,
-.mbaPanel .contentPanel > section,
-.csPanel .contentPanel > section {
+.mcaPanel .contentPanel>div,
+.mbaPanel .contentPanel>div,
+.csPanel .contentPanel>div,
+.mcaPanel .contentPanel>section,
+.mbaPanel .contentPanel>section,
+.csPanel .contentPanel>section {
   padding-top: 0 !important;
   margin-top: 0 !important;
 }
 
 @media (max-width: 991px) {
+
   .mcaPanel,
   .mbaPanel,
   .csPanel {
@@ -255,6 +338,18 @@
     padding: 10px 16px;
   }
 
+  .mcaPanel .tabGroupHeading,
+  .mbaPanel .tabGroupHeading,
+  .csPanel .tabGroupHeading {
+    width: auto;
+    flex-shrink: 0;
+    margin-top: 0;
+    padding: 10px 14px;
+    border-left: none;
+    border-bottom: 2px solid #fdb913;
+    white-space: nowrap;
+  }
+
   .mcaPanel .contentPanel,
   .mbaPanel .contentPanel,
   .csPanel .contentPanel {
@@ -274,7 +369,7 @@
   scroll-behavior: smooth;
 }
 
-.contentPanel > * {
+.contentPanel>* {
   animation: fadeIn 0.35s ease;
 }
 
@@ -283,6 +378,7 @@
     opacity: 0;
     transform: translateY(15px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -530,9 +626,11 @@
 .mt20 {
   margin-top: 20px;
 }
+
 .mt30 {
   margin-top: 30px;
 }
+
 .mt40 {
   margin-top: 40px;
 }
@@ -540,9 +638,11 @@
 .mb20 {
   margin-bottom: 20px;
 }
+
 .mb30 {
   margin-bottom: 30px;
 }
+
 .mb40 {
   margin-bottom: 40px;
 }
@@ -550,6 +650,7 @@
 .textCenter {
   text-align: center;
 }
+
 .textRight {
   text-align: right;
 }
@@ -561,9 +662,11 @@
 .dFlex {
   display: flex;
 }
+
 .alignCenter {
   align-items: center;
 }
+
 .justifyBetween {
   justify-content: space-between;
 }
@@ -571,9 +674,11 @@
 .rounded {
   border-radius: 12px;
 }
+
 .shadow {
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
 }
+
 /* =========================================================
    IMSEC COLLEGE THEME - CUSTOM SCROLLBAR
    Navy Blue + Golden Yellow

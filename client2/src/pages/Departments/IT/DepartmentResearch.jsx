@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-
+import React, { useEffect, useMemo, useState } from "react";
 import {
   FaBookOpen,
   FaFileAlt,
@@ -10,274 +9,220 @@ import {
   FaFlask,
   FaChevronLeft,
   FaChevronRight,
+  FaSearch,
+  FaTimes,
+  FaUserTie,
+  FaCalendarAlt,
+  FaBuilding,
 } from "react-icons/fa";
-
 import departmentResearchPublicService from "../../../services/departmentResearchPublicService";
-
+import csdCampusBanner from "../CSD/csd-campus-banner.jpg";
 import "../CSS/DepartmentResearch.css";
 
 const DEPARTMENT_SLUG = "information-technology";
-
-// =========================================================
-// PUBLIC PAGINATION
-// =========================================================
-
 const ITEMS_PER_PAGE = 10;
 
-// =========================================================
-// PAGINATION COMPONENT
-// =========================================================
+const getItemTitle = (item) =>
+  item.title ||
+  item.name ||
+  item.paperTitle ||
+  item.publicationTitle ||
+  item.bookTitle ||
+  item.patentTitle ||
+  item.programTitle ||
+  "Untitled";
 
-const Pagination = ({ currentPage, totalPages, onPageChange, totalItems }) => {
-  if (totalPages <= 1) {
-    return null;
-  }
+const getItemAuthors = (item) =>
+  item.authors || item.author || item.faculty || item.inventors || item.participants || "";
 
-  const startItem = (currentPage - 1) * ITEMS_PER_PAGE + 1;
+const getItemJournal = (item) =>
+  item.journal || item.journalName || item.publisher || "";
 
-  const endItem = Math.min(currentPage * ITEMS_PER_PAGE, totalItems);
+const getItemYear = (item) => item.year || item.publicationYear || item.date || "";
 
-  return (
-    <div className="department-research-pagination-wrapper">
-      <div className="department-research-pagination">
-        {/* PREVIOUS */}
+const getItemDescription = (item) =>
+  item.description || item.abstract || item.details || item.content || "";
 
-        <button
-          type="button"
-          className="department-research-page-arrow"
-          onClick={() => onPageChange(currentPage - 1)}
-          disabled={currentPage === 1}
-          aria-label="Previous page"
-        >
-          <FaChevronLeft />
-        </button>
-
-        {/* PAGE NUMBERS */}
-
-        <div className="department-research-page-numbers">
-          {Array.from({ length: totalPages }, (_, index) => index + 1).map(
-            (page) => (
-              <button
-                type="button"
-                key={page}
-                className={`department-research-page-number ${
-                  currentPage === page ? "active" : ""
-                }`}
-                onClick={() => onPageChange(page)}
-              >
-                {page}
-              </button>
-            ),
-          )}
-        </div>
-
-        {/* NEXT */}
-
-        <button
-          type="button"
-          className="department-research-page-arrow"
-          onClick={() => onPageChange(currentPage + 1)}
-          disabled={currentPage === totalPages}
-          aria-label="Next page"
-        >
-          <FaChevronRight />
-        </button>
-      </div>
-
-      {/* PAGINATION INFORMATION */}
-
-      <div className="department-research-pagination-info">
-        Showing <strong>{startItem}</strong>
-        {" - "}
-        <strong>{endItem}</strong>
-        {" of "}
-        <strong>{totalItems}</strong>
-      </div>
-    </div>
-  );
+const matchesQuery = (item, query) => {
+  if (!query) return true;
+  const q = query.toLowerCase();
+  const haystack = [
+    getItemTitle(item),
+    getItemAuthors(item),
+    getItemJournal(item),
+    getItemYear(item),
+    getItemDescription(item),
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  return haystack.includes(q);
 };
 
-// =========================================================
-// RESEARCH LIST
-// =========================================================
+const ResearchHero = ({ departmentName, totalOutputs }) => (
+  <section className="csdResHero" aria-label="Department Research Banner">
+    <div className="csdResHeroMedia">
+      <img
+        src={csdCampusBanner}
+        alt="IMS Engineering College Campus"
+        className="csdResHeroImg"
+      />
+    </div>
+    <div className="csdResHeroSlash" aria-hidden="true" />
+    <div className="csdResHeroPanel">
+      <div className="csdResHeroText">
+        <span className="csdResHeroEyebrow">RESEARCH &amp; INNOVATION</span>
+        <h1 className="csdResHeroTitle">
+          {departmentName || "Information Technology"} Research
+        </h1>
+        <p className="csdResHeroSubtitle">
+          Advancing technology through impactful publications, patents, and scholarly
+          innovation{totalOutputs > 0 ? ` • ${totalOutputs} Recorded Outputs` : ""}.
+        </p>
+      </div>
+    </div>
+  </section>
+);
+
+const SectionTitleBar = ({ icon, title, count, unit = "Records" }) => (
+  <div className="csdResSectionHead">
+    <div className="csdResSectionTitleRow">
+      <span className="csdResSectionIcon" aria-hidden="true">
+        {icon}
+      </span>
+      <h2 className="csdResSectionTitle">{title}</h2>
+      {typeof count === "number" && (
+        <span className="csdResCountTag">
+          {count} {unit}
+        </span>
+      )}
+    </div>
+    <div className="csdResSectionRule" aria-hidden="true" />
+  </div>
+);
 
 const ResearchList = ({
   items,
   icon,
   title,
-  emptyText,
   currentPage,
-  setCurrentPage,
+  onPageChange,
+  emptyMessage,
+  isFiltered,
 }) => {
-  const totalPages = Math.ceil(items.length / ITEMS_PER_PAGE);
-
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-
-  const visibleItems = items.slice(startIndex, startIndex + ITEMS_PER_PAGE);
-
-  // =======================================================
-  // SAFETY: RESET PAGE IF DATA CHANGES
-  // =======================================================
-
-  useEffect(() => {
-    if (totalPages > 0 && currentPage > totalPages) {
-      setCurrentPage(1);
-    }
-  }, [totalPages, currentPage, setCurrentPage]);
-
-  // =======================================================
-  // EMPTY
-  // =======================================================
-
-  if (!items || items.length === 0) {
-    return (
-      <section className="department-research-list-section">
-        <div className="department-research-section-heading">
-          <div className="department-research-section-icon">{icon}</div>
-
-          <div>
-            <span>RESEARCH</span>
-
-            <h2>{title}</h2>
-          </div>
-        </div>
-
-        <div className="department-research-empty">
-          {icon}
-
-          <h3>{emptyText}</h3>
-
-          <p>Research information for this section will be updated soon.</p>
-        </div>
-      </section>
-    );
-  }
-
-  // =======================================================
-  // LIST
-  // =======================================================
+  const totalPages = Math.max(1, Math.ceil(items.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIdx = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedItems = items.slice(startIdx, startIdx + ITEMS_PER_PAGE);
 
   return (
-    <section className="department-research-list-section">
-      {/* SECTION HEADING */}
-
-      <div className="department-research-section-heading">
-        <div className="department-research-section-icon">{icon}</div>
-
-        <div>
-          <span>RESEARCH</span>
-
-          <h2>{title}</h2>
-
-          <p>
-            Showing {items.length} total records. Maximum 10 records are
-            displayed per page.
-          </p>
-        </div>
-      </div>
-
-      {/* =================================================
-          RESEARCH ITEMS
-      ================================================= */}
-
-      <div className="department-research-list">
-        {visibleItems.map((item, index) => {
-          const itemTitle =
-            item.title ||
-            item.name ||
-            item.paperTitle ||
-            item.publicationTitle ||
-            item.bookTitle ||
-            item.patentTitle ||
-            item.programTitle ||
-            `Research Record ${startIndex + index + 1}`;
-
-          const authors =
-            item.authors ||
-            item.author ||
-            item.faculty ||
-            item.inventors ||
-            item.participants;
-
-          const journal = item.journal || item.journalName || item.publisher;
-
-          const year = item.year || item.publicationYear || item.date;
-
-          const description =
-            item.description || item.abstract || item.details || item.content;
-
-          return (
-            <article
-              className="department-research-item"
-              key={item._id || `${title}-${index}`}
-            >
-              {/* ICON */}
-
-              <div className="department-research-item-icon">{icon}</div>
-
-              {/* CONTENT */}
-
-              <div className="department-research-item-content">
-                <h3>{itemTitle}</h3>
-
-                {authors && (
-                  <div className="department-research-meta">
-                    <strong>Author:</strong>
-
-                    <span>
-                      {Array.isArray(authors) ? authors.join(", ") : authors}
-                    </span>
-                  </div>
-                )}
-
-                {journal && (
-                  <div className="department-research-meta">
-                    <strong>Publication:</strong>
-
-                    <span>{journal}</span>
-                  </div>
-                )}
-
-                {year && (
-                  <div className="department-research-meta">
-                    <strong>Year:</strong>
-
-                    <span>{year}</span>
-                  </div>
-                )}
-
-                {description && (
-                  <p className="department-research-description">
-                    {description}
-                  </p>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-
-      {/* =================================================
-          PAGINATION
-      ================================================= */}
-
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        totalItems={items.length}
-        onPageChange={setCurrentPage}
+    <section className="csdResSectionCard">
+      <SectionTitleBar
+        icon={icon}
+        title={title}
+        count={items.length}
+        unit={items.length === 1 ? "Entry" : "Entries"}
       />
+
+      {items.length === 0 ? (
+        <div className="csdResEmptyBox">
+          <p>{isFiltered ? "No matching records found for your search." : emptyMessage}</p>
+        </div>
+      ) : (
+        <>
+          <div className="csdResItemsGrid">
+            {paginatedItems.map((item, idx) => {
+              const itemTitle = getItemTitle(item);
+              const authors = getItemAuthors(item);
+              const journal = getItemJournal(item);
+              const year = getItemYear(item);
+              const description = getItemDescription(item);
+
+              return (
+                <article
+                  key={item._id || `${title}-${startIdx + idx}`}
+                  className="csdResItemCard"
+                >
+                  <div className="csdResItemTop">
+                    <span className="csdResItemIndex">
+                      {String(startIdx + idx + 1).padStart(2, "0")}
+                    </span>
+                    <div className="csdResItemBody">
+                      <h3 className="csdResItemTitle">{itemTitle}</h3>
+                      {(authors || journal || year) && (
+                        <div className="csdResMetaRow">
+                          {authors && (
+                            <span className="csdResMetaTag">
+                              <FaUserTie aria-hidden="true" />
+                              <span>{authors}</span>
+                            </span>
+                          )}
+                          {journal && (
+                            <span className="csdResMetaTag">
+                              <FaBuilding aria-hidden="true" />
+                              <span>{journal}</span>
+                            </span>
+                          )}
+                          {year && (
+                            <span className="csdResMetaTag csdResMetaYear">
+                              <FaCalendarAlt aria-hidden="true" />
+                              <span>{year}</span>
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      {description && <p className="csdResItemDesc">{description}</p>}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {totalPages > 1 && (
+            <div className="csdResPagination" role="navigation" aria-label={`${title} pagination`}>
+              <button
+                type="button"
+                className="csdResPageAction"
+                onClick={() => onPageChange(Math.max(1, safePage - 1))}
+                disabled={safePage === 1}
+              >
+                <FaChevronLeft aria-hidden="true" />
+                <span>Previous</span>
+              </button>
+
+              <div className="csdResPageNumbers">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    className={`csdResPageNum ${safePage === pageNum ? "is-active" : ""}`}
+                    onClick={() => onPageChange(pageNum)}
+                  >
+                    {pageNum}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="csdResPageAction"
+                onClick={() => onPageChange(Math.min(totalPages, safePage + 1))}
+                disabled={safePage === totalPages}
+              >
+                <span>Next</span>
+                <FaChevronRight aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </>
+      )}
     </section>
   );
 };
 
-// =========================================================
-// MAIN COMPONENT
-// =========================================================
-
-const DepartmentResearch = () => {
+export default function DepartmentResearch() {
   const [department, setDepartment] = useState(null);
-
   const [research, setResearch] = useState({
     about: null,
     policy: null,
@@ -287,384 +232,339 @@ const DepartmentResearch = () => {
     patents: [],
     fdps: [],
   });
-
-  // =======================================================
-  // PAGINATION STATES
-  // =======================================================
-
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [journalPage, setJournalPage] = useState(1);
-
   const [conferencePage, setConferencePage] = useState(1);
-
   const [bookPage, setBookPage] = useState(1);
-
   const [patentPage, setPatentPage] = useState(1);
-
   const [fdpPage, setFdpPage] = useState(1);
-
-  // =======================================================
-  // LOADING / ERROR
-  // =======================================================
-
   const [loading, setLoading] = useState(true);
-
-  const [error, setError] = useState("");
-
-  // =======================================================
-  // LOAD RESEARCH
-  // =======================================================
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    const loadResearch = async () => {
+    const fetchResearchData = async () => {
       try {
         setLoading(true);
-
-        setError("");
-
-        // -------------------------------------------------
-        // GET DEPARTMENT
-        // -------------------------------------------------
+        setError(null);
 
         const departmentResponse =
-          await departmentResearchPublicService.getDepartmentBySlug(
-            DEPARTMENT_SLUG,
-          );
+          await departmentResearchPublicService.getDepartmentBySlug(DEPARTMENT_SLUG);
 
         if (!departmentResponse?.success || !departmentResponse?.data) {
-          throw new Error("Department information not found.");
+          throw new Error("Department not found");
         }
 
         const departmentData = departmentResponse.data;
-
         setDepartment(departmentData);
-
-        // -------------------------------------------------
-        // GET ALL RESEARCH
-        // -------------------------------------------------
 
         const researchResponse =
           await departmentResearchPublicService.getAllDepartmentResearch(
-            departmentData._id,
+            departmentData._id
           );
 
         setResearch({
           about: researchResponse?.about?.data || null,
-
           policy: researchResponse?.policy?.data || null,
-
           journals: Array.isArray(researchResponse?.journals?.data)
             ? researchResponse.journals.data
             : [],
-
-          conferencePapers: Array.isArray(
-            researchResponse?.conferencePapers?.data,
-          )
+          conferencePapers: Array.isArray(researchResponse?.conferencePapers?.data)
             ? researchResponse.conferencePapers.data
             : [],
-
           books: Array.isArray(researchResponse?.books?.data)
             ? researchResponse.books.data
             : [],
-
           patents: Array.isArray(researchResponse?.patents?.data)
             ? researchResponse.patents.data
             : [],
-
           fdps: Array.isArray(researchResponse?.fdps?.data)
             ? researchResponse.fdps.data
             : [],
         });
       } catch (err) {
-        console.error("Department Research Error:", err);
-
-        setError(
-          err?.response?.data?.message ||
-            err?.message ||
-            "Unable to load department research.",
-        );
+        console.error("Failed to fetch department research:", err);
+        setError(err.message || "Failed to load research data");
       } finally {
         setLoading(false);
       }
     };
 
-    loadResearch();
+    fetchResearchData();
   }, []);
 
-  // =======================================================
-  // LOADING
-  // =======================================================
+  const trimmedQuery = searchQuery.trim();
+
+  const filtered = useMemo(() => {
+    return {
+      journals: research.journals.filter((item) => matchesQuery(item, trimmedQuery)),
+      conferencePapers: research.conferencePapers.filter((item) =>
+        matchesQuery(item, trimmedQuery)
+      ),
+      books: research.books.filter((item) => matchesQuery(item, trimmedQuery)),
+      patents: research.patents.filter((item) => matchesQuery(item, trimmedQuery)),
+      fdps: research.fdps.filter((item) => matchesQuery(item, trimmedQuery)),
+    };
+  }, [research, trimmedQuery]);
+
+  const totalOutputs =
+    research.journals.length +
+    research.conferencePapers.length +
+    research.books.length +
+    research.patents.length +
+    research.fdps.length;
+
+  const handleCategoryChange = (catKey) => {
+    setActiveCategory(catKey);
+    setJournalPage(1);
+    setConferencePage(1);
+    setBookPage(1);
+    setPatentPage(1);
+    setFdpPage(1);
+  };
+
+  const handleSearchChange = (value) => {
+    setSearchQuery(value);
+    setJournalPage(1);
+    setConferencePage(1);
+    setBookPage(1);
+    setPatentPage(1);
+    setFdpPage(1);
+  };
 
   if (loading) {
     return (
-      <div className="department-research-public">
-        <div className="department-research-loading">
-          <div className="department-research-spinner" />
-
-          <h3>Loading Research...</h3>
-
-          <p>Please wait while we load department research information.</p>
+      <div className="csdResearchPage">
+        <ResearchHero departmentName="Information Technology" totalOutputs={0} />
+        <div className="csdResStateCard">
+          <div className="csdResSpinner" />
+          <p className="csdResStateText">Loading department research records...</p>
         </div>
       </div>
     );
   }
-
-  // =======================================================
-  // ERROR
-  // =======================================================
 
   if (error) {
     return (
-      <div className="department-research-public">
-        <div className="department-research-error">
-          <FaFlask />
-
-          <h2>Research Information</h2>
-
-          <p>{error}</p>
+      <div className="csdResearchPage">
+        <ResearchHero departmentName={department?.name} totalOutputs={0} />
+        <div className="csdResStateCard is-error">
+          <h3>Unable to Load Research Data</h3>
+          <p className="csdResStateText">{error}</p>
         </div>
       </div>
     );
   }
 
-  // =======================================================
-  // MAIN
-  // =======================================================
+  const aboutHtml =
+    research.about?.content || research.about?.description || research.about?.about || "";
+  const policyHtml =
+    research.policy?.content || research.policy?.description || research.policy?.policy || "";
+
+  const kpiCards = [
+    {
+      key: "journals",
+      icon: <FaFileAlt aria-hidden="true" />,
+      count: research.journals.length,
+      text: "Research Journals",
+    },
+    {
+      key: "conferences",
+      icon: <FaBookOpen aria-hidden="true" />,
+      count: research.conferencePapers.length,
+      text: "Conference Papers",
+    },
+    {
+      key: "books",
+      icon: <FaBook aria-hidden="true" />,
+      count: research.books.length,
+      text: "Books & Chapters",
+    },
+    {
+      key: "patents",
+      icon: <FaCertificate aria-hidden="true" />,
+      count: research.patents.length,
+      text: "Patents",
+    },
+    {
+      key: "fdps",
+      icon: <FaChalkboardTeacher aria-hidden="true" />,
+      count: research.fdps.length,
+      text: "FDPs",
+    },
+  ];
+
+  const filterTabs = [
+    { key: "all", text: "All Research", count: totalOutputs },
+    { key: "journals", text: "Journals", count: filtered.journals.length },
+    { key: "conferences", text: "Conferences", count: filtered.conferencePapers.length },
+    { key: "books", text: "Books", count: filtered.books.length },
+    { key: "patents", text: "Patents", count: filtered.patents.length },
+    { key: "fdps", text: "FDPs", count: filtered.fdps.length },
+  ];
+
+  const showSection = (key) => activeCategory === "all" || activeCategory === key;
 
   return (
-    <div className="department-research-public">
-      {/* =================================================
-          INTRO
-      ================================================= */}
+    <div className="csdResearchPage">
+      <ResearchHero departmentName={department?.name} totalOutputs={totalOutputs} />
 
-      <section className="department-research-intro">
-        <div className="department-research-container">
-          <div className="department-research-intro-content">
-            <span>RESEARCH &amp; INNOVATION</span>
+      <div className="csdResKpiGrid" aria-label="Research Output Summary">
+        {kpiCards.map((card) => {
+          const isSelected = activeCategory === card.key;
+          return (
+            <button
+              key={card.key}
+              type="button"
+              className={`csdResKpiCard ${isSelected ? "is-selected" : ""}`}
+              onClick={() => handleCategoryChange(isSelected ? "all" : card.key)}
+            >
+              <span className="csdResKpiIcon">{card.icon}</span>
+              <span className="csdResKpiValue">{card.count}</span>
+              <span className="csdResKpiText">{card.text}</span>
+            </button>
+          );
+        })}
+      </div>
 
-            <h2>
-              {department?.name || "Master of Computer Applications"} Research
-            </h2>
-
-            <p>
-              Our department promotes research, innovation and knowledge
-              creation through publications, conferences, books, patents,
-              faculty development programmes and collaborative academic
-              activities.
-            </p>
-          </div>
-
-          <div className="department-research-intro-icon">
-            <FaFlask />
-          </div>
+      <div className="csdResToolbar">
+        <div className="csdResSearchWrap">
+          <FaSearch className="csdResSearchIcon" aria-hidden="true" />
+          <input
+            type="text"
+            className="csdResSearchInput"
+            placeholder="Search by title, author, journal, publisher, or year..."
+            value={searchQuery}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            aria-label="Search department research"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              className="csdResSearchClear"
+              onClick={() => handleSearchChange("")}
+              aria-label="Clear search"
+            >
+              <FaTimes aria-hidden="true" />
+            </button>
+          )}
         </div>
-      </section>
 
-      {/* =================================================
-          STATISTICS
-      ================================================= */}
-
-      <section className="department-research-statistics">
-        <div className="department-research-container">
-          {/* IMPORTANT:
-              Five cards are inside this grid.
-              CSS controls the horizontal layout.
-          */}
-
-          <div className="department-research-stat-grid">
-            {/* JOURNALS */}
-
-            <div className="department-research-stat-card">
-              <FaBookOpen />
-
-              <strong>{research.journals.length}</strong>
-
-              <span>Journals</span>
-            </div>
-
-            {/* CONFERENCE PAPERS */}
-
-            <div className="department-research-stat-card">
-              <FaFileAlt />
-
-              <strong>{research.conferencePapers.length}</strong>
-
-              <span>Conference Papers</span>
-            </div>
-
-            {/* BOOKS */}
-
-            <div className="department-research-stat-card">
-              <FaBook />
-
-              <strong>{research.books.length}</strong>
-
-              <span>Books</span>
-            </div>
-
-            {/* PATENTS */}
-
-            <div className="department-research-stat-card">
-              <FaCertificate />
-
-              <strong>{research.patents.length}</strong>
-
-              <span>Patents</span>
-            </div>
-
-            {/* FDPS */}
-
-            <div className="department-research-stat-card">
-              <FaChalkboardTeacher />
-
-              <strong>{research.fdps.length}</strong>
-
-              <span>FDPs</span>
-            </div>
-          </div>
+        <div className="csdResTabStrip" role="tablist" aria-label="Research Categories">
+          {filterTabs.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === tab.key}
+              className={`csdResTabItem ${activeCategory === tab.key ? "is-active" : ""}`}
+              onClick={() => handleCategoryChange(tab.key)}
+            >
+              <span>{tab.text}</span>
+              <span className="csdResTabCount">{tab.count}</span>
+            </button>
+          ))}
         </div>
-      </section>
+      </div>
 
-      {/* =================================================
-          ABOUT
-      ================================================= */}
-
-      {research.about && (
-        <section className="department-research-about">
-          <div className="department-research-container">
-            <div className="department-research-content-card">
-              <span>ABOUT RESEARCH</span>
-
-              <h2>Research Overview</h2>
-
-              <div
-                dangerouslySetInnerHTML={{
-                  __html:
-                    research.about.content ||
-                    research.about.description ||
-                    research.about.about ||
-                    "",
-                }}
-              />
-            </div>
-          </div>
+      {research.about && activeCategory === "all" && !trimmedQuery && (
+        <section className="csdResSectionCard">
+          <SectionTitleBar
+            icon={<FaFlask aria-hidden="true" />}
+            title={research.about.title || "About Research"}
+          />
+          <div
+            className="csdResRichContent"
+            dangerouslySetInnerHTML={{ __html: aboutHtml }}
+          />
         </section>
       )}
 
-      {/* =================================================
-          POLICY
-      ================================================= */}
-
-      {research.policy && (
-        <section className="department-research-policy">
-          <div className="department-research-container">
-            <div className="department-research-content-card">
-              <div className="department-research-policy-icon">
-                <FaGavel />
-              </div>
-
-              <span>RESEARCH POLICY</span>
-
-              <h2>Research Policy</h2>
-
-              <div
-                dangerouslySetInnerHTML={{
-                  __html:
-                    research.policy.content ||
-                    research.policy.description ||
-                    research.policy.policy ||
-                    "",
-                }}
-              />
-            </div>
-          </div>
+      {research.policy && activeCategory === "all" && !trimmedQuery && (
+        <section className="csdResSectionCard">
+          <SectionTitleBar
+            icon={<FaGavel aria-hidden="true" />}
+            title={research.policy.title || "Research Policy"}
+          />
+          <div
+            className="csdResRichContent"
+            dangerouslySetInnerHTML={{ __html: policyHtml }}
+          />
         </section>
       )}
 
-      {/* =================================================
-          JOURNALS
-      ================================================= */}
+      {showSection("journals") && (
+        <ResearchList
+          items={filtered.journals}
+          icon={<FaFileAlt aria-hidden="true" />}
+          title="Research Journals"
+          currentPage={journalPage}
+          onPageChange={setJournalPage}
+          emptyMessage="No journal publications available at the moment."
+          isFiltered={Boolean(trimmedQuery)}
+        />
+      )}
 
-      <ResearchList
-        title="Research Journals"
-        icon={<FaBookOpen />}
-        items={research.journals}
-        emptyText="No journal publications available."
-        currentPage={journalPage}
-        setCurrentPage={setJournalPage}
-      />
+      {showSection("conferences") && (
+        <ResearchList
+          items={filtered.conferencePapers}
+          icon={<FaBookOpen aria-hidden="true" />}
+          title="Conference Papers"
+          currentPage={conferencePage}
+          onPageChange={setConferencePage}
+          emptyMessage="No conference papers available at the moment."
+          isFiltered={Boolean(trimmedQuery)}
+        />
+      )}
 
-      {/* =================================================
-          CONFERENCE PAPERS
-      ================================================= */}
+      {showSection("books") && (
+        <ResearchList
+          items={filtered.books}
+          icon={<FaBook aria-hidden="true" />}
+          title="Books & Book Chapters"
+          currentPage={bookPage}
+          onPageChange={setBookPage}
+          emptyMessage="No books or book chapters available at the moment."
+          isFiltered={Boolean(trimmedQuery)}
+        />
+      )}
 
-      <ResearchList
-        title="Conference Papers"
-        icon={<FaFileAlt />}
-        items={research.conferencePapers}
-        emptyText="No conference papers available."
-        currentPage={conferencePage}
-        setCurrentPage={setConferencePage}
-      />
+      {showSection("patents") && (
+        <ResearchList
+          items={filtered.patents}
+          icon={<FaCertificate aria-hidden="true" />}
+          title="Patents"
+          currentPage={patentPage}
+          onPageChange={setPatentPage}
+          emptyMessage="No patents available at the moment."
+          isFiltered={Boolean(trimmedQuery)}
+        />
+      )}
 
-      {/* =================================================
-          BOOKS
-      ================================================= */}
+      {showSection("fdps") && (
+        <ResearchList
+          items={filtered.fdps}
+          icon={<FaChalkboardTeacher aria-hidden="true" />}
+          title="Faculty Development Programmes (FDPs)"
+          currentPage={fdpPage}
+          onPageChange={setFdpPage}
+          emptyMessage="No FDP records available at the moment."
+          isFiltered={Boolean(trimmedQuery)}
+        />
+      )}
 
-      <ResearchList
-        title="Books & Chapters"
-        icon={<FaBook />}
-        items={research.books}
-        emptyText="No books or chapters available."
-        currentPage={bookPage}
-        setCurrentPage={setBookPage}
-      />
-
-      {/* =================================================
-          PATENTS
-      ================================================= */}
-
-      <ResearchList
-        title="Patents"
-        icon={<FaCertificate />}
-        items={research.patents}
-        emptyText="No patents available."
-        currentPage={patentPage}
-        setCurrentPage={setPatentPage}
-      />
-
-      {/* =================================================
-          FDPS
-      ================================================= */}
-
-      <ResearchList
-        title="Faculty Development Programmes"
-        icon={<FaChalkboardTeacher />}
-        items={research.fdps}
-        emptyText="No FDP records available."
-        currentPage={fdpPage}
-        setCurrentPage={setFdpPage}
-      />
-
-      {/* =================================================
-          BOTTOM CTA
-      ================================================= */}
-
-      <section className="department-research-cta">
-        <div className="department-research-container">
-          <div className="department-research-cta-content">
-            <span>RESEARCH • INNOVATION • KNOWLEDGE</span>
-
-            <h2>Advancing Knowledge Through Research</h2>
-
-            <p>
-              Our department continues to encourage research, innovation and
-              meaningful academic contributions.
-            </p>
-          </div>
+      <section className="csdResCtaCard">
+        <div className="csdResCtaCopy">
+          <h2>Interested in Research Collaboration?</h2>
+          <p>
+            Connect with our faculty and research groups to explore joint projects,
+            publications, and industry-sponsored innovation.
+          </p>
         </div>
+        <a href="/about/ContactUs" className="csdResCtaLink">
+          Contact Department
+        </a>
       </section>
     </div>
   );
-};
-
-export default DepartmentResearch;
+}

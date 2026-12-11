@@ -92,7 +92,7 @@
 }
 
 .overviewEyebrow,
-.overviewHeroContent > span {
+.overviewHeroContent>span {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -105,7 +105,7 @@
 }
 
 .overviewEyebrow::before,
-.overviewHeroContent > span::before {
+.overviewHeroContent>span::before {
   content: "";
   display: inline-block;
   width: 6px;
@@ -165,6 +165,682 @@
 .overviewHeroIcon svg {
   width: 32px;
   height: 32px;
+}
+
+/* =========================================================
+   CSD DIAGONAL SPLIT HERO (DYNAMIC TEXT + STATIC CAMPUS PHOTO)
+   ========================================================= */
+
+.csdSplitHero {
+  position: relative;
+  width: 100%;
+  min-height: 185px;
+  height: clamp(178px, 15.2vw, 212px);
+  margin: 0 0 28px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #002147;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.16);
+  display: flex;
+  align-items: stretch;
+}
+
+.csdHeroMedia {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 70%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.csdHeroCampusImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+.csdHeroSlash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fdb913 0%, #f58220 100%);
+  clip-path: polygon(0 0, 32.6% 0, 38.6% 100%, 0 100%);
+}
+
+.csdHeroPanel {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px 26px;
+  background: linear-gradient(135deg, #001a3a 0%, #002756 68%, #07366f 100%);
+  clip-path: polygon(0 0, 32% 0, 38% 100%, 0 100%);
+}
+
+.csdHeroTextWrap {
+  max-width: 30%;
+  min-width: 0;
+}
+
+.csdHeroTextWrap h2 {
+  margin: 0 0 6px !important;
+  color: #ffffff !important;
+  font-size: clamp(20px, 1.8vw, 25px) !important;
+  line-height: 1.22 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.25px;
+  text-align: left;
+}
+
+.csdHeroTextWrap p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  text-align: left;
+}
+
+@media (max-width: 991px) {
+  .csdSplitHero {
+    height: auto;
+    min-height: 165px;
+  }
+
+  .csdHeroMedia {
+    width: 66%;
+  }
+
+  .csdHeroSlash {
+    clip-path: polygon(0 0, 38.6% 0, 44.6% 100%, 0 100%);
+  }
+
+  .csdHeroPanel {
+    padding: 22px 20px;
+    clip-path: polygon(0 0, 38% 0, 44% 100%, 0 100%);
+  }
+
+  .csdHeroTextWrap {
+    max-width: 36%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .csdSplitHero {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .csdHeroMedia {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1024 / 357;
+    height: auto;
+  }
+
+  .csdHeroSlash {
+    display: none;
+  }
+
+  .csdHeroPanel {
+    clip-path: none;
+    padding: 20px;
+    border-top: 4px solid #f58220;
+  }
+
+  .csdHeroTextWrap {
+    max-width: 100%;
+  }
+}
+
+/* =========================================================
+   CSD OVERVIEW FULL PAGE LAYOUT (REFERENCE-INSPIRED)
+   ========================================================= */
+
+.csdOverviewLayout {
+  padding-top: 10px;
+}
+
+/* Framed Section Card & Clear Section Header */
+.csdSectionCard {
+  margin-bottom: 22px;
+  padding: 24px 26px;
+  background: #ffffff;
+  border: 1px solid #e2eaf4;
+  border-radius: 12px;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.05);
+}
+
+.csdSectionHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e8eff7;
+  position: relative;
+}
+
+.csdSectionHead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 68px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fdb913, #f58220);
+}
+
+.csdSectionIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #002147, #0d386f);
+  color: #fdb913;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 33, 71, 0.16);
+}
+
+.csdSectionTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.csdSectionHeading {
+  margin: 0 !important;
+  color: #002147 !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
+
+.csdSectionSub {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5c7089;
+  line-height: 1.25;
+}
+
+.csdActionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 999px;
+  background: #f58220;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(245, 130, 32, 0.28);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.csdActionButton:hover,
+.csdActionButton:focus-visible {
+  background: #dc6e10;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.csdActionButton.is-sm {
+  padding: 7px 14px;
+  font-size: 12.5px !important;
+}
+
+/* About the Department Card */
+.csdAboutCard {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: stretch;
+  margin-bottom: 22px;
+  background: #ffffff;
+  border: 1px solid #e2eaf4;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(0, 33, 71, 0.06);
+}
+
+.csdAboutCard.is-text-only {
+  grid-template-columns: 1fr;
+}
+
+.csdAboutContent {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.csdAboutContent p {
+  margin: 0 0 16px;
+  color: #32465c;
+  font-size: 14.5px !important;
+  line-height: 1.7 !important;
+  text-align: justify;
+}
+
+.csdAboutMedia {
+  position: relative;
+  min-height: 210px;
+  overflow: hidden;
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+  background: #e9eff7;
+}
+
+.csdAboutMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Our Vision & Our Mission Side-by-Side Cards */
+.csdVisionMissionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 0;
+}
+
+.csdVisionCard,
+.csdMissionCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.05);
+}
+
+.csdVisionCard {
+  background: linear-gradient(135deg, #f2f7fd 0%, #e7f0fb 100%);
+  border: 1px solid #d5e3f3;
+}
+
+.csdMissionCard {
+  background: linear-gradient(135deg, #fff8f1 0%, #feefdf 100%);
+  border: 1px solid #f7dec4;
+}
+
+.csdVmIconWrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.csdVmIconWrap.is-vision {
+  background: rgba(0, 33, 71, 0.1);
+  color: #002147;
+}
+
+.csdVmIconWrap.is-mission {
+  background: rgba(245, 130, 32, 0.14);
+  color: #002147;
+}
+
+.csdVmBody h3 {
+  margin: 0 0 8px !important;
+  color: #002147 !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+}
+
+.csdVmBody p {
+  margin: 0;
+  color: #2f4358;
+  font-size: 13.5px !important;
+  line-height: 1.65 !important;
+}
+
+.csdMissionList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.csdMissionList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #2f4358;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+}
+
+.csdMissionList li svg {
+  color: #f58220;
+  font-size: 12px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+/* Department Highlights (Scannable 2-Column Cards) */
+.csdHighlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.csdHighlightItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f8fbff;
+  border: 1px solid #dce6f2;
+  border-left: 3px solid #f58220;
+  border-radius: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.csdHighlightItem:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: #f58220;
+  box-shadow: 0 8px 18px rgba(0, 33, 71, 0.08);
+}
+
+.csdHighlightNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #002147;
+  color: #fdb913;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.csdHighlightText {
+  margin: 0 !important;
+  color: #1e334a !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+
+/* Why Choose Cards */
+.csdWhyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.csdWhyCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #dce6f2;
+  border-left: 3px solid #002147;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.04);
+}
+
+.csdWhyIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(245, 130, 32, 0.14);
+  color: #f58220;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.csdWhyCard p {
+  margin: 0;
+  color: #2f4358;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+}
+
+/* Placement Highlights */
+.csdPlacementGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.csdPlacementCard {
+  background: linear-gradient(135deg, #f3f7fd 0%, #ffffff 100%);
+  border: 1px solid #d8e4f2;
+  border-top: 3px solid #f58220;
+  border-radius: 10px;
+  padding: 18px 16px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.05);
+}
+
+.csdPlacementValue {
+  font-size: 28px;
+  font-weight: 800;
+  color: #002147;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.csdPlacementCard h4 {
+  margin: 0 0 4px !important;
+  color: #f58220 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+}
+
+.csdPlacementCard p {
+  margin: 0;
+  color: #465b73;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+}
+
+/* Head of Department Card */
+.csdHodCard {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 24px;
+  background: #ffffff;
+  border: 1px solid #dce6f2;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.05);
+}
+
+.csdHodPhoto {
+  width: 112px;
+  height: 112px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #fdb913;
+  background: #eef4fb;
+  flex-shrink: 0;
+}
+
+.csdHodPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.csdHodPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #002147;
+  font-size: 40px;
+}
+
+.csdHodDetails h3 {
+  margin: 0 0 4px !important;
+  color: #002147 !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+.csdHodDetails h5 {
+  margin: 0 0 4px !important;
+  color: #f58220 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+}
+
+.csdHodQualification {
+  margin: 0 0 10px;
+  color: #465b73;
+  font-size: 13.5px !important;
+}
+
+.csdHodActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.csdHodEmailLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: #002147;
+  text-decoration: none;
+}
+
+.csdHodEmailLink:hover {
+  color: #f58220;
+  text-decoration: underline;
+}
+
+/* Gallery Grid */
+.csdGalleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.csdGalleryCard {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid #dce6f2;
+  background: #eef4fb;
+}
+
+.csdGalleryCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.csdGalleryCard:hover img {
+  transform: scale(1.04);
+}
+
+.csdGalleryCaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, transparent, rgba(0, 20, 48, 0.85));
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Join Department CTA */
+.csdCtaBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #002147 0%, #0d386f 100%);
+  border-bottom: 3px solid #fdb913;
+  color: #ffffff;
+}
+
+.csdCtaText h2 {
+  margin: 0 0 6px !important;
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+.csdCtaText p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+}
+
+@media (max-width: 767.98px) {
+  .csdSectionCard {
+    padding: 18px 16px;
+  }
+
+  .csdHighlightsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .csdAboutCard {
+    grid-template-columns: 1fr;
+  }
+
+  .csdAboutMedia {
+    clip-path: none;
+    min-height: 180px;
+  }
+
+  .csdVisionMissionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .csdHodCard,
+  .csdCtaBanner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* =========================================================

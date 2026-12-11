@@ -1,6 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { FaCheck, FaArrowRight, FaUserTie, FaLaptopCode } from "react-icons/fa";
+import {
+  FaArrowRight,
+  FaAward,
+  FaBriefcase,
+  FaBullseye,
+  FaCheck,
+  FaImages,
+  FaInfoCircle,
+  FaLightbulb,
+  FaRocket,
+  FaUserTie,
+} from "react-icons/fa";
 
+import csdCampusBanner from "../CSD/csd-campus-banner.jpg";
 import "../CSS/MCAOverview.css";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
@@ -8,17 +20,26 @@ const API_URL = `${API_BASE_URL}/api`;
 
 const DEPARTMENT_SLUG = "electronics-and-communication";
 
+const SectionHeader = ({ icon: Icon, title, subtitle }) => (
+  <div className="csdSectionHead">
+    <div className="csdSectionIcon" aria-hidden="true">
+      <Icon />
+    </div>
+    <div className="csdSectionTitleWrap">
+      <h2 className="csdSectionHeading">{title}</h2>
+      {subtitle && <span className="csdSectionSub">{subtitle}</span>}
+    </div>
+  </div>
+);
+
 const CSOverview = () => {
   const [overview, setOverview] = useState(null);
-
   const [department, setDepartment] = useState(null);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
 
   /* =========================================================
-     LOAD CS DEPARTMENT OVERVIEW
+     LOAD ECE DEPARTMENT OVERVIEW
   ========================================================= */
 
   useEffect(() => {
@@ -44,11 +65,9 @@ const CSOverview = () => {
         }
 
         setOverview(result.data);
-
         setDepartment(result.department || result.data.departmentId || null);
       } catch (err) {
-        console.error("CS Overview Error:", err);
-
+        console.error("ECE Overview Error:", err);
         setError(err.message || "Failed to load department overview.");
       } finally {
         setLoading(false);
@@ -67,9 +86,7 @@ const CSOverview = () => {
       <div className="overviewContainer">
         <div className="overviewLoading">
           <div className="overviewSpinner"></div>
-
           <h3>Loading Department Overview...</h3>
-
           <p>Please wait while we load the latest information.</p>
         </div>
       </div>
@@ -85,7 +102,6 @@ const CSOverview = () => {
       <div className="overviewContainer">
         <div className="overviewError">
           <h3>Department Overview</h3>
-
           <p>{error || "Department overview is not available."}</p>
         </div>
       </div>
@@ -119,162 +135,125 @@ const CSOverview = () => {
     : [];
 
   const hod = overview.headOfDepartment || null;
-
-  /* =========================================================
-     MAIN OVERVIEW IMAGE
-  ========================================================= */
-
   const overviewImage = overview.overviewImage || "";
+  const departmentName = department?.name || "Electronics & Communication Engineering";
+  const heroTitle = overview.bannerTitle || departmentName;
+  const rawAbout = overview.aboutDepartment || "";
+  const heroSubtitle =
+    department?.description ||
+    (rawAbout
+      ? rawAbout.length > 95
+        ? `${rawAbout.slice(0, 95).trim()}...`
+        : rawAbout
+      : "Excellence in Education, Research and Innovation");
+
+  const handleKnowMore = () => {
+    const target = document.getElementById("csd-vision-mission-section");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
-    <div className="overviewContainer">
+    <div className="overviewContainer csdOverviewLayout">
       {/* =====================================================
-          DEPARTMENT HERO / BANNER
+          DEPARTMENT HERO / BANNER (DYNAMIC TEXT + STATIC IMAGE)
       ===================================================== */}
+      <section className="csdSplitHero">
+        <div className="csdHeroMedia">
+          <img
+            src={csdCampusBanner}
+            alt="IMS Engineering College Campus"
+            className="csdHeroCampusImg"
+          />
+        </div>
 
-      <section className="overviewHero">
-        <div className="overviewHeroContainer">
-          <div className="overviewHeroContent">
-            <span className="overviewEyebrow">ECE DEPARTMENT</span>
+        <div className="csdHeroSlash" aria-hidden="true" />
 
-            <h2>
-              {overview.bannerTitle ||
-                department?.name ||
-                "Electronics & Communication Engineering"}
-            </h2>
-
-            <p>
-              Empowering students with advanced knowledge, practical skills and
-              industry-oriented professional education.
-            </p>
-          </div>
-
-          <div className="overviewHeroIcon">
-            <FaLaptopCode />
+        <div className="csdHeroPanel">
+          <div className="csdHeroTextWrap">
+            <h2>{heroTitle}</h2>
+            <p>{heroSubtitle}</p>
           </div>
         </div>
       </section>
 
       {/* =====================================================
-          MAIN OVERVIEW IMAGE
+          ABOUT THE DEPARTMENT
       ===================================================== */}
-
-      {overviewImage && (
-        <section className="overviewImageSection">
-          <div className="overviewImageWrapper">
-            <img
-              src={overviewImage}
-              alt={overview.bannerTitle || department?.name || "CS Department"}
+      {(overview.aboutDepartment || overviewImage) && (
+        <section
+          className={`csdAboutCard ${!overviewImage ? "is-text-only" : ""}`}
+        >
+          <div className="csdAboutContent">
+            <SectionHeader
+              icon={FaInfoCircle}
+              title="About the Department"
+              subtitle="Department Profile & Overview"
             />
+            {overview.aboutDepartment && <p>{overview.aboutDepartment}</p>}
+            {(overview.vision || mission.length > 0 || highlights.length > 0) && (
+              <button
+                type="button"
+                className="csdActionButton"
+                onClick={handleKnowMore}
+              >
+                <span>Know More</span>
+                <FaArrowRight aria-hidden="true" />
+              </button>
+            )}
           </div>
-        </section>
-      )}
 
-      {/* =====================================================
-          ABOUT DEPARTMENT
-      ===================================================== */}
-
-      {overview.aboutDepartment && (
-        <section className="sectionCard">
-          <h2>About Department</h2>
-
-          <p>{overview.aboutDepartment}</p>
-        </section>
-      )}
-
-      {/* =====================================================
-          VISION
-      ===================================================== */}
-
-      {overview.vision && (
-        <section className="sectionCard">
-          <h2>Vision</h2>
-
-          <p>{overview.vision}</p>
-        </section>
-      )}
-
-      {/* =====================================================
-          MISSION
-      ===================================================== */}
-
-      {mission.length > 0 && (
-        <section className="sectionCard">
-          <h2>Mission</h2>
-
-          <ul className="missionList">
-            {mission.map((item, index) => (
-              <li key={index}>
-                <FaCheck />
-
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* =====================================================
-          HEAD OF DEPARTMENT
-      ===================================================== */}
-
-      {/* =========================================================
-    HEAD OF DEPARTMENT
-========================================================= */}
-
-      {overview?.headOfDepartment && (
-        <section className="sectionCard">
-          <h2>Head of Department</h2>
-
-          <div className="hodSection">
-            {/* HOD PHOTO */}
-            <div className="hodImage">
-              {overview.headOfDepartment.photo ? (
-                <img
-                  src={overview.headOfDepartment.photo}
-                  alt={overview.headOfDepartment.name || "Head of Department"}
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-              ) : (
-                <div className="hodPlaceholder">
-                  <FaUserTie />
-                </div>
-              )}
+          {overviewImage && (
+            <div className="csdAboutMedia">
+              <img src={overviewImage} alt={heroTitle} />
             </div>
+          )}
+        </section>
+      )}
 
-            {/* HOD DETAILS */}
-            <div className="hodContent">
-              <h3>{overview.headOfDepartment.name || "Head of Department"}</h3>
+      {/* =====================================================
+          OUR VISION & OUR MISSION (SIDE-BY-SIDE CARDS)
+      ===================================================== */}
+      {(overview.vision || mission.length > 0) && (
+        <section id="csd-vision-mission-section" className="csdSectionCard">
+          <SectionHeader
+            icon={FaBullseye}
+            title="Vision & Mission"
+            subtitle="Guiding Principles & Core Objectives"
+          />
 
-              <h5>{overview.headOfDepartment.designation || ""}</h5>
-
-              {overview.headOfDepartment.qualification && (
-                <p className="hodQualification">
-                  {overview.headOfDepartment.qualification}
-                </p>
-              )}
-
-              {overview.headOfDepartment.email && (
-                <div className="hodContact">
-                  <a href={`mailto:${overview.headOfDepartment.email}`}>
-                    {overview.headOfDepartment.email}
-                  </a>
+          <div className="csdVisionMissionGrid">
+            {overview.vision && (
+              <article className="csdVisionCard">
+                <div className="csdVmIconWrap is-vision" aria-hidden="true">
+                  <FaBullseye />
                 </div>
-              )}
+                <div className="csdVmBody">
+                  <h3>Our Vision</h3>
+                  <p>{overview.vision}</p>
+                </div>
+              </article>
+            )}
 
-              {overview.headOfDepartment.linkedinUrl && (
-                <a
-                  href={overview.headOfDepartment.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hodLinkedin"
-                >
-                  LinkedIn Profile
-                </a>
-              )}
-            </div>
+            {mission.length > 0 && (
+              <article className="csdMissionCard">
+                <div className="csdVmIconWrap is-mission" aria-hidden="true">
+                  <FaRocket />
+                </div>
+                <div className="csdVmBody">
+                  <h3>Our Mission</h3>
+                  <ul className="csdMissionList">
+                    {mission.map((item, index) => (
+                      <li key={index}>
+                        <FaCheck aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            )}
           </div>
         </section>
       )}
@@ -282,19 +261,21 @@ const CSOverview = () => {
       {/* =====================================================
           DEPARTMENT HIGHLIGHTS
       ===================================================== */}
-
       {highlights.length > 0 && (
-        <section className="sectionCard">
-          <h2>Department Highlights</h2>
+        <section className="csdSectionCard">
+          <SectionHeader
+            icon={FaAward}
+            title="Department Highlights"
+            subtitle="Key Strengths & Academic Milestones"
+          />
 
-          <div className="highlightGrid">
+          <div className="csdHighlightsGrid">
             {highlights.map((item, index) => (
-              <div className="highlightCard" key={index}>
-                <div className="highlightIcon">
-                  <FaCheck />
-                </div>
-
-                <h4>{item}</h4>
+              <div className="csdHighlightItem" key={index}>
+                <span className="csdHighlightNum" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p className="csdHighlightText">{item}</p>
               </div>
             ))}
           </div>
@@ -302,20 +283,22 @@ const CSOverview = () => {
       )}
 
       {/* =====================================================
-          WHY CHOOSE CS
+          WHY CHOOSE DEPARTMENT
       ===================================================== */}
-
       {whyChoose.length > 0 && (
-        <section className="sectionCard">
-          <h2>Why Choose {department?.name || "CS"}?</h2>
+        <section className="csdSectionCard">
+          <SectionHeader
+            icon={FaLightbulb}
+            title={`Why Choose ${departmentName}?`}
+            subtitle="Academic Edge & Student Advantage"
+          />
 
-          <div className="whyGrid">
+          <div className="csdWhyGrid">
             {whyChoose.map((item, index) => (
-              <div className="whyCard" key={index}>
-                <div className="whyIcon">
+              <div className="csdWhyCard" key={index}>
+                <div className="csdWhyIcon" aria-hidden="true">
                   <FaCheck />
                 </div>
-
                 <p>{item}</p>
               </div>
             ))}
@@ -324,20 +307,21 @@ const CSOverview = () => {
       )}
 
       {/* =====================================================
-          PLACEMENT
+          PLACEMENT STATISTICS
       ===================================================== */}
-
       {placementStatistics.length > 0 && (
-        <section className="sectionCard">
-          <h2>Placement</h2>
+        <section className="csdSectionCard">
+          <SectionHeader
+            icon={FaBriefcase}
+            title="Placement Highlights"
+            subtitle="Career Outcomes & Industry Readiness"
+          />
 
-          <div className="placementGrid">
+          <div className="csdPlacementGrid">
             {placementStatistics.map((item, index) => (
-              <div className="placementCard" key={index}>
-                <h1>{item.value}</h1>
-
+              <div className="csdPlacementCard" key={index}>
+                <div className="csdPlacementValue">{item.value}</div>
                 <h4>{item.label}</h4>
-
                 {item.description && <p>{item.description}</p>}
               </div>
             ))}
@@ -346,26 +330,85 @@ const CSOverview = () => {
       )}
 
       {/* =====================================================
+          HEAD OF DEPARTMENT
+      ===================================================== */}
+      {hod && (
+        <section className="csdSectionCard">
+          <SectionHeader
+            icon={FaUserTie}
+            title="Head of Department"
+            subtitle="Department Leadership & Mentorship"
+          />
+
+          <div className="csdHodCard">
+            <div className="csdHodPhoto">
+              {hod.photo ? (
+                <img
+                  src={hod.photo}
+                  alt={hod.name || "Head of Department"}
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
+              ) : (
+                <div className="csdHodPlaceholder">
+                  <FaUserTie />
+                </div>
+              )}
+            </div>
+
+            <div className="csdHodDetails">
+              <h3>{hod.name || "Head of Department"}</h3>
+              {hod.designation && <h5>{hod.designation}</h5>}
+              {hod.qualification && (
+                <p className="csdHodQualification">{hod.qualification}</p>
+              )}
+              <div className="csdHodActions">
+                {hod.email && (
+                  <a href={`mailto:${hod.email}`} className="csdHodEmailLink">
+                    {hod.email}
+                  </a>
+                )}
+                {hod.linkedinUrl && (
+                  <a
+                    href={hod.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="csdActionButton is-sm"
+                  >
+                    <span>LinkedIn Profile</span>
+                    <FaArrowRight aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* =====================================================
           DEPARTMENT GALLERY
       ===================================================== */}
-
       {gallery.length > 0 && (
-        <section className="sectionCard">
-          <h2>Department Gallery</h2>
+        <section className="csdSectionCard">
+          <SectionHeader
+            icon={FaImages}
+            title="Department Gallery"
+            subtitle="Campus Labs, Activities & Moments"
+          />
 
-          <div className="galleryGrid">
+          <div className="csdGalleryGrid">
             {gallery.map((image, index) => (
               <div
-                className="galleryItem"
+                className="csdGalleryCard"
                 key={image.publicId || image.imageUrl || index}
               >
                 <img
                   src={image.imageUrl}
                   alt={image.title || `Department Gallery ${index + 1}`}
                 />
-
                 {image.title && (
-                  <div className="galleryCaption">{image.title}</div>
+                  <div className="csdGalleryCaption">{image.title}</div>
                 )}
               </div>
             ))}
@@ -376,28 +419,27 @@ const CSOverview = () => {
       {/* =====================================================
           JOIN DEPARTMENT / CTA
       ===================================================== */}
-
       {(overview.joinDepartmentTitle ||
         overview.joinDepartmentDescription ||
         overview.joinDepartmentUrl) && (
-        <section className="ctaSection">
-          {overview.joinDepartmentTitle && (
-            <h2>{overview.joinDepartmentTitle}</h2>
-          )}
-
-          {overview.joinDepartmentDescription && (
-            <p>{overview.joinDepartmentDescription}</p>
-          )}
-
+        <section className="csdCtaBanner">
+          <div className="csdCtaText">
+            {overview.joinDepartmentTitle && (
+              <h2>{overview.joinDepartmentTitle}</h2>
+            )}
+            {overview.joinDepartmentDescription && (
+              <p>{overview.joinDepartmentDescription}</p>
+            )}
+          </div>
           {overview.joinDepartmentUrl && (
             <a
               href={overview.joinDepartmentUrl}
-              className="ctaButton"
+              className="csdActionButton"
               target="_blank"
               rel="noreferrer"
             >
-              Apply Now
-              <FaArrowRight />
+              <span>Apply Now</span>
+              <FaArrowRight aria-hidden="true" />
             </a>
           )}
         </section>

@@ -1,0 +1,625 @@
+/* =========================================================
+   SHARED CSD SUB-SECTIONS (ALL DEPARTMENTS)
+   Scoped under .csdSubPage to prevent style leakage
+========================================================= */
+
+.csdSubPage {
+  width: 100%;
+  max-width: 100%;
+  color: #1e293b;
+}
+
+/* Shared Split Diagonal Hero (matches Overview / Faculty / Achievements / Research) */
+.csdSubPage .csdSubHero {
+  position: relative;
+  width: 100%;
+  min-height: 185px;
+  height: clamp(178px, 15.2vw, 212px);
+  margin: 0 0 22px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #002147;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.16);
+  display: flex;
+  align-items: stretch;
+}
+
+.csdSubPage .csdSubHeroMedia {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 70%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.csdSubPage .csdSubHeroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+.csdSubPage .csdSubHeroSlash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fdb913 0%, #f58220 100%);
+  clip-path: polygon(0 0, 32.6% 0, 38.6% 100%, 0 100%);
+}
+
+.csdSubPage .csdSubHeroPanel {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px 26px;
+  background: linear-gradient(135deg, #001a3a 0%, #002756 68%, #07366f 100%);
+  clip-path: polygon(0 0, 32% 0, 38% 100%, 0 100%);
+}
+
+.csdSubPage .csdSubHeroText {
+  max-width: 30%;
+  min-width: 0;
+}
+
+.csdSubPage .csdSubEyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #fdb913;
+  margin-bottom: 6px;
+}
+
+.csdSubPage .csdSubHeroTitle {
+  margin: 0 0 8px;
+  font-size: clamp(1.18rem, 1.8vw, 1.62rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.csdSubPage .csdSubHeroSubtitle {
+  margin: 0;
+  font-size: clamp(0.78rem, 0.96vw, 0.88rem);
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Framed Section Card */
+.csdSubPage .csdSubCard {
+  margin-bottom: 22px;
+  padding: 22px 24px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.csdSubPage .csdSubHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8eef6;
+}
+
+.csdSubPage .csdSubHeadLeft {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.csdSubPage .csdSubIconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #002147;
+  color: #fdb913;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.csdSubPage .csdSubHeading {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #002147;
+}
+
+.csdSubPage .csdSubCountMark {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eef4fb;
+  border: 1px solid #d5e3f3;
+  color: #002147;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Vision & Mission */
+.csdSubPage .csdSubVmGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.csdSubPage .csdSubVmBox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 11px;
+  border: 1px solid #dce6f2;
+  background: #f8fbff;
+}
+
+.csdSubPage .csdSubVmBox.is-vision {
+  border-top: 4px solid #002147;
+}
+
+.csdSubPage .csdSubVmBox.is-mission {
+  border-top: 4px solid #f58220;
+  background: #fffcf7;
+}
+
+.csdSubPage .csdSubVmTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.csdSubPage .csdSubVmIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #002147;
+  color: #fdb913;
+  font-size: 1.05rem;
+}
+
+.csdSubPage .csdSubVmBox.is-mission .csdSubVmIcon {
+  background: #f58220;
+  color: #ffffff;
+}
+
+.csdSubPage .csdSubVmTitleRow h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #002147;
+}
+
+.csdSubPage .csdSubVmText {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: #334155;
+}
+
+.csdSubPage .csdSubMissionList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.csdSubPage .csdSubMissionList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #f2e4ce;
+  font-size: 0.93rem;
+  line-height: 1.56;
+  color: #334155;
+}
+
+.csdSubPage .csdSubMissionList li svg {
+  margin-top: 4px;
+  color: #f58220;
+  flex-shrink: 0;
+}
+
+/* Numbered Grid Items (PEOs, Highlights, Contact, etc.) */
+.csdSubPage .csdSubItemsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.csdSubPage .csdSubItemBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #002147;
+  background: #fcfdff;
+}
+
+.csdSubPage .csdSubItemNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: #eef4fb;
+  color: #002147;
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.csdSubPage .csdSubItemText {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #334155;
+}
+
+/* HoD Desk */
+.csdSubPage .csdSubHodLayout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.csdSubPage .csdSubHodPhotoCard {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #f8fbff;
+  text-align: center;
+}
+
+.csdSubPage .csdSubHodAvatarWrap {
+  width: 170px;
+  height: 190px;
+  margin: 0 auto 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid #fdb913;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.csdSubPage .csdSubHodAvatarWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.csdSubPage .csdSubHodFallback {
+  font-size: 3.2rem;
+  color: #002147;
+}
+
+.csdSubPage .csdSubHodName {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #002147;
+}
+
+.csdSubPage .csdSubHodRole {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #b45309;
+}
+
+.csdSubPage .csdSubHodQual {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.csdSubPage .csdSubHodMessageBox {
+  padding: 20px 22px;
+  border-radius: 11px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #f58220;
+  background: #ffffff;
+}
+
+.csdSubPage .csdSubHodQuoteTitle {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #002147;
+}
+
+.csdSubPage .csdSubHodMessageBody {
+  font-size: 0.96rem;
+  line-height: 1.78;
+  color: #334155;
+  white-space: pre-line;
+}
+
+/* Search Toolbar */
+.csdSubPage .csdSubToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border-radius: 11px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.csdSubPage .csdSubSearchBox {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+}
+
+.csdSubPage .csdSubSearchBox svg {
+  position: absolute;
+  left: 13px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.csdSubPage .csdSubSearchBox input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px 0 38px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.9rem;
+  color: #0f172a;
+  outline: none;
+}
+
+.csdSubPage .csdSubSearchBox input:focus {
+  border-color: #002147;
+}
+
+.csdSubPage .csdSubSelect {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Media / Document Cards Grid */
+.csdSubPage .csdSubCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.csdSubPage .csdSubCardItem {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 11px;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #002147;
+  background: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.csdSubPage .csdSubCardItem:hover {
+  transform: translateY(-2px);
+  border-top-color: #f58220;
+  box-shadow: 0 8px 20px rgba(0, 33, 71, 0.08);
+}
+
+.csdSubPage .csdSubThumb {
+  width: 100%;
+  height: 165px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.csdSubPage .csdSubThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.csdSubPage .csdSubCardTitle {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #002147;
+  line-height: 1.38;
+}
+
+.csdSubPage .csdSubCardDesc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.csdSubPage .csdSubMetaLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.csdSubPage .csdSubActionLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.csdSubPage .csdSubActionLink:hover {
+  background: #f58220;
+  color: #ffffff;
+}
+
+.csdSubPage .csdSubActionLink.is-gold {
+  background: linear-gradient(135deg, #fdb913 0%, #f58220 100%);
+  color: #002147;
+  font-weight: 700;
+}
+
+/* Gallery Grid */
+.csdSubPage .csdSubGalleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.csdSubPage .csdSubGalleryCard {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #dbe4f0;
+  background: #ffffff;
+}
+
+.csdSubPage .csdSubGalleryCard img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+/* State / Empty */
+.csdSubPage .csdSubStateBox {
+  padding: 40px 22px;
+  border-radius: 12px;
+  border: 1px dashed #cbd5e1;
+  background: #ffffff;
+  text-align: center;
+  color: #475569;
+}
+
+.csdSubPage .csdSubStateBox.is-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.csdSubPage .csdSubSpinner {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 10px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #002147;
+  border-radius: 50%;
+  animation: csdSubSpin 0.8s linear infinite;
+}
+
+@keyframes csdSubSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .csdSubPage .csdSubVmGrid,
+  .csdSubPage .csdSubItemsGrid,
+  .csdSubPage .csdSubCardsGrid,
+  .csdSubPage .csdSubGalleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .csdSubPage .csdSubHodLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .csdSubPage .csdSubHero {
+    height: clamp(170px, 21vw, 200px);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .csdSubPage .csdSubHero {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .csdSubPage .csdSubHeroMedia {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1024 / 357;
+  }
+
+  .csdSubPage .csdSubHeroSlash {
+    display: none;
+  }
+
+  .csdSubPage .csdSubHeroPanel {
+    clip-path: none;
+    padding: 16px 18px;
+    border-top: 4px solid #f58220;
+  }
+
+  .csdSubPage .csdSubHeroText {
+    max-width: 100%;
+  }
+
+  .csdSubPage .csdSubVmGrid,
+  .csdSubPage .csdSubItemsGrid,
+  .csdSubPage .csdSubCardsGrid,
+  .csdSubPage .csdSubGalleryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .csdSubPage .csdSubCard {
+    padding: 16px;
+  }
+}

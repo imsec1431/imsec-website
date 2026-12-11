@@ -1,78 +1,72 @@
 import React, { useEffect, useMemo, useState } from "react";
-import "../CSS/DepartmentAchievements.css";
-
 import {
-  FaSearch,
-  FaTrophy,
-  FaGlobe,
   FaBriefcase,
   FaBuilding,
+  FaChevronLeft,
+  FaChevronRight,
+  FaGlobe,
+  FaSearch,
+  FaTrophy,
   FaUserTie,
 } from "react-icons/fa";
-
+import csdCampusBanner from "../CSD/csd-campus-banner.jpg";
 import { getPublicDepartmentAchievements } from "../../../services/departmentPublicService";
-
 import { getPublicDepartmentAchievementItems } from "../../../services/departmentAchievementItemPublicService";
-
 import { getPublicFacultyAchievementItems } from "../../../services/facultyAchievementItemPublicService";
-
-const DEPARTMENT_SLUG = "computer-science";
+import "../CSS/DepartmentAchievements.css";
 
 const API = process.env.REACT_APP_API_URL || "http://localhost:5000/api";
-
+const DEPARTMENT_SLUG = "computer-science";
 const ITEMS_PER_PAGE = 10;
 
+const AchievementHero = ({ subtitle }) => (
+  <section className="csdAchHero">
+    <div className="csdAchHeroMedia">
+      <img
+        src={csdCampusBanner}
+        alt="IMS Engineering College Campus"
+        className="csdAchHeroImg"
+      />
+    </div>
+    <div className="csdAchHeroSlash" aria-hidden="true" />
+    <div className="csdAchHeroPanel">
+      <div className="csdAchHeroText">
+        <span className="csdAchEyebrow">EXCELLENCE &amp; HONORS</span>
+        <h2>Department Achievements</h2>
+        <p>{subtitle}</p>
+      </div>
+    </div>
+  </section>
+);
+
+const SectionTitleBar = ({ icon: Icon, title, count }) => (
+  <div className="csdAchCardHead">
+    <div className="csdAchCardHeadLeft">
+      <span className="csdAchCardIcon" aria-hidden="true">
+        <Icon />
+      </span>
+      <h2>{title}</h2>
+    </div>
+    <span className="csdAchCountMark">{count} Records</span>
+  </div>
+);
+
 const DepartmentAchievements = () => {
-  /* =========================================================
-     STATE
-  ========================================================= */
-
   const [achievements, setAchievements] = useState(null);
-
-  const [departmentId, setDepartmentId] = useState("");
-
   const [departmentAchievements, setDepartmentAchievements] = useState([]);
-
   const [facultyAchievements, setFacultyAchievements] = useState([]);
-
   const [search, setSearch] = useState("");
-
   const [activeFilter, setActiveFilter] = useState("All");
-
   const [departmentPage, setDepartmentPage] = useState(1);
-
   const [facultyPage, setFacultyPage] = useState(1);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
-
-  /* =========================================================
-     FILTERS
-  ========================================================= */
-
-  const filters = [
-    "All",
-    "Department Achievements",
-    "Faculty Achievements",
-    "University Toppers",
-    "Global Achievements",
-    "Internships",
-  ];
-
-  /* =========================================================
-     FETCH DATA
-  ========================================================= */
 
   useEffect(() => {
     const fetchAchievements = async () => {
       try {
         setLoading(true);
         setError("");
-
-        /* =====================================================
-           EXISTING 3 MODULES
-        ===================================================== */
 
         const response = await getPublicDepartmentAchievements(DEPARTMENT_SLUG);
 
@@ -95,25 +89,18 @@ const DepartmentAchievements = () => {
             )
               ? response.data.collegeBranchToppers
               : [],
-
             globalAchievements: Array.isArray(response.data.globalAchievements)
               ? response.data.globalAchievements
               : [],
-
             internships: Array.isArray(response.data.internships)
               ? response.data.internships
               : [],
           });
         }
 
-        /* =====================================================
-           GET DEPARTMENT ID
-        ===================================================== */
-
         const departmentResponse = await fetch(
           `${API}/api/departments/slug/${DEPARTMENT_SLUG}`,
         );
-
         const departmentResult = await departmentResponse.json();
 
         if (!departmentResponse.ok) {
@@ -123,28 +110,18 @@ const DepartmentAchievements = () => {
         }
 
         const department = departmentResult?.data;
-
         if (!department?._id) {
           throw new Error("Department ID not found");
         }
 
-        setDepartmentId(department._id);
-
-        /* =====================================================
-           1. DEPARTMENT ACHIEVEMENTS
-        ===================================================== */
-
         try {
-          const response = await getPublicDepartmentAchievementItems(
-            department._id,
-          );
-
-          const data = Array.isArray(response?.data)
-            ? response.data
-            : Array.isArray(response)
-              ? response
+          const deptItemsResponse =
+            await getPublicDepartmentAchievementItems(department._id);
+          const data = Array.isArray(deptItemsResponse?.data)
+            ? deptItemsResponse.data
+            : Array.isArray(deptItemsResponse)
+              ? deptItemsResponse
               : [];
-
           setDepartmentAchievements(
             data
               .filter((item) => item?.isActive !== false)
@@ -152,25 +129,18 @@ const DepartmentAchievements = () => {
           );
         } catch (err) {
           console.error("Department Achievement Error:", err);
-
           setDepartmentAchievements([]);
         }
 
-        /* =====================================================
-           2. FACULTY ACHIEVEMENTS
-        ===================================================== */
-
         try {
-          const response = await getPublicFacultyAchievementItems(
+          const facItemsResponse = await getPublicFacultyAchievementItems(
             department._id,
           );
-
-          const data = Array.isArray(response?.data)
-            ? response.data
-            : Array.isArray(response)
-              ? response
+          const data = Array.isArray(facItemsResponse?.data)
+            ? facItemsResponse.data
+            : Array.isArray(facItemsResponse)
+              ? facItemsResponse
               : [];
-
           setFacultyAchievements(
             data
               .filter((item) => item?.isActive !== false)
@@ -178,12 +148,10 @@ const DepartmentAchievements = () => {
           );
         } catch (err) {
           console.error("Faculty Achievement Error:", err);
-
           setFacultyAchievements([]);
         }
       } catch (err) {
-        console.error("Department Achievements Error:", err);
-
+        console.error("BT Achievements Error:", err);
         setError(
           err.response?.data?.message ||
             err.message ||
@@ -197,26 +165,23 @@ const DepartmentAchievements = () => {
     fetchAchievements();
   }, []);
 
-  /* =========================================================
-     EXISTING DATA
-  ========================================================= */
-
-  const universityToppers = achievements?.collegeBranchToppers || [];
-
-  const globalAchievements = achievements?.globalAchievements || [];
-
-  const internships = achievements?.internships || [];
-
-  /* =========================================================
-     SEARCH - DEPARTMENT ACHIEVEMENTS
-  ========================================================= */
+  const universityToppers = useMemo(
+    () => achievements?.collegeBranchToppers || [],
+    [achievements],
+  );
+  const globalAchievements = useMemo(
+    () => achievements?.globalAchievements || [],
+    [achievements],
+  );
+  const internships = useMemo(
+    () => achievements?.internships || [],
+    [achievements],
+  );
 
   const departmentAchievementData = useMemo(() => {
     const keyword = search.toLowerCase().trim();
-
     return [...departmentAchievements].filter((item) => {
       if (!keyword) return true;
-
       return (
         item.title?.toLowerCase().includes(keyword) ||
         item.description?.toLowerCase().includes(keyword)
@@ -224,23 +189,14 @@ const DepartmentAchievements = () => {
     });
   }, [departmentAchievements, search]);
 
-  /* =========================================================
-     SEARCH - FACULTY ACHIEVEMENTS
-  ========================================================= */
-
   const facultyAchievementData = useMemo(() => {
     const keyword = search.toLowerCase().trim();
-
     return [...facultyAchievements].filter((item) => {
       const faculty =
         typeof item.facultyId === "object" ? item.facultyId : null;
-
       const facultyName = faculty?.name || "";
-
       const designation = faculty?.designation || "";
-
       if (!keyword) return true;
-
       return (
         item.title?.toLowerCase().includes(keyword) ||
         item.description?.toLowerCase().includes(keyword) ||
@@ -250,16 +206,10 @@ const DepartmentAchievements = () => {
     });
   }, [facultyAchievements, search]);
 
-  /* =========================================================
-     SEARCH - TOPPERS
-  ========================================================= */
-
   const topperData = useMemo(() => {
     const keyword = search.toLowerCase().trim();
-
     return [...universityToppers].filter((item) => {
       if (!keyword) return true;
-
       return (
         item.studentName?.toLowerCase().includes(keyword) ||
         item.rollNo?.toLowerCase().includes(keyword) ||
@@ -269,249 +219,164 @@ const DepartmentAchievements = () => {
     });
   }, [universityToppers, search]);
 
-  /* =========================================================
-     SEARCH - GLOBAL ACHIEVEMENTS
-  ========================================================= */
-
   const achievementData = useMemo(() => {
     const keyword = search.toLowerCase().trim();
-
     return [...globalAchievements].filter((item) => {
       if (!keyword) return true;
-
       return (
         item.studentName?.toLowerCase().includes(keyword) ||
         item.programName?.toLowerCase().includes(keyword) ||
-        String(item.cashPrize || "")
-          .toLowerCase()
-          .includes(keyword) ||
+        item.cashPrize?.toLowerCase().includes(keyword) ||
         item.studentBatch?.toLowerCase().includes(keyword) ||
         item.position?.toLowerCase().includes(keyword)
       );
     });
   }, [globalAchievements, search]);
 
-  /* =========================================================
-     SEARCH - INTERNSHIPS
-  ========================================================= */
-
   const internshipData = useMemo(() => {
     const keyword = search.toLowerCase().trim();
-
     return [...internships].filter((item) => {
       if (!keyword) return true;
-
       return (
         item.studentName?.toLowerCase().includes(keyword) ||
         item.companyName?.toLowerCase().includes(keyword) ||
-        String(item.stipend || "")
-          .toLowerCase()
-          .includes(keyword) ||
+        item.stipend?.toLowerCase().includes(keyword) ||
         item.studentBatch?.toLowerCase().includes(keyword)
       );
     });
   }, [internships, search]);
 
-  /* =========================================================
-     PAGINATION
-  ========================================================= */
-
   const departmentTotalPages = Math.max(
     1,
     Math.ceil(departmentAchievementData.length / ITEMS_PER_PAGE),
   );
-
   const facultyTotalPages = Math.max(
     1,
     Math.ceil(facultyAchievementData.length / ITEMS_PER_PAGE),
   );
 
+  const safeDeptPage = Math.min(departmentPage, departmentTotalPages);
+  const safeFacultyPage = Math.min(facultyPage, facultyTotalPages);
+
   const paginatedDepartmentAchievements = departmentAchievementData.slice(
-    (departmentPage - 1) * ITEMS_PER_PAGE,
-    departmentPage * ITEMS_PER_PAGE,
+    (safeDeptPage - 1) * ITEMS_PER_PAGE,
+    safeDeptPage * ITEMS_PER_PAGE,
   );
-
   const paginatedFacultyAchievements = facultyAchievementData.slice(
-    (facultyPage - 1) * ITEMS_PER_PAGE,
-    facultyPage * ITEMS_PER_PAGE,
+    (safeFacultyPage - 1) * ITEMS_PER_PAGE,
+    safeFacultyPage * ITEMS_PER_PAGE,
   );
-
-  /* =========================================================
-     RESET PAGINATION
-  ========================================================= */
 
   useEffect(() => {
     setDepartmentPage(1);
     setFacultyPage(1);
   }, [search]);
 
-  /* =========================================================
-     LOADING
-  ========================================================= */
+  const filterOptions = [
+    {
+      key: "All",
+      label: "All",
+      count:
+        departmentAchievementData.length +
+        facultyAchievementData.length +
+        topperData.length +
+        achievementData.length +
+        internshipData.length,
+    },
+    {
+      key: "Department Achievements",
+      label: "Department Achievements",
+      count: departmentAchievementData.length,
+    },
+    {
+      key: "Faculty Achievements",
+      label: "Faculty Achievements",
+      count: facultyAchievementData.length,
+    },
+    {
+      key: "University Toppers",
+      label: "University Toppers",
+      count: topperData.length,
+    },
+    {
+      key: "Global Achievements",
+      label: "Global Achievements",
+      count: achievementData.length,
+    },
+    {
+      key: "Internships",
+      label: "Internships",
+      count: internshipData.length,
+    },
+  ];
+
+  const heroSubtitle =
+    "Celebrating the academic excellence, department recognitions, faculty milestones, global achievements and internship success of BT.";
 
   if (loading) {
     return (
-      <div className="achievementPage">
-        <section className="achievementHero">
-          <div className="achievementHeroContainer">
-            <div className="achievementHeroContent">
-              <span className="achievementHeroLabel">EXCELLENCE &amp; HONORS</span>
-
-              <h2>Department Achievements</h2>
-
-              <p>
-                Celebrating academic excellence, department achievements, faculty
-            achievements and student success of MBA.
-              </p>
-            </div>
-
-            <div className="achievementHeroIcon">
-              <FaTrophy />
-            </div>
-          </div>
-        </section>
-
-        <div
-          style={{
-            textAlign: "center",
-            padding: "60px",
-          }}
-        >
-          Loading achievements...
-        </div>
+      <div className="achievementPage csdAchievementPage">
+        <AchievementHero subtitle={heroSubtitle} />
+        <div className="csdAchStateBox">Loading achievements...</div>
       </div>
     );
   }
-
-  /* =========================================================
-     ERROR
-  ========================================================= */
 
   if (error) {
     return (
-      <div className="achievementPage">
-        <section className="achievementHero">
-          <div className="achievementHeroContainer">
-            <div className="achievementHeroContent">
-              <span className="achievementHeroLabel">EXCELLENCE &amp; HONORS</span>
-
-              <h2>Department Achievements</h2>
-
-              <p>
-                Celebrating academic excellence, department achievements, faculty
-            achievements and student success of MBA.
-              </p>
-            </div>
-
-            <div className="achievementHeroIcon">
-              <FaTrophy />
-            </div>
-          </div>
-        </section>
-
-        <div
-          style={{
-            textAlign: "center",
-            padding: "60px",
-            color: "#dc3545",
-          }}
-        >
-          {error}
-        </div>
+      <div className="achievementPage csdAchievementPage">
+        <AchievementHero subtitle={heroSubtitle} />
+        <div className="csdAchStateBox is-error">{error}</div>
       </div>
     );
   }
 
-  /* =========================================================
-     MAIN PAGE
-     
-     ORDER:
-     1. Department Achievements
-     2. Faculty Achievements
-     3. College Branch Toppers
-     4. Student Global Achievements
-     5. Internship Details
-  ========================================================= */
-
   return (
-    <div className="achievementPage">
-      {/* =====================================================
-          HERO
-      ===================================================== */}
+    <div className="achievementPage csdAchievementPage">
+      <AchievementHero subtitle={heroSubtitle} />
 
-      <section className="achievementHero">
-          <div className="achievementHeroContainer">
-            <div className="achievementHeroContent">
-              <span className="achievementHeroLabel">EXCELLENCE &amp; HONORS</span>
-
-              <h2>Department Achievements</h2>
-
-              <p>
-                Celebrating academic excellence, department achievements, faculty
-          achievements and student success of MBA.
-              </p>
-            </div>
-
-            <div className="achievementHeroIcon">
-              <FaTrophy />
-            </div>
-          </div>
-        </section>
-
-      {/* =====================================================
-          SEARCH
-      ===================================================== */}
-
-      <section className="searchSection">
-        <div
-          className="searchBox"
-          style={{
-            border: "1px solid #0A2E5C",
-          }}
-        >
-          <FaSearch />
-
+      <section className="csdAchToolbar">
+        <div className="csdAchSearchWrap">
+          <FaSearch className="csdAchSearchIcon" aria-hidden="true" />
           <input
             type="text"
-            placeholder="Search Student, Faculty or Achievement..."
+            placeholder="Search student, faculty, roll no, program, company or achievement..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            aria-label="Search Achievements"
           />
+        </div>
+
+        <div
+          className="csdAchFilterTabs"
+          role="tablist"
+          aria-label="Achievement categories"
+        >
+          {filterOptions.map((option) => (
+            <button
+              type="button"
+              key={option.key}
+              className={`csdAchFilterTab ${activeFilter === option.key ? "is-active" : ""}`}
+              onClick={() => setActiveFilter(option.key)}
+            >
+              <span>{option.label}</span>
+              <span className="csdAchTabCount">{option.count}</span>
+            </button>
+          ))}
         </div>
       </section>
 
-      {/* =====================================================
-          FILTERS
-      ===================================================== */}
-
-      <section className="filterSection">
-        {filters.map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            className={`filterBtn ${activeFilter === filter ? "active" : ""}`}
-            onClick={() => setActiveFilter(filter)}
-          >
-            {filter}
-          </button>
-        ))}
-      </section>
-
-      {/* =====================================================
-          1. DEPARTMENT ACHIEVEMENTS
-      ===================================================== */}
-
       {(activeFilter === "All" ||
         activeFilter === "Department Achievements") && (
-        <section className="tableCard">
-          <div className="tableTitle">
-            <FaBuilding />
+        <section className="csdAchSectionCard">
+          <SectionTitleBar
+            icon={FaBuilding}
+            title="Department Achievements"
+            count={departmentAchievementData.length}
+          />
 
-            <h2>Department Achievements</h2>
-          </div>
-
-          <div className="tableResponsive">
-            <table>
+          <div className="csdAchTableWrap">
+            <table className="csdAchTable">
               <thead>
                 <tr>
                   <th>S.No.</th>
@@ -519,30 +384,18 @@ const DepartmentAchievements = () => {
                   <th>Description</th>
                 </tr>
               </thead>
-
               <tbody>
                 {paginatedDepartmentAchievements.length > 0 ? (
                   paginatedDepartmentAchievements.map((item, index) => (
                     <tr key={item._id || index}>
-                      <td>
-                        {(departmentPage - 1) * ITEMS_PER_PAGE + index + 1}
-                      </td>
-
-                      <td>
-                        <strong>{item.title}</strong>
-                      </td>
-
+                      <td>{(safeDeptPage - 1) * ITEMS_PER_PAGE + index + 1}</td>
+                      <td className="csdAchStrongCell">{item.title}</td>
                       <td>{item.description}</td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td
-                      colSpan="3"
-                      style={{
-                        textAlign: "center",
-                      }}
-                    >
+                    <td colSpan="3" className="csdAchEmptyCell">
                       No department achievements found.
                     </td>
                   </tr>
@@ -552,51 +405,49 @@ const DepartmentAchievements = () => {
           </div>
 
           {departmentTotalPages > 1 && (
-            <div className="achievementPagination">
+            <div className="csdAchPagination">
               <button
                 type="button"
-                disabled={departmentPage === 1}
-                onClick={() =>
-                  setDepartmentPage((page) => Math.max(1, page - 1))
-                }
+                className="csdAchPageAction"
+                disabled={safeDeptPage === 1}
+                onClick={() => setDepartmentPage((page) => Math.max(1, page - 1))}
               >
-                Previous
+                <FaChevronLeft aria-hidden="true" />
+                <span>Previous</span>
               </button>
 
-              <span>
-                Page {departmentPage} of {departmentTotalPages}
+              <span className="csdAchPageInfo">
+                Page {safeDeptPage} of {departmentTotalPages}
               </span>
 
               <button
                 type="button"
-                disabled={departmentPage === departmentTotalPages}
+                className="csdAchPageAction"
+                disabled={safeDeptPage === departmentTotalPages}
                 onClick={() =>
                   setDepartmentPage((page) =>
                     Math.min(departmentTotalPages, page + 1),
                   )
                 }
               >
-                Next
+                <span>Next</span>
+                <FaChevronRight aria-hidden="true" />
               </button>
             </div>
           )}
         </section>
       )}
 
-      {/* =====================================================
-          2. FACULTY ACHIEVEMENTS
-      ===================================================== */}
-
       {(activeFilter === "All" || activeFilter === "Faculty Achievements") && (
-        <section className="tableCard">
-          <div className="tableTitle">
-            <FaUserTie />
+        <section className="csdAchSectionCard">
+          <SectionTitleBar
+            icon={FaUserTie}
+            title="Faculty Achievements"
+            count={facultyAchievementData.length}
+          />
 
-            <h2>Faculty Achievements</h2>
-          </div>
-
-          <div className="tableResponsive">
-            <table>
+          <div className="csdAchTableWrap">
+            <table className="csdAchTable">
               <thead>
                 <tr>
                   <th>S.No.</th>
@@ -606,7 +457,6 @@ const DepartmentAchievements = () => {
                   <th>Description</th>
                 </tr>
               </thead>
-
               <tbody>
                 {paginatedFacultyAchievements.length > 0 ? (
                   paginatedFacultyAchievements.map((item, index) => {
@@ -618,31 +468,22 @@ const DepartmentAchievements = () => {
                     return (
                       <tr key={item._id || index}>
                         <td>
-                          {(facultyPage - 1) * ITEMS_PER_PAGE + index + 1}
+                          {(safeFacultyPage - 1) * ITEMS_PER_PAGE + index + 1}
                         </td>
-
-                        <td>
-                          <strong>{faculty?.name || "-"}</strong>
+                        <td className="csdAchStrongCell">
+                          {faculty?.name || "-"}
                         </td>
-
                         <td>{faculty?.designation || "-"}</td>
-
-                        <td>
-                          <strong>{item.title || "-"}</strong>
+                        <td className="csdAchStrongCell">
+                          {item.title || "-"}
                         </td>
-
                         <td>{item.description || "-"}</td>
                       </tr>
                     );
                   })
                 ) : (
                   <tr>
-                    <td
-                      colSpan="5"
-                      style={{
-                        textAlign: "center",
-                      }}
-                    >
+                    <td colSpan="5" className="csdAchEmptyCell">
                       No faculty achievements found.
                     </td>
                   </tr>
@@ -652,49 +493,49 @@ const DepartmentAchievements = () => {
           </div>
 
           {facultyTotalPages > 1 && (
-            <div className="achievementPagination">
+            <div className="csdAchPagination">
               <button
                 type="button"
-                disabled={facultyPage === 1}
+                className="csdAchPageAction"
+                disabled={safeFacultyPage === 1}
                 onClick={() => setFacultyPage((page) => Math.max(1, page - 1))}
               >
-                Previous
+                <FaChevronLeft aria-hidden="true" />
+                <span>Previous</span>
               </button>
 
-              <span>
-                Page {facultyPage} of {facultyTotalPages}
+              <span className="csdAchPageInfo">
+                Page {safeFacultyPage} of {facultyTotalPages}
               </span>
 
               <button
                 type="button"
-                disabled={facultyPage === facultyTotalPages}
+                className="csdAchPageAction"
+                disabled={safeFacultyPage === facultyTotalPages}
                 onClick={() =>
                   setFacultyPage((page) =>
                     Math.min(facultyTotalPages, page + 1),
                   )
                 }
               >
-                Next
+                <span>Next</span>
+                <FaChevronRight aria-hidden="true" />
               </button>
             </div>
           )}
         </section>
       )}
 
-      {/* =====================================================
-          3. COLLEGE BRANCH TOPPERS
-      ===================================================== */}
-
       {(activeFilter === "All" || activeFilter === "University Toppers") && (
-        <section className="tableCard">
-          <div className="tableTitle">
-            <FaTrophy />
+        <section className="csdAchSectionCard">
+          <SectionTitleBar
+            icon={FaTrophy}
+            title="College Branch Toppers"
+            count={topperData.length}
+          />
 
-            <h2>College Branch Toppers</h2>
-          </div>
-
-          <div className="tableResponsive">
-            <table>
+          <div className="csdAchTableWrap">
+            <table className="csdAchTable">
               <thead>
                 <tr>
                   <th>S.No.</th>
@@ -705,32 +546,23 @@ const DepartmentAchievements = () => {
                   <th>Semester</th>
                 </tr>
               </thead>
-
               <tbody>
                 {topperData.length > 0 ? (
                   topperData.map((item, index) => (
                     <tr key={item._id || index}>
                       <td>{index + 1}</td>
-
-                      <td>{item.studentName}</td>
-
+                      <td className="csdAchStrongCell">{item.studentName}</td>
                       <td>{item.rollNo}</td>
-
-                      <td>{item.sgpa}</td>
-
+                      <td>
+                        <span className="csdAchGoldHighlight">{item.sgpa}</span>
+                      </td>
                       <td>{item.studentBatch}</td>
-
                       <td>{item.semester}</td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td
-                      colSpan="6"
-                      style={{
-                        textAlign: "center",
-                      }}
-                    >
+                    <td colSpan="6" className="csdAchEmptyCell">
                       No university toppers found.
                     </td>
                   </tr>
@@ -741,20 +573,16 @@ const DepartmentAchievements = () => {
         </section>
       )}
 
-      {/* =====================================================
-          4. STUDENT GLOBAL ACHIEVEMENTS
-      ===================================================== */}
-
       {(activeFilter === "All" || activeFilter === "Global Achievements") && (
-        <section className="tableCard">
-          <div className="tableTitle">
-            <FaGlobe />
+        <section className="csdAchSectionCard">
+          <SectionTitleBar
+            icon={FaGlobe}
+            title="Student Global Achievements"
+            count={achievementData.length}
+          />
 
-            <h2>Student Global Achievements</h2>
-          </div>
-
-          <div className="tableResponsive">
-            <table>
+          <div className="csdAchTableWrap">
+            <table className="csdAchTable">
               <thead>
                 <tr>
                   <th>S.No.</th>
@@ -765,32 +593,25 @@ const DepartmentAchievements = () => {
                   <th>Position</th>
                 </tr>
               </thead>
-
               <tbody>
                 {achievementData.length > 0 ? (
                   achievementData.map((item, index) => (
                     <tr key={item._id || index}>
                       <td>{index + 1}</td>
-
-                      <td>{item.studentName}</td>
-
+                      <td className="csdAchStrongCell">{item.studentName}</td>
                       <td>{item.programName}</td>
-
                       <td>{item.cashPrize}</td>
-
                       <td>{item.studentBatch}</td>
-
-                      <td>{item.position}</td>
+                      <td>
+                        <span className="csdAchGoldHighlight">
+                          {item.position}
+                        </span>
+                      </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td
-                      colSpan="6"
-                      style={{
-                        textAlign: "center",
-                      }}
-                    >
+                    <td colSpan="6" className="csdAchEmptyCell">
                       No global achievements found.
                     </td>
                   </tr>
@@ -801,20 +622,16 @@ const DepartmentAchievements = () => {
         </section>
       )}
 
-      {/* =====================================================
-          5. INTERNSHIP DETAILS
-      ===================================================== */}
-
       {(activeFilter === "All" || activeFilter === "Internships") && (
-        <section className="tableCard">
-          <div className="tableTitle">
-            <FaBriefcase />
+        <section className="csdAchSectionCard">
+          <SectionTitleBar
+            icon={FaBriefcase}
+            title="Internship Details"
+            count={internshipData.length}
+          />
 
-            <h2>Internship Details</h2>
-          </div>
-
-          <div className="tableResponsive">
-            <table>
+          <div className="csdAchTableWrap">
+            <table className="csdAchTable">
               <thead>
                 <tr>
                   <th>S.No.</th>
@@ -824,30 +641,24 @@ const DepartmentAchievements = () => {
                   <th>Student Batch</th>
                 </tr>
               </thead>
-
               <tbody>
                 {internshipData.length > 0 ? (
                   internshipData.map((item, index) => (
                     <tr key={item._id || index}>
                       <td>{index + 1}</td>
-
-                      <td>{item.studentName}</td>
-
+                      <td className="csdAchStrongCell">{item.studentName}</td>
                       <td>{item.companyName}</td>
-
-                      <td>{item.stipend}</td>
-
+                      <td>
+                        <span className="csdAchGoldHighlight">
+                          {item.stipend}
+                        </span>
+                      </td>
                       <td>{item.studentBatch}</td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td
-                      colSpan="5"
-                      style={{
-                        textAlign: "center",
-                      }}
-                    >
+                    <td colSpan="5" className="csdAchEmptyCell">
                       No internship records found.
                     </td>
                   </tr>

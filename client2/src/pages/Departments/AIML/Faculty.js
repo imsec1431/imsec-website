@@ -1,35 +1,55 @@
 import React, { useEffect, useMemo, useState } from "react";
-import "../CSS/Faculty.css";
-
 import {
-  FaSearch,
-  FaGraduationCap,
-  FaEnvelope,
-  FaBriefcase,
   FaArrowRight,
   FaAward,
-  FaChalkboardTeacher,
+  FaBriefcase,
+  FaChevronLeft,
+  FaChevronRight,
+  FaEnvelope,
+  FaGraduationCap,
+  FaList,
+  FaSearch,
+  FaTh,
+  FaTimes,
+  FaUserTie,
 } from "react-icons/fa";
+import csdCampusBanner from "../CSD/csd-campus-banner.jpg";
+import "../CSS/Faculty.css";
+
+const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
+const DEPARTMENT_SLUG = "computer-science-and-engineering-ai-and-ml";
+const PAGE_SIZE = 8;
+
+const FacultyHero = ({ subtitle }) => (
+  <section className="csdFacHero">
+    <div className="csdFacHeroMedia">
+      <img
+        src={csdCampusBanner}
+        alt="IMS Engineering College Campus"
+        className="csdFacHeroImg"
+      />
+    </div>
+    <div className="csdFacHeroSlash" aria-hidden="true" />
+    <div className="csdFacHeroPanel">
+      <div className="csdFacHeroText">
+        <span className="csdFacEyebrow">FACULTY &amp; MENTORS</span>
+        <h2>Department Faculty</h2>
+        <p>{subtitle}</p>
+      </div>
+    </div>
+  </section>
+);
 
 const Faculty = () => {
   const [faculty, setFaculty] = useState([]);
-
   const [search, setSearch] = useState("");
-
+  const [designationFilter, setDesignationFilter] = useState("ALL");
+  const [specializationFilter, setSpecializationFilter] = useState("ALL");
+  const [viewMode, setViewMode] = useState("grid");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [selectedMember, setSelectedMember] = useState(null);
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
-
-  /*=========================================================
-      MCA DEPARTMENT SLUG
-  =========================================================*/
-
-  const departmentSlug = "computer-science-and-engineering-ai-and-ml";
-
-  /*=========================================================
-      FETCH FACULTY
-      PUBLIC API - NO LOGIN / NO SUB ADMIN PERMISSION
-  =========================================================*/
 
   useEffect(() => {
     const fetchFaculty = async () => {
@@ -37,55 +57,23 @@ const Faculty = () => {
         setLoading(true);
         setError("");
 
-        /*=====================================================
-            PUBLIC FACULTY API
-
-            IMPORTANT:
-            Do NOT use:
-
-            /api/department-faculty/department/:departmentId
-
-            because that endpoint is protected for Admin/Sub Admin.
-
-            Public website uses:
-
-            /api/department-faculty/slug/:slug
-        =====================================================*/
-
-        const API_BASE_URL =
-          process.env.REACT_APP_API_URL || "http://localhost:5000";
         const facultyResponse = await fetch(
-          `${API_BASE_URL}/api/department-faculty/slug/${departmentSlug}`,
+          `${API_BASE_URL}/api/department-faculty/slug/${DEPARTMENT_SLUG}`,
         );
-
         const facultyResult = await facultyResponse.json();
 
         if (!facultyResponse.ok) {
           throw new Error(facultyResult.message || "Unable to load faculty");
         }
 
-        /*=====================================================
-            GET FACULTY DATA
-        =====================================================*/
-
         const facultyData = Array.isArray(facultyResult.data)
           ? facultyResult.data
           : [];
 
-        /*=====================================================
-            ONLY ACTIVE FACULTY
-        =====================================================*/
-
-        const activeFaculty = facultyData.filter(
-          (item) => item?.status === "Active",
-        );
-
-        setFaculty(activeFaculty);
+        setFaculty(facultyData.filter((item) => item?.status === "Active"));
       } catch (err) {
         console.error("Faculty Fetch Error:", err);
-
         setError(err.message || "Failed to load faculty");
-
         setFaculty([]);
       } finally {
         setLoading(false);
@@ -93,17 +81,65 @@ const Faculty = () => {
     };
 
     fetchFaculty();
-  }, [departmentSlug]);
+  }, []);
 
-  /*=========================================================
-      SORT + SEARCH
-  =========================================================*/
+  useEffect(() => {
+    if (!selectedMember) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedMember(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedMember]);
 
-  const sortedFaculty = useMemo(() => {
+  const designations = useMemo(() => {
+    const set = new Set();
+    faculty.forEach((m) => {
+      if (m.designation?.trim()) set.add(m.designation.trim());
+    });
+    return Array.from(set);
+  }, [faculty]);
+
+  const specializations = useMemo(() => {
+    const set = new Set();
+    faculty.forEach((m) => {
+      if (m.specialization?.trim()) {
+        m.specialization
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .forEach((s) => set.add(s));
+      }
+    });
+    return Array.from(set);
+  }, [faculty]);
+
+  const filteredFaculty = useMemo(() => {
+    const keyword = search.toLowerCase().trim();
+
     return [...faculty]
-      .sort((a, b) => (a.priority || 0) - (b.priority || 0))
+      .sort((a, b) => {
+        if (a.isHOD !== b.isHOD) return a.isHOD ? -1 : 1;
+        return (a.priority || 0) - (b.priority || 0);
+      })
       .filter((item) => {
-        const keyword = search.toLowerCase().trim();
+        if (
+          designationFilter !== "ALL" &&
+          item.designation?.trim() !== designationFilter
+        ) {
+          return false;
+        }
+
+        if (
+          specializationFilter !== "ALL" &&
+          !item.specialization
+            ?.toLowerCase()
+            .includes(specializationFilter.toLowerCase())
+        ) {
+          return false;
+        }
 
         if (!keyword) return true;
 
@@ -114,271 +150,337 @@ const Faculty = () => {
           item.specialization?.toLowerCase().includes(keyword)
         );
       });
-  }, [faculty, search]);
+  }, [faculty, search, designationFilter, specializationFilter]);
 
-  /*=========================================================
-      HOD
-  =========================================================*/
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, designationFilter, specializationFilter]);
 
-  const hod = sortedFaculty.find((item) => item.isHOD === true);
-
-  const others = sortedFaculty.filter((item) => item.isHOD !== true);
-
-  /*=========================================================
-      LOADING
-  =========================================================*/
+  const totalPages = Math.max(1, Math.ceil(filteredFaculty.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedFaculty = useMemo(() => {
+    const start = (safePage - 1) * PAGE_SIZE;
+    return filteredFaculty.slice(start, start + PAGE_SIZE);
+  }, [filteredFaculty, safePage]);
 
   if (loading) {
     return (
-      <div className="facultyPage">
-        <section className="facultyHero">
-          <div className="facultyHeroContainer">
-            <div className="facultyHeroContent">
-              <span className="facultyHeroLabel">FACULTY &amp; MENTORS</span>
-
-              <h2>Department Faculty</h2>
-
-              <p>
-                Loading faculty information...
-              </p>
-            </div>
-
-            <div className="facultyHeroIcon">
-              <FaChalkboardTeacher />
-            </div>
-          </div>
-        </section>
-
-        <div
-          style={{
-            textAlign: "center",
-            padding: "60px",
-          }}
-        >
-          Loading Faculty...
-        </div>
+      <div className="facultyPage csdFacultyPage">
+        <FacultyHero subtitle="Loading faculty information..." />
+        <div className="csdFacStateBox">Loading Faculty...</div>
       </div>
     );
   }
 
-  /*=========================================================
-      ERROR
-  =========================================================*/
-
   if (error) {
     return (
-      <div className="facultyPage">
-        <section className="facultyHero">
-          <div className="facultyHeroContainer">
-            <div className="facultyHeroContent">
-              <span className="facultyHeroLabel">FACULTY &amp; MENTORS</span>
-
-              <h2>Department Faculty</h2>
-
-              <p>
-                Meet our highly qualified and experienced faculty members.
-              </p>
-            </div>
-
-            <div className="facultyHeroIcon">
-              <FaChalkboardTeacher />
-            </div>
-          </div>
-        </section>
-
-        <div
-          style={{
-            textAlign: "center",
-            padding: "60px",
-            color: "red",
-          }}
-        >
-          {error}
-        </div>
+      <div className="facultyPage csdFacultyPage">
+        <FacultyHero subtitle="Meet our highly qualified and experienced faculty members." />
+        <div className="csdFacStateBox is-error">{error}</div>
       </div>
     );
   }
 
   return (
-    <div className="facultyPage">
-      {/*======================================================
-            HERO
-      ======================================================*/}
+    <div className="facultyPage csdFacultyPage">
+      <FacultyHero subtitle="Meet our highly qualified and experienced faculty members dedicated to excellence in teaching, research and innovation." />
 
-      <section className="facultyHero">
-          <div className="facultyHeroContainer">
-            <div className="facultyHeroContent">
-              <span className="facultyHeroLabel">FACULTY &amp; MENTORS</span>
-
-              <h2>Department Faculty</h2>
-
-              <p>
-                Meet our highly qualified and experienced faculty members dedicated to
-          excellence in teaching, research and innovation.
-              </p>
-            </div>
-
-            <div className="facultyHeroIcon">
-              <FaChalkboardTeacher />
-            </div>
-          </div>
-        </section>
-
-      {/*======================================================
-            SEARCH
-      ======================================================*/}
-
-      <section className="searchSection">
-        <div
-          className="searchBox"
-          style={{
-            border: "1px solid blue",
-          }}
-        >
-          <FaSearch />
-
+      {/* ======================================================
+            SEARCH, FILTER & VIEW TOGGLE BAR
+      ====================================================== */}
+      <section className="csdFacToolbar">
+        <div className="csdFacSearchWrap">
+          <FaSearch className="csdFacSearchIcon" aria-hidden="true" />
           <input
             type="text"
-            placeholder="Search Faculty..."
+            placeholder="Search Faculty by Name, Designation or Specialization..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            aria-label="Search Faculty"
           />
+        </div>
+
+        <div className="csdFacFiltersWrap">
+          <select
+            className="csdFacSelect"
+            value={designationFilter}
+            onChange={(e) => setDesignationFilter(e.target.value)}
+            aria-label="Filter by Designation"
+          >
+            <option value="ALL">All Designations</option>
+            {designations.map((des) => (
+              <option key={des} value={des}>
+                {des}
+              </option>
+            ))}
+          </select>
+
+          <select
+            className="csdFacSelect"
+            value={specializationFilter}
+            onChange={(e) => setSpecializationFilter(e.target.value)}
+            aria-label="Filter by Specialization"
+          >
+            <option value="ALL">All Specializations</option>
+            {specializations.map((spec) => (
+              <option key={spec} value={spec}>
+                {spec}
+              </option>
+            ))}
+          </select>
+
+          <div className="csdFacViewToggle" role="group" aria-label="View mode">
+            <button
+              type="button"
+              className={`csdFacViewItem ${viewMode === "grid" ? "is-active" : ""}`}
+              onClick={() => setViewMode("grid")}
+              aria-label="Grid View"
+              title="Grid View"
+            >
+              <FaTh aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className={`csdFacViewItem ${viewMode === "list" ? "is-active" : ""}`}
+              onClick={() => setViewMode("list")}
+              aria-label="List View"
+              title="List View"
+            >
+              <FaList aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </section>
 
-      {/*======================================================
-            HOD
-      ======================================================*/}
+      {/* ======================================================
+            FACULTY CARDS (GRID / LIST)
+      ====================================================== */}
+      {paginatedFaculty.length > 0 ? (
+        <section
+          className={`csdFacCards ${viewMode === "list" ? "is-list" : "is-grid"}`}
+        >
+          {paginatedFaculty.map((member) => {
+            const photoSrc = member.photo?.url || member.photo;
+            const roleText = member.isHOD
+              ? `${member.designation || "Professor"} & HOD`
+              : member.designation || "Faculty Member";
 
-      {hod && (
-        <section className="hodCard">
-          <div className="hodImage">
-            <img src={hod.photo?.url || hod.photo} alt={hod.name} />
-          </div>
+            return (
+              <article className="csdFacCard" key={member._id}>
+                <div className="csdFacCardTop">
+                  <div className="csdFacPhoto">
+                    {photoSrc ? (
+                      <img
+                        src={photoSrc}
+                        alt={member.name}
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
+                    ) : (
+                      <div className="csdFacPhotoFallback" aria-hidden="true">
+                        <FaUserTie />
+                      </div>
+                    )}
+                  </div>
 
-          <div className="hodContent">
-            <span className="hodBadge">Head of Department</span>
+                  <div className="csdFacHeadMeta">
+                    <h3>{member.name}</h3>
+                    <span className="csdFacDesignation">{roleText}</span>
+                  </div>
+                </div>
 
-            <h2>{hod.name}</h2>
+                <div className="csdFacMetaList">
+                  {member.qualification && (
+                    <div className="csdFacMetaRow">
+                      <FaGraduationCap aria-hidden="true" />
+                      <span>{member.qualification}</span>
+                    </div>
+                  )}
 
-            <h4>{hod.designation}</h4>
+                  {member.specialization && (
+                    <div className="csdFacMetaRow">
+                      <FaAward aria-hidden="true" />
+                      <span>
+                        <strong>Specialization:</strong> {member.specialization}
+                      </span>
+                    </div>
+                  )}
 
-            <p>
-              {hod.description ||
-                "The Department is committed to providing quality education, innovation, research excellence and industry-oriented learning."}
-            </p>
+                  {member.experience && (
+                    <div className="csdFacMetaRow">
+                      <FaBriefcase aria-hidden="true" />
+                      <span>{member.experience}</span>
+                    </div>
+                  )}
 
-            <div className="infoGrid">
-              <div>
-                <FaGraduationCap />
-                <span>{hod.qualification}</span>
-              </div>
+                  {member.email && (
+                    <div className="csdFacMetaRow">
+                      <FaEnvelope aria-hidden="true" />
+                      <span>{member.email}</span>
+                    </div>
+                  )}
+                </div>
 
-              <div>
-                <FaBriefcase />
-                <span>{hod.experience}</span>
-              </div>
-
-              <div>
-                <FaAward />
-                <span>{hod.specialization}</span>
-              </div>
-
-              <div>
-                <FaEnvelope />
-                <span>{hod.email}</span>
-              </div>
-            </div>
-
-            {/* HOD LINKEDIN */}
-
-            {hod.linkedinUrl && (
-              <a
-                href={hod.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="profileBtn hodProfileBtn"
-              >
-                View LinkedIn Profile
-                <FaArrowRight />
-              </a>
-            )}
-          </div>
+                <div className="csdFacCardFooter">
+                  <button
+                    type="button"
+                    className="csdFacProfileLink"
+                    onClick={() => setSelectedMember(member)}
+                  >
+                    <span>View Profile</span>
+                    <FaArrowRight aria-hidden="true" />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
         </section>
+      ) : (
+        <div className="csdFacStateBox">
+          <h3>No Faculty Found</h3>
+          <p>No active faculty members match your search or filter criteria.</p>
+        </div>
       )}
 
-      {/*======================================================
-            FACULTY GRID
-      ======================================================*/}
+      {/* ======================================================
+            PAGINATION
+      ====================================================== */}
+      {totalPages > 1 && (
+        <nav className="csdFacPagination" aria-label="Faculty pages">
+          <button
+            type="button"
+            className="csdFacPageNav"
+            disabled={safePage === 1}
+            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+          >
+            <FaChevronLeft aria-hidden="true" />
+            <span>Previous</span>
+          </button>
 
-      <section className="facultyGrid">
-        {others.map((member) => (
-          <div className="facultyCard" key={member._id}>
-            <div className="facultyImage">
-              <img src={member.photo?.url || member.photo} alt={member.name} />
-            </div>
+          <div className="csdFacPageNumbers">
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+              <button
+                type="button"
+                key={page}
+                className={`csdFacPageNum ${safePage === page ? "is-active" : ""}`}
+                onClick={() => setCurrentPage(page)}
+              >
+                {page}
+              </button>
+            ))}
+          </div>
 
-            <div className="facultyBody">
-              <h3>{member.name}</h3>
+          <button
+            type="button"
+            className="csdFacPageNav"
+            disabled={safePage === totalPages}
+            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+          >
+            <span>Next</span>
+            <FaChevronRight aria-hidden="true" />
+          </button>
+        </nav>
+      )}
 
-              <h5>{member.designation}</h5>
+      {/* ======================================================
+            FACULTY PROFILE MODAL
+      ====================================================== */}
+      {selectedMember && (
+        <div
+          className="csdFacModalOverlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedMember.name}
+          onClick={() => setSelectedMember(null)}
+        >
+          <div
+            className="csdFacModalCard"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="csdFacModalClose"
+              onClick={() => setSelectedMember(null)}
+              aria-label="Close profile"
+            >
+              <FaTimes />
+            </button>
 
-              <div className="facultyInfo">
-                <div className="infoRow">
-                  <FaGraduationCap />
-
-                  <span>{member.qualification}</span>
-                </div>
-
-                <div className="infoRow">
-                  <FaBriefcase />
-
-                  <span>{member.experience}</span>
-                </div>
-
-                <div className="infoRow">
-                  <FaAward />
-
-                  <span>{member.specialization}</span>
-                </div>
-
-                <div className="infoRow">
-                  <FaEnvelope />
-
-                  <span>{member.email}</span>
-                </div>
+            <div className="csdFacModalTop">
+              <div className="csdFacModalPhoto">
+                {selectedMember.photo?.url || selectedMember.photo ? (
+                  <img
+                    src={selectedMember.photo?.url || selectedMember.photo}
+                    alt={selectedMember.name}
+                  />
+                ) : (
+                  <div className="csdFacPhotoFallback" aria-hidden="true">
+                    <FaUserTie />
+                  </div>
+                )}
               </div>
 
-              {member.linkedinUrl && (
-                <a
-                  href={member.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="profileBtn"
-                >
-                  View Profile
-                  <FaArrowRight />
-                </a>
+              <div>
+                <h3>{selectedMember.name}</h3>
+                <span className="csdFacDesignation">
+                  {selectedMember.isHOD
+                    ? `${selectedMember.designation || "Professor"} & HOD`
+                    : selectedMember.designation}
+                </span>
+              </div>
+            </div>
+
+            {selectedMember.description && (
+              <p className="csdFacModalBio">{selectedMember.description}</p>
+            )}
+
+            <div className="csdFacModalMeta">
+              {selectedMember.qualification && (
+                <div className="csdFacMetaRow">
+                  <FaGraduationCap aria-hidden="true" />
+                  <span>{selectedMember.qualification}</span>
+                </div>
+              )}
+              {selectedMember.experience && (
+                <div className="csdFacMetaRow">
+                  <FaBriefcase aria-hidden="true" />
+                  <span>{selectedMember.experience}</span>
+                </div>
+              )}
+              {selectedMember.specialization && (
+                <div className="csdFacMetaRow">
+                  <FaAward aria-hidden="true" />
+                  <span>
+                    <strong>Specialization:</strong>{" "}
+                    {selectedMember.specialization}
+                  </span>
+                </div>
+              )}
+              {selectedMember.email && (
+                <div className="csdFacMetaRow">
+                  <FaEnvelope aria-hidden="true" />
+                  <a href={`mailto:${selectedMember.email}`}>
+                    {selectedMember.email}
+                  </a>
+                </div>
               )}
             </div>
+
+            {selectedMember.linkedinUrl && (
+              <div className="csdFacModalFooter">
+                <a
+                  href={selectedMember.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="csdFacLinkedinAction"
+                >
+                  <span>View LinkedIn Profile</span>
+                  <FaArrowRight aria-hidden="true" />
+                </a>
+              </div>
+            )}
           </div>
-        ))}
-      </section>
-
-      {/*======================================================
-            NO FACULTY
-      ======================================================*/}
-
-      {sortedFaculty.length === 0 && (
-        <div
-          style={{
-            textAlign: "center",
-            padding: "50px 20px",
-          }}
-        >
-          <h3>No Faculty Found</h3>
-
-          <p>No active faculty members match your search.</p>
         </div>
       )}
     </div>

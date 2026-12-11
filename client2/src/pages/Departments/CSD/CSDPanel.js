@@ -1,36 +1,82 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
 import "../CSS/McaPanel.css";
 
+import DeptOverview from "./BTOverview";
 import Faculty from "./Faculty";
-import BtOverview from "./BTOverview";
 import DepartmentEvents from "./DepartmentEvents";
 import AcademicResults from "./AcademicResults";
 import DepartmentAchievements from "./DepartmentAchievements";
 import DepartmentPlacement from "./DepartmentPlacement";
 import Infrastructure from "./Infrastructure";
 import StudentCorner from "./StudentCorner";
+import DepartmentResearch from "./DepartmentResearch";
+import DepartmentAlumni from "./DepartmentAlumni";
+import VisionMission from "./VisionMission";
+import HodMessage from "./HodMessage";
+import DepartmentPeosPsos from "../shared/DepartmentPeosPsos";
+import DepartmentTeachingLearning from "../shared/DepartmentTeachingLearning";
+import DepartmentSyllabus from "../shared/DepartmentSyllabus";
+import DepartmentLabsCoe from "../shared/DepartmentLabsCoe";
+import DepartmentLibraryTab from "../shared/DepartmentLibraryTab";
+import DepartmentMOUsTab from "../shared/DepartmentMOUsTab";
+import DepartmentNewsletterTab from "../shared/DepartmentNewsletterTab";
+import DepartmentContactTab from "../shared/DepartmentContactTab";
 
 import {
-  FaTachometerAlt,
+  FaInfoCircle,
+  FaBullseye,
+  FaUserGraduate,
+  FaUserTie,
   FaChalkboardTeacher,
-  FaTrophy,
+  FaLightbulb,
+  FaBookOpen,
+  FaAward,
+  FaFlask,
   FaBriefcase,
   FaGraduationCap,
+  FaLaptopCode,
   FaCalendarAlt,
   FaBuilding,
+  FaUsers,
+  FaUserFriends,
+  FaBook,
+  FaHandshake,
+  FaNewspaper,
+  FaPhoneAlt,
+  FaChevronRight,
 } from "react-icons/fa";
+
+const DEPARTMENT_SLUG = "computer-science-and-design";
+const DEPARTMENT_NAME = "Computer Science & Design";
+const COURSE_CATEGORY = "UG";
 
 // Single source of truth for the tabs - add/remove/reorder tabs here only.
 const TABS = [
-  { key: "profile", label: "Overview", icon: FaTachometerAlt },
-  { key: "faculty", label: "Faculty", icon: FaChalkboardTeacher },
-  { key: "DepartmentAchievements", label: "Achievements", icon: FaTrophy },
+  { key: "profile", label: "About Us", icon: FaInfoCircle },
+  { key: "VisionMission", label: "Vision & Mission", icon: FaBullseye },
+  { key: "PEOsPSOs", label: "PEOs & PSOs", icon: FaUserGraduate },
+  { key: "HODMessage", label: "HoD Desk", icon: FaUserTie },
+  { key: "faculty", label: "Faculty & Staff", icon: FaChalkboardTeacher },
+  {
+    key: "InnovativeTeachinfLearning",
+    label: "Innovative Teaching & Learning",
+    icon: FaLightbulb,
+  },
+  { key: "Syllabus", label: "Syllabus", icon: FaBookOpen },
+  { key: "DepartmentAchievements", label: "Achievements", icon: FaAward },
+  { key: "Research", label: "Research", icon: FaFlask },
   { key: "DepartmentPlacement", label: "Placement", icon: FaBriefcase },
-  { key: "AcademicResults", label: "Academic Results", icon: FaGraduationCap },
+  { key: "AcademicResults", label: "Result", icon: FaGraduationCap },
+  { key: "LaBsCOE", label: "Labs & COEs", icon: FaLaptopCode },
   { key: "DepartmentEvents", label: "Department Events", icon: FaCalendarAlt },
   { key: "Infrastructure", label: "Infrastructure", icon: FaBuilding },
-  { key: "StudentCorner", label: "StudentCorner", icon: FaBuilding },
+  { key: "StudentCorner", label: "Student Corner", icon: FaUsers },
+  { key: "Alumni", label: "Alumni", icon: FaUserFriends },
+  { key: "Department Library", label: "Library", icon: FaBook },
+  { key: "MOUs ", label: "MOUs", icon: FaHandshake },
+  { key: "NewsLetter", label: "Newsletter", icon: FaNewspaper },
+  { key: "ContactUs", label: "Contact Us", icon: FaPhoneAlt },
 ];
 
 const CSDPanel = () => {
@@ -42,25 +88,29 @@ const CSDPanel = () => {
 
   return (
     <div className="mcaPanel">
-      {/* Department Title */}
-
-      {/* Horizontal Tab Bar - scrolls sideways on small screens instead
-          of collapsing into a hamburger/sidebar drawer. */}
       <div className="tabBarWrapper">
         <nav className="tabBar">
           <div className="mcaPanelHeader">
             <h2>CSD</h2>
           </div>
           {TABS.map(({ key, label, icon: Icon }) => (
-            <button
-              type="button"
-              key={key}
-              className={`tabItem ${show === key ? "active" : ""}`}
-              onClick={() => changePage(key)}
-            >
-              <Icon className="tabIcon" />
-              <span className="tabLabel">{label}</span>
-            </button>
+            <React.Fragment key={key}>
+              {key === "InnovativeTeachinfLearning" && (
+                <div className="tabGroupHeading">
+                  <FaBookOpen className="tabGroupIcon" aria-hidden="true" />
+                  <span className="tabGroupTitle">Academics</span>
+                  <FaChevronRight className="tabGroupArrow" aria-hidden="true" />
+                </div>
+              )}
+              <button
+                type="button"
+                className={`tabItem ${show === key ? "active" : ""}`}
+                onClick={() => changePage(key)}
+              >
+                <Icon className="tabIcon" />
+                <span className="tabLabel">{label}</span>
+              </button>
+            </React.Fragment>
           ))}
         </nav>
       </div>
@@ -70,14 +120,55 @@ const CSDPanel = () => {
 
       {/* Main Content Area */}
       <main className="contentPanel">
-        {show === "profile" && <BtOverview />}
+        {show === "profile" && <DeptOverview />}
+        {show === "VisionMission" && <VisionMission />}
+        {show === "PEOsPSOs" && (
+          <DepartmentPeosPsos
+            slug={DEPARTMENT_SLUG}
+            departmentName={DEPARTMENT_NAME}
+          />
+        )}
+        {show === "HODMessage" && <HodMessage />}
         {show === "faculty" && <Faculty />}
+        {show === "InnovativeTeachinfLearning" && (
+          <DepartmentTeachingLearning departmentName={DEPARTMENT_NAME} />
+        )}
+        {show === "Syllabus" && (
+          <DepartmentSyllabus
+            slug={DEPARTMENT_SLUG}
+            departmentName={DEPARTMENT_NAME}
+            courseCategory={COURSE_CATEGORY}
+          />
+        )}
         {show === "DepartmentAchievements" && <DepartmentAchievements />}
+        {show === "Research" && <DepartmentResearch />}
         {show === "DepartmentPlacement" && <DepartmentPlacement />}
         {show === "AcademicResults" && <AcademicResults />}
+        {show === "LaBsCOE" && (
+          <DepartmentLabsCoe
+            slug={DEPARTMENT_SLUG}
+            departmentName={DEPARTMENT_NAME}
+          />
+        )}
         {show === "DepartmentEvents" && <DepartmentEvents />}
         {show === "Infrastructure" && <Infrastructure />}
         {show === "StudentCorner" && <StudentCorner />}
+        {show === "Alumni" && <DepartmentAlumni />}
+        {show === "Department Library" && (
+          <DepartmentLibraryTab departmentName={DEPARTMENT_NAME} />
+        )}
+        {show === "MOUs " && (
+          <DepartmentMOUsTab departmentName={DEPARTMENT_NAME} />
+        )}
+        {show === "NewsLetter" && (
+          <DepartmentNewsletterTab departmentName={DEPARTMENT_NAME} />
+        )}
+        {show === "ContactUs" && (
+          <DepartmentContactTab
+            slug={DEPARTMENT_SLUG}
+            departmentName={DEPARTMENT_NAME}
+          />
+        )}
       </main>
     </div>
   );

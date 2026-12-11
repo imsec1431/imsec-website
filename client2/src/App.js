@@ -147,6 +147,7 @@ import AdminApp from "./admin/AdminApp";
 function Layout() {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith("/imsec-control-center");
+  const isDepartment = location.pathname.toLowerCase().startsWith("/departments");
   const isHomePage = location.pathname === "/";
 
   return (
@@ -393,9 +394,9 @@ function Layout() {
       </Routes>
 
       {!isAdmin && <Footer />}
-      {!isAdmin && <ImportantLinksWidget />}
-      {!isAdmin && <EnquireNowWidget />}
-      {!isAdmin && <WhatsAppWidget />}
+      {!isAdmin && !isDepartment && <ImportantLinksWidget />}
+      {!isAdmin && !isDepartment && <EnquireNowWidget />}
+      {!isAdmin && !isDepartment && <WhatsAppWidget />}
       {!isAdmin && <ChatbotWidget />}
     </>
   );

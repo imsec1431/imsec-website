@@ -1628,3 +1628,674 @@
     font-size: 11px;
   }
 }
+
+
+/* =========================================================
+   CSD Department Research — Scoped Enhanced Layout
+   ========================================================= */
+
+.csdResearchPage {
+  width: 100%;
+  max-width: 100%;
+  color: #1e293b;
+}
+
+/* Hero Banner (matches CSD Overview / Faculty / Achievements) */
+.csdResearchPage .csdResHero {
+  position: relative;
+  width: 100%;
+  min-height: 185px;
+  height: clamp(178px, 15.2vw, 212px);
+  margin: 0 0 22px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #002147;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.16);
+  display: flex;
+  align-items: stretch;
+}
+
+.csdResearchPage .csdResHeroMedia {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 70%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.csdResearchPage .csdResHeroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+.csdResearchPage .csdResHeroSlash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fdb913 0%, #f58220 100%);
+  clip-path: polygon(0 0, 32.6% 0, 38.6% 100%, 0 100%);
+}
+
+.csdResearchPage .csdResHeroPanel {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px 26px;
+  background: linear-gradient(135deg, #001a3a 0%, #002756 68%, #07366f 100%);
+  clip-path: polygon(0 0, 32% 0, 38% 100%, 0 100%);
+}
+
+.csdResearchPage .csdResHeroText {
+  max-width: 30%;
+  min-width: 0;
+}
+
+.csdResearchPage .csdResHeroEyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #fdb913;
+  margin-bottom: 6px;
+}
+
+.csdResearchPage .csdResHeroTitle {
+  margin: 0 0 8px;
+  font-size: clamp(1.18rem, 1.8vw, 1.62rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.csdResearchPage .csdResHeroSubtitle {
+  margin: 0;
+  font-size: clamp(0.78rem, 0.96vw, 0.88rem);
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* KPI Summary Cards */
+.csdResearchPage .csdResKpiGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.csdResearchPage .csdResKpiCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 15px 16px;
+  border-radius: 11px;
+  border: 1px solid #dbe4f0;
+  border-top: 3px solid #002147;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.csdResearchPage .csdResKpiCard:hover {
+  transform: translateY(-2px);
+  border-top-color: #f58220;
+  box-shadow: 0 10px 22px rgba(0, 33, 71, 0.1);
+}
+
+.csdResearchPage .csdResKpiCard.is-selected {
+  background: linear-gradient(135deg, #002147 0%, #0b396d 100%);
+  border-color: #002147;
+  border-top-color: #fdb913;
+  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.18);
+}
+
+.csdResearchPage .csdResKpiIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(0, 33, 71, 0.08);
+  color: #002147;
+  font-size: 0.95rem;
+}
+
+.csdResearchPage .csdResKpiCard.is-selected .csdResKpiIcon {
+  background: rgba(253, 185, 19, 0.18);
+  color: #fdb913;
+}
+
+.csdResearchPage .csdResKpiValue {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #002147;
+}
+
+.csdResearchPage .csdResKpiCard.is-selected .csdResKpiValue {
+  color: #ffffff;
+}
+
+.csdResearchPage .csdResKpiText {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.3;
+}
+
+.csdResearchPage .csdResKpiCard.is-selected .csdResKpiText {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Search & Category Filter Toolbar */
+.csdResearchPage .csdResToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.csdResearchPage .csdResSearchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.csdResearchPage .csdResSearchIcon {
+  position: absolute;
+  left: 14px;
+  color: #64748b;
+  font-size: 0.92rem;
+  pointer-events: none;
+}
+
+.csdResearchPage .csdResSearchInput {
+  width: 100%;
+  height: 42px;
+  padding: 0 40px 0 40px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.92rem;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.csdResearchPage .csdResSearchInput:focus {
+  border-color: #002147;
+  box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.1);
+}
+
+.csdResearchPage .csdResSearchClear {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.csdResearchPage .csdResSearchClear:hover {
+  background: #cbd5e1;
+}
+
+.csdResearchPage .csdResTabStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.csdResearchPage .csdResTabItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.csdResearchPage .csdResTabItem:hover {
+  border-color: #002147;
+  color: #002147;
+}
+
+.csdResearchPage .csdResTabItem.is-active {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+}
+
+.csdResearchPage .csdResTabCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(0, 33, 71, 0.08);
+  color: #002147;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.csdResearchPage .csdResTabItem.is-active .csdResTabCount {
+  background: #fdb913;
+  color: #002147;
+}
+
+/* Framed Sections */
+.csdResearchPage .csdResSectionCard {
+  margin-bottom: 22px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.csdResearchPage .csdResSectionHead {
+  margin-bottom: 16px;
+}
+
+.csdResearchPage .csdResSectionTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.csdResearchPage .csdResSectionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #002147;
+  color: #fdb913;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.csdResearchPage .csdResSectionTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #002147;
+}
+
+.csdResearchPage .csdResCountTag {
+  margin-left: auto;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #eef4fb;
+  border: 1px solid #d5e3f3;
+  color: #002147;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.csdResearchPage .csdResSectionRule {
+  height: 3px;
+  width: 68px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fdb913 0%, #f58220 100%);
+}
+
+/* Rich HTML Content */
+.csdResearchPage .csdResRichContent {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #334155;
+}
+
+.csdResearchPage .csdResRichContent p:last-child {
+  margin-bottom: 0;
+}
+
+/* Research Items */
+.csdResearchPage .csdResItemsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.csdResearchPage .csdResItemCard {
+  padding: 15px 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #002147;
+  background: #fcfdff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.csdResearchPage .csdResItemCard:hover {
+  border-left-color: #f58220;
+  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.08);
+  transform: translateY(-1px);
+}
+
+.csdResearchPage .csdResItemTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.csdResearchPage .csdResItemIndex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #eef4fb;
+  color: #002147;
+  font-size: 0.82rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.csdResearchPage .csdResItemBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.csdResearchPage .csdResItemTitle {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.42;
+  color: #0f172a;
+}
+
+.csdResearchPage .csdResMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.csdResearchPage .csdResMetaTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.csdResearchPage .csdResMetaTag svg {
+  color: #002147;
+  font-size: 0.76rem;
+  flex-shrink: 0;
+}
+
+.csdResearchPage .csdResMetaTag.csdResMetaYear {
+  background: rgba(253, 185, 19, 0.16);
+  color: #7c4d00;
+  font-weight: 700;
+}
+
+.csdResearchPage .csdResMetaTag.csdResMetaYear svg {
+  color: #b45309;
+}
+
+.csdResearchPage .csdResItemDesc {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: #475569;
+}
+
+.csdResearchPage .csdResEmptyBox {
+  padding: 20px;
+  border-radius: 9px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.csdResearchPage .csdResEmptyBox p {
+  margin: 0;
+}
+
+/* Pagination */
+.csdResearchPage .csdResPagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.csdResearchPage .csdResPageAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #002147;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.csdResearchPage .csdResPageAction:hover:not(:disabled) {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+}
+
+.csdResearchPage .csdResPageAction:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.csdResearchPage .csdResPageNumbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.csdResearchPage .csdResPageNum {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.csdResearchPage .csdResPageNum.is-active {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+}
+
+/* Loading & Error States */
+.csdResearchPage .csdResStateCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 24px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  text-align: center;
+}
+
+.csdResearchPage .csdResStateCard.is-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.csdResearchPage .csdResSpinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #002147;
+  border-radius: 50%;
+  animation: csdResSpin 0.8s linear infinite;
+}
+
+@keyframes csdResSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.csdResearchPage .csdResStateText {
+  margin: 0;
+  color: #475569;
+  font-size: 0.94rem;
+}
+
+/* Bottom CTA */
+.csdResearchPage .csdResCtaCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #001a3a 0%, #002756 68%, #07366f 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.16);
+}
+
+.csdResearchPage .csdResCtaCopy h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.csdResearchPage .csdResCtaCopy p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.csdResearchPage .csdResCtaLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fdb913 0%, #f58220 100%);
+  color: #002147;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(245, 130, 32, 0.35);
+}
+
+.csdResearchPage .csdResCtaLink:hover {
+  filter: brightness(1.04);
+  color: #002147;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .csdResearchPage .csdResKpiGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .csdResearchPage .csdResHero {
+    height: clamp(170px, 21vw, 200px);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .csdResearchPage .csdResHero {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .csdResearchPage .csdResHeroMedia {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1024 / 357;
+  }
+
+  .csdResearchPage .csdResHeroSlash {
+    display: none;
+  }
+
+  .csdResearchPage .csdResHeroPanel {
+    clip-path: none;
+    padding: 16px 18px;
+    border-top: 4px solid #f58220;
+  }
+
+  .csdResearchPage .csdResHeroText {
+    max-width: 100%;
+  }
+
+  .csdResearchPage .csdResKpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .csdResearchPage .csdResSectionCard {
+    padding: 16px;
+  }
+
+  .csdResearchPage .csdResCtaCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
