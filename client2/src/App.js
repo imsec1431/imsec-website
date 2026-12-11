@@ -154,7 +154,7 @@ function Layout() {
     <>
       <ScrollToTop />
       {!isAdmin && <NavigationBar />}
-      {!isAdmin && !isHomePage && <NewsTicker />}
+      {!isAdmin && !isHomePage && !isDepartment && <NewsTicker />}
 
       <Routes>
         {/* Admin Route */}
