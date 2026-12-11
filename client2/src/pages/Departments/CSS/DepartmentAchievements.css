@@ -1814,3 +1814,470 @@ body {
   font-weight: 600;
   color: #334155;
 }
+
+
+/* =========================================================
+   ACHIEVEMENTS BENTO DASHBOARD REDESIGN (ALL DEPARTMENTS)
+========================================================= */
+
+.csdAchIntroBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.csdAchIntroLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.csdAchIntroIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #002147 0%, #0b396d 100%);
+  color: #fdb913;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.16);
+}
+
+.csdAchIntroText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.csdAchIntroText h2 {
+  margin: 0 !important;
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  color: #002147 !important;
+  line-height: 1.2 !important;
+}
+
+.csdAchIntroText p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+  padding-left: 12px;
+  border-left: 2px solid #cbd5e1;
+}
+
+.csdAchInlineSearch {
+  position: relative;
+  width: 270px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.csdAchInlineSearch svg {
+  position: absolute;
+  left: 12px;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.csdAchInlineSearch input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 34px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.88rem;
+  color: #0f172a;
+  outline: none;
+}
+
+.csdAchInlineSearch input:focus {
+  border-color: #002147;
+}
+
+/* Filter Strip */
+.csdAchTabBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.csdAchTabItem {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.csdAchTabItem:hover {
+  background: #f1f5f9;
+  color: #002147;
+}
+
+.csdAchTabItem.is-active {
+  background: #002147;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.2);
+}
+
+/* KPI Summary Row */
+.csdAchKpiRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.csdAchKpiRow.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.csdAchKpiBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.csdAchKpiBox:hover {
+  transform: translateY(-2px);
+  border-color: #f58220;
+  box-shadow: 0 8px 20px rgba(0, 33, 71, 0.09);
+}
+
+.csdAchKpiIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.csdAchKpiIcon.is-blue {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.csdAchKpiIcon.is-purple {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.csdAchKpiIcon.is-green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.csdAchKpiIcon.is-amber {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.csdAchKpiIcon.is-rose {
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+.csdAchKpiMeta {
+  min-width: 0;
+}
+
+.csdAchKpiNum {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #002147;
+}
+
+.csdAchKpiName {
+  margin-top: 3px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.25;
+}
+
+/* Bento Grid */
+.csdAchBentoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.csdAchBentoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.csdAchBentoCard {
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+}
+
+.csdAchBentoHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #001a3a 0%, #002756 100%);
+  color: #ffffff;
+}
+
+.csdAchBentoHeadLeft {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.csdAchBentoHeadLeft svg {
+  color: #fdb913;
+  font-size: 1rem;
+}
+
+.csdAchBentoHeadLeft h3 {
+  margin: 0 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.csdAchViewAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.csdAchViewAllLink:hover {
+  background: #f58220;
+  border-color: #f58220;
+}
+
+.csdAchBentoBody {
+  padding: 14px 16px;
+}
+
+/* Rank List (Toppers) */
+.csdAchRankList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.csdAchRankRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #edf2f7;
+  background: #f8fbff;
+}
+
+.csdAchRankMedal {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.csdAchRankMedal.is-1 {
+  background: #fef3c7;
+  color: #b45309;
+  border: 2px solid #f59e0b;
+}
+
+.csdAchRankMedal.is-2 {
+  background: #f1f5f9;
+  color: #475569;
+  border: 2px solid #94a3b8;
+}
+
+.csdAchRankMedal.is-3 {
+  background: #ffedd5;
+  color: #9a3412;
+  border: 2px solid #fb923c;
+}
+
+.csdAchAvatarCircle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #002147;
+  color: #fdb913;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.csdAchRowInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.csdAchRowTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.csdAchRowSub {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.csdAchSgpaMark {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Global & Milestones Rows */
+.csdAchListRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.csdAchListItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #edf2f7;
+  background: #fcfdff;
+}
+
+.csdAchListItemLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.csdAchListItemLeft svg {
+  margin-top: 3px;
+  color: #eab308;
+  flex-shrink: 0;
+}
+
+.csdAchPosMark {
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #eef4fb;
+  color: #002147;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1199.98px) {
+  .csdAchKpiRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .csdAchBentoGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .csdAchKpiRow,
+  .csdAchKpiRow.is-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .csdAchIntroText p {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .csdAchInlineSearch {
+    width: 100%;
+  }
+}
+
+
+/* Match Overview Hero Typography */
+.csdAchHeroText h2 {
+  margin: 0 0 6px !important;
+  font-size: clamp(20px, 1.8vw, 25px) !important;
+  line-height: 1.22 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.25px;
+}
+
+.csdAchHeroText p {
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}

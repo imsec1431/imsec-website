@@ -210,6 +210,7 @@
   font-size: 0.96rem;
   line-height: 1.72;
   color: #334155;
+  text-align: justify;
 }
 
 .csdSubPage .csdSubMissionList {
@@ -622,4 +623,394 @@
   .csdSubPage .csdSubCard {
     padding: 16px;
   }
+}
+
+
+/* =========================================================
+   HOD DESK 3-COLUMN REDESIGN
+========================================================= */
+
+.csdSubPage .csdSubHeadRule {
+  height: 3px;
+  width: 100%;
+  margin: 12px 0 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fdb913 0%, #f58220 38%, #e2e8f0 38%, #e2e8f0 100%);
+}
+
+.csdSubPage .csdSubHeadSub {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+.csdSubPage .csdSubHod3Col {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1.35fr) 290px;
+  gap: 24px;
+  align-items: start;
+}
+
+.csdSubPage .csdSubHodPortraitCard {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #002147;
+  border: 1px solid #dbe4f0;
+  box-shadow: 0 8px 22px rgba(0, 33, 71, 0.12);
+}
+
+.csdSubPage .csdSubHodPortraitMedia {
+  width: 100%;
+  height: 245px;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.csdSubPage .csdSubHodPortraitMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.csdSubPage .csdSubHodCaption {
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #001a3a 0%, #002756 100%);
+  border-top: 3px solid #fdb913;
+  text-align: center;
+  color: #ffffff;
+}
+
+.csdSubPage .csdSubHodCaption h3 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.csdSubPage .csdSubHodCaptionRole {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.csdSubPage .csdSubHodCaptionDept {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: #fdb913;
+  font-weight: 600;
+}
+
+.csdSubPage .csdSubHodCaptionLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.csdSubPage .csdSubHodCaptionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.csdSubPage .csdSubHodCaptionLink:hover {
+  background: #f58220;
+  color: #ffffff;
+}
+
+.csdSubPage .csdSubHodContentCol {
+  min-width: 0;
+}
+
+.csdSubPage .csdSubHodGreeting {
+  margin: 0 0 12px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #002147;
+}
+
+.csdSubPage .csdSubHodParagraph {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: #334155;
+  text-align: justify;
+}
+
+.csdSubPage .csdSubHodParagraph:last-child {
+  margin-bottom: 0;
+}
+
+.csdSubPage .csdSubHodQualNote {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 0.84rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+/* Key Focus Areas Panel */
+.csdSubPage .csdSubFocusCard {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #dbe4f0;
+  background: #f8fbff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.csdSubPage .csdSubFocusHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.csdSubPage .csdSubFocusHeadIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #002147;
+  color: #fdb913;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.csdSubPage .csdSubFocusHead h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #002147;
+}
+
+.csdSubPage .csdSubFocusList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.csdSubPage .csdSubFocusItem {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.35;
+}
+
+.csdSubPage .csdSubFocusItemIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: #fef3c7;
+  color: #b45309;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1199.98px) {
+  .csdSubPage .csdSubHod3Col {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+
+  .csdSubPage .csdSubFocusCard {
+    grid-column: 1 / -1;
+  }
+
+  .csdSubPage .csdSubFocusList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .csdSubPage .csdSubHod3Col {
+    grid-template-columns: 1fr;
+  }
+
+  .csdSubPage .csdSubFocusList {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Match Overview Hero Typography */
+.csdSubPage .csdSubHeroTitle {
+  margin: 0 0 6px !important;
+  font-size: clamp(20px, 1.8vw, 25px) !important;
+  line-height: 1.22 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.25px;
+}
+
+.csdSubPage .csdSubHeroSubtitle {
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+
+/* =========================================================
+   SYLLABUS TABLE REDESIGN (ALL DEPARTMENTS)
+========================================================= */
+
+.csdSubPage .csdSylIntroCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.csdSubPage .csdSylIntroLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.csdSubPage .csdSylIntroTitle {
+  margin: 0 !important;
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+  color: #002147 !important;
+  line-height: 1.2 !important;
+}
+
+.csdSubPage .csdSylIntroSub {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+.csdSubPage .csdSylFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.csdSubPage .csdSylTableWrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #dce6f2;
+}
+
+.csdSubPage .csdSylTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.csdSubPage .csdSylTable thead tr {
+  background: #002147;
+}
+
+.csdSubPage .csdSylTable th {
+  padding: 12px 15px;
+  color: #ffffff !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.csdSubPage .csdSylTable td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eef2f6;
+  color: #334155;
+  font-size: 0.88rem !important;
+  vertical-align: middle;
+}
+
+.csdSubPage .csdSylTable tbody tr:nth-child(even) {
+  background: #f8fbff;
+}
+
+.csdSubPage .csdSylTable tbody tr:hover {
+  background: #fff8ef;
+}
+
+.csdSubPage .csdSylTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.csdSubPage .csdSylNumMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 7px;
+  background: #eef4fb;
+  color: #002147;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.csdSubPage .csdSylTitleCell {
+  font-weight: 700;
+  color: #002147 !important;
+}
+
+.csdSubPage .csdSylDriveAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  border: 1px solid #f59e0b;
+  background: #fffbeb;
+  color: #002147;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.csdSubPage .csdSylDriveAction:hover {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+}
+
+.csdSubPage .csdSylDriveAction .is-drive {
+  color: #16a34a;
+}
+
+.csdSubPage .csdSylDriveAction:hover .is-drive {
+  color: #fdb913;
 }

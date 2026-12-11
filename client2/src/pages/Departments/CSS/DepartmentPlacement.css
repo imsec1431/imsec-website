@@ -1237,3 +1237,644 @@
     font-size: 9px;
   }
 }
+
+
+/* =========================================================
+   PLACEMENT BENTO DASHBOARD REDESIGN (ALL DEPARTMENTS)
+========================================================= */
+
+.csdPlacePage {
+  width: 100%;
+  max-width: 100%;
+  color: #1e293b;
+}
+
+.csdPlaceHero {
+  position: relative;
+  width: 100%;
+  min-height: 185px;
+  height: clamp(178px, 15.2vw, 212px);
+  margin: 0 0 22px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #002147;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.16);
+  display: flex;
+  align-items: stretch;
+}
+
+.csdPlaceHeroMedia {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 70%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.csdPlaceHeroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+.csdPlaceHeroSlash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fdb913 0%, #f58220 100%);
+  clip-path: polygon(0 0, 32.6% 0, 38.6% 100%, 0 100%);
+}
+
+.csdPlaceHeroPanel {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px 26px;
+  background: linear-gradient(135deg, #001a3a 0%, #002756 68%, #07366f 100%);
+  clip-path: polygon(0 0, 32% 0, 38% 100%, 0 100%);
+}
+
+.csdPlaceHeroText {
+  max-width: 30%;
+  min-width: 0;
+}
+
+.csdPlaceEyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #fdb913;
+  margin-bottom: 6px;
+}
+
+.csdPlaceHeroText h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.18rem, 1.8vw, 1.62rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.csdPlaceHeroText p {
+  margin: 0;
+  font-size: clamp(0.78rem, 0.96vw, 0.88rem);
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Intro Bar */
+.csdPlaceIntroBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.csdPlaceIntroIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #002147 0%, #0b396d 100%);
+  color: #fdb913;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.16);
+}
+
+.csdPlaceIntroBar h2 {
+  margin: 0 !important;
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  color: #002147 !important;
+}
+
+.csdPlaceIntroBar p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+  padding-left: 12px;
+  border-left: 2px solid #cbd5e1;
+}
+
+/* Tab Bar */
+.csdPlaceTabBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.csdPlaceTabItem {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.csdPlaceTabItem:hover {
+  background: #f1f5f9;
+  color: #002147;
+}
+
+.csdPlaceTabItem.is-active {
+  background: #002147;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.2);
+}
+
+/* KPI Summary Row */
+.csdPlaceKpiRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.csdPlaceKpiBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.csdPlaceKpiIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.csdPlaceKpiIcon.is-blue {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.csdPlaceKpiIcon.is-orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.csdPlaceKpiIcon.is-green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.csdPlaceKpiIcon.is-purple {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.csdPlaceKpiNum {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #002147;
+}
+
+.csdPlaceKpiName {
+  margin-top: 3px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* Overview 4-Col Bento */
+.csdPlaceBentoRow {
+  display: grid;
+  grid-template-columns: 1.15fr 1.25fr 0.85fr 0.95fr;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+
+.csdPlaceCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.csdPlaceCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.csdPlaceCardHeadLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.csdPlaceCardHeadLeft svg {
+  color: #002147;
+  font-size: 1rem;
+}
+
+.csdPlaceCardHeadLeft h3 {
+  margin: 0 !important;
+  font-size: 0.98rem !important;
+  font-weight: 800 !important;
+  color: #002147 !important;
+}
+
+.csdPlaceViewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #002147;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.csdPlaceViewAll:hover {
+  color: #f58220;
+}
+
+/* Bar Chart */
+.csdPlaceChartWrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 10px;
+  min-height: 170px;
+  padding: 16px 8px 6px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.csdPlaceBarCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.csdPlaceBarVal {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #002147;
+}
+
+.csdPlaceBar {
+  width: 100%;
+  max-width: 34px;
+  min-height: 18px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #0b396d 0%, #002147 100%);
+}
+
+.csdPlaceBar.is-latest {
+  background: linear-gradient(180deg, #fdb913 0%, #f58220 100%);
+}
+
+.csdPlaceBarYear {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+/* Recruiters Mini Grid */
+.csdPlaceRecruitersMini {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.csdPlaceRecruiterPill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 10px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: #f8fbff;
+  color: #002147;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.csdPlaceRecruiterPill svg {
+  color: #f58220;
+  flex-shrink: 0;
+}
+
+/* Stacked Package Cards */
+.csdPlaceStackCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.csdPlaceHighlightBox {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 16px 12px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.csdPlaceHighlightHead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #002147;
+}
+
+.csdPlaceHighlightHead svg {
+  color: #f59e0b;
+}
+
+.csdPlaceHighlightVal {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #ea580c;
+  line-height: 1.15;
+}
+
+.csdPlaceHighlightSub {
+  font-size: 0.76rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Quick Links Card */
+.csdPlaceQuickList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.csdPlaceQuickRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fbff;
+  color: #002147;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.csdPlaceQuickRow:hover {
+  border-color: #f58220;
+  background: #fff7ed;
+}
+
+.csdPlaceQuickRowLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.csdPlaceQuickRowLeft svg {
+  color: #002147;
+}
+
+/* Experiences Section */
+.csdPlaceExpCard {
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  padding: 18px 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.csdPlaceExpGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.csdPlaceExpItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fbff;
+}
+
+.csdPlaceExpAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #002147;
+  color: #fdb913;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.csdPlaceExpQuote {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: #334155;
+}
+
+.csdPlaceExpName {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #002147;
+}
+
+.csdPlaceExpCompany {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ea580c;
+}
+
+/* Detailed Sub-views */
+.csdPlaceDetailCard {
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  padding: 20px 22px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.csdPlaceDetailHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.csdPlaceDetailHead h2 {
+  margin: 0 !important;
+  font-size: 1.2rem !important;
+  font-weight: 800 !important;
+  color: #002147 !important;
+}
+
+.csdPlaceBackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #002147;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.csdPlaceBackBtn:hover {
+  background: #002147;
+  color: #ffffff;
+}
+
+.csdPlaceStateBox {
+  padding: 46px 20px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  text-align: center;
+  color: #334155;
+}
+
+.csdPlaceStateBox.is-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+@media (max-width: 1199.98px) {
+  .csdPlaceKpiRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .csdPlaceBentoRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .csdPlaceExpGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .csdPlaceHero {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .csdPlaceHeroMedia {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1024 / 357;
+  }
+
+  .csdPlaceHeroSlash {
+    display: none;
+  }
+
+  .csdPlaceHeroPanel {
+    clip-path: none;
+    padding: 16px 18px;
+    border-top: 4px solid #f58220;
+  }
+
+  .csdPlaceHeroText {
+    max-width: 100%;
+  }
+
+  .csdPlaceKpiRow,
+  .csdPlaceBentoRow,
+  .csdPlaceRecruitersMini {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Match Overview Hero Typography */
+.csdPlacePage .csdPlaceHeroText h1 {
+  margin: 0 0 6px !important;
+  font-size: clamp(20px, 1.8vw, 25px) !important;
+  line-height: 1.22 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.25px;
+}
+
+.csdPlacePage .csdPlaceHeroText p {
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}

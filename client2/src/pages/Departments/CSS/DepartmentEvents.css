@@ -1677,3 +1677,517 @@ body {
     font-size: 12px;
   }
 }
+
+
+/* =========================================================
+   DEPARTMENT EVENTS CARD GRID REDESIGN (ALL DEPARTMENTS)
+========================================================= */
+
+.csdEvPage {
+  width: 100%;
+  max-width: 100%;
+  color: #1e293b;
+}
+
+.csdEvHero {
+  position: relative;
+  width: 100%;
+  min-height: 185px;
+  height: clamp(178px, 15.2vw, 212px);
+  margin: 0 0 22px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #002147;
+  box-shadow: 0 8px 26px rgba(0, 33, 71, 0.16);
+  display: flex;
+  align-items: stretch;
+}
+
+.csdEvHeroMedia {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 70%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.csdEvHeroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+.csdEvHeroSlash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fdb913 0%, #f58220 100%);
+  clip-path: polygon(0 0, 32.6% 0, 38.6% 100%, 0 100%);
+}
+
+.csdEvHeroPanel {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px 26px;
+  background: linear-gradient(135deg, #001a3a 0%, #002756 68%, #07366f 100%);
+  clip-path: polygon(0 0, 32% 0, 38% 100%, 0 100%);
+}
+
+.csdEvHeroText {
+  max-width: 30%;
+  min-width: 0;
+}
+
+.csdEvHeroText h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.18rem, 1.8vw, 1.62rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.csdEvHeroText p {
+  margin: 0;
+  font-size: clamp(0.78rem, 0.96vw, 0.88rem);
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Intro Bar */
+.csdEvIntroBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.csdEvIntroIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #002147 0%, #0b396d 100%);
+  color: #fdb913;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.16);
+}
+
+.csdEvIntroBar h2 {
+  margin: 0 !important;
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  color: #002147 !important;
+  line-height: 1.2 !important;
+}
+
+.csdEvIntroBar p {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+/* Filter + Search Toolbar */
+.csdEvToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.csdEvFilterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.csdEvFilterItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.csdEvFilterItem:hover {
+  border-color: #002147;
+  color: #002147;
+}
+
+.csdEvFilterItem.is-active {
+  background: #f58220;
+  border-color: #f58220;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(245, 130, 32, 0.28);
+}
+
+.csdEvSearchBox {
+  position: relative;
+  width: 260px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.csdEvSearchBox svg {
+  position: absolute;
+  left: 12px;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.csdEvSearchBox input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 34px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.88rem;
+  color: #0f172a;
+  outline: none;
+}
+
+.csdEvSearchBox input:focus {
+  border-color: #002147;
+}
+
+/* 3-Column Event Cards */
+.csdEvGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.csdEvCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 14px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.csdEvCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.11);
+}
+
+.csdEvThumb {
+  position: relative;
+  width: 100%;
+  height: 175px;
+  background: linear-gradient(135deg, #001a3a 0%, #0b396d 100%);
+  overflow: hidden;
+}
+
+.csdEvThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.csdEvThumbFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fdb913;
+  font-size: 2.5rem;
+}
+
+.csdEvFeaturedMark {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fdb913;
+  color: #002147;
+  font-size: 0.74rem;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.csdEvBody {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.csdEvTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #002147;
+  line-height: 1.35;
+}
+
+.csdEvTagRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.csdEvCatMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.csdEvMetaLine {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.83rem;
+  color: #334155;
+}
+
+.csdEvMetaLine svg {
+  color: #002147;
+  flex-shrink: 0;
+}
+
+.csdEvDesc {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #475569;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.csdEvFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid #eef2f6;
+  background: #f8fbff;
+}
+
+.csdEvLinksWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.csdEvSocialIcon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #002147;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  text-decoration: none;
+}
+
+.csdEvSocialIcon:hover {
+  background: #f58220;
+  color: #ffffff;
+}
+
+.csdEvDetailsAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #f58220;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.csdEvDetailsAction:hover {
+  background: #f58220;
+  color: #ffffff;
+}
+
+/* Modal */
+.csdEvModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.csdEvModalCard {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+}
+
+.csdEvModalClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 33, 71, 0.85);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.csdEvModalThumb {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.csdEvModalBody {
+  padding: 20px 24px;
+}
+
+.csdEvModalBody h2 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #002147;
+}
+
+.csdEvModalBody p {
+  margin: 12px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: #334155;
+  text-align: justify;
+}
+
+.csdEvStateBox {
+  padding: 46px 20px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  text-align: center;
+  color: #334155;
+}
+
+.csdEvStateBox.is-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+@media (max-width: 1199.98px) {
+  .csdEvGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .csdEvHero {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .csdEvHeroMedia {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1024 / 357;
+  }
+
+  .csdEvHeroSlash {
+    display: none;
+  }
+
+  .csdEvHeroPanel {
+    clip-path: none;
+    padding: 16px 18px;
+    border-top: 4px solid #f58220;
+  }
+
+  .csdEvHeroText {
+    max-width: 100%;
+  }
+
+  .csdEvGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .csdEvSearchBox {
+    width: 100%;
+  }
+}
+
+
+/* Match Overview Hero Typography */
+.csdEvPage .csdEvHeroText h1 {
+  margin: 0 0 6px !important;
+  font-size: clamp(20px, 1.8vw, 25px) !important;
+  line-height: 1.22 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.25px;
+}
+
+.csdEvPage .csdEvHeroText p {
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}

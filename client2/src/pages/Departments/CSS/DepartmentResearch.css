@@ -2299,3 +2299,512 @@
     align-items: flex-start;
   }
 }
+
+
+/* =========================================================
+   RESEARCH BENTO DASHBOARD REDESIGN (ALL DEPARTMENTS)
+========================================================= */
+
+.csdResIntroBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.csdResIntroLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.csdResIntroIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #002147 0%, #0b396d 100%);
+  color: #fdb913;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.16);
+}
+
+.csdResIntroText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.csdResIntroText h2 {
+  margin: 0 !important;
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  color: #002147 !important;
+  line-height: 1.2 !important;
+}
+
+.csdResIntroText p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+  padding-left: 12px;
+  border-left: 2px solid #cbd5e1;
+}
+
+.csdResInlineSearch {
+  position: relative;
+  width: 260px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.csdResInlineSearch svg {
+  position: absolute;
+  left: 12px;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.csdResInlineSearch input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 34px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.88rem;
+  color: #0f172a;
+  outline: none;
+}
+
+.csdResInlineSearch input:focus {
+  border-color: #002147;
+}
+
+/* Top Tab Bar */
+.csdResNavBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.csdResNavItem {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.csdResNavItem:hover {
+  background: #f1f5f9;
+  color: #002147;
+}
+
+.csdResNavItem.is-active {
+  background: #002147;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.2);
+}
+
+/* Pastel KPI Row */
+.csdResDashKpiRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.csdResDashKpiBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.csdResDashKpiBox:hover {
+  transform: translateY(-2px);
+  border-color: #f58220;
+  box-shadow: 0 8px 20px rgba(0, 33, 71, 0.09);
+}
+
+.csdResDashKpiIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.csdResDashKpiIcon.is-blue {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.csdResDashKpiIcon.is-orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.csdResDashKpiIcon.is-green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.csdResDashKpiIcon.is-purple {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.csdResDashKpiIcon.is-rose {
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+.csdResDashKpiNum {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #002147;
+}
+
+.csdResDashKpiLabel {
+  margin-top: 3px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.25;
+}
+
+/* 3-Column Bento Overview */
+.csdResOverviewGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 18px;
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+
+.csdResBentoCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+}
+
+.csdResBentoHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #001a3a 0%, #002756 100%);
+  color: #ffffff;
+}
+
+.csdResBentoHeadLeft {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.csdResBentoHeadLeft svg {
+  color: #fdb913;
+  font-size: 1rem;
+}
+
+.csdResBentoHeadLeft h3 {
+  margin: 0 !important;
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.csdResBentoViewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.csdResBentoViewAll:hover {
+  background: #f58220;
+  border-color: #f58220;
+}
+
+.csdResBentoBody {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.csdResAboutSnippet {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #334155;
+  text-align: justify;
+}
+
+.csdResReadMoreAction {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid #f58220;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.csdResReadMoreAction:hover {
+  background: #f58220;
+  color: #ffffff;
+}
+
+.csdResAreasList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.csdResAreasList li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.35;
+}
+
+.csdResAreasList li svg {
+  color: #f59e0b;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.csdResRecentList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.csdResRecentRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #edf2f7;
+  background: #f8fbff;
+}
+
+.csdResRecentLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.csdResRecentLeft svg {
+  margin-top: 3px;
+  color: #002147;
+  flex-shrink: 0;
+}
+
+.csdResRecentTitle {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.csdResRecentSub {
+  font-size: 0.76rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.csdResPubMark {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 6 Quick-Nav Category Cards */
+.csdResQuickCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.csdResQuickCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 12px;
+  border-radius: 12px;
+  border: 1px solid #dce6f2;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.csdResQuickCard:hover {
+  transform: translateY(-2px);
+  border-color: #f58220;
+  box-shadow: 0 10px 22px rgba(0, 33, 71, 0.09);
+}
+
+.csdResQuickIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: #fef3c7;
+  color: #d97706;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.csdResQuickTitle {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #002147;
+  line-height: 1.3;
+}
+
+.csdResQuickDesc {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.csdResQuickAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ea580c;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.csdResQuickAction:hover {
+  color: #002147;
+}
+
+@media (max-width: 1199.98px) {
+  .csdResDashKpiRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .csdResOverviewGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .csdResQuickCardsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .csdResDashKpiRow,
+  .csdResQuickCardsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .csdResIntroText p {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .csdResInlineSearch {
+    width: 100%;
+  }
+}
+
+
+/* Match Overview Hero Typography */
+.csdResearchPage .csdResHeroTitle {
+  margin: 0 0 6px !important;
+  font-size: clamp(20px, 1.8vw, 25px) !important;
+  line-height: 1.22 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.25px;
+}
+
+.csdResearchPage .csdResHeroSubtitle {
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}

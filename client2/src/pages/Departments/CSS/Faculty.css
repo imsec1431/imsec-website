@@ -1945,3 +1945,19 @@ body {
     max-width: 100%;
   }
 }
+
+
+/* Match Overview Hero Typography */
+.csdFacHeroText h2 {
+  margin: 0 0 6px !important;
+  font-size: clamp(20px, 1.8vw, 25px) !important;
+  line-height: 1.22 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.25px;
+}
+
+.csdFacHeroText p {
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
