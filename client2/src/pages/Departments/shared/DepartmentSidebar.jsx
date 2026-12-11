@@ -113,7 +113,7 @@ export default function DepartmentSidebar({ activeKey, onSelect }) {
           const GroupIcon = group.icon;
           return (
             <React.Fragment key={group.id}>
-              <div className="tabGroupHeading">
+              <div className="tabGroupBar">
                 <GroupIcon className="tabGroupIcon" aria-hidden="true" />
                 <span className="tabGroupTitle">{group.title}</span>
                 <FaChevronRight
