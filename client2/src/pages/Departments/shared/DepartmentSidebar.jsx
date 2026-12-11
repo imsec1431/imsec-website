@@ -1,0 +1,142 @@
+import React from "react";
+import {
+  FaAward,
+  FaBook,
+  FaBookOpen,
+  FaBriefcase,
+  FaBuilding,
+  FaBullseye,
+  FaCalendarAlt,
+  FaChalkboardTeacher,
+  FaChevronRight,
+  FaClipboardList,
+  FaDesktop,
+  FaEnvelope,
+  FaFlask,
+  FaGraduationCap,
+  FaHandshake,
+  FaHome,
+  FaLightbulb,
+  FaPhoneAlt,
+  FaStar,
+  FaTrophy,
+  FaUserFriends,
+  FaUserGraduate,
+  FaUserTie,
+  FaUsers,
+} from "react-icons/fa";
+
+const SIDEBAR_GROUPS = [
+  {
+    id: "about",
+    title: "About Us",
+    icon: FaHome,
+    isPrimary: true,
+    items: [
+      { key: "profile", label: "About Department", icon: FaBullseye },
+      { key: "VisionMission", label: "Vision & Mission", icon: FaGraduationCap },
+      { key: "PEOsPSOs", label: "PEOs & PSOs", icon: FaUserGraduate },
+      { key: "HODMessage", label: "HoD's Desk", icon: FaUserTie },
+      { key: "faculty", label: "Faculty & Staff", icon: FaChalkboardTeacher },
+    ],
+  },
+  {
+    id: "academics",
+    title: "Academics",
+    icon: FaBookOpen,
+    items: [
+      {
+        key: "InnovativeTeachinfLearning",
+        label: "Innovative Teaching & Learning",
+        icon: FaLightbulb,
+      },
+      { key: "Syllabus", label: "Syllabus", icon: FaClipboardList },
+      { key: "AcademicResults", label: "Result", icon: FaAward },
+    ],
+  },
+  {
+    id: "research",
+    title: "Research",
+    icon: FaFlask,
+    items: [{ key: "Research", label: "Research", icon: FaFlask }],
+  },
+  {
+    id: "activities",
+    title: "Student Activities",
+    icon: FaStar,
+    items: [
+      { key: "DepartmentEvents", label: "Department Events", icon: FaCalendarAlt },
+      {
+        key: "DepartmentAchievements",
+        label: "Achievements & Awards",
+        icon: FaTrophy,
+      },
+      { key: "StudentCorner", label: "Student Corner", icon: FaUsers },
+      { key: "NewsLetter", label: "Newsletter", icon: FaEnvelope },
+    ],
+  },
+  {
+    id: "placements",
+    title: "Placements & Alumni",
+    icon: FaBriefcase,
+    items: [
+      { key: "DepartmentPlacement", label: "Placement", icon: FaBriefcase },
+      { key: "Alumni", label: "Alumni", icon: FaUserFriends },
+    ],
+  },
+  {
+    id: "facilities",
+    title: "Department Facilities",
+    icon: FaBuilding,
+    items: [
+      { key: "LaBsCOE", label: "Labs & COEs", icon: FaDesktop },
+      { key: "Infrastructure", label: "Infrastructure", icon: FaBuilding },
+      { key: "Department Library", label: "Library", icon: FaBook },
+    ],
+  },
+  {
+    id: "other",
+    title: "Other Information",
+    icon: FaHandshake,
+    items: [
+      { key: "MOUs ", label: "MOUs", icon: FaHandshake },
+      { key: "ContactUs", label: "Contact Us", icon: FaPhoneAlt },
+    ],
+  },
+];
+
+export default function DepartmentSidebar({ activeKey, onSelect }) {
+  return (
+    <div className="tabBarWrapper">
+      <nav className="tabBar" aria-label="Department Navigation">
+        {SIDEBAR_GROUPS.map((group) => {
+          const GroupIcon = group.icon;
+          return (
+            <React.Fragment key={group.id}>
+              <div className="tabGroupHeading">
+                <GroupIcon className="tabGroupIcon" aria-hidden="true" />
+                <span className="tabGroupTitle">{group.title}</span>
+                <FaChevronRight
+                  className="tabGroupArrow"
+                  aria-hidden="true"
+                />
+              </div>
+
+              {group.items.map(({ key, label, icon: ItemIcon }) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`tabItem ${activeKey === key ? "active" : ""}`}
+                  onClick={() => onSelect(key)}
+                >
+                  <ItemIcon className="tabIcon" aria-hidden="true" />
+                  <span className="tabLabel">{label}</span>
+                </button>
+              ))}
+            </React.Fragment>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}

@@ -14,6 +14,7 @@ import DepartmentResearch from "./DepartmentResearch";
 import DepartmentAlumni from "./DepartmentAlumni";
 import DepartmentVisionMission from "../shared/DepartmentVisionMission";
 import DepartmentHodMessage from "../shared/DepartmentHodMessage";
+import DepartmentSidebar from "../shared/DepartmentSidebar";
 import DepartmentPeosPsos from "../shared/DepartmentPeosPsos";
 import DepartmentTeachingLearning from "../shared/DepartmentTeachingLearning";
 import DepartmentSyllabus from "../shared/DepartmentSyllabus";
@@ -23,61 +24,9 @@ import DepartmentMOUsTab from "../shared/DepartmentMOUsTab";
 import DepartmentNewsletterTab from "../shared/DepartmentNewsletterTab";
 import DepartmentContactTab from "../shared/DepartmentContactTab";
 
-import {
-  FaInfoCircle,
-  FaBullseye,
-  FaUserGraduate,
-  FaUserTie,
-  FaChalkboardTeacher,
-  FaLightbulb,
-  FaBookOpen,
-  FaAward,
-  FaFlask,
-  FaBriefcase,
-  FaGraduationCap,
-  FaLaptopCode,
-  FaCalendarAlt,
-  FaBuilding,
-  FaUsers,
-  FaUserFriends,
-  FaBook,
-  FaHandshake,
-  FaNewspaper,
-  FaPhoneAlt,
-  FaChevronRight,
-} from "react-icons/fa";
-
 const DEPARTMENT_SLUG = "information-technology";
 const DEPARTMENT_NAME = "Information Technology";
 const COURSE_CATEGORY = "UG";
-
-// Single source of truth for the tabs - add/remove/reorder tabs here only.
-const TABS = [
-  { key: "profile", label: "About Us", icon: FaInfoCircle },
-  { key: "VisionMission", label: "Vision & Mission", icon: FaBullseye },
-  { key: "PEOsPSOs", label: "PEOs & PSOs", icon: FaUserGraduate },
-  { key: "HODMessage", label: "HoD Desk", icon: FaUserTie },
-  { key: "faculty", label: "Faculty & Staff", icon: FaChalkboardTeacher },
-  {
-    key: "InnovativeTeachinfLearning",
-    label: "Innovative Teaching & Learning",
-    icon: FaLightbulb,
-  },
-  { key: "Syllabus", label: "Syllabus", icon: FaBookOpen },
-  { key: "DepartmentAchievements", label: "Achievements", icon: FaAward },
-  { key: "Research", label: "Research", icon: FaFlask },
-  { key: "DepartmentPlacement", label: "Placement", icon: FaBriefcase },
-  { key: "AcademicResults", label: "Result", icon: FaGraduationCap },
-  { key: "LaBsCOE", label: "Labs & COEs", icon: FaLaptopCode },
-  { key: "DepartmentEvents", label: "Department Events", icon: FaCalendarAlt },
-  { key: "Infrastructure", label: "Infrastructure", icon: FaBuilding },
-  { key: "StudentCorner", label: "Student Corner", icon: FaUsers },
-  { key: "Alumni", label: "Alumni", icon: FaUserFriends },
-  { key: "Department Library", label: "Library", icon: FaBook },
-  { key: "MOUs ", label: "MOUs", icon: FaHandshake },
-  { key: "NewsLetter", label: "Newsletter", icon: FaNewspaper },
-  { key: "ContactUs", label: "Contact Us", icon: FaPhoneAlt },
-];
 
 const ITPanel = () => {
   const [show, setShow] = useState("profile");
@@ -89,37 +38,10 @@ const ITPanel = () => {
 
   return (
     <div className="mcaPanel">
-      <div className="tabBarWrapper">
-        <nav className="tabBar">
-          <div className="mcaPanelHeader">
-            <h2>IT</h2>
-          </div>
-          {TABS.map(({ key, label, icon: Icon }) => (
-            <React.Fragment key={key}>
-              {key === "InnovativeTeachinfLearning" && (
-                <div className="tabGroupHeading">
-                  <FaBookOpen className="tabGroupIcon" aria-hidden="true" />
-                  <span className="tabGroupTitle">Academics</span>
-                  <FaChevronRight className="tabGroupArrow" aria-hidden="true" />
-                </div>
-              )}
-              <button
-                type="button"
-                className={`tabItem ${show === key ? "active" : ""}`}
-                onClick={() => changePage(key)}
-              >
-                <Icon className="tabIcon" />
-                <span className="tabLabel">{label}</span>
-              </button>
-            </React.Fragment>
-          ))}
-        </nav>
-      </div>
+      <DepartmentSidebar activeKey={show} onSelect={changePage} />
 
-      {/* Optional nested routes (kept from original sidebar version) */}
       <Outlet />
 
-      {/* Main Content Area */}
       <main className="contentPanel">
         {show === "profile" && <DeptOverview />}
         {show === "VisionMission" && <DepartmentVisionMission slug={DEPARTMENT_SLUG} departmentName={DEPARTMENT_NAME} />}
