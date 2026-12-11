@@ -84,6 +84,7 @@ const MtechPanel = () => {
 
   const changePage = (page) => {
     setShow(page);
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   };
 
   return (
