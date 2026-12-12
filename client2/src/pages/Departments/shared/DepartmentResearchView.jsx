@@ -11,9 +11,13 @@ import {
   FaCheckCircle,
   FaChevronLeft,
   FaChevronRight,
+  FaDownload,
+  FaExternalLinkAlt,
+  FaEye,
   FaFileAlt,
   FaFlask,
   FaGavel,
+  FaGoogleDrive,
   FaInfoCircle,
   FaSearch,
   FaShieldAlt,
@@ -61,6 +65,34 @@ const stripHtml = (html) =>
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+
+const extractPolicyLinks = (policyObj, rawContent) => {
+  const explicitUrl =
+    policyObj?.driveLink || policyObj?.pdfLink || policyObj?.documentUrl || "";
+  const textToSearch = `${explicitUrl} ${String(rawContent || "")}`;
+  const match = textToSearch.match(/https?:\/\/[^\s"'<>)]+/i);
+  const viewUrl = match ? match[0] : "";
+
+  if (!viewUrl) {
+    return { viewUrl: "", downloadUrl: "" };
+  }
+
+  let downloadUrl = viewUrl;
+  const fileIdMatch =
+    viewUrl.match(/\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+    viewUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/i);
+
+  if (fileIdMatch && fileIdMatch[1]) {
+    downloadUrl = `https://drive.google.com/uc?export=download&id=${fileIdMatch[1]}`;
+  }
+
+  const cleanDetailHtml = String(rawContent || "")
+    .replace(/https?:\/\/[^\s"'<>)]+/gi, "")
+    .replace(/(<p>\s*<\/p>|<br\s*\/?>)/gi, "")
+    .trim();
+
+  return { viewUrl, downloadUrl, cleanDetailHtml };
+};
 
 const ResearchHero = ({ departmentName, shortLabel }) => (
   <section className="csdResHero" aria-label="Department Research Banner">
@@ -626,25 +658,65 @@ export default function DepartmentResearchView({
         </section>
       )}
 
-      {activeCategory === "policy" && (
-        <section className="csdResSectionCard">
-          <SectionTitleBar
-            icon={<FaGavel aria-hidden="true" />}
-            title={research.policy?.title || "Research Policy"}
-            onBack={() => onCategoryChange("overview")}
-          />
-          {policyHtml ? (
-            <div
-              className="csdResRichContent"
-              dangerouslySetInnerHTML={{ __html: policyHtml }}
+      {activeCategory === "policy" && (() => {
+        const { viewUrl, downloadUrl, cleanDetailHtml } = extractPolicyLinks(
+          research.policy,
+          policyHtml,
+        );
+        const policyTitle = research.policy?.title || "Research Policy";
+        const hasCleanText = Boolean(stripHtml(cleanDetailHtml));
+        return (
+          <section className="csdResSectionCard">
+            <SectionTitleBar
+              icon={<FaGavel aria-hidden="true" />}
+              title={policyTitle}
+              onBack={() => onCategoryChange("overview")}
             />
-          ) : (
-            <div className="csdResEmptyBox">
-              <p>Research policy guidelines will be updated soon.</p>
-            </div>
-          )}
-        </section>
-      )}
+            {hasCleanText || viewUrl ? (
+              <div className="csdResPolicyDetailBox">
+                {hasCleanText && (
+                  <div
+                    className="csdResRichContent"
+                    dangerouslySetInnerHTML={{ __html: cleanDetailHtml }}
+                  />
+                )}
+                {viewUrl && (
+                  <div
+                    className="csdResPolicyActions"
+                    style={!hasCleanText ? { marginTop: 0, paddingTop: 0, borderTop: "none" } : undefined}
+                  >
+                    <a
+                      href={viewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="csdResPolicyViewLink"
+                    >
+                      <FaEye aria-hidden="true" />
+                      <span>View Policy</span>
+                      <FaExternalLinkAlt style={{ fontSize: "0.75rem" }} aria-hidden="true" />
+                    </a>
+                    <a
+                      href={downloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download
+                      className="csdResPolicyDownloadLink"
+                    >
+                      <FaDownload aria-hidden="true" />
+                      <span>Download Policy</span>
+                      <FaGoogleDrive style={{ fontSize: "0.85rem" }} aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="csdResEmptyBox">
+                <p>Research policy guidelines will be updated soon.</p>
+              </div>
+            )}
+          </section>
+        );
+      })()}
 
       {activeCategory === "journals" && (
         <ResearchList

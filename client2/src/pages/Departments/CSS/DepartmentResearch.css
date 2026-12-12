@@ -2808,3 +2808,64 @@
   line-height: 1.45 !important;
   color: rgba(255, 255, 255, 0.92) !important;
 }
+
+
+/* Policy Detail + View/Download Actions */
+.csdResearchPage .csdResPolicyDetailBox {
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid #dbe4f0;
+  border-left: 4px solid #002147;
+  background: #f8fbff;
+}
+
+.csdResearchPage .csdResPolicyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.csdResearchPage .csdResPolicyViewLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.18s ease;
+}
+
+.csdResearchPage .csdResPolicyViewLink:hover {
+  background: #0b396d;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.csdResearchPage .csdResPolicyDownloadLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #fdb913 0%, #f58220 100%);
+  color: #002147;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(245, 130, 32, 0.28);
+  transition: filter 0.2s ease, transform 0.18s ease;
+}
+
+.csdResearchPage .csdResPolicyDownloadLink:hover {
+  filter: brightness(1.05);
+  color: #002147;
+  transform: translateY(-1px);
+}

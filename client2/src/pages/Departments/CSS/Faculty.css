@@ -70,7 +70,7 @@ body {
 }
 
 .facultyHeroLabel,
-.facultyHeroContent > span {
+.facultyHeroContent>span {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -83,7 +83,7 @@ body {
 }
 
 .facultyHeroLabel::before,
-.facultyHeroContent > span::before {
+.facultyHeroContent>span::before {
   content: "";
   display: inline-block;
   width: 6px;
@@ -1931,6 +1931,7 @@ body {
     height: auto;
   }
 
+  .csdFacHeroWave,
   .csdFacHeroSlash {
     display: none;
   }
@@ -1943,6 +1944,32 @@ body {
 
   .csdFacHeroText {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .csdFacCardInner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .csdFacHeadMeta {
+    align-items: center;
+  }
+
+  .csdFacMetaRow {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .csdFacCardFooter {
+    justify-content: center;
+  }
+
+  .csdFacArrowBtn {
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -1960,4 +1987,626 @@ body {
   font-size: 13.5px !important;
   line-height: 1.45 !important;
   color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* =========================================================
+   FACULTY & SUPPORT STAFF CAROUSEL SECTIONS
+========================================================= */
+.csdFacSectionBlock {
+  margin-top: 8px;
+}
+
+.csdFacSectionBlock.is-staff {
+  margin-top: 28px;
+}
+
+.csdFacSectionHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.csdFacSectionHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.csdFacSectionTitleLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.csdFacSectionIcon {
+  color: #002147;
+  font-size: 20px;
+}
+
+.csdFacSectionTitleLine h3 {
+  margin: 0 !important;
+  color: #002147 !important;
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+
+.csdFacSectionTitleLine h3 span {
+  font-weight: 500;
+  color: #334155;
+  font-size: 18px;
+}
+
+.csdFacTitleUnderline {
+  display: block;
+  width: 64px;
+  height: 3px;
+  border-radius: 999px;
+  background: #fdb913;
+}
+
+.csdFacToolbarInline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.csdFacToolbarInline .csdFacSearchWrap {
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.csdFacToolbarInline .csdFacSearchWrap input {
+  height: 40px;
+  font-size: 13px;
+}
+
+.csdFacToolbarInline .csdFacSelect {
+  height: 40px;
+  font-size: 12.5px;
+  padding: 0 12px;
+}
+
+.csdFacToolbarInline .csdFacViewItem {
+  width: 38px;
+  height: 38px;
+}
+
+/* Carousel Wrapper */
+.csdFacCarouselWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.csdFacCarouselWrap .csdFacCards {
+  flex: 1;
+  min-width: 0;
+}
+
+.csdFacCards.is-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.csdFacArrowBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #002147;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.08);
+  transition: all 0.2s ease;
+}
+
+.csdFacArrowBtn:hover:not(:disabled) {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+}
+
+.csdFacArrowBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Horizontal Card Layout matching reference */
+.csdFacCard {
+  background: #ffffff;
+  border: 1.5px solid #f7d060;
+  border-bottom: 3.5px solid #fdb913;
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.csdFacCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.11);
+}
+
+.csdFacCardInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.csdFacPhoto {
+  width: 112px;
+  height: 136px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eef4fb;
+  border: 1px solid #d5e2f0;
+  flex-shrink: 0;
+}
+
+.csdFacCardBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.csdFacHeadMeta {
+  gap: 5px;
+}
+
+.csdFacHeadMeta h3 {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+}
+
+.csdFacDesignation {
+  padding: 3px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.csdFacMetaList {
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.csdFacMetaRow {
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.csdFacCardFooter {
+  padding-top: 6px;
+  border-top: none;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.csdFacProfileLink {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #002147;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.05);
+}
+
+.csdFacProfileLink:hover,
+.csdFacProfileLink:focus-visible {
+  background: #002147;
+  border-color: #002147;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Carousel Dots */
+.csdFacDotsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.csdFacDot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.csdFacDot.is-active {
+  background: #002147;
+  transform: scale(1.2);
+}
+
+@media (max-width: 1024px) {
+  .csdFacCards.is-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .csdFacToolbarInline {
+    justify-content: flex-start;
+  }
+}
+
+/* =========================================================
+   PREMIUM HERO & RIBBON ENHANCEMENTS
+========================================================= */
+.csdFacHero {
+  min-height: 205px;
+  height: clamp(208px, 18.2vw, 248px);
+  background: #002147;
+}
+
+.csdFacHeroMedia {
+  width: 61%;
+  right: 0;
+  left: 39%;
+}
+
+.csdFacHeroImg {
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.csdFacHeroWave {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 33, 71, 0.88) 0%,
+    rgba(0, 33, 71, 0.46) 78%,
+    rgba(253, 185, 19, 0.25) 100%
+  );
+  clip-path: polygon(
+    0 0,
+    38% 0,
+    41% 22%,
+    43.2% 48%,
+    44.8% 75%,
+    45.8% 100%,
+    0 100%
+  );
+}
+
+.csdFacHeroSlash {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: 0;
+  border-right: none;
+  box-shadow: none;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(253, 185, 19, 0.55) 0%,
+    #fde047 32%,
+    #fff7d6 54%,
+    #fdb913 76%,
+    #d97706 100%
+  );
+  clip-path: polygon(
+    47.2% 0,
+    48.2% 0,
+    45% 20%,
+    42.2% 45%,
+    40.2% 72%,
+    39.2% 100%,
+    37.2% 100%,
+    38.6% 72%,
+    40.8% 45%,
+    43.8% 20%
+  );
+  filter: drop-shadow(0 0 8px rgba(253, 185, 19, 0.75));
+}
+
+.csdFacHeroPanel {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 20px 28px;
+  background: #002147;
+  clip-path: polygon(
+    0 0,
+    47.5% 0,
+    44.2% 20%,
+    41.2% 45%,
+    39% 72%,
+    37.8% 100%,
+    0 100%
+  );
+}
+
+.csdFacHeroText {
+  max-width: 36%;
+}
+
+.csdFacEyebrow {
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.csdFacEyebrow::before {
+  display: none;
+}
+
+.csdFacEyebrowLine {
+  display: inline-block;
+  width: 48px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #fdb913, transparent);
+}
+
+.csdFacHeroText h2 {
+  font-size: clamp(20px, 1.8vw, 25px) !important;
+  margin-bottom: 6px !important;
+}
+
+.csdFacHeroAccent {
+  color: #fdb913;
+}
+
+/* Navy & Gold Slanted Section Ribbon */
+.csdFacSectionRibbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 28px 8px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #001a3a 0%, #002b5c 78%, #073973 100%);
+  border: 1.5px solid #fdb913;
+  box-shadow: 0 6px 16px rgba(0, 33, 71, 0.14);
+  overflow: hidden;
+}
+
+.csdFacSectionRibbon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  background: linear-gradient(180deg, #fdb913 0%, #f59e0b 100%);
+  clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.csdFacSectionRibbon .csdFacSectionIcon {
+  color: #fdb913;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.csdFacSectionRibbon h3 {
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+
+.csdFacSectionRibbon h3 span {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14.5px;
+}
+
+/* Toolbar view toggle active gold accent */
+.csdFacToolbarInline .csdFacViewItem.is-active {
+  background: #002147;
+  border-color: #fdb913;
+  color: #fdb913;
+}
+
+/* Premium Faculty Card */
+.csdFacCard {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 58%, #eaf2fc 100%);
+  border: 1.5px solid #f7c948;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.09);
+}
+
+.csdFacCardCornerWave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48%;
+  height: 58px;
+  background: linear-gradient(135deg, #001a3d 0%, #002b5c 70%, #093b75 100%);
+  clip-path: polygon(0 18%, 22% 52%, 52% 82%, 100% 100%, 0 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.csdFacCardCornerWave::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #fdb913 0%, #fde047 50%, #d97706 100%);
+  clip-path: polygon(0 4%, 24% 40%, 54% 76%, 94% 100%, 78% 100%, 48% 82%, 18% 52%, 0 22%);
+}
+
+.csdFacCardInner {
+  position: relative;
+  z-index: 2;
+}
+
+.csdFacCardWatermark {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 64px;
+  color: #002147;
+  opacity: 0.065;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.csdFacPhoto {
+  width: 116px;
+  height: 142px;
+  border-radius: 14px;
+  border: 2.5px solid #f5b727;
+  box-shadow: 0 6px 18px rgba(245, 183, 39, 0.28);
+}
+
+.csdFacHeadMeta h3 {
+  font-size: 18.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.2px;
+}
+
+.csdFacDesignationWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.csdFacDesignation {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #ffe066 0%, #fdb913 55%, #e69d00 100%);
+  color: #002147;
+  padding: 5px 20px 5px 13px;
+  border-radius: 999px 0 0 999px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(253, 185, 19, 0.25);
+}
+
+.csdFacDesignationSlash {
+  display: inline-block;
+  width: 5px;
+  height: 24px;
+  background: linear-gradient(180deg, #ffe066 0%, #fdb913 60%, #d97706 100%);
+  transform: skewX(-22deg);
+  border-radius: 2px;
+}
+
+.csdFacMetaRow {
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.csdFacMetaRow svg {
+  margin-top: 0;
+  font-size: 13.5px;
+}
+
+.csdFacMetaDivider {
+  display: inline-block;
+  width: 1.5px;
+  height: 15px;
+  background: #fdb913;
+  flex-shrink: 0;
+}
+
+.csdFacProfileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 2px solid #fdb913;
+  background: linear-gradient(135deg, #001a3a 0%, #002b5c 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 33, 71, 0.22);
+}
+
+.csdFacProfileUserIcon {
+  color: #fdb913;
+  font-size: 12px;
+}
+
+.csdFacProfileLink:hover,
+.csdFacProfileLink:focus-visible {
+  background: linear-gradient(135deg, #002b5c 0%, #073b7a 100%);
+  border-color: #ffe066;
+  color: #fdb913;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 767.98px) {
+  .csdFacHero {
+    height: auto;
+    min-height: 0;
+  }
+
+  .csdFacHeroMedia {
+    width: 100%;
+  }
+
+  .csdFacHeroPanel {
+    width: 100%;
+    clip-path: none;
+    padding: 20px;
+    background: linear-gradient(135deg, #00142e 0%, #00234d 68%, #07366f 100%);
+  }
+
+  .csdFacHeroText {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .csdFacCardInner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .csdFacHeadMeta {
+    align-items: center;
+  }
+
+  .csdFacMetaRow {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .csdFacCardFooter {
+    justify-content: center;
+  }
+
+  .csdFacArrowBtn {
+    width: 32px;
+    height: 32px;
+  }
 }
