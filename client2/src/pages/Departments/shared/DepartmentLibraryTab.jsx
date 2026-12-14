@@ -50,7 +50,7 @@ export default function DepartmentLibraryTab({ departmentName }) {
   return (
     <div className="csdSubPage">
       <DepartmentSubHero
-        eyebrow="CENTRAL & DEPARTMENTAL LIBRARY"
+        eyebrow="DEPARTMENTAL LIBRARY"
         title={`${departmentName || "Department"} Library`}
         subtitle="Extensive collection of textbooks, reference journals, e-resources, and digital learning portals."
       />
