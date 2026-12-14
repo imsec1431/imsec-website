@@ -8,8 +8,8 @@ const DEPARTMENT_INFO = {
   IT: { title: "Department of Information Technology", since: "B.Tech IT Since 2002" },
   ECE: { title: "Department of Electronics and Communication Engineering", since: "B.Tech ECE Since 2002" },
   BT: { title: "Department of Biotechnology", since: "B.Tech BT Since 2002" },
-  ASH: { title: "Department of Applied Science and Humanities", since: "B.Tech Since 2002" },
-  MCA: { title: "Department of Computer Application", since: "MCA Since 2005" },
+  ASH: { title: "Department of Applied Science and Humanities", since: "B.Tech CSE Since 2002" },
+  MCA: { title: "Department of Computer Application", since: "MCA Since 2001" },
   MBA: { title: "Department of Master of Business Administration", since: "MBA Since 2003" },
   MTECH: { title: "Department of Master of Technology", since: "M.Tech Since 2010" },
 };
