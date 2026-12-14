@@ -34,6 +34,7 @@ const SectionHeader = ({ icon: Icon, title, subtitle }) => (
 
 const CSOverview = () => {
   const [overview, setOverview] = useState(null);
+  const [aboutExpanded, setAboutExpanded] = useState(false);
   const [department, setDepartment] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -140,6 +141,14 @@ const CSOverview = () => {
   const heroTitle = "Department of CSE (Artificial Intelligence & Machine Learning)";
   const heroSubtitle = "B.Tech CSE (AI&ML) Since 2020";
 
+  const ABOUT_WORD_LIMIT = 60;
+  const aboutWords = (overview.aboutDepartment || "").trim().split(/\s+/).filter(Boolean);
+  const isAboutLong = aboutWords.length > ABOUT_WORD_LIMIT;
+  const aboutText =
+    isAboutLong && !aboutExpanded
+      ? `${aboutWords.slice(0, ABOUT_WORD_LIMIT).join(" ")}...`
+      : overview.aboutDepartment;
+
   const handleKnowMore = () => {
     const target = document.getElementById("csd-vision-mission-section");
     if (target) {
@@ -171,14 +180,18 @@ const CSOverview = () => {
               title="About the Department"
               subtitle="Department Profile & Overview"
             />
-            {overview.aboutDepartment && <p>{overview.aboutDepartment}</p>}
-            {(overview.vision || mission.length > 0 || highlights.length > 0) && (
+            {overview.aboutDepartment && <p>{aboutText}</p>}
+            {(isAboutLong || overview.vision || mission.length > 0 || highlights.length > 0) && (
               <button
                 type="button"
                 className="csdActionButton"
-                onClick={handleKnowMore}
+                onClick={
+                  isAboutLong
+                    ? () => setAboutExpanded((prev) => !prev)
+                    : handleKnowMore
+                }
               >
-                <span>Know More</span>
+                <span>{isAboutLong && aboutExpanded ? "Show Less" : "Know More"}</span>
                 <FaArrowRight aria-hidden="true" />
               </button>
             )}
