@@ -149,12 +149,6 @@ const CSOverview = () => {
       ? `${aboutWords.slice(0, ABOUT_WORD_LIMIT).join(" ")}...`
       : overview.aboutDepartment;
 
-  const handleKnowMore = () => {
-    const target = document.getElementById("csd-vision-mission-section");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   return (
     <div className="overviewContainer csdOverviewLayout">
@@ -181,17 +175,13 @@ const CSOverview = () => {
               subtitle="Department Profile & Overview"
             />
             {overview.aboutDepartment && <p>{aboutText}</p>}
-            {(isAboutLong || overview.vision || mission.length > 0 || highlights.length > 0) && (
+            {isAboutLong && (
               <button
                 type="button"
                 className="csdActionButton"
-                onClick={
-                  isAboutLong
-                    ? () => setAboutExpanded((prev) => !prev)
-                    : handleKnowMore
-                }
+                onClick={() => setAboutExpanded((prev) => !prev)}
               >
-                <span>{isAboutLong && aboutExpanded ? "Show Less" : "Know More"}</span>
+                <span>{aboutExpanded ? "Show Less" : "Know More"}</span>
                 <FaArrowRight aria-hidden="true" />
               </button>
             )}
