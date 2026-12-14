@@ -60,16 +60,6 @@ export default function DepartmentContactTab({ slug, departmentName }) {
         subtitle="Connect with our department office, Head of Department, and admissions helpdesk."
       />
 
-      <div className="dcTitleRow">
-        <span className="dcTitleIcon" aria-hidden="true">
-          <FaEnvelope />
-        </span>
-        <div>
-          <h2 className="dcTitle">Contact Us</h2>
-          <p className="dcTitleSub">Get in touch with the {fullName}</p>
-          <span className="dcTitleRule" aria-hidden="true" />
-        </div>
-      </div>
 
       {loading ? (
         <div className="csdSubStateBox">
