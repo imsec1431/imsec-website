@@ -183,7 +183,7 @@
   color: #ffffff;
 }
 
-/* Non-clickable gold section headers with subtle top divider */
+/* Clickable (collapsible) gold section headers with subtle top divider */
 .mcaPanel .tabGroupBar,
 .mbaPanel .tabGroupBar,
 .csPanel .tabGroupBar {
@@ -196,8 +196,12 @@
   border-top: 1px solid rgba(255, 255, 255, 0.24);
   background: transparent;
   color: #fdb913;
-  cursor: default;
-  pointer-events: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
   user-select: none;
 }
 
@@ -239,6 +243,7 @@
   font-size: 12px;
   color: #fdb913;
   flex-shrink: 0;
+  transition: transform 0.2s ease;
 }
 
 .mcaPanel .contentPanel,

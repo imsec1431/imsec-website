@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   FaAward,
   FaBook,
@@ -106,23 +106,33 @@ const SIDEBAR_GROUPS = [
 ];
 
 export default function DepartmentSidebar({ activeKey, onSelect }) {
+  const [collapsed, setCollapsed] = useState({});
+  const toggleGroup = (id) =>
+    setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
+
   return (
     <div className="tabBarWrapper">
       <nav className="tabBar" aria-label="Department Navigation">
         {SIDEBAR_GROUPS.map((group) => {
           const GroupIcon = group.icon;
+          const isOpen = !collapsed[group.id];
           return (
             <React.Fragment key={group.id}>
-              <div className="tabGroupBar">
+              <button
+                type="button"
+                className={`tabGroupBar ${isOpen ? "open" : ""}`}
+                onClick={() => toggleGroup(group.id)}
+                aria-expanded={isOpen}
+              >
                 <GroupIcon className="tabGroupIcon" aria-hidden="true" />
                 <span className="tabGroupTitle">{group.title}</span>
                 <FaChevronRight
                   className="tabGroupArrow"
                   aria-hidden="true"
                 />
-              </div>
+              </button>
 
-              {group.items.map(({ key, label, icon: ItemIcon }) => (
+              {isOpen && group.items.map(({ key, label, icon: ItemIcon }) => (
                 <button
                   key={key}
                   type="button"
