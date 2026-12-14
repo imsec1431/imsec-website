@@ -64,7 +64,9 @@ const ASHPanel = () => {
           />
         )}
         {show === "DepartmentAchievements" && <DepartmentAchievements />}
-        {show === "Research" && <DepartmentResearch />}
+        {show.startsWith("Research:") && (
+          <DepartmentResearch key={show} section={show.split(":")[1]} />
+        )}
         {show === "DepartmentPlacement" && <DepartmentPlacement />}
         {show === "AcademicResults" && <AcademicResults />}
         {show === "LaBsCOE" && (
@@ -78,13 +80,13 @@ const ASHPanel = () => {
         {show === "StudentCorner" && <StudentCorner />}
         {show === "Alumni" && <DepartmentAlumni />}
         {show === "Department Library" && (
-          <DepartmentLibraryTab departmentName={DEPARTMENT_NAME} />
+          <DepartmentLibraryTab slug={DEPARTMENT_SLUG} departmentName={DEPARTMENT_NAME} />
         )}
         {show === "MOUs " && (
-          <DepartmentMOUsTab departmentName={DEPARTMENT_NAME} />
+          <DepartmentMOUsTab slug={DEPARTMENT_SLUG} departmentName={DEPARTMENT_NAME} />
         )}
         {show === "NewsLetter" && (
-          <DepartmentNewsletterTab departmentName={DEPARTMENT_NAME} />
+          <DepartmentNewsletterTab slug={DEPARTMENT_SLUG} departmentName={DEPARTMENT_NAME} />
         )}
         {show === "ContactUs" && (
           <DepartmentContactTab

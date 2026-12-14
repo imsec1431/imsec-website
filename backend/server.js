@@ -172,6 +172,9 @@ import departmentResearchConferencePaperRoutes from "./routes/departmentResearch
 import departmentResearchBookRoutes from "./routes/departmentResearchBookRoutes.js";
 import departmentResearchPatentRoutes from "./routes/departmentResearchPatentRoutes.js";
 import departmentResearchFDPRoutes from "./routes/departmentResearchFDPRoutes.js";
+import departmentNewsletterRoutes from "./routes/departmentNewsletterRoutes.js";
+import departmentMouRoutes from "./routes/departmentMouRoutes.js";
+import departmentLibraryRoutes from "./routes/departmentLibraryRoutes.js";
 
 import departmentAchievementItemRoutes from "./routes/departmentAchievementItemRoutes.js";
 import facultyAchievementItemRoutes from "./routes/facultyAchievementItemRoutes.js";
@@ -420,6 +423,12 @@ app.use("/api/department-research/about", departmentResearchAboutRoutes);
 app.use("/api/department-research/policy", departmentResearchPolicyRoutes);
 
 app.use("/api/department-research/journals", departmentResearchJournalRoutes);
+
+app.use("/api/department-newsletters", departmentNewsletterRoutes);
+
+app.use("/api/department-mous", departmentMouRoutes);
+
+app.use("/api/department-library", departmentLibraryRoutes);
 
 app.use(
   "/api/department-research/conference-papers",

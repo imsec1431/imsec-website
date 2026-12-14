@@ -856,6 +856,45 @@ const permissionConfig = {
       ],
     },
 
+    /* ================= DEPARTMENT LIBRARY ================= */
+    {
+      key: "department-library",
+      label: "Department Library",
+      subModules: [
+        {
+          key: "library-resources",
+          label: "Library Resources",
+          subModules: [],
+        },
+      ],
+    },
+
+    /* ================= MOUS ================= */
+    {
+      key: "mous",
+      label: "Department MoUs",
+      subModules: [
+        {
+          key: "mous",
+          label: "MoUs",
+          subModules: [],
+        },
+      ],
+    },
+
+    /* ================= NEWSLETTER ================= */
+    {
+      key: "newsletter",
+      label: "Department Newsletter",
+      subModules: [
+        {
+          key: "newsletter",
+          label: "Newsletter",
+          subModules: [],
+        },
+      ],
+    },
+
     /* ================= STUDENT CORNER ================= */
     {
       key: "student-corner",

@@ -1,0 +1,296 @@
+/* =========================================================
+   DEPARTMENT NEWSLETTER (public, shared by all departments)
+========================================================= */
+.dnlTop,
+.dnlGrid {
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- Title row + filters ---------- */
+.dnlTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 22px 0 20px;
+}
+
+.dnlTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.dnlTitleIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #002147;
+  color: #fdb913;
+  font-size: 30px;
+  box-shadow: 0 6px 16px rgba(0, 33, 71, 0.18);
+}
+
+.dnlTitle {
+  margin: 0 !important;
+  color: #002147 !important;
+  font-size: clamp(22px, 2vw, 28px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+.dnlTitleSub {
+  margin: 2px 0 8px !important;
+  color: #33415c !important;
+  font-size: 14.5px !important;
+}
+
+.dnlTitleRule {
+  display: block;
+  width: 72px;
+  height: 4px;
+  border-radius: 4px;
+  background: #fdb913;
+}
+
+.dnlFilters {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.dnlSelect,
+.dnlSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #dfe5ee;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #002147;
+  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.05);
+}
+
+.dnlSelect select {
+  min-width: 140px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #002147;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dnlSearch {
+  width: 290px;
+}
+
+.dnlSearch input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14.5px;
+  color: #1e2a3f;
+}
+
+/* ---------- Grid + card ---------- */
+.dnlGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dnlCard {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid #e6ebf2;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dnlCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0, 33, 71, 0.13);
+}
+
+/* Cover (image from design; badge + edition overlaid) */
+.dnlCover {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 309 / 194;
+  background: #002147;
+}
+
+.dnlCoverBg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dnlBadge {
+  position: absolute;
+  top: 7%;
+  right: 3.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 22%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fdb913;
+  color: #002147;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.dnlBadge small {
+  font-size: 0.6em;
+  font-weight: 600;
+}
+
+.dnlCoverIssue {
+  position: absolute;
+  top: 49%;
+  left: 18%;
+  color: #fdb913;
+  font-size: clamp(10px, 0.8vw, 12.5px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Body */
+.dnlBody {
+  flex: 1;
+  padding: 14px 4px 6px;
+}
+
+.dnlCardTitle {
+  margin: 0 0 8px !important;
+  color: #0f1e36 !important;
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+.dnlDate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px !important;
+  color: #33415c !important;
+  font-size: 14px !important;
+}
+
+.dnlDate svg {
+  color: #002147;
+}
+
+.dnlDesc {
+  margin: 0 !important;
+  color: #33415c !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Actions */
+.dnlActions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 4px 4px;
+}
+
+.dnlBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dnlBtn.is-outline {
+  flex: 0 0 auto;
+  border: 1.5px solid #002147;
+  background: #ffffff;
+  color: #002147;
+}
+
+.dnlBtn.is-outline:hover {
+  background: #002147;
+  color: #ffffff;
+}
+
+.dnlBtn.is-solid {
+  flex: 1;
+  border: 1.5px solid #f7941d;
+  background: #f7941d;
+  color: #ffffff;
+}
+
+.dnlBtn.is-solid:hover {
+  background: #e07f0a;
+  border-color: #e07f0a;
+  color: #ffffff;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1399.98px) {
+  .dnlGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .dnlGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dnlSearch {
+    width: 100%;
+  }
+
+  .dnlFilters {
+    width: 100%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dnlGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dnlTitleIcon {
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+  }
+}

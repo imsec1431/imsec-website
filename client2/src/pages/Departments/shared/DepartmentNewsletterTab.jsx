@@ -1,14 +1,43 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { FaCalendarAlt, FaFilePdf, FaNewspaper, FaSearch } from "react-icons/fa";
+import { useLocation } from "react-router-dom";
+import {
+  FaBookOpen,
+  FaCalendarAlt,
+  FaDownload,
+  FaEye,
+  FaSearch,
+} from "react-icons/fa";
 import DepartmentSubHero from "./DepartmentSubHero";
+import cover1 from "./newsletter-covers/cover-1.png";
+import cover2 from "./newsletter-covers/cover-2.png";
+import cover3 from "./newsletter-covers/cover-3.png";
+import cover4 from "./newsletter-covers/cover-4.png";
 import "../CSS/DepartmentSubSections.css";
+import "../CSS/DepartmentNewsletter.css";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
-const API_URL = `${API_BASE_URL}/api/newsletter`;
+const API_URL = `${API_BASE_URL}/api/department-newsletters`;
 
-export default function DepartmentNewsletterTab({ departmentName }) {
+const COVERS = [cover1, cover2, cover3, cover4];
+
+const SHORT_PERIOD = {
+  "January - June": "Jan – Jun",
+  "July - December": "Jul – Dec",
+};
+
+// "/Departments/CSE-AIML" -> "AIML", "/Departments/MCA" -> "MCA"
+const getShortCode = (pathname) => {
+  const m = pathname.match(/\/Departments\/([^/?#]+)/i);
+  if (!m) return "";
+  const parts = m[1].toUpperCase().split("-");
+  return parts[parts.length - 1];
+};
+
+export default function DepartmentNewsletterTab({ slug, departmentName }) {
+  const shortCode = getShortCode(useLocation().pathname);
   const [newsletters, setNewsletters] = useState([]);
   const [search, setSearch] = useState("");
+  const [yearFilter, setYearFilter] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -17,17 +46,14 @@ export default function DepartmentNewsletterTab({ departmentName }) {
       try {
         setLoading(true);
         setError("");
-        const response = await fetch(API_URL);
+        const response = await fetch(
+          `${API_URL}/slug/${encodeURIComponent(slug)}`,
+        );
         if (!response.ok) {
           throw new Error(`Failed to load newsletters (${response.status}).`);
         }
         const result = await response.json();
-        const list = Array.isArray(result)
-          ? result
-          : Array.isArray(result?.data)
-            ? result.data
-            : [];
-        setNewsletters(list);
+        setNewsletters(Array.isArray(result?.data) ? result.data : []);
       } catch (err) {
         console.error("Newsletter Tab Error:", err);
         setError(err.message || "Unable to load newsletters.");
@@ -36,104 +62,155 @@ export default function DepartmentNewsletterTab({ departmentName }) {
       }
     };
 
-    loadNewsletters();
-  }, []);
+    if (slug) loadNewsletters();
+  }, [slug]);
+
+  const years = useMemo(
+    () =>
+      [...new Set(newsletters.map((item) => item.year).filter(Boolean))].sort(
+        (a, b) => b - a,
+      ),
+    [newsletters],
+  );
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase().trim();
-    if (!q) return newsletters;
-    return newsletters.filter(
-      (item) =>
+    return newsletters.filter((item) => {
+      if (yearFilter !== "all" && String(item.year) !== yearFilter) return false;
+      if (!q) return true;
+      return (
         item.title?.toLowerCase().includes(q) ||
-        item.month?.toLowerCase().includes(q) ||
+        item.period?.toLowerCase().includes(q) ||
         String(item.year || "").includes(q) ||
-        item.description?.toLowerCase().includes(q),
-    );
-  }, [newsletters, search]);
+        item.description?.toLowerCase().includes(q)
+      );
+    });
+  }, [newsletters, search, yearFilter]);
 
   return (
     <div className="csdSubPage">
       <DepartmentSubHero
         eyebrow="NEWSLETTER & PUBLICATIONS"
         title={`${departmentName || "Department"} Newsletters`}
-        subtitle="Highlights, campus milestones, student achievements, and academic updates."
+        subtitle="Half-yearly highlights, student achievements and academic updates."
       />
 
-      <div className="csdSubToolbar">
-        <div className="csdSubSearchBox">
-          <FaSearch aria-hidden="true" />
-          <input
-            type="text"
-            placeholder="Search newsletters by title, month or year..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            aria-label="Search Newsletters"
-          />
+      {/* ===== Title + filters ===== */}
+      <div className="dnlTop">
+        <div className="dnlTitleRow">
+          <span className="dnlTitleIcon" aria-hidden="true">
+            <FaBookOpen />
+          </span>
+          <div>
+            <h2 className="dnlTitle">Newsletter</h2>
+            <p className="dnlTitleSub">
+              Department Newsletter – Insights, Events, Achievements and More
+            </p>
+            <span className="dnlTitleRule" aria-hidden="true" />
+          </div>
+        </div>
+
+        <div className="dnlFilters">
+          <label className="dnlSelect">
+            <FaCalendarAlt aria-hidden="true" />
+            <select
+              value={yearFilter}
+              onChange={(e) => setYearFilter(e.target.value)}
+              aria-label="Filter newsletters by year"
+            >
+              <option value="all">All Issues</option>
+              {years.map((y) => (
+                <option key={y} value={String(y)}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="dnlSearch">
+            <FaSearch aria-hidden="true" />
+            <input
+              type="text"
+              placeholder="Search newsletter..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              aria-label="Search newsletters"
+            />
+          </label>
         </div>
       </div>
 
-      <section className="csdSubCard">
-        <div className="csdSubHead">
-          <div className="csdSubHeadLeft">
-            <span className="csdSubIconBox" aria-hidden="true">
-              <FaNewspaper />
-            </span>
-            <h2 className="csdSubHeading">Published Newsletters</h2>
-          </div>
-          <span className="csdSubCountMark">{filtered.length} Editions</span>
+      {/* ===== Cards ===== */}
+      {loading ? (
+        <div className="csdSubStateBox">
+          <div className="csdSubSpinner" />
+          <p>Loading newsletters...</p>
         </div>
-
-        {loading ? (
-          <div className="csdSubStateBox">
-            <div className="csdSubSpinner" />
-            <p>Loading newsletters...</p>
-          </div>
-        ) : error ? (
-          <div className="csdSubStateBox is-error">
-            <p>{error}</p>
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="csdSubStateBox">
-            <p>No newsletters available at the moment.</p>
-          </div>
-        ) : (
-          <div className="csdSubCardsGrid">
-            {filtered.map((item, idx) => (
-              <article className="csdSubCardItem" key={item._id || idx}>
-                <div>
-                  {item.cover && (
-                    <div className="csdSubThumb" style={{ marginBottom: 12 }}>
-                      <img src={item.cover} alt={item.title} />
-                    </div>
-                  )}
-                  <div className="csdSubMetaLine" style={{ marginTop: 0, marginBottom: 8 }}>
-                    <span className="csdSubCountMark">
-                      <FaCalendarAlt style={{ marginRight: 5 }} aria-hidden="true" />
-                      {item.month} {item.year}
-                    </span>
-                  </div>
-                  <h3 className="csdSubCardTitle">{item.title}</h3>
-                  {item.description && (
-                    <p className="csdSubCardDesc">{item.description}</p>
-                  )}
-                </div>
-
-                {item.drive && (
-                  <a
-                    href={item.drive}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="csdSubActionLink"
-                  >
-                    <FaFilePdf aria-hidden="true" />
-                    <span>Read Newsletter</span>
-                  </a>
+      ) : error ? (
+        <div className="csdSubStateBox is-error">
+          <p>{error}</p>
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="csdSubStateBox">
+          <p>No newsletters available at the moment.</p>
+        </div>
+      ) : (
+        <div className="dnlGrid">
+          {filtered.map((item, index) => (
+            <article className="dnlCard" key={item._id}>
+              <div className="dnlCover">
+                <img
+                  className="dnlCoverBg"
+                  src={COVERS[index % COVERS.length]}
+                  alt={`${item.title} cover`}
+                />
+                {shortCode && (
+                  <span className="dnlBadge">
+                    {shortCode}
+                    <small>Department</small>
+                  </span>
                 )}
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+                <span className="dnlCoverIssue">
+                  {item.period} | {item.year}
+                </span>
+              </div>
+
+              <div className="dnlBody">
+                <h3 className="dnlCardTitle">{item.title}</h3>
+                <p className="dnlDate">
+                  <FaCalendarAlt aria-hidden="true" />
+                  {SHORT_PERIOD[item.period] || item.period} {item.year}
+                </p>
+                {item.description && (
+                  <p className="dnlDesc">{item.description}</p>
+                )}
+              </div>
+
+              <div className="dnlActions">
+                <a
+                  className="dnlBtn is-outline"
+                  href={item.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaEye aria-hidden="true" />
+                  View
+                </a>
+                <a
+                  className="dnlBtn is-solid"
+                  href={item.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                >
+                  <FaDownload aria-hidden="true" />
+                  Download PDF
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

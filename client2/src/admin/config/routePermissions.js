@@ -801,6 +801,24 @@ const routePermissions = [
     module: "infrastructure",
   },
   {
+    pattern: /^\/departments\/[^\/]+\/library$/,
+    type: "department",
+    module: "department-library",
+    subModule: "library-resources",
+  },
+  {
+    pattern: /^\/departments\/[^\/]+\/mous$/,
+    type: "department",
+    module: "mous",
+    subModule: "mous",
+  },
+  {
+    pattern: /^\/departments\/[^\/]+\/newsletter$/,
+    type: "department",
+    module: "newsletter",
+    subModule: "newsletter",
+  },
+  {
     pattern: /^\/departments\/[^\/]+\/student-corner$/,
     type: "department",
     module: "student-corner",

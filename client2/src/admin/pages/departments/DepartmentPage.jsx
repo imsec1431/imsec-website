@@ -15,6 +15,9 @@ import {
   FaUsers,
   FaFlask,
   FaLock,
+  FaNewspaper,
+  FaHandshake,
+  FaBook,
 } from "react-icons/fa";
 
 import { useAuth } from "../../context/AuthContext";
@@ -120,6 +123,39 @@ const modules = [
     key: "infrastructure",
     permissionModule: "infrastructure",
     route: "infrastructure",
+  },
+
+  {
+    title: "Department Library",
+    description:
+      "Manage e-books, question papers, lab manuals, notes and other learning resources.",
+    icon: <FaBook />,
+    key: "department-library",
+    permissionModule: "department-library",
+    permissionSubModule: "library-resources",
+    route: "library",
+  },
+
+  {
+    title: "Department MoUs",
+    description:
+      "Manage industry, academic and research MoUs with partner logos and documents.",
+    icon: <FaHandshake />,
+    key: "mous",
+    permissionModule: "mous",
+    permissionSubModule: "mous",
+    route: "mous",
+  },
+
+  {
+    title: "Department Newsletter",
+    description:
+      "Manage half-yearly department newsletters with title, year and PDF link.",
+    icon: <FaNewspaper />,
+    key: "newsletter",
+    permissionModule: "newsletter",
+    permissionSubModule: "newsletter",
+    route: "newsletter",
   },
 
   {

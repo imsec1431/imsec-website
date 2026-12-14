@@ -287,7 +287,12 @@ export default function DepartmentResearchView({
   onPatentPageChange,
   fdpPage,
   onFdpPageChange,
+  section,
 }) {
+  // When a sidebar sub-tab is chosen, show only that section (no inner nav/back).
+  const active = section || activeCategory;
+  const backToOverview = section ? undefined : () => onCategoryChange("overview");
+
   if (loading) {
     return (
       <div className="csdResearchPage">
@@ -457,7 +462,7 @@ export default function DepartmentResearchView({
             value={searchQuery}
             onChange={(e) => {
               onSearchChange(e.target.value);
-              if (activeCategory === "overview" && e.target.value.trim()) {
+              if (active === "overview" && e.target.value.trim()) {
                 onCategoryChange("journals");
               }
             }}
@@ -466,13 +471,14 @@ export default function DepartmentResearchView({
         </div>
       </div>
 
+      {!section && (<>
       <nav className="csdResNavBar" aria-label="Research Sections">
         {navTabs.map((tab) => (
           <button
             key={tab.key}
             type="button"
             className={`csdResNavItem ${
-              activeCategory === tab.key ? "is-active" : ""
+              active === tab.key ? "is-active" : ""
             }`}
             onClick={() => onCategoryChange(tab.key)}
           >
@@ -502,8 +508,9 @@ export default function DepartmentResearchView({
           );
         })}
       </div>
+      </>)}
 
-      {activeCategory === "overview" && (
+      {active === "overview" && (
         <>
           <div className="csdResOverviewGrid">
             {/* About Department Research */}
@@ -624,12 +631,12 @@ export default function DepartmentResearchView({
         </>
       )}
 
-      {activeCategory === "about" && (
+      {active === "about" && (
         <section className="csdResSectionCard">
           <SectionTitleBar
             icon={<FaFlask aria-hidden="true" />}
             title={research.about?.title || "About Department Research"}
-            onBack={() => onCategoryChange("overview")}
+            onBack={backToOverview}
           />
           {aboutHtml ? (
             <div
@@ -644,7 +651,7 @@ export default function DepartmentResearchView({
         </section>
       )}
 
-      {activeCategory === "policy" && (() => {
+      {active === "policy" && (() => {
         const { viewUrl, downloadUrl, cleanDetailHtml } = extractPolicyLinks(
           research.policy,
           policyHtml,
@@ -656,7 +663,7 @@ export default function DepartmentResearchView({
             <SectionTitleBar
               icon={<FaGavel aria-hidden="true" />}
               title={policyTitle}
-              onBack={() => onCategoryChange("overview")}
+              onBack={backToOverview}
             />
             {hasCleanText || viewUrl ? (
               <div className="csdResPolicyDetailBox">
@@ -704,7 +711,7 @@ export default function DepartmentResearchView({
         );
       })()}
 
-      {activeCategory === "journals" && (
+      {active === "journals" && (
         <ResearchList
           items={filtered.journals}
           icon={<FaFileAlt aria-hidden="true" />}
@@ -713,11 +720,11 @@ export default function DepartmentResearchView({
           onPageChange={onJournalPageChange}
           emptyMessage="No journal publications available at the moment."
           isFiltered={Boolean(trimmedQuery)}
-          onBack={() => onCategoryChange("overview")}
+          onBack={backToOverview}
         />
       )}
 
-      {activeCategory === "conferences" && (
+      {active === "conferences" && (
         <ResearchList
           items={filtered.conferencePapers}
           icon={<FaBookOpen aria-hidden="true" />}
@@ -726,11 +733,11 @@ export default function DepartmentResearchView({
           onPageChange={onConferencePageChange}
           emptyMessage="No conference papers available at the moment."
           isFiltered={Boolean(trimmedQuery)}
-          onBack={() => onCategoryChange("overview")}
+          onBack={backToOverview}
         />
       )}
 
-      {activeCategory === "books" && (
+      {active === "books" && (
         <ResearchList
           items={filtered.books}
           icon={<FaBook aria-hidden="true" />}
@@ -739,11 +746,11 @@ export default function DepartmentResearchView({
           onPageChange={onBookPageChange}
           emptyMessage="No books or book chapters available at the moment."
           isFiltered={Boolean(trimmedQuery)}
-          onBack={() => onCategoryChange("overview")}
+          onBack={backToOverview}
         />
       )}
 
-      {activeCategory === "patents" && (
+      {active === "patents" && (
         <ResearchList
           items={filtered.patents}
           icon={<FaCertificate aria-hidden="true" />}
@@ -752,11 +759,11 @@ export default function DepartmentResearchView({
           onPageChange={onPatentPageChange}
           emptyMessage="No patents available at the moment."
           isFiltered={Boolean(trimmedQuery)}
-          onBack={() => onCategoryChange("overview")}
+          onBack={backToOverview}
         />
       )}
 
-      {activeCategory === "fdps" && (
+      {active === "fdps" && (
         <ResearchList
           items={filtered.fdps}
           icon={<FaChalkboardTeacher aria-hidden="true" />}
@@ -765,7 +772,7 @@ export default function DepartmentResearchView({
           onPageChange={onFdpPageChange}
           emptyMessage="No FDP records available at the moment."
           isFiltered={Boolean(trimmedQuery)}
-          onBack={() => onCategoryChange("overview")}
+          onBack={backToOverview}
         />
       )}
     </div>

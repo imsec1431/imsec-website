@@ -202,6 +202,9 @@ import DepartmentAchievements from "./pages/departments/DepartmentAchievements.j
 import DepartmentPlacement from "./pages/departments/DepartmentPlacement.jsx";
 import DepartmentAcademicResults from "./pages/departments/DepartmentAcademicResults.jsx";
 import DepartmentEvents from "./pages/departments/DepartmentEvents.jsx";
+import DepartmentNewsletter from "./pages/departments/DepartmentNewsletter.jsx";
+import DepartmentMous from "./pages/departments/DepartmentMous.jsx";
+import DepartmentLibrary from "./pages/departments/DepartmentLibrary.jsx";
 import Infrastructure from "./pages/departments/Infrastructure";
 import StudentCorner from "./pages/departments/StudentCorner";
 
@@ -747,6 +750,18 @@ const AdminApp = () => {
           <Route
             path="departments/:slug/events"
             element={<DepartmentEvents />}
+          />
+
+          {/* DEPARTMENT LIBRARY */}
+          <Route path="departments/:slug/library" element={<DepartmentLibrary />} />
+
+          {/* DEPARTMENT MOUS */}
+          <Route path="departments/:slug/mous" element={<DepartmentMous />} />
+
+          {/* DEPARTMENT NEWSLETTER */}
+          <Route
+            path="departments/:slug/newsletter"
+            element={<DepartmentNewsletter />}
           />
 
           {/* =================================================

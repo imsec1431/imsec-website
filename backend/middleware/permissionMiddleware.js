@@ -19,6 +19,9 @@ import DepartmentResearchConferencePaper from "../models/DepartmentResearchConfe
 import DepartmentResearchBook from "../models/DepartmentResearchBook.js";
 import DepartmentResearchPatent from "../models/DepartmentResearchPatent.js";
 import DepartmentResearchFDP from "../models/DepartmentResearchFDP.js";
+import DepartmentNewsletter from "../models/DepartmentNewsletter.js";
+import DepartmentMou from "../models/DepartmentMou.js";
+import DepartmentLibraryResource from "../models/DepartmentLibraryResource.js";
 
 /* =========================================================
    GET ADMIN ID
@@ -138,6 +141,34 @@ const resolveDepartmentIdFromResource = async (
         .lean();
 
       return event?.departmentId || null;
+    }
+
+    /* =====================================================
+       DEPARTMENT NEWSLETTER
+    ===================================================== */
+
+    if (moduleKey === "department-library") {
+      const resource = await DepartmentLibraryResource.findById(resourceId)
+        .select("department")
+        .lean();
+
+      return resource?.department || null;
+    }
+
+    if (moduleKey === "mous") {
+      const mou = await DepartmentMou.findById(resourceId)
+        .select("department")
+        .lean();
+
+      return mou?.department || null;
+    }
+
+    if (moduleKey === "newsletter") {
+      const newsletter = await DepartmentNewsletter.findById(resourceId)
+        .select("department")
+        .lean();
+
+      return newsletter?.department || null;
     }
 
     /* =====================================================

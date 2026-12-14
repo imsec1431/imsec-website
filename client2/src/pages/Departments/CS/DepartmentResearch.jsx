@@ -37,7 +37,7 @@ const matchesQuery = (item, query) => {
   return haystack.includes(q);
 };
 
-export default function DepartmentResearch() {
+export default function DepartmentResearch({ section }) {
   const [department, setDepartment] = useState(null);
   const [research, setResearch] = useState({
     about: null,
@@ -160,6 +160,7 @@ export default function DepartmentResearch() {
       onPatentPageChange={setPatentPage}
       fdpPage={fdpPage}
       onFdpPageChange={setFdpPage}
+      section={section}
     />
   );
 }

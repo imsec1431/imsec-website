@@ -1,67 +1,106 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  FaCalendarAlt,
-  FaExternalLinkAlt,
-  FaFilePdf,
+  FaBuilding,
+  FaDownload,
+  FaEye,
+  FaFlask,
+  FaGraduationCap,
   FaHandshake,
-  FaMapMarkerAlt,
+  FaIndustry,
   FaSearch,
+  FaThLarge,
+  FaUsers,
 } from "react-icons/fa";
-import { getMOUs } from "../../../services/mouService";
 import DepartmentSubHero from "./DepartmentSubHero";
 import "../CSS/DepartmentSubSections.css";
+import "../CSS/DepartmentMous.css";
 
-const formatDate = (dateValue) => {
-  if (!dateValue) return "Available in record";
-  const parsed = new Date(dateValue);
-  if (Number.isNaN(parsed.getTime())) return "Available in record";
-  return parsed.toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
+const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
+const API_URL = `${API_BASE_URL}/api/department-mous`;
+
+// Category key -> labels, icon and colour tone.
+const CATEGORY_META = {
+  Industry: { label: "Industry MoUs", pill: "Industry MoU", icon: FaIndustry, tone: "is-blue" },
+  Academic: { label: "Academic MoUs", pill: "Academic MoU", icon: FaGraduationCap, tone: "is-green" },
+  Research: { label: "Research MoUs", pill: "Research MoU", icon: FaFlask, tone: "is-red" },
+  Other: { label: "Other Collaborations", pill: "Collaboration", icon: FaUsers, tone: "is-cyan" },
 };
+const CATEGORY_KEYS = Object.keys(CATEGORY_META);
 
-export default function DepartmentMOUsTab({ departmentName }) {
+export default function DepartmentMOUsTab({ slug, departmentName }) {
   const [mous, setMous] = useState([]);
-  const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const [category, setCategory] = useState("all");
+  const [year, setYear] = useState("all");
+  const [searchInput, setSearchInput] = useState("");
+  const [search, setSearch] = useState("");
+
   useEffect(() => {
-    const loadMOUs = async () => {
+    const loadMous = async () => {
       try {
         setLoading(true);
         setError("");
-        const res = await getMOUs();
-        const rawList = Array.isArray(res?.data?.data) ? res.data.data : [];
-        const activeMOUs = rawList
-          .filter((item) => item && item.active !== false)
-          .sort(
-            (a, b) => (Number(a.displayOrder) || 0) - (Number(b.displayOrder) || 0),
-          );
-        setMous(activeMOUs);
+        const response = await fetch(`${API_URL}/slug/${encodeURIComponent(slug)}`);
+        if (!response.ok) {
+          throw new Error(`Failed to load MoUs (${response.status}).`);
+        }
+        const result = await response.json();
+        setMous(Array.isArray(result?.data) ? result.data : []);
       } catch (err) {
-        console.error("MOUs Error:", err);
-        setError(err.message || "Unable to load MOUs.");
+        console.error("MoU Tab Error:", err);
+        setError(err.message || "Unable to load MoUs.");
       } finally {
         setLoading(false);
       }
     };
 
-    loadMOUs();
-  }, []);
+    if (slug) loadMous();
+  }, [slug]);
+
+  const counts = useMemo(() => {
+    const result = { all: mous.length };
+    CATEGORY_KEYS.forEach((key) => {
+      result[key] = mous.filter((item) => item.category === key).length;
+    });
+    return result;
+  }, [mous]);
+
+  const years = useMemo(
+    () =>
+      [...new Set(mous.map((item) => item.year).filter(Boolean))].sort((a, b) => b - a),
+    [mous],
+  );
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase().trim();
-    if (!q) return mous;
-    return mous.filter(
-      (item) =>
+    return mous.filter((item) => {
+      if (category !== "all" && item.category !== category) return false;
+      if (year !== "all" && String(item.year) !== year) return false;
+      if (!q) return true;
+      return (
         item.organization?.toLowerCase().includes(q) ||
-        item.representative?.toLowerCase().includes(q) ||
-        item.venue?.toLowerCase().includes(q),
-    );
-  }, [mous, search]);
+        item.title?.toLowerCase().includes(q) ||
+        item.description?.toLowerCase().includes(q)
+      );
+    });
+  }, [mous, category, year, search]);
+
+  const stats = [
+    { key: "all", label: "Total MoUs", icon: FaBuilding, tone: "is-blue" },
+    ...CATEGORY_KEYS.map((key) => ({
+      key,
+      label: CATEGORY_META[key].label,
+      icon: CATEGORY_META[key].icon,
+      tone: CATEGORY_META[key].tone,
+    })),
+  ];
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    setSearch(searchInput);
+  };
 
   return (
     <div className="csdSubPage">
@@ -71,107 +110,206 @@ export default function DepartmentMOUsTab({ departmentName }) {
         subtitle={`Strategic industry & academic partnerships empowering ${departmentName || "our students"}.`}
       />
 
-      <div className="csdSubToolbar">
-        <div className="csdSubSearchBox">
-          <FaSearch aria-hidden="true" />
-          <input
-            type="text"
-            placeholder="Search MOUs by organization, representative or venue..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            aria-label="Search MOUs"
-          />
+      {/* ===== Title ===== */}
+      <div className="dmTitleRow">
+        <span className="dmTitleIcon" aria-hidden="true">
+          <FaHandshake />
+        </span>
+        <div>
+          <h2 className="dmTitle">Memoranda of Understanding (MoUs)</h2>
+          <p className="dmTitleSub">
+            Industry and academic collaborations for enhanced learning, research
+            and placement opportunities.
+          </p>
+          <span className="dmTitleRule" aria-hidden="true" />
         </div>
-
-        <a href="/Academics/MOUs" className="csdSubActionLink is-gold">
-          <span>View All MOUs</span>
-          <FaExternalLinkAlt aria-hidden="true" />
-        </a>
       </div>
 
-      <section className="csdSubCard">
-        <div className="csdSubHead">
-          <div className="csdSubHeadLeft">
-            <span className="csdSubIconBox" aria-hidden="true">
-              <FaHandshake />
+      {/* ===== Stats ===== */}
+      <div className="dmStats">
+        {stats.map(({ key, label, icon: Icon, tone }) => (
+          <button
+            type="button"
+            key={key}
+            className={`dmStat ${tone} ${category === key ? "is-active" : ""}`}
+            onClick={() => setCategory(key)}
+          >
+            <Icon className="dmStatIcon" aria-hidden="true" />
+            <span>
+              <strong>{counts[key] || 0}</strong>
+              <small>{label}</small>
             </span>
-            <h2 className="csdSubHeading">Active MOUs &amp; Collaborations</h2>
-          </div>
-          <span className="csdSubCountMark">{filtered.length} MOUs</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="dmLayout">
+        {/* ===== Category sidebar ===== */}
+        <aside className="dmCats">
+          <h3 className="dmCatsHead">MoU Categories</h3>
+          <button
+            type="button"
+            className={`dmCatItem ${category === "all" ? "is-active" : ""}`}
+            onClick={() => setCategory("all")}
+          >
+            <FaThLarge aria-hidden="true" />
+            All MoUs
+          </button>
+          {CATEGORY_KEYS.map((key) => {
+            const Icon = CATEGORY_META[key].icon;
+            return (
+              <button
+                type="button"
+                key={key}
+                className={`dmCatItem ${category === key ? "is-active" : ""}`}
+                onClick={() => setCategory(key)}
+              >
+                <Icon aria-hidden="true" />
+                {CATEGORY_META[key].label}
+              </button>
+            );
+          })}
+        </aside>
+
+        <div className="dmMain">
+          {/* ===== Filters ===== */}
+          <form className="dmFilters" onSubmit={handleSearch}>
+            <label className="dmSearch">
+              <FaSearch aria-hidden="true" />
+              <input
+                type="text"
+                placeholder="Search by organization, domain or keyword..."
+                value={searchInput}
+                onChange={(e) => {
+                  setSearchInput(e.target.value);
+                  if (!e.target.value) setSearch("");
+                }}
+                aria-label="Search MoUs"
+              />
+            </label>
+
+            <select
+              className="dmSelect"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              aria-label="Filter by category"
+            >
+              <option value="all">All Categories</option>
+              {CATEGORY_KEYS.map((key) => (
+                <option key={key} value={key}>
+                  {CATEGORY_META[key].label}
+                </option>
+              ))}
+            </select>
+
+            <select
+              className="dmSelect"
+              value={year}
+              onChange={(e) => setYear(e.target.value)}
+              aria-label="Filter by year"
+            >
+              <option value="all">All Years</option>
+              {years.map((y) => (
+                <option key={y} value={String(y)}>
+                  {y}
+                </option>
+              ))}
+            </select>
+
+            <button type="submit" className="dmSearchBtn">
+              <FaSearch aria-hidden="true" />
+              Search
+            </button>
+          </form>
+
+          {/* ===== Table ===== */}
+          {loading ? (
+            <div className="csdSubStateBox">
+              <div className="csdSubSpinner" />
+              <p>Loading MoUs...</p>
+            </div>
+          ) : error ? (
+            <div className="csdSubStateBox is-error">
+              <p>{error}</p>
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="csdSubStateBox">
+              <p>No MoUs found.</p>
+            </div>
+          ) : (
+            <div className="dmTableWrap">
+              <table className="dmTable">
+                <thead>
+                  <tr>
+                    <th>S. No.</th>
+                    <th>Organization / Partner</th>
+                    <th>MoU Title / Focus Area</th>
+                    <th>Category</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filtered.map((item, index) => {
+                    const meta = CATEGORY_META[item.category] || CATEGORY_META.Other;
+                    const PillIcon = meta.icon;
+                    return (
+                      <tr key={item._id}>
+                        <td className="dmNum">{index + 1}</td>
+                        <td>
+                          <div className="dmOrg">
+                            <span className="dmLogo">
+                              {item.logo ? (
+                                <img src={item.logo} alt={item.organization} />
+                              ) : (
+                                <FaBuilding aria-hidden="true" />
+                              )}
+                            </span>
+                            <span>{item.organization}</span>
+                          </div>
+                        </td>
+                        <td className="dmFocus">{item.title}</td>
+                        <td>
+                          <span className={`dmPill ${meta.tone}`}>
+                            <PillIcon aria-hidden="true" />
+                            {meta.pill}
+                          </span>
+                        </td>
+                        <td>
+                          {item.pdfUrl ? (
+                            <div className="dmActions">
+                              <a
+                                className="dmBtn is-outline"
+                                href={item.pdfUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                <FaEye aria-hidden="true" />
+                                View
+                              </a>
+                              <a
+                                className="dmBtn is-solid"
+                                href={item.pdfUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                download
+                              >
+                                <FaDownload aria-hidden="true" />
+                                Download
+                              </a>
+                            </div>
+                          ) : (
+                            <span className="dmNoDoc">—</span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
-
-        {loading ? (
-          <div className="csdSubStateBox">
-            <div className="csdSubSpinner" />
-            <p>Loading MOUs...</p>
-          </div>
-        ) : error ? (
-          <div className="csdSubStateBox is-error">
-            <p>{error}</p>
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="csdSubStateBox">
-            <p>No active MOUs found.</p>
-          </div>
-        ) : (
-          <div className="csdSubCardsGrid">
-            {filtered.map((item, idx) => (
-              <article className="csdSubCardItem" key={item._id || idx}>
-                <div>
-                  {item.signingPhoto && (
-                    <div className="csdSubThumb" style={{ marginBottom: 12 }}>
-                      <img src={item.signingPhoto} alt={item.organization} />
-                    </div>
-                  )}
-                  <h3 className="csdSubCardTitle">{item.organization}</h3>
-                  {item.representative && (
-                    <p className="csdSubCardDesc">
-                      <strong>Representative:</strong> {item.representative}
-                    </p>
-                  )}
-                  <div className="csdSubMetaLine">
-                    <span>
-                      <FaCalendarAlt style={{ marginRight: 5 }} aria-hidden="true" />
-                      {formatDate(item.signedDate)}
-                    </span>
-                    {item.venue && (
-                      <span>
-                        <FaMapMarkerAlt style={{ marginRight: 5 }} aria-hidden="true" />
-                        {item.venue}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="csdSubMetaLine">
-                  {item.pdfLink && (
-                    <a
-                      href={item.pdfLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="csdSubActionLink"
-                    >
-                      <FaFilePdf aria-hidden="true" />
-                      <span>MOU Document</span>
-                    </a>
-                  )}
-                  {item.website && (
-                    <a
-                      href={item.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="csdSubActionLink is-gold"
-                    >
-                      <span>Website</span>
-                      <FaExternalLinkAlt aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+      </div>
     </div>
   );
 }

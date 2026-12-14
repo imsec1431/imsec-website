@@ -1,0 +1,81 @@
+/* =========================================================
+   DEPARTMENT LIBRARY (public)
+   Builds on the shared MoU layout styles (DepartmentMous.css).
+========================================================= */
+
+/* Wider category column to fit count badges */
+.dlLayout {
+  grid-template-columns: 270px minmax(0, 1fr);
+}
+
+.dlCatLabel {
+  flex: 1;
+}
+
+.dlCount {
+  min-width: 40px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eef2f8;
+  color: #0f1e36;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dmCatItem.is-active .dlCount {
+  background: #ffffff;
+  color: #e07f0a;
+}
+
+/* Extra pill tones used by library categories */
+.dmPill.is-purple { background: #efeafb; color: #6d28d9; }
+.dmPill.is-orange { background: #fdeedd; color: #c2410c; }
+.dmPill.is-slate { background: #eef2f7; color: #334155; }
+
+/* Table columns */
+.dlTable {
+  min-width: 820px;
+}
+
+.dlTable thead th:nth-child(2) {
+  text-align: left;
+}
+
+.dlTable thead th:nth-child(3),
+.dlTable thead th:nth-child(4),
+.dlTable thead th:nth-child(5),
+.dlTable tbody td:nth-child(3),
+.dlTable tbody td:nth-child(4),
+.dlTable tbody td:nth-child(5) {
+  text-align: center;
+}
+
+.dlTitle {
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.dlTitle small {
+  display: block;
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.dlSem {
+  font-family: "Times New Roman", serif;
+  font-size: 16px !important;
+  font-weight: 700;
+}
+
+.dlDate {
+  white-space: nowrap;
+}
+
+@media (max-width: 1199.98px) {
+  .dlLayout {
+    grid-template-columns: 1fr;
+  }
+}
