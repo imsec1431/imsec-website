@@ -1,0 +1,263 @@
+/* =========================================================
+   DEPARTMENT CONTACT US (shared by all departments)
+========================================================= */
+.dcTitleRow,
+.dcGrid {
+  font-family: "Poppins", sans-serif;
+}
+
+.dcTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 22px 0 18px;
+}
+
+.dcTitleIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #002147;
+  color: #fdb913;
+  font-size: 28px;
+  box-shadow: 0 6px 16px rgba(0, 33, 71, 0.18);
+}
+
+.dcTitle {
+  margin: 0 !important;
+  color: #002147 !important;
+  font-size: clamp(22px, 2vw, 30px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+.dcTitleSub {
+  margin: 2px 0 8px !important;
+  color: #33415c !important;
+  font-size: 15px !important;
+}
+
+.dcTitleRule {
+  display: block;
+  width: 72px;
+  height: 4px;
+  border-radius: 4px;
+  background: #fdb913;
+}
+
+.dcGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dcCard {
+  padding: 18px 20px;
+  border: 1px solid #e3e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.06);
+}
+
+.dcCardHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dcCardHead h3 {
+  margin: 0 !important;
+  color: #002147 !important;
+  font-size: clamp(17px, 1.4vw, 21px) !important;
+  font-weight: 700 !important;
+}
+
+.dcCardIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #002147;
+  color: #fdb913;
+  font-size: 18px;
+}
+
+/* HoD block */
+.dcHodBox {
+  display: flex;
+  gap: 22px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f4f7fc;
+}
+
+.dcHodPhoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  min-height: 170px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-left: 6px solid #fdb913;
+  border-radius: 12px;
+  background: #e6ecf5;
+}
+
+.dcHodPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.dcHodFallback {
+  font-size: 64px;
+  color: #9aa8bf;
+}
+
+.dcHodInfo {
+  min-width: 0;
+}
+
+.dcHodInfo h4 {
+  margin: 4px 0 6px !important;
+  color: #002147 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+.dcHodRole,
+.dcHodDept {
+  margin: 0 !important;
+  color: #33415c !important;
+  font-size: 14.5px !important;
+  line-height: 1.45 !important;
+}
+
+.dcHodDept {
+  margin-bottom: 12px !important;
+}
+
+.dcHodLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  color: #1e2a3f;
+  font-size: 15px;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.dcHodLine.is-strong {
+  font-weight: 700;
+}
+
+.dcHodLine:hover {
+  color: #002147;
+}
+
+.dcMiniIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #fdecc0;
+  color: #002147;
+  font-size: 14px;
+}
+
+/* Contact rows */
+.dcRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dcRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f4f7fc;
+}
+
+.dcRowIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #fdecc0;
+  color: #002147;
+  font-size: 20px;
+}
+
+.dcRow strong {
+  display: block;
+  color: #002147;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dcRow a,
+.dcRow span:not(.dcRowIcon) {
+  color: #1e2a3f;
+  font-size: 15px;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.dcRow a:hover {
+  color: #002147;
+  text-decoration: underline;
+}
+
+.dcEmpty {
+  margin: 0 !important;
+  color: #5b6b85 !important;
+}
+
+@media (max-width: 991.98px) {
+  .dcGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dcHodBox {
+    flex-direction: column;
+  }
+
+  .dcHodPhoto {
+    width: 100%;
+    min-height: 200px;
+  }
+
+  .dcTitleIcon {
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+  }
+
+  .dcRowIcon {
+    width: 48px;
+    height: 44px;
+    font-size: 17px;
+  }
+}

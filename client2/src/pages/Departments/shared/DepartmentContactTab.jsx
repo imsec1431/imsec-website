@@ -1,21 +1,29 @@
 import React, { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
-  FaArrowRight,
+  FaAddressCard,
   FaEnvelope,
   FaMapMarkerAlt,
   FaPhoneAlt,
   FaUserTie,
 } from "react-icons/fa";
 import DepartmentSubHero from "./DepartmentSubHero";
+import { getDepartmentInfo } from "./departmentInfo";
 import "../CSS/DepartmentSubSections.css";
+import "../CSS/DepartmentContact.css";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 const API_URL = `${API_BASE_URL}/api`;
+
+const OFFICE_PHONE = "0120-4940000";
+const CAMPUS_LOCATION =
+  "NH-09 (formerly NH-24), Adhyatmik Nagar, Ghaziabad - 201015, Uttar Pradesh";
 
 export default function DepartmentContactTab({ slug, departmentName }) {
   const [overview, setOverview] = useState(null);
   const [department, setDepartment] = useState(null);
   const [loading, setLoading] = useState(true);
+  const info = getDepartmentInfo(useLocation().pathname);
 
   useEffect(() => {
     const loadContact = async () => {
@@ -40,7 +48,9 @@ export default function DepartmentContactTab({ slug, departmentName }) {
   }, [slug]);
 
   const displayName = department?.name || departmentName || "Department";
+  const fullName = info?.title || `Department of ${displayName}`;
   const hod = overview?.headOfDepartment || null;
+  const hodPhoto = hod?.photo?.url || hod?.photo || "";
 
   return (
     <div className="csdSubPage">
@@ -50,72 +60,113 @@ export default function DepartmentContactTab({ slug, departmentName }) {
         subtitle="Connect with our department office, Head of Department, and admissions helpdesk."
       />
 
+      <div className="dcTitleRow">
+        <span className="dcTitleIcon" aria-hidden="true">
+          <FaEnvelope />
+        </span>
+        <div>
+          <h2 className="dcTitle">Contact Us</h2>
+          <p className="dcTitleSub">Get in touch with the {fullName}</p>
+          <span className="dcTitleRule" aria-hidden="true" />
+        </div>
+      </div>
+
       {loading ? (
         <div className="csdSubStateBox">
           <div className="csdSubSpinner" />
           <p>Loading contact details...</p>
         </div>
       ) : (
-        <section className="csdSubCard">
-          <div className="csdSubHead">
-            <div className="csdSubHeadLeft">
-              <span className="csdSubIconBox" aria-hidden="true">
-                <FaPhoneAlt />
+        <div className="dcGrid">
+          {/* Head of the Department */}
+          <section className="dcCard">
+            <div className="dcCardHead">
+              <span className="dcCardIcon" aria-hidden="true">
+                <FaUserTie />
               </span>
-              <h2 className="csdSubHeading">Department &amp; Campus Contact</h2>
-            </div>
-            <a href="/about/ContactUs" className="csdSubActionLink is-gold">
-              <span>Inquiry Form</span>
-              <FaArrowRight aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="csdSubItemsGrid">
-            <div className="csdSubItemBox">
-              <span className="csdSubItemNum" aria-hidden="true">
-                <FaMapMarkerAlt />
-              </span>
-              <p className="csdSubItemText">
-                <strong>Campus Address:</strong> NH-09 (formerly NH-24), Adhyatmik
-                Nagar, Ghaziabad - 201015, Uttar Pradesh, India
-              </p>
+              <h3>Head of the Department</h3>
             </div>
 
-            <div className="csdSubItemBox">
-              <span className="csdSubItemNum" aria-hidden="true">
-                <FaPhoneAlt />
-              </span>
-              <p className="csdSubItemText">
-                <strong>Admission &amp; General Helpline:</strong> +91 78400 90830 /
-                +91 98213 96582
-              </p>
-            </div>
-
-            {hod && (
-              <div className="csdSubItemBox">
-                <span className="csdSubItemNum" aria-hidden="true">
-                  <FaUserTie />
-                </span>
-                <p className="csdSubItemText">
-                  <strong>Head of Department:</strong> {hod.name}
-                  {hod.designation ? ` (${hod.designation})` : ""}
-                </p>
+            {hod ? (
+              <div className="dcHodBox">
+                <div className="dcHodPhoto">
+                  {hodPhoto ? (
+                    <img src={hodPhoto} alt={hod.name} />
+                  ) : (
+                    <FaUserTie className="dcHodFallback" aria-hidden="true" />
+                  )}
+                </div>
+                <div className="dcHodInfo">
+                  <h4>{hod.name}</h4>
+                  <p className="dcHodRole">Head of the Department</p>
+                  <p className="dcHodDept">{fullName}</p>
+                  {hod.email && (
+                    <a className="dcHodLine" href={`mailto:${hod.email}`}>
+                      <span className="dcMiniIcon" aria-hidden="true">
+                        <FaEnvelope />
+                      </span>
+                      <span>{hod.email}</span>
+                    </a>
+                  )}
+                  {hod.phone && (
+                    <a className="dcHodLine is-strong" href={`tel:${hod.phone}`}>
+                      <span className="dcMiniIcon" aria-hidden="true">
+                        <FaPhoneAlt />
+                      </span>
+                      <span>{hod.phone}</span>
+                    </a>
+                  )}
+                </div>
               </div>
+            ) : (
+              <p className="dcEmpty">HoD details will be updated soon.</p>
             )}
+          </section>
 
-            {hod?.email && (
-              <div className="csdSubItemBox">
-                <span className="csdSubItemNum" aria-hidden="true">
-                  <FaEnvelope />
+          {/* Department Contact Details */}
+          <section className="dcCard">
+            <div className="dcCardHead">
+              <span className="dcCardIcon" aria-hidden="true">
+                <FaAddressCard />
+              </span>
+              <h3>Department Contact Details</h3>
+            </div>
+
+            <div className="dcRows">
+              <div className="dcRow">
+                <span className="dcRowIcon" aria-hidden="true">
+                  <FaPhoneAlt />
                 </span>
-                <p className="csdSubItemText">
-                  <strong>Department HoD Email:</strong>{" "}
-                  <a href={`mailto:${hod.email}`}>{hod.email}</a>
-                </p>
+                <div>
+                  <strong>Department Office (Official)</strong>
+                  <a href={`tel:${OFFICE_PHONE}`}>{OFFICE_PHONE}</a>
+                </div>
               </div>
-            )}
-          </div>
-        </section>
+
+              {info?.email && (
+                <div className="dcRow">
+                  <span className="dcRowIcon" aria-hidden="true">
+                    <FaEnvelope />
+                  </span>
+                  <div>
+                    <strong>Department Email</strong>
+                    <a href={`mailto:${info.email}`}>{info.email}</a>
+                  </div>
+                </div>
+              )}
+
+              <div className="dcRow">
+                <span className="dcRowIcon" aria-hidden="true">
+                  <FaMapMarkerAlt />
+                </span>
+                <div>
+                  <strong>Department Location</strong>
+                  <span>{CAMPUS_LOCATION}</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       )}
     </div>
   );
