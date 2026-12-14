@@ -25,6 +25,7 @@ import {
 import { Line, Bar } from "react-chartjs-2";
 
 import { getPublicAcademicResults } from "../../../services/departmentPublicService";
+import DepartmentSubHero from "../shared/DepartmentSubHero";
 
 /* =========================================================
    CHART.JS REGISTRATION
@@ -716,26 +717,11 @@ const AcademicResults = () => {
   if (loading) {
     return (
       <div className="academicResultsPage">
-        <section className="resultsHero">
-          <div className="resultsHeroContainer">
-            <div className="resultsHeroContent">
-              <span className="resultsHeroLabel">ACADEMIC EXCELLENCE</span>
-
-              <h2>MTECH Academic Performance</h2>
-
-              <p>
-                The Department of MTECH consistently demonstrates academic
-            excellence with outstanding AKTU university results, university rank
-            holders, and excellent student performance across all academic
-            sessions.
-              </p>
-            </div>
-
-            <div className="resultsHeroIcon">
-              <FaChartLine />
-            </div>
-          </div>
-        </section>
+        <DepartmentSubHero
+          eyebrow="ACADEMIC EXCELLENCE"
+          title="MTECH Academic Performance"
+          subtitle="The Department of MTECH consistently demonstrates academic excellence with outstanding AKTU university results, university rank holders, and excellent student performance across all academic sessions."
+        />
 
         <div className="resultsLoading">
           <FaUserGraduate />
@@ -758,25 +744,11 @@ const AcademicResults = () => {
           HERO
       =================================================== */}
 
-      <section className="resultsHero">
-          <div className="resultsHeroContainer">
-            <div className="resultsHeroContent">
-              <span className="resultsHeroLabel">ACADEMIC EXCELLENCE</span>
-
-              <h2>MTECH Academic Performance</h2>
-
-              <p>
-                The Department of MTECH consistently demonstrates academic excellence
-          with outstanding AKTU university results, university rank holders, and
-          excellent student performance across all academic sessions.
-              </p>
-            </div>
-
-            <div className="resultsHeroIcon">
-              <FaChartLine />
-            </div>
-          </div>
-        </section>
+      <DepartmentSubHero
+        eyebrow="ACADEMIC EXCELLENCE"
+        title="MTECH Academic Performance"
+        subtitle="The Department of MTECH consistently demonstrates academic excellence with outstanding AKTU university results, university rank holders, and excellent student performance across all academic sessions."
+      />
 
       {/* ===================================================
           SEARCH

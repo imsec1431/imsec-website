@@ -12,8 +12,8 @@ import {
   FaUserTie,
 } from "react-icons/fa";
 
-import csdCampusBanner from "./csd-campus-banner.jpg";
 import "../CSS/MCAOverview.css";
+import DepartmentSubHero from "../shared/DepartmentSubHero";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 const API_URL = `${API_BASE_URL}/api`;
@@ -159,24 +159,11 @@ const CSOverview = () => {
       {/* =====================================================
           DEPARTMENT HERO / BANNER (DYNAMIC TEXT + STATIC IMAGE)
       ===================================================== */}
-      <section className="csdSplitHero">
-        <div className="csdHeroMedia">
-          <img
-            src={csdCampusBanner}
-            alt="IMS Engineering College Campus"
-            className="csdHeroCampusImg"
-          />
-        </div>
-
-        <div className="csdHeroSlash" aria-hidden="true" />
-
-        <div className="csdHeroPanel">
-          <div className="csdHeroTextWrap">
-            <h2>{heroTitle}</h2>
-            <p>{heroSubtitle}</p>
-          </div>
-        </div>
-      </section>
+      <DepartmentSubHero
+        eyebrow="DEPARTMENT OVERVIEW"
+        title={heroTitle}
+        subtitle={heroSubtitle}
+      />
 
       {/* =====================================================
           ABOUT THE DEPARTMENT
