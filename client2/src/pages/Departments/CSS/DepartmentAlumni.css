@@ -1325,3 +1325,87 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   ALUMNI CARD – PHOTO + COMPANY LOGO LAYOUT
+========================================================= */
+
+.csdAlumCards {
+  gap: 20px;
+}
+
+.csdAlumCard {
+  gap: 16px;
+  padding: 18px 16px 22px;
+  min-height: 150px;
+  cursor: default;
+  text-decoration: none;
+  color: inherit;
+}
+
+.csdAlumCard.is-link {
+  cursor: pointer;
+}
+
+.csdAlumCard.is-link:hover .csdAlumOpenIcon {
+  color: #002147;
+}
+
+.csdAlumPhoto {
+  width: 78px;
+  height: 108px;
+  border-radius: 10px;
+}
+
+.csdAlumTopRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.csdAlumNameBox {
+  min-width: 0;
+}
+
+.csdAlumName {
+  font-size: 1.02rem;
+  margin-bottom: 4px;
+}
+
+.csdAlumCourse {
+  margin-bottom: 0;
+  font-weight: 500;
+  color: #8592a6;
+}
+
+.csdAlumLogo {
+  flex-shrink: 0;
+  max-width: 78px;
+  max-height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.csdAlumMetaRow {
+  gap: 9px;
+  margin-top: 7px;
+  font-size: 0.86rem;
+  color: #1e293b;
+}
+
+.csdAlumMetaRow svg {
+  font-size: 0.82rem;
+}
+
+.csdAlumOpenIcon {
+  right: 14px;
+  bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.csdAlumCards.is-list .csdAlumLogo {
+  max-width: 100px;
+  max-height: 40px;
+}

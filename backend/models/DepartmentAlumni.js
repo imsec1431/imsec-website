@@ -27,6 +27,24 @@ const departmentAlumniSchema = new mongoose.Schema(
       default: "",
     },
 
+    designation: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    companyLogo: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    profileUrl: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
     image: {
       type: String,
       trim: true,

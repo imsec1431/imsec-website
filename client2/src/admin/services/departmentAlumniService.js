@@ -2,6 +2,19 @@ const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
 const API_URL = `${API_BASE_URL}/api`;
 
+/* FormData goes as multipart (image upload); plain objects as JSON. */
+const buildBody = (data) =>
+  data instanceof FormData
+    ? { body: data }
+    : {
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      };
+
+/* Server-stored images are saved as "/uploads/..." paths. */
+export const resolveAlumniImage = (image) =>
+  image && image.startsWith("/uploads/") ? `${API_BASE_URL}${image}` : image;
+
 /* =========================================================
    GET ALL ALUMNI OF A DEPARTMENT
 ========================================================= */
@@ -51,10 +64,7 @@ export const getDepartmentAlumniById = async (id) => {
 export const createDepartmentAlumni = async (alumniData) => {
   const response = await fetch(`${API_URL}/department-alumni`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(alumniData),
+    ...buildBody(alumniData),
   });
 
   const result = await response.json();
@@ -77,10 +87,7 @@ export const updateDepartmentAlumni = async (id, alumniData) => {
 
   const response = await fetch(`${API_URL}/department-alumni/${id}`, {
     method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(alumniData),
+    ...buildBody(alumniData),
   });
 
   const result = await response.json();

@@ -598,7 +598,7 @@ const Home = () => {
                       </div>
                       <div className="prog-info">
                         <h5 className="prog-title">B.Tech</h5>
-                        <p className="prog-sub">CSE, CS, IT, AIML, CSD, ECE, EEE, ME, CE, BT</p>
+                        <p className="prog-sub">CSE, CS, IT, AIML, CSD, ECE, BT</p>
                       </div>
                     </div>
                   </Col>
@@ -610,7 +610,7 @@ const Home = () => {
                       </div>
                       <div className="prog-info">
                         <h5 className="prog-title">M.Tech</h5>
-                        <p className="prog-sub">CSE, ECE, Mechanical</p>
+                        <p className="prog-sub">CSE, BT</p>
                       </div>
                     </div>
                   </Col>

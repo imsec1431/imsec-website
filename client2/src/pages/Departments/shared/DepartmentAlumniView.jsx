@@ -3,7 +3,6 @@ import {
   FaBriefcase,
   FaBuilding,
   FaExternalLinkAlt,
-  FaGraduationCap,
   FaList,
   FaSearch,
   FaTh,
@@ -12,6 +11,27 @@ import {
 } from "react-icons/fa";
 import "../CSS/DepartmentAlumni.css";
 import DepartmentSubHero from "./DepartmentSubHero";
+
+const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
+
+/* Images uploaded to our server are stored as "/uploads/..." paths. */
+const resolveImage = (src) =>
+  src && src.startsWith("/uploads/") ? `${API_BASE_URL}${src}` : src;
+
+/* Only allow http(s) profile links. */
+const safeLink = (url) => {
+  const value = String(url || "").trim();
+  if (!value) return "";
+  const withScheme = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+  try {
+    const parsed = new URL(withScheme);
+    return parsed.protocol === "http:" || parsed.protocol === "https:"
+      ? parsed.href
+      : "";
+  } catch {
+    return "";
+  }
+};
 
 const AlumniHero = ({ departmentName, shortLabel }) => (
   <DepartmentSubHero
@@ -122,12 +142,15 @@ export default function DepartmentAlumniView({
         >
           {filteredAlumni.map((item, idx) => {
             const roleText = item.designation || item.role || "";
-            return (
-              <article className="csdAlumCard" key={item._id || idx}>
+            const profileLink = safeLink(item.profileUrl);
+            const logo = resolveImage(item.companyLogo);
+
+            const content = (
+              <>
                 <div className="csdAlumPhoto">
                   {item.image ? (
                     <img
-                      src={item.image}
+                      src={resolveImage(item.image)}
                       alt={item.name || "Alumni"}
                       loading="lazy"
                       onError={(e) => {
@@ -140,13 +163,26 @@ export default function DepartmentAlumniView({
                 </div>
 
                 <div className="csdAlumBody">
-                  <h3 className="csdAlumName">{item.name || "Alumni"}</h3>
-                  {item.course && (
-                    <div className="csdAlumCourse">
-                      <FaGraduationCap style={{ marginRight: 5 }} aria-hidden="true" />
-                      {item.course}
+                  <div className="csdAlumTopRow">
+                    <div className="csdAlumNameBox">
+                      <h3 className="csdAlumName">{item.name || "Alumni"}</h3>
+                      {item.course && (
+                        <div className="csdAlumCourse">{item.course}</div>
+                      )}
                     </div>
-                  )}
+                    {logo && (
+                      <img
+                        className="csdAlumLogo"
+                        src={logo}
+                        alt={item.company ? `${item.company} logo` : "Company logo"}
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
+                    )}
+                  </div>
+
                   {roleText && (
                     <div className="csdAlumMetaRow">
                       <FaBriefcase aria-hidden="true" />
@@ -161,7 +197,26 @@ export default function DepartmentAlumniView({
                   )}
                 </div>
 
-                <FaExternalLinkAlt className="csdAlumOpenIcon" aria-hidden="true" />
+                {profileLink && (
+                  <FaExternalLinkAlt className="csdAlumOpenIcon" aria-hidden="true" />
+                )}
+              </>
+            );
+
+            return profileLink ? (
+              <a
+                className="csdAlumCard is-link"
+                key={item._id || idx}
+                href={profileLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View profile of ${item.name || "alumni"}`}
+              >
+                {content}
+              </a>
+            ) : (
+              <article className="csdAlumCard" key={item._id || idx}>
+                {content}
               </article>
             );
           })}

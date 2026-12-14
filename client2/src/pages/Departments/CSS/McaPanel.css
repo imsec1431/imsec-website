@@ -832,3 +832,41 @@
 .tabBar::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(90deg, #082f63, #1b4568, #ffb800);
 }
+/* =========================================================
+   LEFT SIDEBAR SCROLLBAR – clearly visible (gold on navy)
+   ========================================================= */
+
+.mcaPanel .tabBar,
+.mbaPanel .tabBar,
+.csPanel .tabBar {
+  scrollbar-width: auto;
+  scrollbar-color: #fdb913 #0d3463;
+  scrollbar-gutter: stable;
+}
+
+.mcaPanel .tabBar::-webkit-scrollbar,
+.mbaPanel .tabBar::-webkit-scrollbar,
+.csPanel .tabBar::-webkit-scrollbar {
+  width: 9px;
+}
+
+.mcaPanel .tabBar::-webkit-scrollbar-track,
+.mbaPanel .tabBar::-webkit-scrollbar-track,
+.csPanel .tabBar::-webkit-scrollbar-track {
+  background: #0d3463;
+}
+
+.mcaPanel .tabBar::-webkit-scrollbar-thumb,
+.mbaPanel .tabBar::-webkit-scrollbar-thumb,
+.csPanel .tabBar::-webkit-scrollbar-thumb {
+  background: #fdb913;
+  border-radius: 10px;
+  border: 2px solid #0d3463;
+  min-height: 40px;
+}
+
+.mcaPanel .tabBar::-webkit-scrollbar-thumb:hover,
+.mbaPanel .tabBar::-webkit-scrollbar-thumb:hover,
+.csPanel .tabBar::-webkit-scrollbar-thumb:hover {
+  background: #ffcd45;
+}

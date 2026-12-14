@@ -5,6 +5,7 @@ import { FaArrowLeft, FaEdit, FaPlus, FaTrash, FaUsers } from "react-icons/fa";
 import {
   getDepartmentAlumni,
   deleteDepartmentAlumni,
+  resolveAlumniImage,
 } from "../../services/departmentAlumniService";
 
 import "./department-alumni.css";
@@ -235,7 +236,7 @@ const DepartmentAlumni = () => {
                       <td>
                         {item.image ? (
                           <img
-                            src={item.image}
+                            src={resolveAlumniImage(item.image)}
                             alt={item.name}
                             className="department-alumni-image"
                           />
@@ -252,7 +253,14 @@ const DepartmentAlumni = () => {
 
                       <td>{item.course || "—"}</td>
 
-                      <td>{item.company || "—"}</td>
+                      <td>
+                        {item.company || "—"}
+                        {item.designation && (
+                          <div style={{ fontSize: 12, color: "#64748b" }}>
+                            {item.designation}
+                          </div>
+                        )}
+                      </td>
 
                       <td>{item.order ?? 0}</td>
 

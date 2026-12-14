@@ -8,6 +8,7 @@ import {
   deleteDepartmentAlumni,
 } from "../controllers/departmentAlumniController.js";
 
+import { alumniImageUpload } from "../middleware/alumniImageUpload.js";
 import { protect } from "../middleware/authMiddleware.js";
 import { requireDepartmentPermission } from "../middleware/permissionMiddleware.js";
 
@@ -60,6 +61,7 @@ router.get(
 router.post(
   "/",
   protect,
+  alumniImageUpload,
   requireDepartmentPermission("alumni"),
   createDepartmentAlumni,
 );
@@ -75,6 +77,7 @@ router.post(
 router.put(
   "/:id",
   protect,
+  alumniImageUpload,
   requireDepartmentPermission("alumni"),
   updateDepartmentAlumni,
 );

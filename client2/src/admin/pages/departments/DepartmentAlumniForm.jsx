@@ -6,12 +6,16 @@ import {
   getDepartmentAlumniById,
   createDepartmentAlumni,
   updateDepartmentAlumni,
+  resolveAlumniImage,
 } from "../../services/departmentAlumniService";
 
 import "./department-alumni-form.css";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 const API_URL = `${API_BASE_URL}/api`;
+
+const MAX_IMAGE_BYTES = 100 * 1024;
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 const DepartmentAlumniForm = () => {
   const { slug, id } = useParams();
@@ -25,11 +29,21 @@ const DepartmentAlumniForm = () => {
     name: "",
     course: "",
     company: "",
+    designation: "",
+    profileUrl: "",
+    companyLogo: "",
     image: "",
     publicId: "",
     order: 0,
     isActive: true,
   });
+
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState("");
+  const [removeImage, setRemoveImage] = useState(false);
+  const [logoFile, setLogoFile] = useState(null);
+  const [logoPreview, setLogoPreview] = useState("");
+  const [removeLogo, setRemoveLogo] = useState(false);
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -94,6 +108,9 @@ const DepartmentAlumniForm = () => {
           name: alumniData.name || "",
           course: alumniData.course || "",
           company: alumniData.company || "",
+          designation: alumniData.designation || "",
+          profileUrl: alumniData.profileUrl || "",
+          companyLogo: alumniData.companyLogo || "",
           image: alumniData.image || "",
           publicId: alumniData.publicId || "",
           order: alumniData.order ?? 0,
@@ -120,6 +137,78 @@ const DepartmentAlumniForm = () => {
     }));
   };
 
+  // Free the local preview URL when it changes
+  useEffect(() => {
+    return () => {
+      if (imagePreview) URL.revokeObjectURL(imagePreview);
+    };
+  }, [imagePreview]);
+
+  useEffect(() => {
+    return () => {
+      if (logoPreview) URL.revokeObjectURL(logoPreview);
+    };
+  }, [logoPreview]);
+
+  /* Returns the picked file if it is a valid image of 100 KB or less. */
+  const pickImage = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+
+    if (!file) return null;
+
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      setError("Only JPG, PNG or WEBP images are allowed.");
+      return null;
+    }
+
+    if (file.size > MAX_IMAGE_BYTES) {
+      setError(
+        `Image is ${Math.ceil(file.size / 1024)} KB. Maximum allowed size is 100 KB.`,
+      );
+      return null;
+    }
+
+    setError("");
+    return file;
+  };
+
+  const handleImageChange = (e) => {
+    const file = pickImage(e);
+    if (!file) return;
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+    setRemoveImage(false);
+  };
+
+  const handleRemoveImage = () => {
+    setImageFile(null);
+    setImagePreview("");
+    setRemoveImage(Boolean(formData.image));
+  };
+
+  const handleLogoChange = (e) => {
+    const file = pickImage(e);
+    if (!file) return;
+    setLogoFile(file);
+    setLogoPreview(URL.createObjectURL(file));
+    setRemoveLogo(false);
+  };
+
+  const handleRemoveLogo = () => {
+    setLogoFile(null);
+    setLogoPreview("");
+    setRemoveLogo(Boolean(formData.companyLogo));
+  };
+
+  const shownLogo =
+    logoPreview ||
+    (!removeLogo && resolveAlumniImage(formData.companyLogo)) ||
+    "";
+
+  const shownImage =
+    imagePreview || (!removeImage && resolveAlumniImage(formData.image)) || "";
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -137,16 +226,27 @@ const DepartmentAlumniForm = () => {
       setSaving(true);
       setError("");
 
-      const payload = {
-        department: department._id,
-        name: formData.name.trim(),
-        course: formData.course.trim(),
-        company: formData.company.trim(),
-        image: formData.image.trim(),
-        publicId: formData.publicId.trim(),
-        order: Number(formData.order) || 0,
-        isActive: Boolean(formData.isActive),
-      };
+      const payload = new FormData();
+      payload.append("department", department._id);
+      payload.append("name", formData.name.trim());
+      payload.append("course", formData.course.trim());
+      payload.append("company", formData.company.trim());
+      payload.append("designation", formData.designation.trim());
+      payload.append("profileUrl", formData.profileUrl.trim());
+      payload.append("order", String(Number(formData.order) || 0));
+      payload.append("isActive", String(Boolean(formData.isActive)));
+
+      if (imageFile) {
+        payload.append("image", imageFile);
+      } else if (removeImage) {
+        payload.append("removeImage", "true");
+      }
+
+      if (logoFile) {
+        payload.append("companyLogo", logoFile);
+      } else if (removeLogo) {
+        payload.append("removeCompanyLogo", "true");
+      }
 
       if (isEditMode) {
         await updateDepartmentAlumni(id, payload);
@@ -275,44 +375,88 @@ const DepartmentAlumniForm = () => {
               />
             </div>
 
-            {/* Image */}
-            <div className="department-alumni-form-group full">
-              <label htmlFor="image">Image URL</label>
+            {/* Designation */}
+            <div className="department-alumni-form-group">
+              <label htmlFor="designation">Designation</label>
 
               <input
-                id="image"
+                id="designation"
                 type="text"
-                name="image"
-                value={formData.image}
+                name="designation"
+                value={formData.designation}
                 onChange={handleChange}
-                placeholder="Enter image URL"
+                placeholder="e.g. Software Engineer"
+              />
+            </div>
+
+            {/* Profile URL */}
+            <div className="department-alumni-form-group">
+              <label htmlFor="profileUrl">Profile Link (LinkedIn)</label>
+
+              <input
+                id="profileUrl"
+                type="url"
+                name="profileUrl"
+                value={formData.profileUrl}
+                onChange={handleChange}
+                placeholder="https://www.linkedin.com/in/..."
+              />
+            </div>
+
+            {/* Company Logo */}
+            <div className="department-alumni-form-group full">
+              <label htmlFor="companyLogo">Company Logo</label>
+
+              <input
+                id="companyLogo"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleLogoChange}
               />
 
-              {formData.image && (
-                <div className="department-alumni-image-preview">
-                  <img
-                    src={formData.image}
-                    alt="Alumni Preview"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
+              <small>JPG, PNG or WEBP. Maximum size 100 KB.</small>
+
+              {shownLogo && (
+                <div className="department-alumni-image-preview is-logo">
+                  <img src={shownLogo} alt="Company Logo Preview" />
+                  <button
+                    type="button"
+                    className="department-alumni-cancel-btn"
+                    onClick={handleRemoveLogo}
+                    disabled={saving}
+                  >
+                    Remove Logo
+                  </button>
                 </div>
               )}
             </div>
 
-            {/* Public ID */}
-            <div className="department-alumni-form-group">
-              <label htmlFor="publicId">Public ID</label>
+            {/* Image */}
+            <div className="department-alumni-form-group full">
+              <label htmlFor="image">Alumni Photo</label>
 
               <input
-                id="publicId"
-                type="text"
-                name="publicId"
-                value={formData.publicId}
-                onChange={handleChange}
-                placeholder="Cloudinary Public ID"
+                id="image"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleImageChange}
               />
+
+              <small>JPG, PNG or WEBP. Maximum size 100 KB.</small>
+
+              {shownImage && (
+                <div className="department-alumni-image-preview">
+                  <img src={shownImage} alt="Alumni Preview" />
+                  <button
+                    type="button"
+                    className="department-alumni-cancel-btn"
+                    onClick={handleRemoveImage}
+                    disabled={saving}
+                  >
+                    Remove Photo
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Order */}

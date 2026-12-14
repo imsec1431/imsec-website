@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FaAward, FaBullseye, FaCheck, FaRocket } from "react-icons/fa";
+import { FaBullseye, FaCheck, FaRocket } from "react-icons/fa";
 import DepartmentSubHero from "./DepartmentSubHero";
 import "../CSS/DepartmentSubSections.css";
 
@@ -78,9 +78,6 @@ export default function DepartmentVisionMission({ slug, departmentName }) {
   }
 
   const missionList = Array.isArray(overview.mission) ? overview.mission : [];
-  const highlights = Array.isArray(overview.departmentHighlights)
-    ? overview.departmentHighlights
-    : [];
 
   return (
     <div className="csdSubPage">
@@ -140,31 +137,6 @@ export default function DepartmentVisionMission({ slug, departmentName }) {
           </div>
         )}
       </section>
-
-      {highlights.length > 0 && (
-        <section className="csdSubCard">
-          <div className="csdSubHead">
-            <div className="csdSubHeadLeft">
-              <span className="csdSubIconBox" aria-hidden="true">
-                <FaAward />
-              </span>
-              <h2 className="csdSubHeading">Core Departmental Objectives</h2>
-            </div>
-            <span className="csdSubCountMark">{highlights.length} Key Pillars</span>
-          </div>
-
-          <div className="csdSubItemsGrid">
-            {highlights.map((item, idx) => (
-              <div className="csdSubItemBox" key={idx}>
-                <span className="csdSubItemNum">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <p className="csdSubItemText">{item}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }

@@ -345,3 +345,30 @@
     height: 46px;
   }
 }
+
+/* Upload preview: image + remove button side by side */
+.department-alumni-image-preview {
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  overflow: visible;
+}
+
+.department-alumni-image-preview img {
+  width: 96px;
+  height: 110px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.department-alumni-image-preview.is-logo img {
+  width: 140px;
+  height: 60px;
+  object-fit: contain;
+  background: #ffffff;
+}

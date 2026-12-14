@@ -1,5 +1,14 @@
 import DepartmentAlumni from "../models/DepartmentAlumni.js";
 import Department from "../models/Department.js";
+import {
+  removeAlumniImage,
+  uploadedPath,
+} from "../middleware/alumniImageUpload.js";
+
+const clean = (value) => (typeof value === "string" ? value.trim() : "");
+
+const toBool = (value) =>
+  value === undefined ? undefined : value === true || value === "true";
 
 /* =========================================================
    GET ALL ALUMNI OF A DEPARTMENT
@@ -87,6 +96,8 @@ export const createDepartmentAlumni = async (req, res) => {
       name,
       course,
       company,
+      designation,
+      profileUrl,
       image,
       publicId,
       order,
@@ -121,10 +132,13 @@ export const createDepartmentAlumni = async (req, res) => {
       name: name.trim(),
       course: course?.trim() || "",
       company: company?.trim() || "",
-      image: image || "",
+      designation: clean(designation),
+      profileUrl: clean(profileUrl),
+      companyLogo: uploadedPath(req, "companyLogo"),
+      image: uploadedPath(req, "image") || image || "",
       publicId: publicId || "",
       order: Number(order) || 0,
-      isActive: isActive !== undefined ? isActive : true,
+      isActive: isActive !== undefined ? toBool(isActive) : true,
     });
 
     return res.status(201).json({
@@ -169,6 +183,10 @@ export const updateDepartmentAlumni = async (req, res) => {
       publicId,
       order,
       isActive,
+      removeImage,
+      removeCompanyLogo,
+      designation,
+      profileUrl,
     } = req.body;
 
     // If department is being changed, verify it exists
@@ -204,12 +222,39 @@ export const updateDepartmentAlumni = async (req, res) => {
       alumni.company = company.trim();
     }
 
-    if (image !== undefined) {
-      alumni.image = image;
+    if (designation !== undefined) {
+      alumni.designation = clean(designation);
     }
 
-    if (publicId !== undefined) {
-      alumni.publicId = publicId;
+    if (profileUrl !== undefined) {
+      alumni.profileUrl = clean(profileUrl);
+    }
+
+    const oldImage = alumni.image;
+    const oldLogo = alumni.companyLogo;
+    const newImage = uploadedPath(req, "image");
+    const newLogo = uploadedPath(req, "companyLogo");
+
+    if (newLogo) {
+      alumni.companyLogo = newLogo;
+    } else if (toBool(removeCompanyLogo)) {
+      alumni.companyLogo = "";
+    }
+
+    if (newImage) {
+      alumni.image = newImage;
+      alumni.publicId = "";
+    } else if (toBool(removeImage)) {
+      alumni.image = "";
+      alumni.publicId = "";
+    } else {
+      if (image !== undefined) {
+        alumni.image = image;
+      }
+
+      if (publicId !== undefined) {
+        alumni.publicId = publicId;
+      }
     }
 
     if (order !== undefined) {
@@ -217,10 +262,18 @@ export const updateDepartmentAlumni = async (req, res) => {
     }
 
     if (isActive !== undefined) {
-      alumni.isActive = isActive;
+      alumni.isActive = toBool(isActive);
     }
 
     await alumni.save();
+
+    if (oldImage && oldImage !== alumni.image) {
+      removeAlumniImage(oldImage);
+    }
+
+    if (oldLogo && oldLogo !== alumni.companyLogo) {
+      removeAlumniImage(oldLogo);
+    }
 
     return res.status(200).json({
       success: true,
@@ -256,6 +309,9 @@ export const deleteDepartmentAlumni = async (req, res) => {
     }
 
     await DepartmentAlumni.findByIdAndDelete(id);
+
+    removeAlumniImage(alumni.image);
+    removeAlumniImage(alumni.companyLogo);
 
     return res.status(200).json({
       success: true,
