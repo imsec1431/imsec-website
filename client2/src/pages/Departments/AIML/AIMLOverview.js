@@ -137,15 +137,8 @@ const CSOverview = () => {
   const hod = overview.headOfDepartment || null;
   const overviewImage = overview.overviewImage || "";
   const departmentName = department?.name || "Computer Science & Engineering (AI & ML)";
-  const heroTitle = overview.bannerTitle || departmentName;
-  const rawAbout = overview.aboutDepartment || "";
-  const heroSubtitle =
-    department?.description ||
-    (rawAbout
-      ? rawAbout.length > 95
-        ? `${rawAbout.slice(0, 95).trim()}...`
-        : rawAbout
-      : "Excellence in Education, Research and Innovation");
+  const heroTitle = "Department of CSE (Artificial Intelligence & Machine Learning)";
+  const heroSubtitle = "B.Tech CSE (AI&ML) Since 2020";
 
   const handleKnowMore = () => {
     const target = document.getElementById("csd-vision-mission-section");

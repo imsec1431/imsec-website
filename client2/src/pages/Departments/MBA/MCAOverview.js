@@ -137,15 +137,8 @@ const CSOverview = () => {
   const hod = overview.headOfDepartment || null;
   const overviewImage = overview.overviewImage || "";
   const departmentName = department?.name || "Master of Business Administration";
-  const heroTitle = overview.bannerTitle || departmentName;
-  const rawAbout = overview.aboutDepartment || "";
-  const heroSubtitle =
-    department?.description ||
-    (rawAbout
-      ? rawAbout.length > 95
-        ? `${rawAbout.slice(0, 95).trim()}...`
-        : rawAbout
-      : "Excellence in Education, Research and Innovation");
+  const heroTitle = "Department of Master of Business Administration";
+  const heroSubtitle = "MBA Since 2003";
 
   const handleKnowMore = () => {
     const target = document.getElementById("csd-vision-mission-section");
