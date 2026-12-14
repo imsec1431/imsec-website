@@ -3,13 +3,10 @@ import {
   FaArrowRight,
   FaAward,
   FaBriefcase,
-  FaBullseye,
   FaCheck,
   FaImages,
   FaInfoCircle,
   FaLightbulb,
-  FaRocket,
-  FaUserTie,
 } from "react-icons/fa";
 
 import "../CSS/MCAOverview.css";
@@ -113,7 +110,6 @@ const CSOverview = () => {
      DATA NORMALIZATION
   ========================================================= */
 
-  const mission = Array.isArray(overview.mission) ? overview.mission : [];
 
   const highlights = Array.isArray(overview.departmentHighlights)
     ? overview.departmentHighlights
@@ -135,7 +131,6 @@ const CSOverview = () => {
       )
     : [];
 
-  const hod = overview.headOfDepartment || null;
   const overviewImage = overview.overviewImage || "";
   const departmentName = department?.name || "Biotechnology";
   const heroTitle = "Department of Biotechnology";
@@ -192,52 +187,6 @@ const CSOverview = () => {
               <img src={overviewImage} alt={heroTitle} />
             </div>
           )}
-        </section>
-      )}
-
-      {/* =====================================================
-          OUR VISION & OUR MISSION (SIDE-BY-SIDE CARDS)
-      ===================================================== */}
-      {(overview.vision || mission.length > 0) && (
-        <section id="csd-vision-mission-section" className="csdSectionCard">
-          <SectionHeader
-            icon={FaBullseye}
-            title="Vision & Mission"
-            subtitle="Guiding Principles & Core Objectives"
-          />
-
-          <div className="csdVisionMissionGrid">
-            {overview.vision && (
-              <article className="csdVisionCard">
-                <div className="csdVmIconWrap is-vision" aria-hidden="true">
-                  <FaBullseye />
-                </div>
-                <div className="csdVmBody">
-                  <h3>Our Vision</h3>
-                  <p>{overview.vision}</p>
-                </div>
-              </article>
-            )}
-
-            {mission.length > 0 && (
-              <article className="csdMissionCard">
-                <div className="csdVmIconWrap is-mission" aria-hidden="true">
-                  <FaRocket />
-                </div>
-                <div className="csdVmBody">
-                  <h3>Our Mission</h3>
-                  <ul className="csdMissionList">
-                    {mission.map((item, index) => (
-                      <li key={index}>
-                        <FaCheck aria-hidden="true" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            )}
-          </div>
         </section>
       )}
 
@@ -308,63 +257,6 @@ const CSOverview = () => {
                 {item.description && <p>{item.description}</p>}
               </div>
             ))}
-          </div>
-        </section>
-      )}
-
-      {/* =====================================================
-          HEAD OF DEPARTMENT
-      ===================================================== */}
-      {hod && (
-        <section className="csdSectionCard">
-          <SectionHeader
-            icon={FaUserTie}
-            title="Head of Department"
-            subtitle="Department Leadership & Mentorship"
-          />
-
-          <div className="csdHodCard">
-            <div className="csdHodPhoto">
-              {hod.photo ? (
-                <img
-                  src={hod.photo}
-                  alt={hod.name || "Head of Department"}
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-              ) : (
-                <div className="csdHodPlaceholder">
-                  <FaUserTie />
-                </div>
-              )}
-            </div>
-
-            <div className="csdHodDetails">
-              <h3>{hod.name || "Head of Department"}</h3>
-              {hod.designation && <h5>{hod.designation}</h5>}
-              {hod.qualification && (
-                <p className="csdHodQualification">{hod.qualification}</p>
-              )}
-              <div className="csdHodActions">
-                {hod.email && (
-                  <a href={`mailto:${hod.email}`} className="csdHodEmailLink">
-                    {hod.email}
-                  </a>
-                )}
-                {hod.linkedinUrl && (
-                  <a
-                    href={hod.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="csdActionButton is-sm"
-                  >
-                    <span>LinkedIn Profile</span>
-                    <FaArrowRight aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </div>
           </div>
         </section>
       )}
