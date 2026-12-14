@@ -13,8 +13,8 @@
 }
 
 .imsecNewsletterContainer {
-  width: 92%;
-  max-width: 1320px;
+  width: 90%;
+  max-width: 90%;
   margin: 0 auto;
 }
 
@@ -25,5 +25,13 @@
 
   .imsecNewsletterContainer {
     width: 94%;
+    max-width: 94%;
+  }
+}
+
+@media (max-width: 600px) {
+  .imsecNewsletterContainer {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
   }
 }
