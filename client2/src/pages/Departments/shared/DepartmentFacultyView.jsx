@@ -7,7 +7,6 @@ import {
   FaChevronRight,
   FaEnvelope,
   FaGraduationCap,
-  FaHome,
   FaList,
   FaSearch,
   FaTh,
@@ -17,7 +16,7 @@ import {
   FaUsers,
   FaUserTie,
 } from "react-icons/fa";
-import facultyHeroBanner from "./faculty-hero-banner.jpg";
+import DepartmentSubHero from "./DepartmentSubHero";
 import "../CSS/Faculty.css";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
@@ -65,31 +64,8 @@ const formatExperience = (exp) => {
   return /^experience\s*:/i.test(val) ? val : `Experience: ${val}`;
 };
 
-const FacultyHero = ({ departmentShortName, subtitle }) => (
-  <section className="csdFacHero">
-    <div className="csdFacHeroMedia">
-      <img
-        src={facultyHeroBanner}
-        alt="IMS Engineering College Campus"
-        className="csdFacHeroImg"
-      />
-    </div>
-    <div className="csdFacHeroWave" aria-hidden="true" />
-    <div className="csdFacHeroSlash" aria-hidden="true" />
-    <div className="csdFacHeroPanel">
-      <div className="csdFacHeroText">
-        <span className="csdFacEyebrow">
-          <FaHome style={{ fontSize: "11px" }} aria-hidden="true" />
-          <span>DEPARTMENT OF {departmentShortName}</span>
-          <span className="csdFacEyebrowLine" aria-hidden="true" />
-        </span>
-        <h2>
-          Department <span className="csdFacHeroAccent">Faculty</span>
-        </h2>
-        <p>{subtitle}</p>
-      </div>
-    </div>
-  </section>
+const FacultyHero = ({ subtitle }) => (
+  <DepartmentSubHero eyebrow="FACULTY & STAFF" title="Department Faculty" subtitle={subtitle} />
 );
 
 const MemberCard = ({ member, onViewProfile }) => {

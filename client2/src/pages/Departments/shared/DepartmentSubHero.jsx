@@ -1,10 +1,17 @@
 import React from "react";
 import { FaHome } from "react-icons/fa";
+import { useLocation } from "react-router-dom";
+import { getDepartmentInfo } from "./departmentInfo";
 import facultyHeroBanner from "./faculty-hero-banner.jpg";
 import "../CSS/Faculty.css";
 
-// Same hero design as the Faculty & Staff tab; text stays dynamic per tab.
+// Same hero design on every department tab: eyebrow per tab, department name + since-line per department.
 export default function DepartmentSubHero({ eyebrow, title, subtitle }) {
+  const info = getDepartmentInfo(useLocation().pathname);
+  if (info) {
+    title = info.title;
+    subtitle = info.since;
+  }
   return (
     <section className="csdFacHero">
       <div className="csdFacHeroMedia">
