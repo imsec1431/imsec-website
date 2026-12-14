@@ -35,7 +35,7 @@ const SIDEBAR_GROUPS = [
     items: [
       { key: "profile", label: "About Department", icon: FaBullseye },
       { key: "VisionMission", label: "Vision & Mission", icon: FaGraduationCap },
-      { key: "PEOsPSOs", label: "PEOs & PSOs", icon: FaUserGraduate },
+      { key: "PEOsPSOs", label: "OBE", icon: FaUserGraduate },
       { key: "HODMessage", label: "HoD's Desk", icon: FaUserTie },
       { key: "faculty", label: "Faculty & Staff", icon: FaChalkboardTeacher },
     ],

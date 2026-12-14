@@ -51,7 +51,7 @@ export default function DepartmentPeosPsos({ slug, departmentName }) {
     return (
       <div className="csdSubPage">
         <DepartmentSubHero
-          eyebrow="PEOs & PSOs"
+          eyebrow="OBE"
           title={displayName}
           subtitle="Programme Educational Objectives and Programme Specific Outcomes."
         />
@@ -67,7 +67,7 @@ export default function DepartmentPeosPsos({ slug, departmentName }) {
     return (
       <div className="csdSubPage">
         <DepartmentSubHero
-          eyebrow="PEOs & PSOs"
+          eyebrow="OBE"
           title={displayName}
           subtitle="Programme Educational Objectives and Programme Specific Outcomes."
         />
@@ -82,7 +82,7 @@ export default function DepartmentPeosPsos({ slug, departmentName }) {
   return (
     <div className="csdSubPage">
       <DepartmentSubHero
-        eyebrow="PEOs & PSOs"
+        eyebrow="OBE"
         title={displayName}
         subtitle="Programme Educational Objectives (PEOs) & Programme Specific Outcomes (PSOs)."
       />
