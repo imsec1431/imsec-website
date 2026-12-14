@@ -83,6 +83,8 @@ import {
 } from "react-icons/fa6";
 
 import "./home.css";
+import "./homeLoader.css";
+import homeLoaderLogo from "../components/imsec-logo.png";
 import Library from "./Library/Library";
 
 // ==========================================
@@ -450,15 +452,23 @@ const Home = () => {
 
       {/* HERO SECTION WITH HEADLINE & CTAS */}
       {loading ? (
-        <div
-          style={{
-            height: "58vh",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <h2>Loading...</h2>
+        <div className="homeLoader" role="status" aria-live="polite">
+          <div className="homeLoaderShimmer" aria-hidden="true" />
+          <div className="homeLoaderInner">
+            <div className="homeLoaderLogoWrap" aria-hidden="true">
+              <span className="homeLoaderRing" />
+              <span className="homeLoaderRing is-inner" />
+              <img src={homeLoaderLogo} alt="" className="homeLoaderLogo" />
+            </div>
+            <h2 className="homeLoaderTitle">IMS Engineering College</h2>
+            <p className="homeLoaderSub">Excellence in Education Since 2002</p>
+            <div className="homeLoaderBar" aria-hidden="true">
+              <span />
+            </div>
+            <span className="homeLoaderText">
+              Loading<span className="homeLoaderDots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>
+            </span>
+          </div>
         </div>
       ) : (
         <div className="hero-banner-container position-relative">
