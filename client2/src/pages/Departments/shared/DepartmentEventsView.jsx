@@ -19,8 +19,8 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import csdCampusBanner from "../CSD/csd-campus-banner.jpg";
 import "../CSS/DepartmentEvents.css";
+import DepartmentSubHero from "./DepartmentSubHero";
 
 const formatDate = (date) => {
   if (!date) return "Date not available";
@@ -44,24 +44,11 @@ const getCategoryIcon = (cat) => {
 };
 
 const EventHero = ({ departmentName, shortLabel }) => (
-  <section className="csdEvHero">
-    <div className="csdEvHeroMedia">
-      <img
-        src={csdCampusBanner}
-        alt="IMS Engineering College Campus"
-        className="csdEvHeroImg"
-      />
-    </div>
-    <div className="csdEvHeroSlash" aria-hidden="true" />
-    <div className="csdEvHeroPanel">
-      <div className="csdEvHeroText">
-        <h1>{departmentName}</h1>
-        <p>
-          Department of {shortLabel} at IMS Engineering College, Ghaziabad
-        </p>
-      </div>
-    </div>
-  </section>
+  <DepartmentSubHero
+    eyebrow="EVENTS & ACTIVITIES"
+    title={departmentName}
+    subtitle={`Department of ${shortLabel} at IMS Engineering College, Ghaziabad`}
+  />
 );
 
 const SocialLinksRow = ({ socialLinks }) => {

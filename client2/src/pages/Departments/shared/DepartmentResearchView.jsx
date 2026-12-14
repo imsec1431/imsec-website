@@ -23,8 +23,8 @@ import {
   FaShieldAlt,
   FaUserTie,
 } from "react-icons/fa";
-import csdCampusBanner from "../CSD/csd-campus-banner.jpg";
 import "../CSS/DepartmentResearch.css";
+import DepartmentSubHero from "./DepartmentSubHero";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -95,25 +95,11 @@ const extractPolicyLinks = (policyObj, rawContent) => {
 };
 
 const ResearchHero = ({ departmentName, shortLabel }) => (
-  <section className="csdResHero" aria-label="Department Research Banner">
-    <div className="csdResHeroMedia">
-      <img
-        src={csdCampusBanner}
-        alt="IMS Engineering College Campus"
-        className="csdResHeroImg"
-      />
-    </div>
-    <div className="csdResHeroSlash" aria-hidden="true" />
-    <div className="csdResHeroPanel">
-      <div className="csdResHeroText">
-        <span className="csdResHeroEyebrow">RESEARCH &amp; INNOVATION</span>
-        <h1 className="csdResHeroTitle">{departmentName}</h1>
-        <p className="csdResHeroSubtitle">
-          Department of {shortLabel} | IMS Engineering College, Ghaziabad
-        </p>
-      </div>
-    </div>
-  </section>
+  <DepartmentSubHero
+    eyebrow="RESEARCH & INNOVATION"
+    title={departmentName}
+    subtitle={`Department of ${shortLabel} | IMS Engineering College, Ghaziabad`}
+  />
 );
 
 const SectionTitleBar = ({ icon, title, count, unit = "Records", onBack }) => (

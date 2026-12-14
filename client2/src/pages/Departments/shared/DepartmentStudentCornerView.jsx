@@ -15,8 +15,8 @@ import {
   FaLink,
   FaUsers,
 } from "react-icons/fa";
-import csdCampusBanner from "../CSD/csd-campus-banner.jpg";
 import "../CSS/StudentCorner.css";
+import DepartmentSubHero from "./DepartmentSubHero";
 
 const formatDate = (date) => {
   if (!date) return "";
@@ -30,26 +30,11 @@ const formatDate = (date) => {
 };
 
 const StudentCornerHero = () => (
-  <section className="csdScHero">
-    <div className="csdScHeroMedia">
-      <img
-        src={csdCampusBanner}
-        alt="IMS Engineering College Campus"
-        className="csdScHeroImg"
-      />
-    </div>
-    <div className="csdScHeroSlash" aria-hidden="true" />
-    <div className="csdScHeroPanel">
-      <div className="csdScHeroText">
-        <h1 className="csdScHeroTitle">Student Corner</h1>
-        <p className="csdScHeroSubtitle">
-          Your one-stop section for timetable, notices and important academic
-          updates.
-        </p>
-        <div className="csdScHeroRule" aria-hidden="true" />
-      </div>
-    </div>
-  </section>
+  <DepartmentSubHero
+    eyebrow="STUDENT CORNER"
+    title="Student Corner"
+    subtitle="Your one-stop section for timetable, notices and important academic updates."
+  />
 );
 
 export default function DepartmentStudentCornerView({

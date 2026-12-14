@@ -12,8 +12,8 @@ import {
   FaTrophy,
   FaUsers,
 } from "react-icons/fa";
-import csdCampusBanner from "../CSD/csd-campus-banner.jpg";
 import "../CSS/DepartmentAchievements.css";
+import DepartmentSubHero from "./DepartmentSubHero";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -27,23 +27,11 @@ const getInitials = (name) => {
 };
 
 const AchievementHero = ({ departmentName, subtitle }) => (
-  <section className="csdAchHero">
-    <div className="csdAchHeroMedia">
-      <img
-        src={csdCampusBanner}
-        alt="IMS Engineering College Campus"
-        className="csdAchHeroImg"
-      />
-    </div>
-    <div className="csdAchHeroSlash" aria-hidden="true" />
-    <div className="csdAchHeroPanel">
-      <div className="csdAchHeroText">
-        <span className="csdAchEyebrow">EXCELLENCE &amp; HONORS</span>
-        <h2>{departmentName}</h2>
-        <p>{subtitle}</p>
-      </div>
-    </div>
-  </section>
+  <DepartmentSubHero
+    eyebrow="EXCELLENCE & HONORS"
+    title={departmentName}
+    subtitle={subtitle}
+  />
 );
 
 const SectionTitleBar = ({ icon: Icon, title, count, onBack }) => (

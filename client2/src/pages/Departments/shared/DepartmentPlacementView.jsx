@@ -19,8 +19,8 @@ import {
   FaTrophy,
   FaUsers,
 } from "react-icons/fa";
-import csdCampusBanner from "../CSD/csd-campus-banner.jpg";
 import "../CSS/DepartmentPlacement.css";
+import DepartmentSubHero from "./DepartmentSubHero";
 
 const getInitials = (name) => {
   if (!name) return "ST";
@@ -33,23 +33,11 @@ const getInitials = (name) => {
 };
 
 const PlacementHero = ({ departmentName, shortLabel }) => (
-  <section className="csdPlaceHero">
-    <div className="csdPlaceHeroMedia">
-      <img
-        src={csdCampusBanner}
-        alt="IMS Engineering College Campus"
-        className="csdPlaceHeroImg"
-      />
-    </div>
-    <div className="csdPlaceHeroSlash" aria-hidden="true" />
-    <div className="csdPlaceHeroPanel">
-      <div className="csdPlaceHeroText">
-        <span className="csdPlaceEyebrow">CAREER &amp; PLACEMENTS</span>
-        <h1>{departmentName}</h1>
-        <p>Department of {shortLabel} | IMS Engineering College, Ghaziabad</p>
-      </div>
-    </div>
-  </section>
+  <DepartmentSubHero
+    eyebrow="CAREER & PLACEMENTS"
+    title={departmentName}
+    subtitle={`Department of ${shortLabel} | IMS Engineering College, Ghaziabad`}
+  />
 );
 
 export default function DepartmentPlacementView({

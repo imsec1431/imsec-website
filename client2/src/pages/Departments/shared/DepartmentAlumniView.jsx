@@ -10,26 +10,15 @@ import {
   FaUserGraduate,
   FaUsers,
 } from "react-icons/fa";
-import csdCampusBanner from "../CSD/csd-campus-banner.jpg";
 import "../CSS/DepartmentAlumni.css";
+import DepartmentSubHero from "./DepartmentSubHero";
 
 const AlumniHero = ({ departmentName, shortLabel }) => (
-  <section className="csdAlumHero">
-    <div className="csdAlumHeroMedia">
-      <img
-        src={csdCampusBanner}
-        alt="IMS Engineering College Campus"
-        className="csdAlumHeroImg"
-      />
-    </div>
-    <div className="csdAlumHeroSlash" aria-hidden="true" />
-    <div className="csdAlumHeroPanel">
-      <div className="csdAlumHeroText">
-        <h1>{departmentName}</h1>
-        <p>Department of {shortLabel} at IMS Engineering College, Ghaziabad</p>
-      </div>
-    </div>
-  </section>
+  <DepartmentSubHero
+    eyebrow="ALUMNI NETWORK"
+    title={departmentName}
+    subtitle={`Department of ${shortLabel} at IMS Engineering College, Ghaziabad`}
+  />
 );
 
 export default function DepartmentAlumniView({
