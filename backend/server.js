@@ -178,6 +178,7 @@ import departmentNewsletterRoutes from "./routes/departmentNewsletterRoutes.js";
 import departmentMouRoutes from "./routes/departmentMouRoutes.js";
 import departmentLibraryRoutes from "./routes/departmentLibraryRoutes.js";
 import analyticsRoutes from "./routes/analyticsRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 import auditRoutes from "./audit/auditRoutes.js";
 import { auditRequestMiddleware } from "./audit/auditContext.js";
 import { startAuditJobs } from "./audit/auditJobs.js";
@@ -442,6 +443,9 @@ app.use("/api/department-library", departmentLibraryRoutes);
 
 /* Website Analytics & Intelligence */
 app.use("/api/analytics", analyticsRoutes);
+
+/* Admin dashboard summary */
+app.use("/api/dashboard", dashboardRoutes);
 startAnalyticsSummaryJob();
 
 /* Sub-Admin Activity & Audit Logs (Super Admin only) */

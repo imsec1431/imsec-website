@@ -1072,3 +1072,58 @@
     transition: none !important;
   }
 }
+
+/* =========================================================
+   LIVE SUMMARY ADDITIONS
+========================================================= */
+
+.dashboard-card-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dashboard-card-link:hover {
+  color: inherit;
+  box-shadow: 0 12px 26px rgba(10, 46, 92, 0.14);
+}
+
+.dashboard-card-hint {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.dashboard-status.is-down > svg {
+  color: #fca5a5;
+  background: rgba(220, 53, 69, 0.2);
+}
+
+.dashboard-refresh {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.dashboard-refresh:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.dashboard-refresh:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.dashboard-refresh .is-spinning {
+  animation: dashboardSpin 0.9s linear infinite;
+}
+
