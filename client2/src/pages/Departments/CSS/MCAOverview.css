@@ -2339,3 +2339,32 @@
     height: 180px;
   }
 }
+/* =========================================================
+   ABOUT IMAGE – show the full image (no crop)
+   ========================================================= */
+
+.csdAboutMedia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 14px;
+  clip-path: none;
+  background: #f4f7fb;
+}
+
+.csdAboutMedia img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+@media (max-width: 767.98px) {
+  .csdAboutMedia {
+    min-height: 0;
+    padding: 0 14px 14px;
+    background: #ffffff;
+  }
+}
