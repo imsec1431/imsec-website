@@ -2573,6 +2573,11 @@ body {
     width: 100%;
   }
 
+  .csdFacHeroSlash,
+  .csdFacHeroWave {
+    display: none;
+  }
+
   .csdFacHeroPanel {
     width: 100%;
     clip-path: none;
