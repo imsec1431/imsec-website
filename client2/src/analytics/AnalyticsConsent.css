@@ -1,0 +1,53 @@
+.anConsent {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 3000;
+  max-width: 420px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #002147;
+  color: #ffffff;
+  border-top: 3px solid #fdb913;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  font-family: "Poppins", sans-serif;
+}
+
+.anConsent p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.anConsentActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.anConsentBtn {
+  padding: 7px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #fdb913;
+  color: #002147;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.anConsentBtn.is-ghost {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 480px) {
+  .anConsent {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-width: none;
+  }
+}

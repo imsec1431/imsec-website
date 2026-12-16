@@ -23,6 +23,7 @@ import {
   FaBullhorn,
   FaGraduationCap,
   FaLock,
+  FaChartLine,
 } from "react-icons/fa";
 
 import { useAuth } from "../../context/AuthContext";
@@ -115,6 +116,25 @@ const Sidebar = () => {
   /* =========================================================
      CHECK ANY DEPARTMENT ACCESS
   ========================================================= */
+
+  /* Website Analytics: global permission OR department analytics */
+  const hasAnalyticsAccess = () => {
+    if (admin?.role !== "Sub Admin") return true;
+    if (admin?.isActive === false) return false;
+    if (hasGlobalPermission("website-analytics")) return true;
+    const departments = Array.isArray(admin?.permissions?.departments)
+      ? admin.permissions.departments
+      : [];
+    return departments.some((department) => {
+      if (department?.enabled !== true) return false;
+      const mod = (department.modules || []).find((m) => m?.key === "analytics");
+      return Boolean(
+        mod &&
+          (mod.enabled === true ||
+            (mod.subModules || []).some((sub) => sub?.enabled === true)),
+      );
+    });
+  };
 
   const hasAnyDepartmentAccess = () => {
     if (admin?.role !== "Sub Admin") {
@@ -242,6 +262,14 @@ const Sidebar = () => {
       icon: <FaTachometerAlt />,
       path: "/imsec-control-center/dashboard",
       module: "dashboard",
+    },
+
+    {
+      name: "Website Analytics",
+      icon: <FaChartLine />,
+      path: "/imsec-control-center/website-analytics",
+      module: "website-analytics",
+      type: "analytics",
     },
 
     {
@@ -505,6 +533,10 @@ const Sidebar = () => {
     /* =======================================================
        DEPARTMENTS
     ======================================================= */
+
+    if (menu.type === "analytics") {
+      return hasAnalyticsAccess();
+    }
 
     if (menu.type === "departments") {
       /*

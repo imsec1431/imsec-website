@@ -117,8 +117,11 @@ const NewsTicker = () => {
         }
 
         .ticker-item:hover{
-          color:#fdb913;
+          color:#c2410c;
           text-decoration:underline;
+          text-decoration-color:#c2410c;
+          text-decoration-thickness:2px;
+          text-underline-offset:4px;
         }
 
         @keyframes scroll{

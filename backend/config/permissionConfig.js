@@ -9,6 +9,22 @@ const permissionConfig = {
       subModules: [],
     },
 
+    /* ================= WEBSITE ANALYTICS ================= */
+    {
+      key: "website-analytics",
+      label: "Website Analytics & Intelligence",
+      subModules: [
+        {
+          key: "overview",
+          label: "Full Website Analytics",
+        },
+        {
+          key: "settings",
+          label: "Analytics Settings & GA4",
+        },
+      ],
+    },
+
     /* ================= ADMISSIONS ================= */
     {
       key: "admissions",
@@ -878,6 +894,18 @@ const permissionConfig = {
           key: "mous",
           label: "MoUs",
           subModules: [],
+        },
+      ],
+    },
+
+    /* ================= ANALYTICS ================= */
+    {
+      key: "analytics",
+      label: "Department Analytics",
+      subModules: [
+        {
+          key: "analytics",
+          label: "View Department Analytics",
         },
       ],
     },

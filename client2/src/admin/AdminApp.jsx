@@ -29,6 +29,7 @@ import AdminLayout from "./layout/AdminLayout";
    ========================================================= */
 
 import Dashboard from "./pages/dashboard/Dashboard";
+import WebsiteAnalytics from "./pages/websiteAnalytics/WebsiteAnalytics";
 import HomepageDashboard from "./pages/homepage/HomepageDashboard";
 
 /* =========================================================
@@ -1074,6 +1075,9 @@ const AdminApp = () => {
               ================================================= */}
 
           <Route path="dashboard" element={<Dashboard />} />
+
+          {/* WEBSITE ANALYTICS & INTELLIGENCE */}
+          <Route path="website-analytics" element={<WebsiteAnalytics />} />
 
           {/* =================================================
               HOMEPAGE

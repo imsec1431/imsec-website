@@ -686,6 +686,13 @@ const routePermissions = [
     module: "dashboard",
   },
   {
+    /* Page decides which sections to show; every API call is
+       checked on the server (global or department analytics). */
+    pattern: /^\/website-analytics$/,
+    type: "global",
+    module: "dashboard",
+  },
+  {
     pattern: /^\/iqac\/nba$/,
     type: "global",
     module: "iqac",

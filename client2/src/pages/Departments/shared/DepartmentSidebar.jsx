@@ -27,6 +27,7 @@ import {
   FaUserTie,
   FaUsers,
 } from "react-icons/fa";
+import { trackEvent } from "../../../analytics/tracker";
 
 const SIDEBAR_GROUPS = [
   {
@@ -123,7 +124,7 @@ export default function DepartmentSidebar({ activeKey, onSelect }) {
 
   return (
     <div className="tabBarWrapper">
-      <nav className="tabBar" aria-label="Department Navigation">
+      <nav className="tabBar" aria-label="Department Navigation" data-analytics-ignore>
         {SIDEBAR_GROUPS.map((group) => {
           const GroupIcon = group.icon;
           const isOpen = !collapsed[group.id];
@@ -148,7 +149,10 @@ export default function DepartmentSidebar({ activeKey, onSelect }) {
                   key={key}
                   type="button"
                   className={`tabItem ${activeKey === key ? "active" : ""}`}
-                  onClick={() => onSelect(key)}
+                  onClick={() => {
+                    trackEvent("department_tab", label);
+                    onSelect(key);
+                  }}
                 >
                   <ItemIcon className="tabIcon" aria-hidden="true" />
                   <span className="tabLabel">{label}</span>

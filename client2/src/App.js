@@ -143,6 +143,7 @@ import IndustryAcademicsCollaboration from "./pages/COE/IndustryAcademicsCollabo
 
 // Admin Panel Data
 import AdminApp from "./admin/AdminApp";
+import AnalyticsTracker from "./analytics/AnalyticsTracker";
 
 function Layout() {
   const location = useLocation();
@@ -153,6 +154,7 @@ function Layout() {
   return (
     <>
       <ScrollToTop />
+      <AnalyticsTracker />
       {!isAdmin && <NavigationBar />}
       {!isAdmin && !isHomePage && !isDepartment && <NewsTicker />}
 

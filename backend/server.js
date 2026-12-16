@@ -175,6 +175,8 @@ import departmentResearchFDPRoutes from "./routes/departmentResearchFDPRoutes.js
 import departmentNewsletterRoutes from "./routes/departmentNewsletterRoutes.js";
 import departmentMouRoutes from "./routes/departmentMouRoutes.js";
 import departmentLibraryRoutes from "./routes/departmentLibraryRoutes.js";
+import analyticsRoutes from "./routes/analyticsRoutes.js";
+import { startAnalyticsSummaryJob } from "./jobs/analyticsSummaryJob.js";
 
 import departmentAchievementItemRoutes from "./routes/departmentAchievementItemRoutes.js";
 import facultyAchievementItemRoutes from "./routes/facultyAchievementItemRoutes.js";
@@ -429,6 +431,10 @@ app.use("/api/department-newsletters", departmentNewsletterRoutes);
 app.use("/api/department-mous", departmentMouRoutes);
 
 app.use("/api/department-library", departmentLibraryRoutes);
+
+/* Website Analytics & Intelligence */
+app.use("/api/analytics", analyticsRoutes);
+startAnalyticsSummaryJob();
 
 app.use(
   "/api/department-research/conference-papers",
