@@ -100,7 +100,8 @@ const SIDEBAR_GROUPS = [
     icon: FaBuilding,
     items: [
       { key: "LaBsCOE", label: "Labs & COEs", icon: FaDesktop },
-      { key: "Infrastructure", label: "Infrastructure", icon: FaBuilding },
+      // Temporarily hidden: Infrastructure tab
+      // { key: "Infrastructure", label: "Infrastructure", icon: FaBuilding },
       { key: "Department Library", label: "Library", icon: FaBook },
     ],
   },

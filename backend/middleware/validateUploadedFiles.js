@@ -5,6 +5,12 @@ import fs from "fs/promises";
  * This is intentionally independent of controllers/models/database.
  */
 
+/* Every image that goes to Cloudinary must be 130 KB or smaller. */
+export const MAX_IMAGE_BYTES = 130 * 1024;
+
+const isImage = (file) =>
+  String(file?.mimetype || "").toLowerCase().startsWith("image/");
+
 const readUploadedFile = async (file) => {
   if (file?.buffer) {
     return file.buffer;
@@ -149,6 +155,21 @@ export const validateUploadedFiles = async (req, res, next) => {
 
   if (files.length === 0) {
     return next();
+  }
+
+  const oversizedImage = files.find(
+    (file) => isImage(file) && Number(file.size) > MAX_IMAGE_BYTES,
+  );
+
+  if (oversizedImage) {
+    await cleanupFiles(files);
+
+    return res.status(400).json({
+      success: false,
+      message: `Image "${oversizedImage.originalname || "image"}" is ${Math.ceil(
+        oversizedImage.size / 1024,
+      )} KB. Maximum allowed image size is 130 KB.`,
+    });
   }
 
   try {

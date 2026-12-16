@@ -2191,3 +2191,17 @@ body {
   line-height: 1.45 !important;
   color: rgba(255, 255, 255, 0.92) !important;
 }
+
+/* IMSEC logo used when an event has no image */
+.csdEvThumb img.is-logo {
+  object-fit: contain;
+  padding: 18px 24px;
+  background: #ffffff;
+}
+
+.csdEvModalThumb.is-logo {
+  height: 200px;
+  object-fit: contain;
+  padding: 20px;
+  background: #ffffff;
+}

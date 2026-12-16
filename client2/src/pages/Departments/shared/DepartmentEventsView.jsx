@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import imsecLogo from "../../../components/images/imsec-footer-logo.jpg";
 import {
   FaArrowRight,
   FaCalendarAlt,
@@ -22,6 +23,15 @@ import { FaXTwitter } from "react-icons/fa6";
 import "../CSS/DepartmentEvents.css";
 import DepartmentSubHero from "./DepartmentSubHero";
 
+
+/* Broken event image -> show the IMSEC logo instead */
+const showLogoFallback = (e) => {
+  const img = e.currentTarget;
+  if (img.dataset.fallback) return;
+  img.dataset.fallback = "1";
+  img.src = imsecLogo;
+  img.classList.add("is-logo");
+};
 const formatDate = (date) => {
   if (!date) return "Date not available";
   const parsed = new Date(date);
@@ -183,11 +193,17 @@ export default function DepartmentEventsView({
               <article className="csdEvCard" key={item._id || idx}>
                 <div className="csdEvThumb">
                   {imgSrc ? (
-                    <img src={imgSrc} alt={item.title} />
+                    <img
+                      src={imgSrc}
+                      alt={item.title}
+                      onError={showLogoFallback}
+                    />
                   ) : (
-                    <div className="csdEvThumbFallback" aria-hidden="true">
-                      <FaCalendarAlt />
-                    </div>
+                    <img
+                      src={imsecLogo}
+                      alt="IMS Engineering College"
+                      className="is-logo"
+                    />
                   )}
                   {item.featured && (
                     <span className="csdEvFeaturedMark">
@@ -272,11 +288,18 @@ export default function DepartmentEventsView({
               <FaTimes />
             </button>
 
-            {(selectedEvent.image?.url || selectedEvent.image) && (
+            {selectedEvent.image?.url || selectedEvent.image ? (
               <img
                 src={selectedEvent.image?.url || selectedEvent.image}
                 alt={selectedEvent.title}
                 className="csdEvModalThumb"
+                onError={showLogoFallback}
+              />
+            ) : (
+              <img
+                src={imsecLogo}
+                alt="IMS Engineering College"
+                className="csdEvModalThumb is-logo"
               />
             )}
 
