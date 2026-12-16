@@ -36,52 +36,61 @@ const isLimitedManager = (req) => {
   return admin?.role === "Sub Admin" && admin?.accountType === "admin";
 };
 
-/* Which Sub Admin records the caller may see / change. */
+/* Which Sub Admin records the caller may see / change.
+   A limited Admin manages every normal Sub Admin (old and new),
+   but never an Admin (which also excludes itself). */
 const managedFilter = (req) => {
   if (!isLimitedManager(req)) return { role: "Sub Admin" };
   return {
     role: "Sub Admin",
     accountType: { $ne: "admin" },
-    createdBy: (req.admin || req.user)._id,
   };
 };
 
 const ACCOUNT_TYPES = ["sub-admin", "admin"];
 
 /* ---------------------------------------------------------
-   A limited Admin can grant only what it has itself.
+   A limited Admin can change only the permissions it has
+   itself. Everything outside its own access keeps the Sub
+   Admin's current value (nothing is silently removed).
 --------------------------------------------------------- */
 
 const isOn = (item) => item?.enabled === true;
+const findKey = (list, key) => (list || []).find((item) => item?.key === key);
 
-const clipModules = (modules = [], own = []) =>
+const clipModules = (modules = [], own = [], current = []) =>
   modules.map((module) => {
-    const mine = own.find((item) => item?.key === module.key);
+    const mine = findKey(own, module.key);
+    const old = findKey(current, module.key);
     return {
       ...module,
-      enabled: module.enabled && isOn(mine),
+      enabled: isOn(mine) ? module.enabled : isOn(old),
       subModules: (module.subModules || []).map((sub) => ({
         ...sub,
         enabled:
-          sub.enabled &&
-          isOn(mine) &&
-          isOn((mine.subModules || []).find((item) => item?.key === sub.key)),
+          isOn(mine) && isOn(findKey(mine.subModules, sub.key))
+            ? sub.enabled
+            : isOn(findKey(old?.subModules, sub.key)),
       })),
     };
   });
 
-const clipPermissions = (built, manager) => {
+const clipPermissions = (built, manager, current = {}) => {
   const own = manager?.permissions || {};
   return {
-    modules: clipModules(built.modules, own.modules || []),
+    modules: clipModules(built.modules, own.modules || [], current.modules || []),
     departments: built.departments.map((department) => {
-      const mine = (own.departments || []).find(
-        (item) => String(item?.departmentId) === String(department.departmentId),
-      );
+      const same = (item) => String(item?.departmentId) === String(department.departmentId);
+      const mine = (own.departments || []).find(same);
+      const old = (current.departments || []).find(same);
       return {
         ...department,
-        enabled: department.enabled && isOn(mine),
-        modules: clipModules(department.modules, isOn(mine) ? mine.modules || [] : []),
+        enabled: isOn(mine) ? department.enabled : isOn(old),
+        modules: clipModules(
+          department.modules,
+          isOn(mine) ? mine.modules || [] : [],
+          old?.modules || [],
+        ),
       };
     }),
   };
@@ -525,7 +534,11 @@ export const updateSubAdminPermissions = async (req, res) => {
     };
 
     subAdmin.permissions = isLimitedManager(req)
-      ? clipPermissions(built, req.admin || req.user)
+      ? clipPermissions(
+          built,
+          req.admin || req.user,
+          JSON.parse(JSON.stringify(subAdmin.permissions || {})),
+        )
       : built;
 
     await subAdmin.save();

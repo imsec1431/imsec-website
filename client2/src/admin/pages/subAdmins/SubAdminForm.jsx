@@ -443,7 +443,7 @@ const SubAdminForm = () => {
 
                 <small>
                   {formData.accountType === "admin"
-                    ? "Admin gets only the permissions you assign, and can also create and manage its own Sub Admins."
+                    ? "Admin gets only the permissions you assign, and can also create and manage Sub Admins."
                     : "Sub Admin gets only the permissions you assign."}
                 </small>
               </div>
