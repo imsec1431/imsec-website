@@ -56,7 +56,8 @@ const fmtUptime = (sec) => {
   return `${m}m`;
 };
 
-const StatCard = ({ title, value, hint, icon, color, to }) => {
+const StatCard = ({ title, value, hint, icon, color, to, hidden }) => {
+  if (hidden) return null;
   const body = (
     <>
       <div className="card-icon" style={{ color }}>{icon}</div>
@@ -117,8 +118,11 @@ const Dashboard = () => {
   }
 
   const c = data?.counts || {};
-  const t = data?.traffic || {};
-  const inbox = data?.inbox || {};
+  const t = data?.traffic;
+  const inbox = data?.inbox;
+  const mine = data?.mine;
+  const isOwnScope = data?.scope === "own";
+  const has = (v) => v !== null && v !== undefined;
   const online = data?.system?.database === "Connected";
 
   const quickActions = [
@@ -128,6 +132,18 @@ const Dashboard = () => {
     { title: "Website Analytics", description: "Visitors, pages and downloads", path: `${BASE}/website-analytics`, icon: <FaChartLine /> },
   ];
 
+  const visibleActions = isOwnScope
+    ? [
+        ...(data?.recentDepartments || []).slice(0, 4).map((d) => ({
+          title: d.name,
+          description: "Open your department",
+          path: `${BASE}/departments/${d.slug || d._id}`,
+          icon: <FaBuilding />,
+        })),
+        ...(t ? [quickActions[3]] : []),
+      ]
+    : quickActions;
+
   return (
     <div className="admin-dashboard">
       {/* HEADER */}
@@ -136,7 +152,10 @@ const Dashboard = () => {
           <span className="dashboard-eyebrow">IMSEC CONTROL CENTER</span>
           <h1 className="page-title">Dashboard</h1>
           <p className="dashboard-subtitle">
-            Welcome{admin?.name ? `, ${admin.name}` : ""}. Manage and monitor the IMS Engineering College website from one place.
+            Welcome{admin?.name ? `, ${admin.name}` : ""}.{" "}
+            {isOwnScope
+              ? "This dashboard shows only the departments and modules assigned to you."
+              : "Manage and monitor the IMS Engineering College website from one place."}
           </p>
         </div>
 
@@ -170,18 +189,18 @@ const Dashboard = () => {
           {/* WEBSITE CONTENT */}
           <section className="dashboard-statistics">
             <div className="dashboard-grid">
-              <StatCard title="Departments" value={fmt(c.departments)} hint={`${fmt(c.activeDepartments)} active`} icon={<FaBuilding />} color="#0A2E5C" to={`${BASE}/departments`} />
-              <StatCard title="Faculty" value={fmt(c.faculty)} hint="All departments" icon={<FaUsers />} color="#198754" to={`${BASE}/departments`} />
-              <StatCard title="Department Events" value={fmt(c.events)} icon={<FaCalendarAlt />} color="#6f42c1" to={`${BASE}/departments`} />
-              <StatCard title="Notices" value={fmt(c.notices)} icon={<FaBullhorn />} color="#ffc107" to={`${BASE}/academics/circular-notice`} />
-              <StatCard title="Gallery Images" value={fmt(c.gallery)} icon={<FaImages />} color="#0dcaf0" />
-              <StatCard title="Alumni" value={fmt(c.alumni)} hint="Department alumni" icon={<FaUserGraduate />} color="#d63384" to={`${BASE}/departments`} />
-              <StatCard title="Newsletters" value={fmt(c.newsletters)} hint="College + departments" icon={<FaNewspaper />} color="#fd7e14" to={`${BASE}/newsletter`} />
+              <StatCard title={isOwnScope ? "My Departments" : "Departments"} value={fmt(c.departments)} hint={`${fmt(c.activeDepartments)} active`} icon={<FaBuilding />} color="#0A2E5C" to={`${BASE}/departments`} />
+              <StatCard hidden={!has(c.faculty)} title="Faculty" value={fmt(c.faculty)} hint={isOwnScope ? "In your departments" : "All departments"} icon={<FaUsers />} color="#198754" to={`${BASE}/departments`} />
+              <StatCard hidden={!has(c.events)} title="Department Events" value={fmt(c.events)} icon={<FaCalendarAlt />} color="#6f42c1" to={`${BASE}/departments`} />
+              <StatCard hidden={!has(c.notices)} title="Notices" value={fmt(c.notices)} icon={<FaBullhorn />} color="#ffc107" to={`${BASE}/academics/circular-notice`} />
+              <StatCard hidden={!has(c.gallery)} title="Gallery Images" value={fmt(c.gallery)} icon={<FaImages />} color="#0dcaf0" />
+              <StatCard hidden={!has(c.alumni)} title="Alumni" value={fmt(c.alumni)} hint="Department alumni" icon={<FaUserGraduate />} color="#d63384" to={`${BASE}/departments`} />
+              <StatCard hidden={!has(c.newsletters)} title="Newsletters" value={fmt(c.newsletters)} hint={isOwnScope ? "Assigned to you" : "College + departments"} icon={<FaNewspaper />} color="#fd7e14" to={`${BASE}/newsletter`} />
               {data.admins && (
                 <StatCard
                   title="Sub Admins"
                   value={fmt(data.admins.subAdmins + data.admins.limitedAdmins)}
-                  hint={`${fmt(data.admins.limitedAdmins)} Admin · ${fmt(data.admins.subAdmins)} Sub Admin`}
+                  hint={isOwnScope ? "You can manage these" : `${fmt(data.admins.limitedAdmins)} Admin · ${fmt(data.admins.subAdmins)} Sub Admin`}
                   icon={<FaUserShield />}
                   color="#dc3545"
                   to={`${BASE}/sub-admins`}
@@ -190,22 +209,41 @@ const Dashboard = () => {
             </div>
           </section>
 
+          {/* MY ACTIVITY (Sub Admin / Admin) */}
+          {mine && (
+            <DashboardSection title="My Activity">
+              <div className="dashboard-grid">
+                <StatCard title="My Changes Today" value={fmt(mine.changesToday)} icon={<FaClock />} color="#0A2E5C" />
+                <StatCard title="My Changes (7 days)" value={fmt(mine.changes7)} icon={<FaChartLine />} color="#198754" />
+                <StatCard title="Last Login" value={fmtDate(mine.lastLogin)} icon={<FaCheckCircle />} color="#2563eb" />
+                <StatCard title="Password Last Changed" value={fmtDate(mine.lastPasswordChange)} icon={<FaUserShield />} color="#f58220" to={`${BASE}/change-password`} />
+              </div>
+            </DashboardSection>
+          )}
+
           {/* TRAFFIC + INBOX */}
-          <DashboardSection title="Website Traffic & Inbox">
+          {(t || inbox) && (
+          <DashboardSection title={t && inbox ? "Website Traffic & Inbox" : t ? "Website Traffic" : "Inbox"}>
             <div className="dashboard-grid">
+              {t && (<>
               <StatCard title="Visitors Today" value={fmt(t.visitorsToday)} hint={`${fmt(t.activeNow)} on the site now`} icon={<FaEye />} color="#2563eb" to={`${BASE}/website-analytics`} />
               <StatCard title="Visitors (30 days)" value={fmt(t.visitors30)} icon={<FaChartLine />} color="#0891b2" to={`${BASE}/website-analytics`} />
               <StatCard title="Downloads (30 days)" value={fmt(t.downloads30)} hint="PDF / file downloads" icon={<FaDownload />} color="#20c997" to={`${BASE}/website-analytics?tab=events`} />
-              <StatCard title="New Messages" value={fmt(inbox.messagesNew)} hint={`${fmt(inbox.messagesTotal)} total`} icon={<FaEnvelope />} color="#f58220" to={`${BASE}/contact-us`} />
-              <StatCard title="New Admission Applications" value={fmt(inbox.admissionsNew)} hint={`${fmt(inbox.admissionsWeek)} in the last 7 days`} icon={<FaFileAlt />} color="#9333ea" to={`${BASE}/admissions/applications`} />
-              <StatCard title="Career Applications" value={fmt(inbox.careersWeek)} hint="Last 7 days" icon={<FaUserGraduate />} color="#64748b" to={`${BASE}/careers`} />
+              </>)}
+              {inbox && (<>
+              <StatCard hidden={!has(inbox.messagesNew)} title="New Messages" value={fmt(inbox.messagesNew)} hint={`${fmt(inbox.messagesTotal)} total`} icon={<FaEnvelope />} color="#f58220" to={`${BASE}/contact-us`} />
+              <StatCard hidden={!has(inbox.admissionsNew)} title="New Admission Applications" value={fmt(inbox.admissionsNew)} hint={`${fmt(inbox.admissionsWeek)} in the last 7 days`} icon={<FaFileAlt />} color="#9333ea" to={`${BASE}/admissions/applications`} />
+              <StatCard hidden={!has(inbox.careersWeek)} title="Career Applications" value={fmt(inbox.careersWeek)} hint="Last 7 days" icon={<FaUserGraduate />} color="#64748b" to={`${BASE}/careers`} />
+              </>)}
             </div>
           </DashboardSection>
+          )}
 
           {/* QUICK ACTIONS */}
+          {visibleActions.length > 0 && (
           <DashboardSection title="Quick Actions">
             <div className="dashboard-quick-grid">
-              {quickActions.map((item) => (
+              {visibleActions.map((item) => (
                 <Link to={item.path} className="dashboard-quick-card" key={item.title}>
                   <div className="dashboard-quick-icon">{item.icon}</div>
                   <div className="dashboard-quick-content">
@@ -217,13 +255,14 @@ const Dashboard = () => {
               ))}
             </div>
           </DashboardSection>
+          )}
 
           {/* RECENT UPDATES */}
-          <DashboardSection title="Recently Updated Content">
+          <DashboardSection title={isOwnScope ? "My Recent Activity" : "Recently Updated Content"}>
             {data.recentUpdates.length === 0 ? (
               <div className="dashboard-empty">
                 <FaClock />
-                <h4>No recent updates</h4>
+                <h4>{isOwnScope ? "No activity yet" : "No recent updates"}</h4>
                 <p>Content you add or edit will appear here.</p>
               </div>
             ) : (
@@ -239,11 +278,15 @@ const Dashboard = () => {
                         {item.type} · {fmtDate(item.updatedAt)}
                       </span>
                     </div>
-                    <span className="dashboard-badge active">{item.isNew ? "Added" : "Updated"}</span>
-                    <Link to={item.link} className="dashboard-view-btn">
-                      Open
-                      <FaArrowRight />
-                    </Link>
+                    <span className={item.action === "deleted" ? "dashboard-badge inactive" : "dashboard-badge active"}>
+                      {item.action === "deleted" ? "Deleted" : item.action === "file_uploaded" ? "Uploaded" : item.isNew ? "Added" : "Updated"}
+                    </span>
+                    {!isOwnScope && (
+                      <Link to={item.link} className="dashboard-view-btn">
+                        Open
+                        <FaArrowRight />
+                      </Link>
+                    )}
                   </div>
                 ))}
               </div>
@@ -251,15 +294,17 @@ const Dashboard = () => {
           </DashboardSection>
 
           {/* DEPARTMENTS */}
-          <DashboardSection title="Departments">
+          <DashboardSection title={isOwnScope ? "My Departments" : "Departments"}>
             {data.recentDepartments.length === 0 ? (
               <div className="dashboard-empty">
                 <FaBuilding />
                 <h4>No departments available</h4>
-                <p>Add departments from Department Management.</p>
-                <Link to={`${BASE}/departments`} className="dashboard-primary-btn">
-                  Manage Departments
-                </Link>
+                <p>{isOwnScope ? "No department is assigned to your account." : "Add departments from Department Management."}</p>
+                {!isOwnScope && (
+                  <Link to={`${BASE}/departments`} className="dashboard-primary-btn">
+                    Manage Departments
+                  </Link>
+                )}
               </div>
             ) : (
               <div className="dashboard-department-list">
