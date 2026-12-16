@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 import { getCurrentAdmin } from "../services/authService";
+import { getConfiguredApiBase } from "../utils/adminHttp";
 
 const AuthContext = createContext(null);
 
@@ -405,6 +406,25 @@ export const AuthProvider = ({ children }) => {
   ======================================================= */
 
   const logout = () => {
+    /*
+     * Tell the server (audit trail records a manual logout for
+     * audited Sub-Admin sessions). Fire-and-forget.
+     */
+
+    const token = getStoredToken();
+
+    if (token) {
+      try {
+        fetch(`${getConfiguredApiBase()}/api/audit/logout`, {
+          method: "POST",
+          keepalive: true,
+          headers: { Authorization: `Bearer ${token}` },
+        }).catch(() => {});
+      } catch {
+        /* ignore */
+      }
+    }
+
     /*
      * Remove ALL token variants.
      */

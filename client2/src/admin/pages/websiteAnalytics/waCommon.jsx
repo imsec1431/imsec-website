@@ -16,7 +16,7 @@ import { FaArrowDown, FaArrowUp, FaExclamationTriangle, FaInbox, FaMinus } from 
 
 ChartJS.register(ArcElement, BarElement, CategoryScale, Filler, Legend, LinearScale, LineElement, PointElement, Tooltip);
 
-const API_BASE = (process.env.REACT_APP_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+export const API_BASE = (process.env.REACT_APP_API_URL || "http://localhost:5000").replace(/\/+$/, "");
 export const ANALYTICS_API = `${API_BASE}/api/analytics`;
 
 export const PALETTE = ["#002147", "#f58220", "#2563eb", "#16a34a", "#fdb913", "#9333ea", "#0891b2", "#dc2626", "#64748b", "#db2777"];
@@ -97,7 +97,7 @@ export const fmtDateTime = (d) =>
 export const buildQuery = (params = {}) =>
   new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== "")).toString();
 
-export const useAnalytics = (endpoint, params, { refreshMs = 0, enabled = true } = {}) => {
+export const useAnalytics = (endpoint, params, { refreshMs = 0, enabled = true, base = ANALYTICS_API } = {}) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -109,7 +109,7 @@ export const useAnalytics = (endpoint, params, { refreshMs = 0, enabled = true }
       if (!enabled) return;
       try {
         if (!silent) setLoading(true);
-        const response = await fetch(`${ANALYTICS_API}/admin/${endpoint}?${query}`);
+        const response = await fetch(`${base}/admin/${endpoint}?${query}`);
         const result = await response.json().catch(() => ({}));
         if (!response.ok || result.success === false) throw new Error(result.message || `Request failed (${response.status})`);
         setData(result.data);
@@ -120,7 +120,7 @@ export const useAnalytics = (endpoint, params, { refreshMs = 0, enabled = true }
         setLoading(false);
       }
     },
-    [endpoint, query, enabled],
+    [endpoint, query, enabled, base],
   );
 
   useEffect(() => {

@@ -12,6 +12,7 @@ import {
 } from "../controllers/authController.js";
 
 import { protect } from "../middleware/authMiddleware.js";
+import { logout as auditLogout } from "../audit/auditController.js";
 
 const router = express.Router();
 
@@ -26,6 +27,9 @@ router.post("/login", loginAdmin);
 ============================================================ */
 
 router.get("/me", protect, getCurrentAdmin);
+
+/* Logout (records Sub Admin logout in the audit trail) */
+router.post("/logout", protect, auditLogout);
 
 /* ============================================================
    PROTECTED ROUTE - CHANGE PASSWORD

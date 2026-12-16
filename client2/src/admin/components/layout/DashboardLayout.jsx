@@ -1,8 +1,11 @@
 import React from "react";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
+import useAuditHeartbeat from "../../hooks/useAuditHeartbeat";
 
 const DashboardLayout = ({ children }) => {
+  useAuditHeartbeat();
+
   return (
     <div className="dashboard-container">
 

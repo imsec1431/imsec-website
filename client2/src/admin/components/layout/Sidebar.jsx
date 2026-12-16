@@ -24,6 +24,7 @@ import {
   FaGraduationCap,
   FaLock,
   FaChartLine,
+  FaUserSecret,
 } from "react-icons/fa";
 
 import { useAuth } from "../../context/AuthContext";
@@ -273,6 +274,14 @@ const Sidebar = () => {
     },
 
     {
+      name: "Sub-Admin Activity",
+      icon: <FaUserSecret />,
+      path: "/imsec-control-center/sub-admin-activity",
+      module: "sub-admin-audit",
+      strictSuperAdmin: true,
+    },
+
+    {
       name: "Home Page Popup",
       icon: <FaBullhorn />,
       path: "/imsec-control-center/homepage-popup",
@@ -495,6 +504,14 @@ const Sidebar = () => {
   ========================================================= */
 
   const visibleMenus = menus.filter((menu) => {
+    /*
+     * Sub-Admin audit logs: Super Admin only (no other role).
+     */
+
+    if (menu.strictSuperAdmin) {
+      return admin?.role === "Super Admin";
+    }
+
     /*
      * Normal users
      * Full sidebar.

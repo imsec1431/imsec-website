@@ -1,3 +1,5 @@
+/* Sub-Admin audit: must load before any model is compiled */
+import "./audit/registerAudit.js";
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
@@ -176,6 +178,9 @@ import departmentNewsletterRoutes from "./routes/departmentNewsletterRoutes.js";
 import departmentMouRoutes from "./routes/departmentMouRoutes.js";
 import departmentLibraryRoutes from "./routes/departmentLibraryRoutes.js";
 import analyticsRoutes from "./routes/analyticsRoutes.js";
+import auditRoutes from "./audit/auditRoutes.js";
+import { auditRequestMiddleware } from "./audit/auditContext.js";
+import { startAuditJobs } from "./audit/auditJobs.js";
 import { startAnalyticsSummaryJob } from "./jobs/analyticsSummaryJob.js";
 
 import departmentAchievementItemRoutes from "./routes/departmentAchievementItemRoutes.js";
@@ -191,6 +196,9 @@ const app = express();
 
 app.use(cors());
 app.use(express.json({ limit: "5mb" }));
+
+/* Sub-Admin audit context (only for audited Sub-Admin sessions) */
+app.use(auditRequestMiddleware);
 
 app.use("/api", uploadRoutes);
 app.use("/api/auth", authRoutes);
@@ -435,6 +443,10 @@ app.use("/api/department-library", departmentLibraryRoutes);
 /* Website Analytics & Intelligence */
 app.use("/api/analytics", analyticsRoutes);
 startAnalyticsSummaryJob();
+
+/* Sub-Admin Activity & Audit Logs (Super Admin only) */
+app.use("/api/audit", auditRoutes);
+startAuditJobs();
 
 app.use(
   "/api/department-research/conference-papers",

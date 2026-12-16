@@ -5,6 +5,11 @@ import jwt from "jsonwebtoken";
 import otpGenerator from "otp-generator";
 import Admin from "../models/Admin.js";
 import sendEmail from "../utils/sendEmail.js";
+import {
+  startAuditSession,
+  recordLoginFailure,
+  recordPasswordEvent,
+} from "../audit/auditContext.js";
 
 /* =========================================================
    OTP SECURITY CONSTANTS
@@ -176,6 +181,7 @@ export const loginAdmin = async (req, res) => {
     });
 
     if (!admin) {
+      recordLoginFailure(req, null, "unknown_account", email);
       return res.status(401).json({
         success: false,
         message: "Invalid email or password.",
@@ -187,6 +193,7 @@ export const loginAdmin = async (req, res) => {
     ======================================================== */
 
     if (!admin.isActive) {
+      recordLoginFailure(req, admin, "account_inactive");
       return res.status(403).json({
         success: false,
         message: "Your account is inactive. Please contact the administrator.",
@@ -200,6 +207,7 @@ export const loginAdmin = async (req, res) => {
     const isMatch = await bcrypt.compare(password, admin.password);
 
     if (!isMatch) {
+      recordLoginFailure(req, admin, "invalid_password");
       return res.status(401).json({
         success: false,
         message: "Invalid email or password.",
@@ -213,9 +221,12 @@ export const loginAdmin = async (req, res) => {
     ======================================================== */
 
     if (admin.role === "Sub Admin") {
+      const auditSid = await startAuditSession(req, admin, "password");
+
       const token = jwt.sign(
         {
           id: admin._id,
+          ...(auditSid ? { sid: auditSid } : {}),
         },
         process.env.JWT_SECRET,
         {
@@ -418,6 +429,7 @@ export const changePassword = async (req, res) => {
     const isMatch = await bcrypt.compare(currentPassword, admin.password);
 
     if (!isMatch) {
+      recordPasswordEvent(req, admin, "changed_by_user", "failed");
       return res.status(400).json({
         success: false,
         message: "Current password is incorrect.",
@@ -466,6 +478,8 @@ export const changePassword = async (req, res) => {
     admin.loginLockedUntil = null;
 
     await admin.save();
+
+    recordPasswordEvent(req, admin, "changed_by_user", "success");
 
     return res.status(200).json({
       success: true,
@@ -642,6 +656,8 @@ export const forgotPassword = async (req, res) => {
     );
 
     await admin.save();
+
+    recordPasswordEvent(req, admin, "reset_requested", "info");
 
     /* ========================================================
        SEND EMAIL
@@ -956,6 +972,8 @@ export const resetPassword = async (req, res) => {
 
       const remainingAttempts = MAX_OTP_ATTEMPTS - admin.otpAttempts;
 
+      recordPasswordEvent(req, admin, "reset_via_forgot_password", "failed");
+
       return res.status(400).json({
         success: false,
         message: `Invalid OTP. ${remainingAttempts} attempt(s) remaining.`,
@@ -994,6 +1012,8 @@ export const resetPassword = async (req, res) => {
     admin.lastPasswordChange = new Date();
 
     await admin.save();
+
+    recordPasswordEvent(req, admin, "reset_via_forgot_password", "success");
 
     return res.status(200).json({
       success: true,
@@ -1129,6 +1149,8 @@ export const verifyLoginOTP = async (req, res) => {
 
       const remainingAttempts = MAX_OTP_ATTEMPTS - admin.loginOtpAttempts;
 
+      recordLoginFailure(req, admin, "invalid_otp");
+
       return res.status(400).json({
         success: false,
         message: `Invalid OTP. ${remainingAttempts} attempt(s) remaining.`,
@@ -1144,9 +1166,12 @@ export const verifyLoginOTP = async (req, res) => {
        GENERATE JWT
     ======================================================== */
 
+    const auditSid = await startAuditSession(req, admin, "password+otp");
+
     const token = jwt.sign(
       {
         id: admin._id,
+        ...(auditSid ? { sid: auditSid } : {}),
       },
       process.env.JWT_SECRET,
       {

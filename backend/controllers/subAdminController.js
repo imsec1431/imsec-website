@@ -4,6 +4,11 @@ import mongoose from "mongoose";
 import Admin from "../models/Admin.js";
 import Department from "../models/Department.js";
 import permissionConfig from "../config/permissionConfig.js";
+import {
+  recordPasswordEvent,
+  recordSecurityEvent,
+  forceEndSessions,
+} from "../audit/auditContext.js";
 
 /* =========================================================
    ADMIN AUTHORIZATION
@@ -538,6 +543,8 @@ export const resetSubAdminPassword = async (req, res) => {
 
     await subAdmin.save();
 
+    recordPasswordEvent(req, subAdmin, "reset_by_admin", "success", req.admin?.role || "Admin");
+
     return res.json({
       success: true,
       message: "Sub Admin password reset successfully.",
@@ -589,6 +596,13 @@ export const toggleSubAdminStatus = async (req, res) => {
     subAdmin.isActive = !subAdmin.isActive;
 
     await subAdmin.save();
+
+    recordSecurityEvent(
+      subAdmin,
+      subAdmin.isActive ? "account_activated" : "account_deactivated",
+      `by ${req.admin?.role || "Admin"}`,
+    );
+    if (!subAdmin.isActive) forceEndSessions(subAdmin._id, "account_deactivated");
 
     return res.json({
       success: true,
@@ -643,6 +657,9 @@ export const deleteSubAdmin = async (req, res) => {
         message: "Sub Admin not found.",
       });
     }
+
+    recordSecurityEvent(subAdmin, "account_deleted", `by ${req.admin?.role || "Admin"}`);
+    forceEndSessions(subAdmin._id, "account_deleted");
 
     return res.json({
       success: true,

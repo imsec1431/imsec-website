@@ -693,6 +693,13 @@ const routePermissions = [
     module: "dashboard",
   },
   {
+    /* Super Admin only: no Sub Admin ever holds this module. The
+       page and every /api/audit/admin call also check the role. */
+    pattern: /^\/sub-admin-activity$/,
+    type: "global",
+    module: "sub-admin-audit",
+  },
+  {
     pattern: /^\/iqac\/nba$/,
     type: "global",
     module: "iqac",
