@@ -218,6 +218,47 @@ const NavigationBar = () => {
   // NAV CLICK
   // =========================================================
 
+  // Mobile drawer: close on a tap outside it (or Escape key).
+  useEffect(() => {
+    if (!mainNavExpanded) return undefined;
+
+    const handleOutside = (event) => {
+      const drawer = document.getElementById("basic-navbar-nav");
+      const target = event.target;
+      if (
+        !(target instanceof Element) ||
+        drawer?.contains(target) ||
+        target.closest(".navbar-toggler")
+      ) {
+        return;
+      }
+      setMainNavExpanded(false);
+      setActiveDropdown(null);
+
+      // The tap only closes the menu: do not also open a link behind it.
+      const swallowClick = (clickEvent) => {
+        clickEvent.preventDefault();
+        clickEvent.stopPropagation();
+      };
+      document.addEventListener("click", swallowClick, { capture: true, once: true });
+      setTimeout(() => document.removeEventListener("click", swallowClick, { capture: true }), 500);
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setMainNavExpanded(false);
+        setActiveDropdown(null);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [mainNavExpanded]);
+
   const handleNavClick = () => {
     // Close both desktop/mobile navigation states.
     setExpanded(false);
