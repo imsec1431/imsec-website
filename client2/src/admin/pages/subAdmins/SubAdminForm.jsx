@@ -17,6 +17,7 @@ import {
   updateSubAdmin,
   resetSubAdminPassword,
 } from "../../services/subAdminService";
+import { useAuth } from "../../context/AuthContext";
 
 import "./SubAdminForm.css";
 
@@ -30,6 +31,13 @@ const SubAdminForm = () => {
 
   const isEditMode = Boolean(id);
 
+  /*
+   * Only a main Admin can choose the role. A limited Admin
+   * can create Sub Admins only.
+   */
+  const { admin: currentAdmin } = useAuth() || {};
+  const canChooseRole = currentAdmin?.role !== "Sub Admin";
+
   /* =======================================================
      FORM STATE
   ======================================================= */
@@ -38,6 +46,7 @@ const SubAdminForm = () => {
     name: "",
     email: "",
     password: "",
+    accountType: "sub-admin",
     isActive: true,
   });
 
@@ -91,6 +100,7 @@ const SubAdminForm = () => {
         name: data.name || "",
         email: data.email || "",
         password: "",
+        accountType: data.accountType === "admin" ? "admin" : "sub-admin",
         isActive: data.isActive !== false,
       });
     } catch (err) {
@@ -169,9 +179,14 @@ const SubAdminForm = () => {
           name,
           email,
           isActive: formData.isActive,
+          ...(canChooseRole ? { accountType: formData.accountType } : {}),
         });
 
-        setSuccess("Sub Admin updated successfully.");
+        setSuccess(
+          formData.accountType === "admin"
+            ? "Admin updated successfully."
+            : "Sub Admin updated successfully.",
+        );
 
         /*
          * Password is not updated here.
@@ -188,14 +203,20 @@ const SubAdminForm = () => {
           email,
           password,
           isActive: formData.isActive,
+          accountType: canChooseRole ? formData.accountType : "sub-admin",
         });
 
-        setSuccess("Sub Admin created successfully.");
+        setSuccess(
+          canChooseRole && formData.accountType === "admin"
+            ? "Admin created successfully."
+            : "Sub Admin created successfully.",
+        );
 
         setFormData({
           name: "",
           email: "",
           password: "",
+          accountType: "sub-admin",
           isActive: true,
         });
       }
@@ -400,6 +421,33 @@ const SubAdminForm = () => {
                 autoComplete="email"
               />
             </div>
+
+            {/* ROLE */}
+
+            {canChooseRole && (
+              <div className="subadmin-form-group">
+                <label htmlFor="accountType">
+                  Role
+                  <span>*</span>
+                </label>
+
+                <select
+                  id="accountType"
+                  name="accountType"
+                  value={formData.accountType}
+                  onChange={handleChange}
+                >
+                  <option value="sub-admin">Sub Admin</option>
+                  <option value="admin">Admin</option>
+                </select>
+
+                <small>
+                  {formData.accountType === "admin"
+                    ? "Admin gets only the permissions you assign, and can also create and manage its own Sub Admins."
+                    : "Sub Admin gets only the permissions you assign."}
+                </small>
+              </div>
+            )}
 
             {/* PASSWORD - CREATE ONLY */}
 

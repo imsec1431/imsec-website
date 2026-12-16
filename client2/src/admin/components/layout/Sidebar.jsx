@@ -410,7 +410,7 @@ const Sidebar = () => {
       name: "Sub Admins",
       icon: <FaUserShield />,
       path: "/imsec-control-center/sub-admins",
-      superAdminOnly: true,
+      managesSubAdmins: true,
     },
 
     /* =======================================================
@@ -510,6 +510,15 @@ const Sidebar = () => {
 
     if (menu.strictSuperAdmin) {
       return admin?.role === "Super Admin";
+    }
+
+    /*
+     * Sub Admin management: main Admins and limited Admins
+     * (Sub Admin role with accountType "admin").
+     */
+
+    if (menu.managesSubAdmins) {
+      return admin?.role !== "Sub Admin" || admin?.accountType === "admin";
     }
 
     /*

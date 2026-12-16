@@ -17,7 +17,9 @@ import { protect } from "../middleware/authMiddleware.js";
 const router = express.Router();
 
 const requireMainAdmin = (req, res, next) => {
-  if (req.admin?.role === "Sub Admin") {
+  // Limited Admins (Sub Admin role + accountType "admin") may manage
+  // their own Sub Admins; the controller limits what they can see/grant.
+  if (req.admin?.role === "Sub Admin" && req.admin?.accountType !== "admin") {
     return res.status(403).json({
       success: false,
       message: "Only an Admin can manage Sub Admin accounts.",

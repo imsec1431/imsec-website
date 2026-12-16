@@ -273,8 +273,12 @@ const SubAdminList = () => {
 
                       {/* ROLE */}
                       <td>
-                        <span className="badge bg-secondary">
-                          {admin?.role || "Sub Admin"}
+                        <span
+                          className={`badge ${
+                            admin?.accountType === "admin" ? "bg-primary" : "bg-secondary"
+                          }`}
+                        >
+                          {admin?.accountType === "admin" ? "Admin" : "Sub Admin"}
                         </span>
                       </td>
 

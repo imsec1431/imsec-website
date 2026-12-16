@@ -462,6 +462,14 @@ const ProtectedRoute = () => {
     relativePath === "/sub-admins" ||
     relativePath.startsWith("/sub-admins/")
   ) {
+    /*
+     * A limited Admin (accountType "admin") manages its own
+     * Sub Admins. The server limits what it can see and grant.
+     */
+    if (admin.accountType === "admin") {
+      return <Outlet />;
+    }
+
     return <AccessDeniedRedirect currentPath={currentPath} />;
   }
 

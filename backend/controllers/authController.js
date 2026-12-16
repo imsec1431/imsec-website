@@ -263,6 +263,7 @@ export const loginAdmin = async (req, res) => {
           name: admin.name,
           email: admin.email,
           role: admin.role,
+          accountType: admin.accountType || "sub-admin",
           department: admin.department,
 
           permissions: admin.permissions || {
@@ -537,6 +538,7 @@ export const getCurrentAdmin = async (req, res) => {
         name: admin.name,
         email: admin.email,
         role: admin.role,
+        accountType: admin.accountType || "sub-admin",
         department: admin.department,
         isActive: admin.isActive,
 
@@ -1208,6 +1210,7 @@ export const verifyLoginOTP = async (req, res) => {
         name: admin.name,
         email: admin.email,
         role: admin.role,
+        accountType: admin.accountType || "sub-admin",
         department: admin.department,
 
         permissions: admin.permissions || {

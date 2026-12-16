@@ -23,10 +23,85 @@ const isAdminUser = (req) => {
 
   /*
    * Any normal Admin role can manage Sub Admins.
-   * Sub Admin itself cannot manage Sub Admins.
+   * A limited Admin (role "Sub Admin", accountType "admin") can
+   * manage only the Sub Admins it created.
+   * A normal Sub Admin cannot manage Sub Admins.
    */
-  return admin.role !== "Sub Admin";
+  return admin.role !== "Sub Admin" || admin.accountType === "admin";
 };
+
+/* Limited Admin = Sub Admin role with accountType "admin". */
+const isLimitedManager = (req) => {
+  const admin = req.admin || req.user;
+  return admin?.role === "Sub Admin" && admin?.accountType === "admin";
+};
+
+/* Which Sub Admin records the caller may see / change. */
+const managedFilter = (req) => {
+  if (!isLimitedManager(req)) return { role: "Sub Admin" };
+  return {
+    role: "Sub Admin",
+    accountType: { $ne: "admin" },
+    createdBy: (req.admin || req.user)._id,
+  };
+};
+
+const ACCOUNT_TYPES = ["sub-admin", "admin"];
+
+/* ---------------------------------------------------------
+   A limited Admin can grant only what it has itself.
+--------------------------------------------------------- */
+
+const isOn = (item) => item?.enabled === true;
+
+const clipModules = (modules = [], own = []) =>
+  modules.map((module) => {
+    const mine = own.find((item) => item?.key === module.key);
+    return {
+      ...module,
+      enabled: module.enabled && isOn(mine),
+      subModules: (module.subModules || []).map((sub) => ({
+        ...sub,
+        enabled:
+          sub.enabled &&
+          isOn(mine) &&
+          isOn((mine.subModules || []).find((item) => item?.key === sub.key)),
+      })),
+    };
+  });
+
+const clipPermissions = (built, manager) => {
+  const own = manager?.permissions || {};
+  return {
+    modules: clipModules(built.modules, own.modules || []),
+    departments: built.departments.map((department) => {
+      const mine = (own.departments || []).find(
+        (item) => String(item?.departmentId) === String(department.departmentId),
+      );
+      return {
+        ...department,
+        enabled: department.enabled && isOn(mine),
+        modules: clipModules(department.modules, isOn(mine) ? mine.modules || [] : []),
+      };
+    }),
+  };
+};
+
+/* Permission config limited to what the manager itself has. */
+const filterConfigModules = (configModules = [], own = []) =>
+  configModules
+    .filter((module) => isOn(own.find((item) => item?.key === module.key)))
+    .map((module) => {
+      const mine = own.find((item) => item?.key === module.key);
+      return {
+        ...module,
+        subModules: Array.isArray(module.subModules)
+          ? module.subModules.filter((sub) =>
+              isOn((mine.subModules || []).find((item) => item?.key === sub.key)),
+            )
+          : module.subModules,
+      };
+    });
 
 /* =========================================================
    GLOBAL PERMISSIONS
@@ -149,6 +224,12 @@ export const createSubAdmin = async (req, res) => {
 
     const { name, email, password, isActive = true } = req.body;
 
+    // Only a main Admin can create a limited Admin.
+    const accountType =
+      !isLimitedManager(req) && ACCOUNT_TYPES.includes(req.body.accountType)
+        ? req.body.accountType
+        : "sub-admin";
+
     if (!name || !email || !password) {
       return res.status(400).json({
         success: false,
@@ -185,6 +266,8 @@ export const createSubAdmin = async (req, res) => {
 
       role: "Sub Admin",
 
+      accountType,
+
       isActive: isActive !== false,
 
       permissions: {
@@ -203,7 +286,10 @@ export const createSubAdmin = async (req, res) => {
 
     return res.status(201).json({
       success: true,
-      message: "Sub Admin created successfully.",
+      message:
+        accountType === "admin"
+          ? "Admin created successfully."
+          : "Sub Admin created successfully.",
       data: safeAdmin,
     });
   } catch (error) {
@@ -229,9 +315,7 @@ export const getSubAdmins = async (req, res) => {
       });
     }
 
-    const subAdmins = await Admin.find({
-      role: "Sub Admin",
-    })
+    const subAdmins = await Admin.find(managedFilter(req))
       .select("-password -otp -otpExpire -loginOtp -loginOtpExpire")
       .sort({ createdAt: -1 })
       .lean();
@@ -275,7 +359,7 @@ export const getSubAdmin = async (req, res) => {
 
     const subAdmin = await Admin.findOne({
       _id: id,
-      role: "Sub Admin",
+      ...managedFilter(req),
     })
       .select("-password -otp -otpExpire -loginOtp -loginOtpExpire")
       .lean();
@@ -325,7 +409,7 @@ export const updateSubAdmin = async (req, res) => {
 
     const subAdmin = await Admin.findOne({
       _id: id,
-      role: "Sub Admin",
+      ...managedFilter(req),
     });
 
     if (!subAdmin) {
@@ -368,6 +452,13 @@ export const updateSubAdmin = async (req, res) => {
 
     if (isActive !== undefined) {
       subAdmin.isActive = isActive === true;
+    }
+
+    if (
+      !isLimitedManager(req) &&
+      ACCOUNT_TYPES.includes(req.body.accountType)
+    ) {
+      subAdmin.accountType = req.body.accountType;
     }
 
     await subAdmin.save();
@@ -415,7 +506,7 @@ export const updateSubAdminPermissions = async (req, res) => {
 
     const subAdmin = await Admin.findOne({
       _id: id,
-      role: "Sub Admin",
+      ...managedFilter(req),
     });
 
     if (!subAdmin) {
@@ -427,11 +518,15 @@ export const updateSubAdminPermissions = async (req, res) => {
 
     const { modules = [], departments = [] } = req.body;
 
-    subAdmin.permissions = {
+    const built = {
       modules: buildGlobalPermissions(modules),
 
       departments: await buildDepartmentPermissions(departments),
     };
+
+    subAdmin.permissions = isLimitedManager(req)
+      ? clipPermissions(built, req.admin || req.user)
+      : built;
 
     await subAdmin.save();
 
@@ -500,7 +595,7 @@ export const resetSubAdminPassword = async (req, res) => {
 
     const subAdmin = await Admin.findOne({
       _id: id,
-      role: "Sub Admin",
+      ...managedFilter(req),
     });
 
     if (!subAdmin) {
@@ -583,7 +678,7 @@ export const toggleSubAdminStatus = async (req, res) => {
 
     const subAdmin = await Admin.findOne({
       _id: id,
-      role: "Sub Admin",
+      ...managedFilter(req),
     });
 
     if (!subAdmin) {
@@ -648,7 +743,7 @@ export const deleteSubAdmin = async (req, res) => {
 
     const subAdmin = await Admin.findOneAndDelete({
       _id: id,
-      role: "Sub Admin",
+      ...managedFilter(req),
     });
 
     if (!subAdmin) {
@@ -692,6 +787,31 @@ export const getPermissionConfig = async (req, res) => {
       .select("_id name slug")
       .sort({ name: 1 })
       .lean();
+
+    if (isLimitedManager(req)) {
+      const own = (req.admin || req.user).permissions || {};
+
+      return res.json({
+        success: true,
+        data: {
+          modules: filterConfigModules(permissionConfig.modules, own.modules || []),
+          departments: departments
+            .map((department) => {
+              const mine = (own.departments || []).find(
+                (item) => String(item?.departmentId) === String(department._id),
+              );
+              if (!isOn(mine)) return null;
+              return {
+                _id: department._id,
+                name: department.name,
+                slug: department.slug,
+                modules: filterConfigModules(permissionConfig.departments, mine.modules || []),
+              };
+            })
+            .filter(Boolean),
+        },
+      });
+    }
 
     return res.json({
       success: true,

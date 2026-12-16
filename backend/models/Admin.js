@@ -169,6 +169,21 @@ const adminSchema = new mongoose.Schema(
     },
 
     /* =====================================================
+       ACCOUNT TYPE (only for role "Sub Admin")
+
+       "admin"     = limited Admin: same module/department
+                     restrictions as a Sub Admin, and can also
+                     create and manage its own Sub Admins.
+       "sub-admin" = normal Sub Admin.
+    ===================================================== */
+
+    accountType: {
+      type: String,
+      enum: ["sub-admin", "admin"],
+      default: "sub-admin",
+    },
+
+    /* =====================================================
        DEPARTMENT
 
        Existing field retained for compatibility.
