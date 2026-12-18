@@ -1,0 +1,44 @@
+/* Academics pages: department-style hero, aligned with the 90% content width */
+main.academic-calendar-page,
+main.academic-coordinators-page,
+main.coursesPage,
+main.publicStudentHandbookPage,
+main.convocationPage,
+main.pub-activity-calendar-page,
+main.classroom-lab-page,
+main.circularNoticePage,
+main.academicDevelopmentProgramPage,
+main.publicLearningDevelopmentCentre,
+main.rulesRegulationsPage,
+main.publicTeachingLearningPage {
+  padding-top: 12px;
+}
+
+.csdFacHero.academics-subhero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 26px;
+}
+
+@media (max-width: 768px) {
+  main.academic-calendar-page,
+  main.academic-coordinators-page,
+  main.coursesPage,
+  main.publicStudentHandbookPage,
+  main.convocationPage,
+  main.pub-activity-calendar-page,
+  main.classroom-lab-page,
+  main.circularNoticePage,
+  main.academicDevelopmentProgramPage,
+  main.publicLearningDevelopmentCentre,
+  main.rulesRegulationsPage,
+  main.publicTeachingLearningPage {
+    padding-top: 10px;
+  }
+
+  .csdFacHero.academics-subhero {
+    width: 94%;
+    max-width: 94%;
+    margin: 0 auto 20px;
+  }
+}

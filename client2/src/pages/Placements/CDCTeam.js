@@ -23,6 +23,8 @@ import {
 } from "react-icons/fa";
 import { fetchCDCTeam } from "../../services/cdcTeamService";
 import "./CDCTeam.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./placementHero.css";
 
 const ROLE_PRIORITY = {
   "Sr. Head - CDC": 1,
@@ -213,30 +215,6 @@ function CDCTeam() {
       });
   }, [members]);
 
-  const teamStats = useMemo(() => {
-    let leadership = 0;
-    let linkedin = 0;
-
-    sortedMembers.forEach((m) => {
-      if (
-        ["Sr. Head - CDC", "Head - CDC", "Sr. Manager", "Manager"].includes(
-          m.role
-        )
-      ) {
-        leadership += 1;
-      }
-      if (m.linkedin) {
-        linkedin += 1;
-      }
-    });
-
-    return {
-      total: sortedMembers.length,
-      leadership,
-      linkedin,
-    };
-  }, [sortedMembers]);
-
   const roleOptions = useMemo(() => {
     const counts = {};
     for (const m of sortedMembers) {
@@ -337,77 +315,13 @@ function CDCTeam() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [showModal, selectedMember, handlePrevMember, handleNextMember]);
 
-  const scrollToDirectory = () => {
-    const el = document.getElementById("cdc-team-directory");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="cdc-hero">
-      <div className="cdc-hero-grid">
-        <div className="cdc-hero-content">
-          <span className="cdc-hero-eyebrow">Career &amp; Placements</span>
-          <h1>Corporate Development Cell</h1>
-          <p>
-            Empowering IMSEC students through industry mentorship, career
-            readiness training, internships, corporate collaborations, and
-            campus placements.
-          </p>
-
-          <div className="cdc-hero-actions">
-            <button
-              type="button"
-              className="cdc-hero-btn cdc-hero-btn-primary"
-              onClick={scrollToDirectory}
-            >
-              <FaUsers /> Meet the Team
-            </button>
-            <Link
-              to="/Placements/PlacementsRecords"
-              className="cdc-hero-btn cdc-hero-btn-outline"
-            >
-              Placement Records <FaArrowRight />
-            </Link>
-            <Link
-              to="/Placements/OurRecruiters"
-              className="cdc-hero-btn cdc-hero-btn-outline"
-            >
-              Our Recruiters <FaArrowRight />
-            </Link>
-          </div>
-        </div>
-
-        <aside className="cdc-hero-panel" aria-label="CDC Leadership Snapshot">
-          <div className="cdc-hero-panel-head">
-            <span>CDC Snapshot</span>
-            <span className="cdc-hero-panel-pill">Placement Cell</span>
-          </div>
-
-          <div className="cdc-hero-panel-stats">
-            <div className="cdc-panel-stat">
-              <strong>{teamStats.total}</strong>
-              <span>Team Members</span>
-            </div>
-            <div className="cdc-panel-stat">
-              <strong>{teamStats.leadership}</strong>
-              <span>Leadership</span>
-            </div>
-            <div className="cdc-panel-stat">
-              <strong>{teamStats.linkedin}</strong>
-              <span>LinkedIn</span>
-            </div>
-          </div>
-
-          <p className="cdc-hero-panel-note">
-            Dedicated corporate relations leaders and placement officers
-            coordinating campus recruitment, internships, and career readiness
-            programmes.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="placement-subhero"
+      eyebrow={"CAREER & PLACEMENTS"}
+      title={"Corporate Development Cell"}
+      subtitle={"Industry Mentorship, Career Readiness & Placements"}
+    />
   );
 
   if (loading) {

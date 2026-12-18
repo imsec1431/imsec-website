@@ -23,6 +23,8 @@ import { FaXTwitter } from "react-icons/fa6";
 import { getAcademicDevelopmentPrograms } from "../../services/academicDevelopmentProgramPublicService";
 
 import "./AcademicDevelopmentProgram.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./academicsHero.css";
 
 const featuredProgramImage =
   "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80";
@@ -127,13 +129,6 @@ const AcademicDevelopmentProgram = () => {
     return list;
   }, [programs, statusFilter, searchText, sortBy]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   if (loading) {
     return (
       <main className="academicDevelopmentProgramPage">
@@ -148,87 +143,13 @@ const AcademicDevelopmentProgram = () => {
 
   return (
     <main className="academicDevelopmentProgramPage">
-      {/* ================= HERO (Solid #002147 + 2-Col Snapshot, 90% Width) ================= */}
-      <section className="adp-hero">
-        <div className="adp-hero-grid">
-          <div className="adpHeroContainer">
-            <span className="adpEyebrow">ACADEMICS • FACULTY DEVELOPMENT</span>
-
-            <h1>Academic Development Programs</h1>
-
-            <p className="adp-hero-subtitle">
-              Faculty Growth, Pedagogical Innovation &amp; Leadership Excellence
-            </p>
-
-            <p className="adp-hero-lead">
-              Enhancing teaching quality, interdisciplinary research capability,
-              academic leadership, and industry-aligned innovation among faculty
-              members and academic professionals at IMS Engineering College.
-            </p>
-
-            <div className="adp-hero-actions">
-              <button
-                type="button"
-                className="adp-hero-btn is-primary"
-                onClick={() => scrollToSection("adp-programs-section")}
-              >
-                <span>Explore Programs</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="adp-hero-btn is-secondary"
-                onClick={() => scrollToSection("adp-objectives-section")}
-              >
-                <span>Program Objectives</span>
-              </button>
-              <Link
-                to="/Research/FacultyDevelopmentPrograms"
-                className="adp-hero-btn is-secondary"
-              >
-                <span>FDP Directory</span>
-              </Link>
-              <Link
-                to="/Academics/courses"
-                className="adp-hero-btn is-secondary"
-              >
-                <span>Offered Courses</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="adp-hero-panel"
-            aria-label="Academic Development Programs Overview"
-          >
-            <div className="adp-hero-panel-head">
-              <span>PROGRAM SNAPSHOT</span>
-              <span className="adp-hero-panel-pill">LIVE ARCHIVE</span>
-            </div>
-
-            <div className="adp-hero-panel-stats">
-              <div className="adp-panel-stat">
-                <strong>{counts.All}</strong>
-                <span>Programs</span>
-              </div>
-              <div className="adp-panel-stat">
-                <strong>{counts.Upcoming}</strong>
-                <span>Upcoming</span>
-              </div>
-              <div className="adp-panel-stat">
-                <strong>{counts.Completed}</strong>
-                <span>Completed</span>
-              </div>
-            </div>
-
-            <p className="adp-hero-panel-note">
-              Structured academic workshops, mentoring initiatives, and
-              continuing education sessions promoting pedagogical excellence
-              across IMSEC.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="academics-subhero"
+        eyebrow={"ACADEMICS • FACULTY DEVELOPMENT"}
+        title={"Academic Development Programs"}
+        subtitle={"Faculty Growth, Pedagogical Innovation & Leadership Excellence"}
+      />
 
       <div className="adpContainer">
         {error && (

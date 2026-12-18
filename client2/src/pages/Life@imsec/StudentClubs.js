@@ -3,7 +3,6 @@ import { Button, Col, Modal, Row, Spinner } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import {
   FaArrowRight,
-  FaAward,
   FaCheckCircle,
   FaChevronLeft,
   FaChevronRight,
@@ -24,6 +23,8 @@ import {
 } from "react-icons/fa";
 
 import "./StudentClubs.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./lifeHero.css";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
@@ -107,27 +108,6 @@ const StudentClubs = () => {
   useEffect(() => {
     fetchStudentClubs();
   }, [fetchStudentClubs]);
-
-  const stats = useMemo(() => {
-    const coordinatorNames = new Set();
-    let contactCount = 0;
-
-    clubs.forEach((club) => {
-      const coordName = String(club?.coordinator?.name || "").trim();
-      if (coordName) {
-        coordinatorNames.add(coordName.toLowerCase());
-      }
-      if (String(club?.coordinator?.mobile || "").trim()) {
-        contactCount += 1;
-      }
-    });
-
-    return {
-      total: clubs.length,
-      coordinators: coordinatorNames.size,
-      contacts: contactCount,
-    };
-  }, [clubs]);
 
   const filteredClubs = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
@@ -216,66 +196,13 @@ const StudentClubs = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedClub, handlePrevModal, handleNextModal]);
 
-  const scrollToDirectory = () => {
-    const target = document.getElementById("sc-directory");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="sc-hero">
-      <div className="sc-hero-grid">
-        <div className="sc-hero-content">
-          <span className="sc-hero-eyebrow">Life @ IMSEC</span>
-          <h1>{hero.title}</h1>
-          <p>{hero.subtitle}</p>
-
-          <div className="sc-hero-actions">
-            <button
-              type="button"
-              className="sc-hero-btn sc-hero-btn-primary"
-              onClick={scrollToDirectory}
-            >
-              <FaUsers /> Explore Clubs
-            </button>
-            <Link
-              to="/Life@IMSEC/Events"
-              className="sc-hero-btn sc-hero-btn-outline"
-            >
-              <FaAward /> Campus Events <FaArrowRight />
-            </Link>
-          </div>
-        </div>
-
-        <aside className="sc-hero-panel" aria-label="Student Clubs Snapshot">
-          <div className="sc-hero-panel-head">
-            <span>Campus Snapshot</span>
-            <span className="sc-hero-panel-pill">Student Societies</span>
-          </div>
-
-          <div className="sc-hero-panel-stats">
-            <div className="sc-panel-stat">
-              <strong>{stats.total}</strong>
-              <span>Active Clubs</span>
-            </div>
-            <div className="sc-panel-stat">
-              <strong>{stats.coordinators}</strong>
-              <span>Coordinators</span>
-            </div>
-            <div className="sc-panel-stat">
-              <strong>{stats.contacts}</strong>
-              <span>Direct Contacts</span>
-            </div>
-          </div>
-
-          <p className="sc-hero-panel-note">
-            Browse active student-run societies, connect directly with faculty
-            and student coordinators, and view complete club profiles.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="life-subhero"
+      eyebrow={"LIFE @ IMSEC"}
+      title={hero.title || "Student Clubs"}
+      subtitle={"Technical, Cultural & Social Clubs Led by Students"}
+    />
   );
 
   if (loading) {

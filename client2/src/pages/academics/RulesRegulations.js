@@ -8,9 +8,7 @@ import {
   Row,
   Spinner,
 } from "react-bootstrap";
-import { Link } from "react-router-dom";
 import {
-  FaArrowRight,
   FaBalanceScale,
   FaBook,
   FaCheckCircle,
@@ -29,6 +27,8 @@ import {
 
 import { getRules } from "../../services/ruleService";
 import "./RulesRegulations.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./academicsHero.css";
 
 const DEFAULT_CATEGORIES = [
   "Attendance Rules",
@@ -141,11 +141,6 @@ const RulesRegulations = () => {
     return ["All", ...combined];
   }, [rulesData]);
 
-  const importantCount = useMemo(
-    () => rulesData.filter((rule) => rule.important).length,
-    [rulesData]
-  );
-
   const filteredRules = useMemo(() => {
     const query = search.trim().toLowerCase();
 
@@ -175,13 +170,6 @@ const RulesRegulations = () => {
       });
   }, [rulesData, search, category]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   if (loading) {
     return (
       <main className="rulesRegulationsPage">
@@ -195,87 +183,13 @@ const RulesRegulations = () => {
 
   return (
     <main className="rulesRegulationsPage">
-      {/* ================= Hero (Solid #002147 + 2-Col Policy Snapshot, 90% Width) ================= */}
-      <section className="rules-hero">
-        <div className="rules-hero-grid">
-          <div className="rulesHeroContainer">
-            <span className="rulesEyebrow">
-              ACADEMICS • GOVERNANCE &amp; CONDUCT
-            </span>
-            <h1>Rules &amp; Regulations</h1>
-            <p className="rules-hero-subtitle">
-              Institutional Policies, Code of Conduct &amp; Compliance Standards
-            </p>
-            <p className="rules-hero-lead">
-              Comprehensive institutional policies, academic attendance norms,
-              examination regulations, library discipline, and anti-ragging
-              directives upholding a safe and focused learning ecosystem at IMS
-              Engineering College.
-            </p>
-
-            <div className="rules-hero-actions">
-              <button
-                type="button"
-                className="rules-hero-btn is-primary"
-                onClick={() => scrollToSection("rules-directory-section")}
-              >
-                <span>Regulations Directory</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="rules-hero-btn is-secondary"
-                onClick={() => scrollToSection("rules-guidelines-section")}
-              >
-                <span>Core Guidelines</span>
-              </button>
-              <button
-                type="button"
-                className="rules-hero-btn is-secondary"
-                onClick={() => scrollToSection("rules-faq-section")}
-              >
-                <span>Policy FAQs</span>
-              </button>
-              <Link
-                to="/Academics/AcademicCalendar"
-                className="rules-hero-btn is-secondary"
-              >
-                <span>Academic Calendar</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="rules-hero-panel"
-            aria-label="Rules and Regulations Overview"
-          >
-            <div className="rules-hero-panel-head">
-              <span>POLICY SNAPSHOT</span>
-              <span className="rules-hero-panel-pill">ACTIVE MANDATES</span>
-            </div>
-
-            <div className="rules-hero-panel-stats">
-              <div className="rules-panel-stat">
-                <strong>{rulesData.length}</strong>
-                <span>Policies</span>
-              </div>
-              <div className="rules-panel-stat">
-                <strong>{importantCount}</strong>
-                <span>Important</span>
-              </div>
-              <div className="rules-panel-stat">
-                <strong>{Math.max(categories.length - 1, 0)}</strong>
-                <span>Categories</span>
-              </div>
-            </div>
-
-            <p className="rules-hero-panel-note">
-              Filter by category or search keywords below to review institutional
-              rules, preview official circulars inline, or download PDFs.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="academics-subhero"
+        eyebrow={"ACADEMICS • GOVERNANCE & CONDUCT"}
+        title={"Rules & Regulations"}
+        subtitle={"Institutional Policies, Code of Conduct & Compliance Standards"}
+      />
 
       <div className="rulesContainer">
         {/* ================= Error Banner ================= */}

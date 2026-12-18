@@ -23,6 +23,8 @@ import {
 } from "react-icons/fa";
 import nbaService from "../../services/nbaService";
 import "./nba.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./iqacHero.css";
 
 const NBA_PILLARS = [
   {
@@ -138,12 +140,6 @@ const NBA = () => {
     return list;
   }, [records, search, sortBy]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   if (loading) {
     return (
@@ -159,79 +155,13 @@ const NBA = () => {
 
   return (
     <main className="nba-public-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="nba-public-hero">
-        <div className="nba-hero-grid">
-          <div className="nba-hero-content">
-            <span className="nba-hero-tag">
-              INTERNAL QUALITY ASSURANCE CELL
-            </span>
-            <h1>{data.hero.title || "NBA"}</h1>
-            <p className="nba-hero-subtitle">
-              {data.hero.subtitle || "National Board of Accreditation"}
-            </p>
-            <p className="nba-hero-lead">
-              Outcome-Based Education (OBE) benchmarking, programmatic CO-PO-PSO
-              attainment records, and Self-Assessment Report (SAR) disclosures
-              for engineering programs at IMS Engineering College.
-            </p>
-
-            <div className="nba-hero-actions">
-              <button
-                type="button"
-                className="nba-hero-btn is-primary"
-                onClick={() => scrollToSection("nba-documents")}
-              >
-                <span>NBA Documents</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="nba-hero-btn is-secondary"
-                onClick={() => scrollToSection("nba-pillars")}
-              >
-                <span>Quality Criteria</span>
-              </button>
-              <Link to="/iqac/iqac" className="nba-hero-btn is-secondary">
-                <span>IQAC Cell</span>
-              </Link>
-              <Link to="/iqac/naac" className="nba-hero-btn is-secondary">
-                <span>NAAC</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside className="nba-hero-panel" aria-label="NBA Snapshot">
-            <div className="nba-hero-panel-head">
-              <span>NBA SNAPSHOT</span>
-              <span className="nba-hero-panel-pill">
-                {records.length > 0 ? "DISCLOSURES LIVE" : "OBE FRAMEWORK"}
-              </span>
-            </div>
-
-            <div className="nba-hero-panel-stats">
-              <div className="nba-panel-stat">
-                <strong>{NBA_PILLARS.length}</strong>
-                <span>Criteria</span>
-              </div>
-              <div className="nba-panel-stat">
-                <strong>{records.length}</strong>
-                <span>{records.length === 1 ? "Document" : "Documents"}</span>
-              </div>
-              <div className="nba-panel-stat">
-                <strong>OBE</strong>
-                <span>SAR Aligned</span>
-              </div>
-            </div>
-
-            <p className="nba-hero-panel-note">
-              Systematic quality evaluation across Vision &amp; PEOs, curriculum
-              design, outcome attainment, student performance, faculty research,
-              and laboratory infrastructure.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="iqac-subhero"
+        eyebrow={"INTERNAL QUALITY ASSURANCE CELL"}
+        title={data.hero.title || "NBA"}
+        subtitle={data.hero.subtitle || "National Board of Accreditation"}
+      />
 
       {/* ================= Main Content Area (90% Width) ================= */}
       <div className="nba-content">

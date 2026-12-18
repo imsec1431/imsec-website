@@ -25,6 +25,8 @@ import {
 
 import { getMOUs } from "../../services/mouService";
 import "./MOUs.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./coeHero.css";
 
 const safeHref = (url) => {
   if (!url || typeof url !== "string") {
@@ -211,107 +213,13 @@ const MOUs = () => {
     setSortBy("order");
   };
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="mou-hero">
-      <div className="mou-hero-grid">
-        <div className="mou-hero-content">
-          <span className="mou-hero-eyebrow">Centre of Excellence</span>
-          <h1>
-            Memorandums of <span>Understanding</span>
-          </h1>
-          <p>
-            Strategic academic and industry partnerships enabling joint
-            research, skill certification, faculty exchange, internships, and
-            career readiness at IMS Engineering College.
-          </p>
-
-          <div className="mou-hero-meta">
-            <span>
-              <FaHandshake />
-              <strong>{mous.length}</strong> Active MOU
-              {mous.length === 1 ? "" : "s"}
-            </span>
-            <span>
-              <FaBuilding /> Industry &amp; Academic Partners
-            </span>
-            <span>
-              <FaFilePdf /> Verified Agreements
-            </span>
-          </div>
-
-          <div className="mou-hero-actions">
-            <button
-              type="button"
-              className="mou-hero-btn is-primary"
-              onClick={() => scrollToSection("mou-directory")}
-            >
-              Browse Agreements <FaArrowRight />
-            </button>
-            {galleryItems.length > 0 && (
-              <button
-                type="button"
-                className="mou-hero-btn is-secondary"
-                onClick={() => scrollToSection("mou-gallery")}
-              >
-                <FaImages /> Signing Moments
-              </button>
-            )}
-            <Link
-              to="/coe/industry-academics-collaboration"
-              className="mou-hero-btn is-secondary"
-            >
-              <FaBuilding /> Industry Collaboration
-            </Link>
-          </div>
-        </div>
-
-        <aside className="mou-hero-panel">
-          <div className="mou-hero-panel-head">
-            <div className="mou-hero-panel-icon">
-              <FaHandshake />
-            </div>
-            <div>
-              <span>STRATEGIC ALLIANCES</span>
-              <h3>MoU Network Snapshot</h3>
-            </div>
-          </div>
-
-          <div className="mou-hero-stats-grid">
-            <div className="mou-hero-stat">
-              <strong>{counts.all}</strong>
-              <span>Active MoUs</span>
-            </div>
-            <div className="mou-hero-stat">
-              <strong>{counts.websites}</strong>
-              <span>Partner Sites</span>
-            </div>
-            <div className="mou-hero-stat">
-              <strong>{counts.pdfs}</strong>
-              <span>Signed PDFs</span>
-            </div>
-          </div>
-
-          <ul className="mou-hero-panel-list">
-            <li>
-              <FaCheckCircle /> Technical Training &amp; Joint CoE Labs
-            </li>
-            <li>
-              <FaCheckCircle /> Student Internships &amp; Live Projects
-            </li>
-            <li>
-              <FaCheckCircle /> Research, FDPs &amp; Certification Pathways
-            </li>
-          </ul>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="coe-subhero"
+      eyebrow={"CENTRE OF EXCELLENCE"}
+      title={"Memorandums of Understanding"}
+      subtitle={"Academic & Industry Partnerships"}
+    />
   );
 
   if (loading) {

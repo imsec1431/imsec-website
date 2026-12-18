@@ -6,14 +6,14 @@ import facultyHeroBanner from "./faculty-hero-banner.jpg";
 import "../CSS/Faculty.css";
 
 // Same hero design on every department tab: eyebrow per tab, department name + since-line per department.
-export default function DepartmentSubHero({ eyebrow, title, subtitle }) {
+export default function DepartmentSubHero({ eyebrow, title, subtitle, className = "" }) {
   const info = getDepartmentInfo(useLocation().pathname);
   if (info) {
     title = info.title;
     subtitle = info.since;
   }
   return (
-    <section className="csdFacHero">
+    <section className={`csdFacHero ${className}`.trim()}>
       <div className="csdFacHeroMedia">
         <img
           src={facultyHeroBanner}

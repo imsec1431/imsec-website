@@ -17,6 +17,8 @@ import {
 
 import { getCafeteria } from "../../services/cafeteriaService";
 import "./Cafeteria.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./lifeHero.css";
 
 const DEFAULT_DATA = {
   hero: {
@@ -157,73 +159,13 @@ const Cafeteria = () => {
     loadCafeteria();
   }, [loadCafeteria]);
 
-  const scrollToSection = (sectionId) => {
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="caf-hero">
-      <div className="caf-hero-grid">
-        <div className="caf-hero-content">
-          <span className="caf-hero-eyebrow">Life @ IMSEC</span>
-          <h1>{data.hero?.title || DEFAULT_DATA.hero.title}</h1>
-          <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
-
-          <div className="caf-hero-actions">
-            <button
-              type="button"
-              className="caf-hero-btn caf-hero-btn-primary"
-              onClick={() => scrollToSection("caf-amenities")}
-            >
-              <FaUtensils /> Dining Highlights
-            </button>
-            <button
-              type="button"
-              className="caf-hero-btn caf-hero-btn-outline"
-              onClick={() => scrollToSection("caf-standards")}
-            >
-              <FaShieldAlt /> Hygiene Standards
-            </button>
-            <Link
-              to="/Life@IMSEC/HostelMess"
-              className="caf-hero-btn caf-hero-btn-outline"
-            >
-              Hostel &amp; Mess <FaArrowRight />
-            </Link>
-          </div>
-        </div>
-
-        <aside className="caf-hero-panel" aria-label="Cafeteria Snapshot">
-          <div className="caf-hero-panel-head">
-            <span>Dining Snapshot</span>
-            <span className="caf-hero-panel-pill">Campus Hub</span>
-          </div>
-
-          <div className="caf-hero-panel-stats">
-            <div className="caf-panel-stat">
-              <strong>{CAFETERIA_AMENITIES.length}</strong>
-              <span>Key Amenities</span>
-            </div>
-            <div className="caf-panel-stat">
-              <strong>{HYGIENE_STANDARDS.length}</strong>
-              <span>Quality Checks</span>
-            </div>
-            <div className="caf-panel-stat">
-              <strong>Daily</strong>
-              <span>Academic Hours</span>
-            </div>
-          </div>
-
-          <p className="caf-hero-panel-note">
-            Freshly cooked meals, energizing beverages, purified drinking water,
-            and bright campus seating throughout daily academic hours.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="life-subhero"
+      eyebrow={"LIFE @ IMSEC"}
+      title={data.hero?.title || DEFAULT_DATA.hero.title}
+      subtitle={"Hygienic, Affordable & Delicious Campus Dining"}
+    />
   );
 
   if (loading) {

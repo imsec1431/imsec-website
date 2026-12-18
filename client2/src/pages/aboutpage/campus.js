@@ -18,6 +18,7 @@ import { FaExpandAlt, FaTimes, FaCompass } from "react-icons/fa";
 
 import { getCampus } from "../../services/campusService";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./campus.css";
 
 const Campus = () => {
@@ -103,104 +104,13 @@ const Campus = () => {
     }
   };
 
-  const scrollToSection = (sectionId) => {
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const galleryCount = campus?.gallery?.length || 0;
-  const facilitiesCount = campus?.facilities?.length || 0;
-  const studentLifeCount = campus?.studentLife?.length || 0;
-
   const HeroSection = () => (
-    <section
-      className="campus-hero-section"
-      aria-labelledby="campus-hero-title"
-    >
-      <div className="campus-hero-grid">
-        <div className="campus-hero-content">
-          <span className="campus-hero-eyebrow">About IMSEC • Life @ IMSEC</span>
-          <h1 id="campus-hero-title">Campus &amp; Infrastructure</h1>
-          <p>
-            Discover a vibrant, technology-enabled campus designed to inspire
-            learning, interdisciplinary research, innovation, and an enriching
-            student experience at IMS Engineering College, Ghaziabad.
-          </p>
-
-          {!loading && !error && campus && (
-            <div className="campus-hero-actions">
-              <button
-                type="button"
-                className="campus-hero-btn is-primary"
-                onClick={() => scrollToSection("campus-overview")}
-              >
-                <span>Campus Overview</span>
-                <FaArrowRight aria-hidden="true" />
-              </button>
-
-              {galleryCount > 0 && (
-                <button
-                  type="button"
-                  className="campus-hero-btn is-secondary"
-                  onClick={() => scrollToSection("campus-gallery")}
-                >
-                  Gallery
-                </button>
-              )}
-
-              {facilitiesCount > 0 && (
-                <button
-                  type="button"
-                  className="campus-hero-btn is-secondary"
-                  onClick={() => scrollToSection("campus-facilities")}
-                >
-                  Facilities
-                </button>
-              )}
-
-              <Link
-                to="/about/Location"
-                className="campus-hero-btn is-secondary"
-              >
-                Location &amp; Map
-              </Link>
-            </div>
-          )}
-        </div>
-
-        <aside
-          className="campus-hero-panel"
-          aria-label="Campus Overview Snapshot"
-        >
-          <div className="campus-hero-panel-head">
-            <span>Campus Profile</span>
-            <span className="campus-hero-panel-pill">Life @ IMSEC</span>
-          </div>
-
-          <div className="campus-hero-panel-stats">
-            <div className="campus-hero-stat">
-              <strong>{loading ? "..." : galleryCount}</strong>
-              <span>Gallery</span>
-            </div>
-            <div className="campus-hero-stat">
-              <strong>{loading ? "..." : facilitiesCount}</strong>
-              <span>Facilities</span>
-            </div>
-            <div className="campus-hero-stat">
-              <strong>{loading ? "..." : studentLifeCount}</strong>
-              <span>Activities</span>
-            </div>
-          </div>
-
-          <p className="campus-hero-panel-note">
-            Smart classrooms, modern labs, eco-friendly green spaces, and
-            student facilities supporting holistic development on NH-09.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="campus-subhero"
+      eyebrow="ABOUT IMSEC • LIFE @ IMSEC"
+      title="Campus & Infrastructure"
+      subtitle="Technology-Enabled Campus, Modern Labs & Student Experience at IMSEC"
+    />
   );
 
   /* =====================================================

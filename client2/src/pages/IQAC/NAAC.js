@@ -23,6 +23,8 @@ import {
 } from "react-icons/fa";
 import naacService from "../../services/naacService";
 import "./naac.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./iqacHero.css";
 
 const NAAC_CRITERIA = [
   {
@@ -131,12 +133,6 @@ const NAAC = () => {
     return list;
   }, [records, search, sortBy]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   if (loading) {
     return (
@@ -152,79 +148,13 @@ const NAAC = () => {
 
   return (
     <main className="naac-public-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="naac-public-hero">
-        <div className="naac-hero-grid">
-          <div className="naac-hero-content">
-            <span className="naac-hero-tag">
-              INTERNAL QUALITY ASSURANCE CELL
-            </span>
-            <h1>{hero.title || "NAAC"}</h1>
-            <p className="naac-hero-subtitle">
-              {hero.subtitle || "National Assessment and Accreditation Council"}
-            </p>
-            <p className="naac-hero-lead">
-              Institutional accreditation disclosures, Self-Study Reports (SSR),
-              Peer Team records, and comprehensive quality benchmarking across
-              seven core NAAC parameters at IMS Engineering College.
-            </p>
-
-            <div className="naac-hero-actions">
-              <button
-                type="button"
-                className="naac-hero-btn is-primary"
-                onClick={() => scrollToSection("naac-documents")}
-              >
-                <span>NAAC Documents</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="naac-hero-btn is-secondary"
-                onClick={() => scrollToSection("naac-criteria")}
-              >
-                <span>7 Dimensions</span>
-              </button>
-              <Link to="/iqac/iqac" className="naac-hero-btn is-secondary">
-                <span>IQAC Cell</span>
-              </Link>
-              <Link to="/iqac/aqar" className="naac-hero-btn is-secondary">
-                <span>AQAR</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside className="naac-hero-panel" aria-label="NAAC Snapshot">
-            <div className="naac-hero-panel-head">
-              <span>NAAC SNAPSHOT</span>
-              <span className="naac-hero-panel-pill">
-                {records.length > 0 ? "REPORTS LIVE" : "UGC FRAMEWORK"}
-              </span>
-            </div>
-
-            <div className="naac-hero-panel-stats">
-              <div className="naac-panel-stat">
-                <strong>{NAAC_CRITERIA.length}</strong>
-                <span>Dimensions</span>
-              </div>
-              <div className="naac-panel-stat">
-                <strong>{records.length}</strong>
-                <span>{records.length === 1 ? "Document" : "Documents"}</span>
-              </div>
-              <div className="naac-panel-stat">
-                <strong>SSR</strong>
-                <span>UGC Aligned</span>
-              </div>
-            </div>
-
-            <p className="naac-hero-panel-note">
-              Holistic institutional assessment spanning curricular delivery,
-              teaching excellence, research grants, campus resources, student
-              progression, governance, and sustainability.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="iqac-subhero"
+        eyebrow={"INTERNAL QUALITY ASSURANCE CELL"}
+        title={hero.title || "NAAC"}
+        subtitle={hero.subtitle || "National Assessment and Accreditation Council"}
+      />
 
       {/* ================= Main Content Area (90% Width) ================= */}
       <div className="naac-content">

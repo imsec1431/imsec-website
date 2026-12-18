@@ -25,6 +25,8 @@ import {
 
 import { getAuditorium } from "../../services/auditoriumService";
 import "./Auditorium.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./lifeHero.css";
 
 const DEFAULT_DATA = {
   hero: {
@@ -336,84 +338,14 @@ const Auditorium = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightboxIndex, handlePrevImage, handleNextImage]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => {
-    const firstStat = data.statistics?.[0] || {
-      value: "500+",
-      label: "Seating",
-    };
-    const secondStat = data.statistics?.[1] || {
-      value: "100+",
-      label: "Annual Events",
-    };
-
     return (
-      <section className="auditorium-hero">
-        <div className="auditorium-hero-grid">
-          <div className="auditorium-hero-content">
-            <span className="auditorium-hero-eyebrow">Life @ IMSEC</span>
-            <h1>{data.hero?.title || "Auditorium"}</h1>
-            <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
-
-            <div className="auditorium-hero-actions">
-              <button
-                type="button"
-                className="auditorium-hero-btn auditorium-hero-btn-primary"
-                onClick={() => scrollToSection("auditorium-facilities")}
-              >
-                <FaDesktop /> Explore Facilities
-              </button>
-              <button
-                type="button"
-                className="auditorium-hero-btn auditorium-hero-btn-outline"
-                onClick={() => scrollToSection("auditorium-guidelines")}
-              >
-                <FaShieldAlt /> Venue Guidelines
-              </button>
-              <Link
-                to="/Life@IMSEC/Events"
-                className="auditorium-hero-btn auditorium-hero-btn-outline"
-              >
-                <FaCalendarAlt /> Campus Events <FaArrowRight />
-              </Link>
-            </div>
-          </div>
-
-          <aside className="auditorium-hero-panel" aria-label="Venue Snapshot">
-            <div className="auditorium-hero-panel-head">
-              <span>Venue Snapshot</span>
-              <span className="auditorium-hero-panel-pill">Central Hall</span>
-            </div>
-
-            <div className="auditorium-hero-panel-stats">
-              <div className="auditorium-panel-stat">
-                <strong>{firstStat.value}</strong>
-                <span>{firstStat.label}</span>
-              </div>
-              <div className="auditorium-panel-stat">
-                <strong>{secondStat.value}</strong>
-                <span>{secondStat.label}</span>
-              </div>
-              <div className="auditorium-panel-stat">
-                <strong>{data.facilities.length}</strong>
-                <span>Core Facilities</span>
-              </div>
-            </div>
-
-            <p className="auditorium-hero-panel-note">
-              Acoustically engineered, air-conditioned central auditorium
-              supporting national conferences, keynote talks, convocations, and
-              student cultural fests.
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="life-subhero"
+        eyebrow={"LIFE @ IMSEC"}
+        title={data.hero?.title || "Auditorium"}
+        subtitle={"Modern Venue for Events, Seminars & Ceremonies"}
+      />
     );
   };
 

@@ -28,6 +28,8 @@ import {
 
 import { getHostelMess } from "../../services/hostelMessService";
 import "./HostelMess.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./lifeHero.css";
 
 const DEFAULT_DATA = {
   hero: {
@@ -450,84 +452,17 @@ const HostelMess = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightboxIndex, handlePrevImage, handleNextImage]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const boysHostels = data.boysHostels || [];
   const girlsHostels = data.girlsHostels || [];
 
   const renderHero = () => {
-    const primaryStat = data.statistics?.[0] || {
-      value: "1000+",
-      label: "Capacity",
-    };
-
     return (
-      <section className="hm-hero">
-        <div className="hm-hero-grid">
-          <div className="hm-hero-content">
-            <span className="hm-hero-eyebrow">Life @ IMSEC</span>
-            <h1>{data.hero?.title || "Hostel & Mess"}</h1>
-            <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
-
-            <div className="hm-hero-actions">
-              <button
-                type="button"
-                className="hm-hero-btn hm-hero-btn-primary"
-                onClick={() => scrollToSection("hm-hostels")}
-              >
-                <FaBed /> Hostel Blocks
-              </button>
-              <button
-                type="button"
-                className="hm-hero-btn hm-hero-btn-outline"
-                onClick={() => scrollToSection("hm-mess")}
-              >
-                <FaUtensils /> Mess &amp; Dining
-              </button>
-              <button
-                type="button"
-                className="hm-hero-btn hm-hero-btn-outline"
-                onClick={() => scrollToSection("hm-rules-faq")}
-              >
-                <FaShieldAlt /> Rules &amp; FAQ
-              </button>
-            </div>
-          </div>
-
-          <aside className="hm-hero-panel" aria-label="Residential Snapshot">
-            <div className="hm-hero-panel-head">
-              <span>Residential Snapshot</span>
-              <span className="hm-hero-panel-pill">Campus Living</span>
-            </div>
-
-            <div className="hm-hero-panel-stats">
-              <div className="hm-panel-stat">
-                <strong>{primaryStat.value}</strong>
-                <span>{primaryStat.label}</span>
-              </div>
-              <div className="hm-panel-stat">
-                <strong>{boysHostels.length + girlsHostels.length}</strong>
-                <span>Hostel Blocks</span>
-              </div>
-              <div className="hm-panel-stat">
-                <strong>{data.facilities?.length || 0}</strong>
-                <span>Core Amenities</span>
-              </div>
-            </div>
-
-            <p className="hm-hero-panel-note">
-              Safe, supervised boys and girls hostel blocks with high-speed
-              Wi-Fi, hygienic dining, RO drinking water, and 24×7 campus
-              security.
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="life-subhero"
+        eyebrow={"LIFE @ IMSEC"}
+        title={data.hero?.title || "Hostel & Mess"}
+        subtitle={"On-Campus Accommodation & Nutritious Dining"}
+      />
     );
   };
 

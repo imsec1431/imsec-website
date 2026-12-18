@@ -28,7 +28,9 @@ import {
   FaUser,
   FaUsers,
 } from "react-icons/fa";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./ApplyAdmission.css";
+import "./admissionHero.css";
 
 /* =========================================================
    API
@@ -798,102 +800,12 @@ const ApplyAdmission = () => {
       </Modal>
 
       <main className="apply-admission-page">
-        {/* =================================================
-            HERO / FIRST SECTION (Solid Navy #002147 + Gold Accent)
-        ================================================= */}
-        <section
-          className="apply-admission-hero"
-          aria-labelledby="apply-admission-title"
-        >
-          <div className="apply-hero-grid">
-            <div className="apply-admission-hero-content">
-              <span className="apply-admission-hero-tag">
-                Admissions • Session {formData.session}
-              </span>
-              <h1 id="apply-admission-title">Apply for Admission</h1>
-              <p className="apply-hero-subtitle">
-                Online Application Form — Personal, Academic &amp; Programme Details
-              </p>
-              <p className="apply-hero-lead">
-                Complete your online admission application for IMS Engineering
-                College across personal, family, Class 10th, Class 12th,
-                optional graduation or entrance exam records, and programme
-                preference sections with live field validation.
-              </p>
-
-              <div className="apply-hero-actions">
-                <button
-                  type="button"
-                  className="apply-hero-btn is-primary"
-                  onClick={() => scrollToStep("step-1")}
-                >
-                  <span>Start Application</span>
-                  <FaArrowRight aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className="apply-hero-btn is-secondary"
-                  onClick={() => setShowInfoModal(true)}
-                >
-                  <FaInfoCircle aria-hidden="true" />
-                  <span>Guidelines</span>
-                </button>
-                <Link
-                  to="/Admissions/AdmissionsProcess"
-                  className="apply-hero-btn is-secondary"
-                >
-                  Admission Process
-                </Link>
-                <Link
-                  to="/Admissions/FeeStructure"
-                  className="apply-hero-btn is-secondary"
-                >
-                  Fee Structure
-                </Link>
-              </div>
-            </div>
-
-            <aside
-              className="apply-hero-panel"
-              aria-label="Application form overview"
-            >
-              <div className="apply-hero-panel-header">
-                <span className="apply-hero-panel-kicker">
-                  Live Form Tracker
-                </span>
-                <h2>Application Snapshot</h2>
-              </div>
-
-              <div className="apply-hero-stats">
-                <div className="apply-hero-stat">
-                  <strong>{PROGRAMME_OPTIONS.length}</strong>
-                  <span>Programmes ({PROGRAMME_OPTIONS.join(", ")})</span>
-                </div>
-                <div className="apply-hero-stat">
-                  <strong>{progressStats.steps.length}</strong>
-                  <span>
-                    Form Sections (
-                    {progressStats.steps.filter((s) => s.required).length}{" "}
-                    Required)
-                  </span>
-                </div>
-                <div className="apply-hero-stat">
-                  <strong>{progressStats.percent}%</strong>
-                  <span>
-                    Completed ({progressStats.filledCount}/
-                    {progressStats.totalCount} Fields)
-                  </span>
-                </div>
-              </div>
-
-              <p className="apply-hero-panel-note">
-                Keep your 10-digit mobile number, email address, Class 10th and
-                Class 12th marks ready before submitting to receive your
-                application number.
-              </p>
-            </aside>
-          </div>
-        </section>
+        <DepartmentSubHero
+          className="admission-subhero"
+          eyebrow={`ADMISSIONS • SESSION ${formData.session}`}
+          title="Apply for Admission"
+          subtitle="Online Application Form — Personal, Academic & Programme Details"
+        />
 
         <div className="apply-admission-container">
           {/* =================================================

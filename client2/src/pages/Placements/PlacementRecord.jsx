@@ -32,6 +32,8 @@ import {
   getPublicPlacementStudents,
 } from "../../services/placementService";
 import "./PlacementRecord.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./placementHero.css";
 
 const getStatisticLabel = (type) => {
   switch (type) {
@@ -197,8 +199,6 @@ const PlacementRecord = () => {
       ...keys.map((label) => ({ label, count: map[label] })),
     ];
   }, [sortedStudents]);
-
-  const uniqueCompanyCount = Math.max(companyOptions.length - 1, 0);
 
   const hasActiveFilters =
     Boolean(search.trim()) ||
@@ -446,72 +446,12 @@ const PlacementRecord = () => {
   }, [search, branchFilter, batchFilter, companyFilter]);
 
   const renderHero = () => (
-    <section className="placement-record-header">
-      <div className="placement-hero-grid">
-        <div className="placement-hero-content">
-          <span className="placement-hero-eyebrow">
-            Career &amp; Placements
-          </span>
-          <h1>Placement Records &amp; Statistics</h1>
-          <p>
-            Track campus placement achievements, top recruiter selections, and
-            career milestones of IMSEC graduates across batches.
-          </p>
-
-          <div className="placement-hero-actions">
-            <button
-              type="button"
-              className="placement-hero-btn is-primary"
-              onClick={() => scrollToSection("placement-records-view")}
-            >
-              Browse Student Records <FaArrowRight />
-            </button>
-            <Link
-              to="/Placements/OurRecruiters"
-              className="placement-hero-btn is-secondary"
-            >
-              <FaBuilding /> Our Recruiters
-            </Link>
-            <Link
-              to="/Placements/CDCTeam"
-              className="placement-hero-btn is-secondary"
-            >
-              CDC Team
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="placement-hero-panel"
-          aria-label="Placements Snapshot"
-        >
-          <div className="placement-hero-panel-head">
-            <span>Placement Snapshot</span>
-            <span className="placement-hero-panel-pill">Verified Data</span>
-          </div>
-
-          <div className="placement-hero-panel-stats">
-            <div className="placement-panel-stat">
-              <strong>{sortedStudents.length}</strong>
-              <span>Selections</span>
-            </div>
-            <div className="placement-panel-stat">
-              <strong>{uniqueCompanyCount}</strong>
-              <span>Recruiters</span>
-            </div>
-            <div className="placement-panel-stat">
-              <strong>{Math.max(branchOptions.length - 1, 0)}</strong>
-              <span>Branches</span>
-            </div>
-          </div>
-
-          <p className="placement-hero-panel-note">
-            Comprehensive branch-wise, company-wise, and batch-wise campus
-            selection records maintained by the Corporate Development Cell.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="placement-subhero"
+      eyebrow={"CAREER & PLACEMENTS"}
+      title={"Placement Records & Statistics"}
+      subtitle={"Placement Achievements & Top Recruiter Selections"}
+    />
   );
 
   if (loading) {

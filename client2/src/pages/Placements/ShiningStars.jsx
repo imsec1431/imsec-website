@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import {
   FaArrowRight,
   FaAward,
-  FaBuilding,
   FaChevronLeft,
   FaChevronRight,
   FaDownload,
@@ -17,6 +16,8 @@ import {
 } from "react-icons/fa";
 import { getPublishedShiningStars } from "../../services/shiningStarService";
 import "./ShiningStars.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./placementHero.css";
 
 const ShiningStars = () => {
   const [stars, setStars] = useState([]);
@@ -134,80 +135,13 @@ const ShiningStars = () => {
     };
   }, [selectedIndex, handleNext, handlePrev]);
 
-  const scrollToGallery = () => {
-    const el = document.getElementById("shining-stars-gallery");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="shining-stars-hero">
-      <div className="shining-hero-grid">
-        <div className="shining-stars-heading">
-          <span className="shining-hero-eyebrow">
-            Student Achievements &amp; Hall of Fame
-          </span>
-          <h1>Shining Stars</h1>
-          <p>
-            Celebrating the outstanding placements, corporate offers, and
-            distinguished achievements of IMS Engineering College students.
-          </p>
-
-          <div className="shining-hero-actions">
-            <button
-              type="button"
-              className="shining-hero-btn is-primary"
-              onClick={scrollToGallery}
-            >
-              <FaTrophy /> Explore Achievers
-            </button>
-            <Link
-              to="/Placements/PlacementsRecords"
-              className="shining-hero-btn is-secondary"
-            >
-              Placement Records <FaArrowRight />
-            </Link>
-            <Link
-              to="/Placements/OurRecruiters"
-              className="shining-hero-btn is-secondary"
-            >
-              <FaBuilding /> Our Recruiters
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="shining-hero-panel"
-          aria-label="Shining Stars Snapshot"
-        >
-          <div className="shining-hero-panel-head">
-            <span>Hall of Fame</span>
-            <span className="shining-hero-panel-pill">Achievers</span>
-          </div>
-
-          <div className="shining-hero-panel-stats">
-            <div className="shining-panel-stat">
-              <strong>{stars.length}</strong>
-              <span>Posters</span>
-            </div>
-            <div className="shining-panel-stat">
-              <strong>{Math.max(batchOptions.length - 1, 0)}</strong>
-              <span>Batches</span>
-            </div>
-            <div className="shining-panel-stat">
-              <strong>{batchOptions[1]?.label || "Live"}</strong>
-              <span>Latest Batch</span>
-            </div>
-          </div>
-
-          <p className="shining-hero-panel-note">
-            High-resolution placement recognition posters spotlighting milestone
-            corporate selections and top career breakthroughs at IMSEC.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="placement-subhero"
+      eyebrow={"STUDENT ACHIEVEMENTS & HALL OF FAME"}
+      title={"Shining Stars"}
+      subtitle={"Outstanding Placements & Corporate Offers"}
+    />
   );
 
   if (loading) {

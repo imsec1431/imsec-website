@@ -17,7 +17,25 @@
   background: var(--adm-bg);
   color: #0f172a;
   font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
-  padding: 28px 0 64px;
+  padding: 12px 0 64px;
+}
+
+.csdFacHero.admission-subhero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 26px;
+}
+
+@media (max-width: 768px) {
+  .admissionProcessPage {
+    padding-top: 10px;
+  }
+
+  .csdFacHero.admission-subhero {
+    width: 94%;
+    max-width: 94%;
+    margin: 0 auto 20px;
+  }
 }
 
 .admissionProcessPage a:focus-visible,

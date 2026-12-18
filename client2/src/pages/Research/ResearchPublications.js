@@ -19,6 +19,8 @@ import {
   getPublicResearchPublications,
 } from "../../services/researchPublicationService";
 import "./ResearchPublications.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./researchHero.css";
 
 const defaultContent = {
   heroTitle: "Research Publications",
@@ -225,17 +227,7 @@ const ResearchPublications = () => {
     sortBy,
   ]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
-  const indexingCount = Math.max(
-    content.indexingDatabases?.length || indexingOptions.length - 1,
-    0
-  );
 
   if (loading) {
     return (
@@ -251,97 +243,13 @@ const ResearchPublications = () => {
 
   return (
     <main className="research-publications-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="research-publications-hero">
-        <div className="pub-hero-grid">
-          <div className="research-publications-hero-content">
-            <span className="pub-hero-eyebrow">
-              {content.sectionTag || "RESEARCH EXCELLENCE"}
-            </span>
-            <h1>{content.heroTitle || "Research Publications"}</h1>
-            <p className="pub-hero-subtitle">
-              Peer-Reviewed Journals &amp; Indexed Scholarly Contributions
-            </p>
-            <p className="pub-hero-lead">
-              Peer-reviewed journal articles, indexed research output, and
-              scholarly contributions from IMS Engineering College faculty,
-              research scholars, and students.
-            </p>
-
-            <div className="pub-hero-actions">
-              <button
-                type="button"
-                className="pub-hero-btn is-primary"
-                onClick={() => scrollToSection("pub-directory")}
-              >
-                <span>Publications Directory</span>
-                <FaArrowRight />
-              </button>
-              {content.statistics?.length > 0 && (
-                <button
-                  type="button"
-                  className="pub-hero-btn is-secondary"
-                  onClick={() => scrollToSection("pub-metrics")}
-                >
-                  <span>Impact Metrics</span>
-                </button>
-              )}
-              {content.indexingDatabases?.length > 0 && (
-                <button
-                  type="button"
-                  className="pub-hero-btn is-secondary"
-                  onClick={() => scrollToSection("pub-indexing")}
-                >
-                  <span>Indexing</span>
-                </button>
-              )}
-              <Link
-                to="/Research/ConferencePublications"
-                className="pub-hero-btn is-secondary"
-              >
-                <span>Conferences</span>
-              </Link>
-              <Link
-                to="/Research/ResearchPolicy"
-                className="pub-hero-btn is-secondary"
-              >
-                <span>Research Policy</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="pub-hero-panel"
-            aria-label="Publications Snapshot"
-          >
-            <div className="pub-hero-panel-head">
-              <span>PUBLICATION SNAPSHOT</span>
-              <span className="pub-hero-panel-pill">LIVE ARCHIVE</span>
-            </div>
-
-            <div className="pub-hero-panel-stats">
-              <div className="pub-panel-stat">
-                <strong>{publications.length}</strong>
-                <span>Publications</span>
-              </div>
-              <div className="pub-panel-stat">
-                <strong>{Math.max(departmentOptions.length - 1, 0)}</strong>
-                <span>Departments</span>
-              </div>
-              <div className="pub-panel-stat">
-                <strong>{indexingCount}</strong>
-                <span>Indexings</span>
-              </div>
-            </div>
-
-            <p className="pub-hero-panel-note">
-              Indexed research across Scopus, Web of Science, UGC CARE, and
-              recognized global databases reflecting sustained departmental
-              scholarship at IMSEC.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="research-subhero"
+        eyebrow={content.sectionTag || "RESEARCH EXCELLENCE"}
+        title={content.heroTitle || "Research Publications"}
+        subtitle={"Peer-Reviewed Journals & Indexed Scholarly Contributions"}
+      />
 
       {/* ================= Content Area (90% Width) ================= */}
       <section className="research-publications-content">

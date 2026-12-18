@@ -11,6 +11,7 @@ import {
 
 import { getAboutImsec } from "../../services/aboutImsecService";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./about-imsec.css";
 
 const AboutImsec = () => {
@@ -83,51 +84,12 @@ const AboutImsec = () => {
   if (loading) {
     return (
       <div className="about-imsec-page">
-        <section className="overview-hero" aria-labelledby="about-imsec-title">
-          <div className="overview-hero-grid">
-            <div className="overview-hero-content">
-              <span className="about-hero-eyebrow">
-                About IMSEC • Est. 2002
-              </span>
-              <h1 id="about-imsec-title">About IMSEC</h1>
-              <p>
-                Discover our legacy of engineering excellence, industry
-                partnerships, innovation ecosystem, and modern campus life in
-                Ghaziabad.
-              </p>
-            </div>
-
-            <aside
-              className="overview-hero-panel"
-              aria-label="IMSEC Institutional Snapshot"
-            >
-              <div className="overview-hero-panel-head">
-                <span>Institutional Profile</span>
-                <span className="overview-hero-panel-pill">Est. 2002</span>
-              </div>
-
-              <div className="overview-hero-panel-stats">
-                <div className="overview-hero-stat">
-                  <strong>...</strong>
-                  <span>Highlights</span>
-                </div>
-                <div className="overview-hero-stat">
-                  <strong>...</strong>
-                  <span>Strengths</span>
-                </div>
-                <div className="overview-hero-stat">
-                  <strong>...</strong>
-                  <span>Facilities</span>
-                </div>
-              </div>
-
-              <p className="overview-hero-panel-note">
-                AICTE approved and AKTU affiliated institution committed to
-                outcome-based engineering education on NH-09, Ghaziabad.
-              </p>
-            </aside>
-          </div>
-        </section>
+        <DepartmentSubHero
+          className="about-imsec-subhero"
+          eyebrow="ABOUT IMSEC • EST. 2002"
+          title="About IMSEC"
+          subtitle="Legacy of Engineering Excellence, Innovation & Modern Campus Life"
+        />
 
         <div className="about-imsec-loading">
           <div className="about-imsec-spinner" aria-hidden="true" />
@@ -172,88 +134,12 @@ const AboutImsec = () => {
 
   return (
     <div className="about-imsec-page">
-      {/* =====================================================
-          HERO BANNER
-      ===================================================== */}
-
-      <section className="overview-hero" aria-labelledby="about-imsec-title">
-        <div className="overview-hero-grid">
-          <div className="overview-hero-content">
-            <span className="about-hero-eyebrow">About IMSEC • Est. 2002</span>
-            <h1 id="about-imsec-title">{about.heroTitle || "About IMSEC"}</h1>
-            <p>
-              Nurturing technically competent leaders, innovators, and
-              entrepreneurs since 2002 with quality engineering education, NAAC
-              accreditation, and strong industry collaborations.
-            </p>
-
-            <div className="overview-hero-actions">
-              <button
-                type="button"
-                className="overview-hero-btn is-primary"
-                onClick={() => scrollToSection("about-overview-section")}
-              >
-                <span>Institutional Overview</span>
-                <FaArrowRight aria-hidden="true" />
-              </button>
-
-              {highlights.length > 0 && (
-                <button
-                  type="button"
-                  className="overview-hero-btn is-secondary"
-                  onClick={() => scrollToSection("about-highlights-section")}
-                >
-                  Highlights
-                </button>
-              )}
-
-              <Link
-                to="/about/Campus"
-                className="overview-hero-btn is-secondary"
-              >
-                Explore Campus
-              </Link>
-
-              <Link
-                to="/about/Approvals"
-                className="overview-hero-btn is-secondary"
-              >
-                Approvals
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="overview-hero-panel"
-            aria-label="IMSEC Institutional Snapshot"
-          >
-            <div className="overview-hero-panel-head">
-              <span>Institutional Profile</span>
-              <span className="overview-hero-panel-pill">Est. 2002</span>
-            </div>
-
-            <div className="overview-hero-panel-stats">
-              <div className="overview-hero-stat">
-                <strong>{highlights.length}</strong>
-                <span>Highlights</span>
-              </div>
-              <div className="overview-hero-stat">
-                <strong>{whyChooseItems.length}</strong>
-                <span>Strengths</span>
-              </div>
-              <div className="overview-hero-stat">
-                <strong>{facilities.length}</strong>
-                <span>Facilities</span>
-              </div>
-            </div>
-
-            <p className="overview-hero-panel-note">
-              AICTE approved and AKTU affiliated institution dedicated to
-              outcome-based engineering education on NH-09, Ghaziabad.
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="about-imsec-subhero"
+        eyebrow="ABOUT IMSEC • EST. 2002"
+        title={about.heroTitle || "About IMSEC"}
+        subtitle="Legacy of Engineering Excellence, Innovation & Modern Campus Life"
+      />
 
       {/* =====================================================
           ABOUT IMSEC

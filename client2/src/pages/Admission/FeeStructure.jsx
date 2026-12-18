@@ -17,7 +17,9 @@ import {
 
 import { getPublicFeeStructure } from "../../admin/services/feeStructurePublicService.js";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./FeeStructure.css";
+import "./admissionHero.css";
 
 const FeeStructure = () => {
   const [feeStructure, setFeeStructure] = useState(null);
@@ -174,97 +176,16 @@ const FeeStructure = () => {
 
   return (
     <div className="publicFeePage">
-      {/* =================================================
-          HERO
-      ================================================= */}
-
-      <section className="publicFeeHero" aria-labelledby="fee-hero-title">
-        <div className="publicFeeHeroContainer">
-          <div className="publicFeeHeroContent">
-            <span className="publicFeeEyebrow">
-              {feeStructure.heroLabel || "Admissions • Fee Schedule"}
-            </span>
-
-            <h1 id="fee-hero-title">
-              {feeStructure.heroTitle || feeStructure.title || "Fee Structure"}
-            </h1>
-
-            <p>
-              {feeStructure.heroDescription ||
-                feeStructure.subtitle ||
-                "Explore the programme-wise tuition fee schedule, hostel accommodation charges, payment methods, and scholarship details at IMS Engineering College."}
-            </p>
-
-            <div className="publicFeeHeroActions">
-              <button
-                type="button"
-                className="publicFeeHeroBtn is-primary"
-                onClick={() => scrollToSection("fee-programmes")}
-              >
-                <span>Programme Fees</span>
-                <FaArrowRight aria-hidden="true" />
-              </button>
-
-              {feeStructure.hostels?.length > 0 && (
-                <button
-                  type="button"
-                  className="publicFeeHeroBtn is-secondary"
-                  onClick={() => scrollToSection("fee-hostel")}
-                >
-                  Hostel Fee
-                </button>
-              )}
-
-              <Link
-                to="/Admissions/PaymentProcedure"
-                className="publicFeeHeroBtn is-secondary"
-              >
-                Payment Procedure
-              </Link>
-
-              <Link
-                to="/Admissions/ApplyforAdmission"
-                className="publicFeeHeroBtn is-secondary"
-              >
-                Apply Online
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="publicFeeHeroPanel"
-            aria-label="Fee Structure Snapshot"
-          >
-            <div className="publicFeeHeroPanelHead">
-              <span>Fee Overview</span>
-              <span className="publicFeeHeroPanelPill">
-                {feeStructure.academicYear || "Official Schedule"}
-              </span>
-            </div>
-
-            <div className="publicFeeHeroPanelStats">
-              <div className="publicFeePanelStat">
-                <strong>{courses.length}</strong>
-                <span>Programmes</span>
-              </div>
-              <div className="publicFeePanelStat">
-                <strong>{feeStructure.hostels?.length || 0}</strong>
-                <span>Hostel Options</span>
-              </div>
-              <div className="publicFeePanelStat">
-                <strong>{quickNavSections.length}</strong>
-                <span>Sections</span>
-              </div>
-            </div>
-
-            <p className="publicFeeHeroPanelNote">
-              Review year-wise tuition particulars, hostel facilities, accepted
-              payment modes, and scholarship policies for the{" "}
-              {feeStructure.academicYear || "current"} academic session.
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="admission-subhero"
+        eyebrow={feeStructure.heroLabel || "ADMISSIONS • FEE SCHEDULE"}
+        title={feeStructure.heroTitle || feeStructure.title || "Fee Structure"}
+        subtitle={
+          feeStructure.heroDescription ||
+          feeStructure.subtitle ||
+          "Programme-wise Tuition Fees, Hostel Charges, Payment Modes & Scholarships"
+        }
+      />
 
       <div className="publicFeeContainer">
         {/* =================================================

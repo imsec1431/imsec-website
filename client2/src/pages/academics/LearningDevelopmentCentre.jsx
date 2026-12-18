@@ -1,8 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Spinner } from "react-bootstrap";
-import { Link } from "react-router-dom";
 import {
-  FaArrowRight,
   FaBookOpen,
   FaDownload,
   FaExternalLinkAlt,
@@ -14,6 +12,8 @@ import {
 import { getLearningDevelopmentCentres } from "../../services/learningDevelopmentCentreService";
 
 import "./LearningDevelopmentCentre.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./academicsHero.css";
 
 const LearningDevelopmentCentre = () => {
   const [documents, setDocuments] = useState([]);
@@ -63,18 +63,6 @@ const LearningDevelopmentCentre = () => {
     );
   }, [documents, searchText]);
 
-  const withPdfCount = useMemo(
-    () => documents.filter((item) => Boolean(item?.pdfLink)).length,
-    [documents],
-  );
-
-  const scrollToResources = () => {
-    const el = document.getElementById("ldc-resources-section");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   /* =========================================================
      RENDER
   ========================================================= */
@@ -85,84 +73,13 @@ const LearningDevelopmentCentre = () => {
           HERO (Solid #002147 + 2-Col Resource Snapshot, 90% Width)
       ===================================================== */}
 
-      <section className="ldcHero">
-        <div className="ldcHeroGrid">
-          <div className="ldcHeroContainer">
-            <span className="ldcEyebrow">
-              ACADEMICS • SKILL &amp; RESOURCE HUB
-            </span>
-
-            <h1>Learning Development Centre</h1>
-
-            <p className="ldcHeroSubtitle">
-              Academic Guidelines, Training Modules &amp; Learning Resources
-            </p>
-
-            <p className="ldcHeroLead">
-              Access official Learning Development Centre guidelines,
-              capability-building modules, academic handbooks, and curated
-              training resources supporting continuous growth at IMS Engineering
-              College.
-            </p>
-
-            <div className="ldcHeroActions">
-              <button
-                type="button"
-                className="ldcHeroBtn is-primary"
-                onClick={scrollToResources}
-              >
-                <span>Resource Archive</span>
-                <FaArrowRight />
-              </button>
-              <Link
-                to="/Academics/teaching-learning-process"
-                className="ldcHeroBtn is-secondary"
-              >
-                <span>Teaching-Learning</span>
-              </Link>
-              <Link to="/Academics/courses" className="ldcHeroBtn is-secondary">
-                <span>Offered Courses</span>
-              </Link>
-              <Link
-                to="/Academics/AcademicCalendar"
-                className="ldcHeroBtn is-secondary"
-              >
-                <span>Academic Calendar</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="ldcHeroPanel"
-            aria-label="Learning Development Centre Snapshot"
-          >
-            <div className="ldcHeroPanelHead">
-              <span>RESOURCE SNAPSHOT</span>
-              <span className="ldcHeroPanelPill">LIVE ARCHIVE</span>
-            </div>
-
-            <div className="ldcHeroPanelStats">
-              <div className="ldcPanelStat">
-                <strong>{documents.length}</strong>
-                <span>Documents</span>
-              </div>
-              <div className="ldcPanelStat">
-                <strong>{withPdfCount}</strong>
-                <span>PDF Files</span>
-              </div>
-              <div className="ldcPanelStat">
-                <strong>{filteredDocuments.length}</strong>
-                <span>Shown</span>
-              </div>
-            </div>
-
-            <p className="ldcHeroPanelNote">
-              Filter documents by title below or open and download official
-              Learning Development Centre PDF handbooks directly.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="academics-subhero"
+        eyebrow={"ACADEMICS • SKILL & RESOURCE HUB"}
+        title={"Learning Development Centre"}
+        subtitle={"Academic Guidelines, Training Modules & Learning Resources"}
+      />
 
       <div className="ldcContainer" id="ldc-resources-section">
         <section className="ldcSection">

@@ -1,8 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Spinner } from "react-bootstrap";
-import { Link } from "react-router-dom";
 import {
-  FaArrowRight,
   FaBookOpen,
   FaChevronLeft,
   FaChevronRight,
@@ -14,6 +12,8 @@ import {
 import { getTeachingLearningProcesses } from "../../services/teachingLearningProcessService";
 
 import "./TeachingLearningProcess.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./academicsHero.css";
 
 const TeachingLearningProcess = () => {
   const [items, setItems] = useState([]);
@@ -117,97 +117,19 @@ const TeachingLearningProcess = () => {
   const selectedItem =
     selectedIndex !== null ? items[selectedIndex] || null : null;
 
-  const scrollToGallery = () => {
-    const el = document.getElementById("tlp-gallery-section");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
     <main className="publicTeachingLearningPage">
       {/* =====================================================
           HERO (Solid #002147 + 2-Col Pedagogy Snapshot, 90% Width)
       ===================================================== */}
 
-      <section className="publicTeachingLearningHero">
-        <div className="tlp-hero-grid">
-          <div className="publicTeachingLearningHeroContainer">
-            <span className="publicTeachingLearningEyebrow">
-              ACADEMICS • PEDAGOGY &amp; INNOVATION
-            </span>
-
-            <h1>Teaching Learning Process</h1>
-
-            <p className="tlp-hero-subtitle">
-              Outcome-Based Education, Experiential Labs &amp; Active Learning
-            </p>
-
-            <p className="tlp-hero-lead">
-              Explore the structured teaching and learning practices, hands-on
-              laboratory pedagogy, continuous mentoring, and outcome-based
-              academic frameworks that support student excellence and innovation
-              at IMS Engineering College.
-            </p>
-
-            <div className="tlp-hero-actions">
-              <button
-                type="button"
-                className="tlp-hero-btn is-primary"
-                onClick={scrollToGallery}
-              >
-                <span>Explore Highlights</span>
-                <FaArrowRight />
-              </button>
-              <Link to="/Academics/courses" className="tlp-hero-btn is-secondary">
-                <span>Offered Courses</span>
-              </Link>
-              <Link
-                to="/Academics/AcademicCoordinators"
-                className="tlp-hero-btn is-secondary"
-              >
-                <span>Academic Coordinators</span>
-              </Link>
-              <Link
-                to="/Academics/AcademicCalendar"
-                className="tlp-hero-btn is-secondary"
-              >
-                <span>Academic Calendar</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="tlp-hero-panel"
-            aria-label="Teaching Learning Process Overview"
-          >
-            <div className="tlp-hero-panel-head">
-              <span>PEDAGOGY SNAPSHOT</span>
-              <span className="tlp-hero-panel-pill">OBE FRAMEWORK</span>
-            </div>
-
-            <div className="tlp-hero-panel-stats">
-              <div className="tlp-panel-stat">
-                <strong>{items.length}</strong>
-                <span>Highlights</span>
-              </div>
-              <div className="tlp-panel-stat">
-                <strong>OBE</strong>
-                <span>Methodology</span>
-              </div>
-              <div className="tlp-panel-stat">
-                <strong>HD</strong>
-                <span>Gallery View</span>
-              </div>
-            </div>
-
-            <p className="tlp-hero-panel-note">
-              Click any visual showcase card below to inspect process diagrams
-              in full-screen lightbox view with keyboard navigation.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="academics-subhero"
+        eyebrow={"ACADEMICS • PEDAGOGY & INNOVATION"}
+        title={"Teaching Learning Process"}
+        subtitle={"Outcome-Based Education, Experiential Labs & Active Learning"}
+      />
 
       <div className="publicTeachingLearningContainer" id="tlp-gallery-section">
         {/* =====================================================

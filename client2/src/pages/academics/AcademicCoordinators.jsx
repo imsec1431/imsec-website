@@ -20,6 +20,8 @@ import {
 import { getPublishedAcademicCoordinators } from "../../services/academicCoordinatorPublicService";
 
 import "./AcademicCoordinators.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./academicsHero.css";
 
 const COORDINATION_PILLARS = [
   {
@@ -129,96 +131,13 @@ const AcademicCoordinators = () => {
     setFailedImages((prev) => ({ ...prev, [id]: true }));
   };
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="academic-coordinators-header">
-      <div className="ac-hero-grid">
-        <div className="academic-coordinators-header-container">
-          <span className="academic-coordinators-eyebrow">
-            ACADEMICS • FACULTY LEADERSHIP
-          </span>
-
-          <h1>Academic Coordinators</h1>
-
-          <p className="ac-hero-subtitle">
-            Curriculum Delivery, Mentoring &amp; Outcome-Based Excellence
-          </p>
-
-          <p className="ac-hero-lead">
-            Meet our academic coordinators guiding curriculum execution, student
-            mentoring, timetable synchronization, and outcome-based academic
-            excellence across programs at IMS Engineering College.
-          </p>
-
-          <div className="ac-hero-actions">
-            <button
-              type="button"
-              className="ac-hero-btn is-primary"
-              onClick={() => scrollToSection("ac-directory-section")}
-            >
-              <span>Coordinators Directory</span>
-              <FaArrowRight />
-            </button>
-            <button
-              type="button"
-              className="ac-hero-btn is-secondary"
-              onClick={() => scrollToSection("ac-pillars-section")}
-            >
-              <span>Coordination Role</span>
-            </button>
-            <Link
-              to="/Academics/AcademicCalendar"
-              className="ac-hero-btn is-secondary"
-            >
-              <span>Academic Calendar</span>
-            </Link>
-            <Link
-              to="/Academics/teaching-learning-process"
-              className="ac-hero-btn is-secondary"
-            >
-              <span>Teaching-Learning</span>
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="ac-hero-panel"
-          aria-label="Academic Coordination Overview"
-        >
-          <div className="ac-hero-panel-head">
-            <span>ACADEMIC GOVERNANCE</span>
-            <span className="ac-hero-panel-pill">LIVE DIRECTORY</span>
-          </div>
-
-          <div className="ac-hero-panel-stats">
-            <div className="ac-panel-stat">
-              <strong>{coordinators.length}</strong>
-              <span>Coordinators</span>
-            </div>
-            <div className="ac-panel-stat">
-              <strong>{filteredCoordinators.length}</strong>
-              <span>Displayed</span>
-            </div>
-            <div className="ac-panel-stat">
-              <strong>{COORDINATION_PILLARS.length}</strong>
-              <span>Core Pillars</span>
-            </div>
-          </div>
-
-          <p className="ac-hero-panel-note">
-            Coordinating semester teaching plans, continuous internal
-            assessments, faculty-student mentoring, and institutional academic
-            standards across IMSEC.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="academics-subhero"
+      eyebrow={"ACADEMICS • FACULTY LEADERSHIP"}
+      title={"Academic Coordinators"}
+      subtitle={"Curriculum Delivery, Mentoring & Outcome-Based Excellence"}
+    />
   );
 
   if (loading) {

@@ -22,6 +22,8 @@ import {
 } from "react-icons/fa";
 import nirfService from "../../services/nirfService";
 import "./nirf.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./iqacHero.css";
 
 const NIRF_PARAMETERS = [
   {
@@ -118,12 +120,6 @@ const NIRF = () => {
     return list;
   }, [records, search, sortBy]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   if (loading) {
     return (
@@ -139,79 +135,13 @@ const NIRF = () => {
 
   return (
     <main className="nirf-public-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="nirf-public-hero">
-        <div className="nirf-hero-grid">
-          <div className="nirf-hero-content">
-            <span className="nirf-hero-label">
-              INTERNAL QUALITY ASSURANCE CELL
-            </span>
-            <h1>{hero.title || "NIRF"}</h1>
-            <p className="nirf-hero-subtitle">
-              {hero.subtitle || "National Institutional Ranking Framework"}
-            </p>
-            <p className="nirf-hero-lead">
-              Verified institutional disclosures, annual NIRF data submissions,
-              and quality benchmarking metrics compiled by IMS Engineering
-              College under the Ministry of Education framework.
-            </p>
-
-            <div className="nirf-hero-actions">
-              <button
-                type="button"
-                className="nirf-hero-btn is-primary"
-                onClick={() => scrollToSection("nirf-documents")}
-              >
-                <span>NIRF Documents</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="nirf-hero-btn is-secondary"
-                onClick={() => scrollToSection("nirf-parameters")}
-              >
-                <span>5 Evaluation Pillars</span>
-              </button>
-              <Link to="/iqac/iqac" className="nirf-hero-btn is-secondary">
-                <span>IQAC Cell</span>
-              </Link>
-              <Link to="/iqac/naac" className="nirf-hero-btn is-secondary">
-                <span>NAAC</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside className="nirf-hero-panel" aria-label="NIRF Snapshot">
-            <div className="nirf-hero-panel-head">
-              <span>NIRF SNAPSHOT</span>
-              <span className="nirf-hero-panel-pill">
-                {records.length > 0 ? "DISCLOSURES LIVE" : "MOE FRAMEWORK"}
-              </span>
-            </div>
-
-            <div className="nirf-hero-panel-stats">
-              <div className="nirf-panel-stat">
-                <strong>{NIRF_PARAMETERS.length}</strong>
-                <span>Parameters</span>
-              </div>
-              <div className="nirf-panel-stat">
-                <strong>{records.length}</strong>
-                <span>{records.length === 1 ? "Document" : "Documents"}</span>
-              </div>
-              <div className="nirf-panel-stat">
-                <strong>MoE</strong>
-                <span>Govt. of India</span>
-              </div>
-            </div>
-
-            <p className="nirf-hero-panel-note">
-              Transparent reporting across Teaching, Learning &amp; Resources,
-              Research &amp; Professional Practice, Graduation Outcomes, Outreach
-              &amp; Inclusivity, and Peer Perception.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="iqac-subhero"
+        eyebrow={"INTERNAL QUALITY ASSURANCE CELL"}
+        title={hero.title || "NIRF"}
+        subtitle={hero.subtitle || "National Institutional Ranking Framework"}
+      />
 
       {/* ================= Main Content Area (90% Width) ================= */}
       <div className="nirf-content">

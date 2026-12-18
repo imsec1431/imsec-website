@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Container, Row, Col } from "react-bootstrap";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./vision-mission.css";
 import {
   FaEye,
@@ -52,61 +53,15 @@ const VisionMission = () => {
     loadVisionMission();
   }, []);
 
-  const scrollToSection = (sectionId) => {
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   if (loading) {
     return (
       <div className="vm-page">
-        <section className="vm-hero" aria-labelledby="vm-hero-title">
-          <div className="vm-hero-grid">
-            <div className="vm-hero-content">
-              <span className="vm-hero-eyebrow">
-                About IMSEC • Purpose &amp; Direction
-              </span>
-              <h1 id="vm-hero-title">Vision &amp; Mission</h1>
-              <p>
-                Shaping technically competent, innovative, and socially
-                responsible leaders through outcome-based technical and
-                management education.
-              </p>
-            </div>
-
-            <aside
-              className="vm-hero-panel"
-              aria-label="Vision and Mission Snapshot"
-            >
-              <div className="vm-hero-panel-head">
-                <span>Guiding Principles</span>
-                <span className="vm-hero-panel-pill">Est. 2002</span>
-              </div>
-
-              <div className="vm-hero-panel-stats">
-                <div className="vm-hero-stat">
-                  <strong>...</strong>
-                  <span>Mission Goals</span>
-                </div>
-                <div className="vm-hero-stat">
-                  <strong>...</strong>
-                  <span>Pillars</span>
-                </div>
-                <div className="vm-hero-stat">
-                  <strong>...</strong>
-                  <span>Core Values</span>
-                </div>
-              </div>
-
-              <p className="vm-hero-panel-note">
-                Institutional vision, outcome-based mission objectives, and
-                foundational values guiding academic excellence at IMSEC.
-              </p>
-            </aside>
-          </div>
-        </section>
+        <DepartmentSubHero
+          className="vm-subhero"
+          eyebrow="ABOUT IMSEC • PURPOSE & DIRECTION"
+          title="Vision & Mission"
+          subtitle="Shaping Technically Competent, Innovative & Socially Responsible Leaders"
+        />
 
         <div className="vm-status">
           <div className="vm-spinner" aria-hidden="true" />
@@ -278,86 +233,12 @@ const VisionMission = () => {
 
   return (
     <div className="vm-page">
-      {/* =====================================================
-          HERO
-      ====================================================== */}
-
-      <section className="vm-hero" aria-labelledby="vm-hero-title">
-        <div className="vm-hero-grid">
-          <div className="vm-hero-content">
-            <span className="vm-hero-eyebrow">
-              About IMSEC • Purpose &amp; Direction
-            </span>
-            <h1 id="vm-hero-title">{data.heroTitle || "Vision & Mission"}</h1>
-            <p>
-              Our commitment to academic excellence, impactful research,
-              ethical leadership, and empowering students to thrive in a global
-              technological ecosystem.
-            </p>
-
-            <div className="vm-hero-actions">
-              <button
-                type="button"
-                className="vm-hero-btn is-primary"
-                onClick={() => scrollToSection("vm-vision-mission")}
-              >
-                <span>Vision &amp; Mission</span>
-                <FaArrowRight aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                className="vm-hero-btn is-secondary"
-                onClick={() => scrollToSection("vm-mission-pillars")}
-              >
-                Mission Pillars
-              </button>
-
-              <button
-                type="button"
-                className="vm-hero-btn is-secondary"
-                onClick={() => scrollToSection("vm-core-values")}
-              >
-                Core Values
-              </button>
-
-              <Link to="/about/aboutimsec" className="vm-hero-btn is-secondary">
-                About IMSEC
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="vm-hero-panel"
-            aria-label="Vision and Mission Snapshot"
-          >
-            <div className="vm-hero-panel-head">
-              <span>Guiding Principles</span>
-              <span className="vm-hero-panel-pill">Est. 2002</span>
-            </div>
-
-            <div className="vm-hero-panel-stats">
-              <div className="vm-hero-stat">
-                <strong>{missionItems.length || 1}</strong>
-                <span>Mission Goals</span>
-              </div>
-              <div className="vm-hero-stat">
-                <strong>{pillarsCount}</strong>
-                <span>Pillars</span>
-              </div>
-              <div className="vm-hero-stat">
-                <strong>{resolvedValues.length}</strong>
-                <span>Core Values</span>
-              </div>
-            </div>
-
-            <p className="vm-hero-panel-note">
-              Outcome-based technical education, ethics, innovation, and strong
-              industry partnerships driving institutional excellence.
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="vm-subhero"
+        eyebrow="ABOUT IMSEC • PURPOSE & DIRECTION"
+        title={data.heroTitle || "Vision & Mission"}
+        subtitle="Academic Excellence, Impactful Research & Ethical Leadership"
+      />
 
       {/* =====================================================
           INTRODUCTION

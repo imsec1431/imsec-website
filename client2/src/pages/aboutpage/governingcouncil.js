@@ -18,6 +18,7 @@ import {
   FaClipboardCheck,
 } from "react-icons/fa";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./governingcouncil.css";
 import { getMembers } from "../../services/governingCouncilService";
 
@@ -95,96 +96,13 @@ const GoverningCouncil = () => {
       .map((part) => part[0]?.toUpperCase())
       .join("") || "GB";
 
-  const scrollToSection = (sectionId) => {
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const HeroSection = () => (
-    <section className="governing-hero" aria-labelledby="governing-hero-title">
-      <div className="governing-hero-grid">
-        <div className="governing-hero-content">
-          <span className="governing-hero-eyebrow">
-            About IMSEC • Statutory Board
-          </span>
-          <h1 id="governing-hero-title">Governing Body</h1>
-          <p>
-            Providing strategic direction, policy oversight, and academic
-            stewardship to uphold the highest standards of engineering and
-            management education at IMS Engineering College, Ghaziabad.
-          </p>
-
-          {!loading && (
-            <div className="governing-hero-actions">
-              <button
-                type="button"
-                className="governing-hero-btn is-primary"
-                onClick={() => scrollToSection("governing-members-section")}
-              >
-                <span>Board Members</span>
-                <FaArrowRight aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                className="governing-hero-btn is-secondary"
-                onClick={() =>
-                  scrollToSection("governing-responsibilities-section")
-                }
-              >
-                Responsibilities
-              </button>
-
-              <Link
-                to="/about/ExecutiveCouncil"
-                className="governing-hero-btn is-secondary"
-              >
-                Executive Council
-              </Link>
-
-              <Link
-                to="/about/OrganizationalChart"
-                className="governing-hero-btn is-secondary"
-              >
-                Org Chart
-              </Link>
-            </div>
-          )}
-        </div>
-
-        <aside
-          className="governing-hero-panel"
-          aria-label="Governing Body Snapshot"
-        >
-          <div className="governing-hero-panel-head">
-            <span>Governance Overview</span>
-            <span className="governing-hero-panel-pill">Statutory Board</span>
-          </div>
-
-          <div className="governing-hero-panel-stats">
-            <div className="governing-hero-stat">
-              <strong>{loading ? "..." : members.length}</strong>
-              <span>Members</span>
-            </div>
-            <div className="governing-hero-stat">
-              <strong>{responsibilities.length}</strong>
-              <span>Functions</span>
-            </div>
-            <div className="governing-hero-stat">
-              <strong>3</strong>
-              <span>Mandates</span>
-            </div>
-          </div>
-
-          <p className="governing-hero-panel-note">
-            Distinguished academicians, industry leaders, university nominees,
-            and institutional representatives guiding quality benchmarks.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="governing-subhero"
+      eyebrow="ABOUT IMSEC • STATUTORY BOARD"
+      title="Governing Body"
+      subtitle="Strategic Direction, Policy Oversight & Academic Stewardship at IMSEC"
+    />
   );
 
   if (loading) {

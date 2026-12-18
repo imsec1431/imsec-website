@@ -28,13 +28,14 @@ import {
   FaSearch,
   FaSyncAlt,
   FaTimes,
-  FaTrophy,
   FaTwitter,
   FaYoutube,
 } from "react-icons/fa";
 
 import { fetchTPActivities } from "../../services/tpActivityService";
 import "./TPActivity.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./placementHero.css";
 
 const CATEGORY_ORDER = [
   "placement-drive",
@@ -223,15 +224,6 @@ const TrainingPlacementActivity = () => {
     () => CATEGORY_ORDER.filter((cat) => (categoryCounts[cat] || 0) > 0),
     [categoryCounts]
   );
-
-  const totalGalleryPhotos = useMemo(() => {
-    return activities.reduce((sum, item) => {
-      const count = Array.isArray(item.gallery)
-        ? item.gallery.filter((g) => g && g.url).length
-        : 0;
-      return sum + count;
-    }, 0);
-  }, [activities]);
 
   const filteredActivities = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
@@ -426,13 +418,6 @@ const TrainingPlacementActivity = () => {
     }
   };
 
-  const scrollToBoard = () => {
-    const boardEl = document.getElementById("tp-activities-board");
-    if (boardEl) {
-      boardEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderSocialLinks = (socialMedia, className) => {
     if (!socialMedia) {
       return null;
@@ -493,71 +478,12 @@ const TrainingPlacementActivity = () => {
   };
 
   const renderHero = () => (
-    <section className="tp-public-hero">
-      <div className="tp-hero-grid">
-        <div className="tp-public-hero-content">
-          <span className="tp-hero-eyebrow">Career Development Centre</span>
-          <h1>Training &amp; Placement Activities</h1>
-          <p>
-            Explore industry interactions, campus placement drives,
-            pre-placement talks, technical workshops, and career readiness
-            initiatives organized at IMSEC.
-          </p>
-
-          <div className="tp-hero-actions">
-            <button
-              type="button"
-              className="tp-hero-btn is-primary"
-              onClick={scrollToBoard}
-            >
-              Explore Activities <FaArrowRight />
-            </button>
-            <Link
-              to="/Placements/PlacementsRecords"
-              className="tp-hero-btn is-secondary"
-            >
-              Placement Records <FaArrowRight />
-            </Link>
-            <Link
-              to="/placements/shining-stars"
-              className="tp-hero-btn is-secondary"
-            >
-              <FaTrophy /> Shining Stars
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="tp-hero-panel"
-          aria-label="Training & Placement Activity Snapshot"
-        >
-          <div className="tp-hero-panel-head">
-            <span>CDC Activity Feed</span>
-            <span className="tp-hero-panel-pill">Events &amp; Drives</span>
-          </div>
-
-          <div className="tp-hero-panel-stats">
-            <div className="tp-panel-stat">
-              <strong>{activities.length}</strong>
-              <span>Activities</span>
-            </div>
-            <div className="tp-panel-stat">
-              <strong>{activeCategories.length}</strong>
-              <span>Categories</span>
-            </div>
-            <div className="tp-panel-stat">
-              <strong>{totalGalleryPhotos}</strong>
-              <span>Event Photos</span>
-            </div>
-          </div>
-
-          <p className="tp-hero-panel-note">
-            Continuous corporate sessions, placement drives, and skill
-            workshops equipping students for top engineering careers.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="placement-subhero"
+      eyebrow={"CAREER DEVELOPMENT CENTRE"}
+      title={"Training & Placement Activities"}
+      subtitle={"Industry Interactions, Placement Drives & Workshops"}
+    />
   );
 
   if (loading) {

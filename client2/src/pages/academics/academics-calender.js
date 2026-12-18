@@ -18,6 +18,8 @@ import {
 } from "react-icons/fa";
 import { getPublicAcademicCalendars } from "../../services/academicCalendarService";
 import "./academics-calender.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./academicsHero.css";
 
 const SEMESTER_HIGHLIGHTS = [
   {
@@ -157,11 +159,6 @@ const AcademicCalendar = () => {
     return counts;
   }, [sortedCalendars]);
 
-  const withPdfCount = useMemo(
-    () => sortedCalendars.filter((item) => Boolean(item.pdfUrl)).length,
-    [sortedCalendars]
-  );
-
   const filteredCalendars = useMemo(() => {
     const query = searchText.trim().toLowerCase();
     const list = sortedCalendars.filter((item) => {
@@ -209,9 +206,6 @@ const AcademicCalendar = () => {
     setSelectedSemester("All");
   };
 
-  const latestSession = sortedCalendars[0]?.academicSession || "";
-  const sessionCount = Math.max(sessionOptions.length - 1, 0);
-
   /* =========================
      VIEW, PREVIEW & DOWNLOAD
   ========================= */
@@ -238,13 +232,6 @@ const AcademicCalendar = () => {
     setPreviewId((prev) => (prev === id ? null : id));
   };
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   /* =========================
      LOADING
   ========================= */
@@ -262,89 +249,13 @@ const AcademicCalendar = () => {
 
   return (
     <main className="academic-calendar-page">
-      {/* ================= HERO HEADER (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="academic-calendar-header">
-        <div className="cal-hero-grid">
-          <div className="academic-calendar-header-container">
-            <span className="academic-calendar-eyebrow">
-              ACADEMICS • SCHEDULES &amp; MILESTONES
-            </span>
-
-            <h1>Academic Calendar</h1>
-
-            <p className="cal-hero-subtitle">
-              Semester Schedules, Assessment Timelines &amp; Academic Terms
-            </p>
-
-            <p className="cal-hero-lead">
-              Access official Odd and Even semester academic calendars, class
-              commencement schedules, continuous internal assessment dates, and
-              examination timelines published for IMS Engineering College.
-            </p>
-
-            <div className="cal-hero-actions">
-              <button
-                type="button"
-                className="cal-hero-btn is-primary"
-                onClick={() => scrollToSection("cal-directory-section")}
-              >
-                <span>Calendars Archive</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="cal-hero-btn is-secondary"
-                onClick={() => scrollToSection("cal-overview-section")}
-              >
-                <span>Planning Framework</span>
-              </button>
-              <Link
-                to="/Academics/activity-calendar"
-                className="cal-hero-btn is-secondary"
-              >
-                <span>Activity Calendar</span>
-              </Link>
-              <Link
-                to="/Academics/courses"
-                className="cal-hero-btn is-secondary"
-              >
-                <span>Offered Courses</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="cal-hero-panel"
-            aria-label="Academic Calendar Snapshot"
-          >
-            <div className="cal-hero-panel-head">
-              <span>CALENDAR SNAPSHOT</span>
-              <span className="cal-hero-panel-pill">OFFICIAL ARCHIVE</span>
-            </div>
-
-            <div className="cal-hero-panel-stats">
-              <div className="cal-panel-stat">
-                <strong>{sortedCalendars.length}</strong>
-                <span>Calendars</span>
-              </div>
-              <div className="cal-panel-stat">
-                <strong>{sessionCount}</strong>
-                <span>Sessions</span>
-              </div>
-              <div className="cal-panel-stat">
-                <strong>{withPdfCount}</strong>
-                <span>PDFs</span>
-              </div>
-            </div>
-
-            <p className="cal-hero-panel-note">
-              {latestSession
-                ? `Latest published academic session: ${latestSession}. Preview official semester calendars inline or download PDFs directly.`
-                : "Structured Odd and Even semester schedules published for students, faculty, and academic departments across IMSEC."}
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="academics-subhero"
+        eyebrow={"ACADEMICS • SCHEDULES & MILESTONES"}
+        title={"Academic Calendar"}
+        subtitle={"Semester Schedules, Assessment Timelines & Academic Terms"}
+      />
 
       <div className="academic-calendar-container">
         {error ? (

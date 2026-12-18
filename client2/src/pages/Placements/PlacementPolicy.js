@@ -4,7 +4,6 @@ import { Col, Row, Spinner } from "react-bootstrap";
 import {
   FaArrowRight,
   FaBalanceScale,
-  FaBuilding,
   FaCalendarCheck,
   FaCheckCircle,
   FaDownload,
@@ -23,6 +22,8 @@ import {
 } from "react-icons/fa";
 import { fetchPlacementPolicies } from "../../services/placementPolicyService";
 import "./PlacementPolicy.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./placementHero.css";
 
 const POLICY_PILLARS = [
   {
@@ -145,80 +146,13 @@ const PlacementPolicy = () => {
     setSortBy("order");
   };
 
-  const scrollToPolicies = () => {
-    const el = document.getElementById("policy-documents-view");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="placement-policy-hero">
-      <div className="policy-hero-grid">
-        <div className="placement-policy-hero-content">
-          <span className="policy-hero-eyebrow">
-            Career &amp; Placement Guidelines
-          </span>
-          <h1>Placement Policy</h1>
-          <p>
-            Official framework, eligibility norms, student code of conduct, and
-            process guidelines governing campus recruitment at IMSEC.
-          </p>
-
-          <div className="policy-hero-actions">
-            <button
-              type="button"
-              className="policy-hero-btn is-primary"
-              onClick={scrollToPolicies}
-            >
-              Read Policy Documents <FaArrowRight />
-            </button>
-            <Link
-              to="/Placements/PlacementsRecords"
-              className="policy-hero-btn is-secondary"
-            >
-              Placement Records <FaArrowRight />
-            </Link>
-            <Link
-              to="/Placements/OurRecruiters"
-              className="policy-hero-btn is-secondary"
-            >
-              <FaBuilding /> Our Recruiters
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="policy-hero-panel"
-          aria-label="Placement Policy Snapshot"
-        >
-          <div className="policy-hero-panel-head">
-            <span>Governance Overview</span>
-            <span className="policy-hero-panel-pill">CDC Framework</span>
-          </div>
-
-          <div className="policy-hero-panel-stats">
-            <div className="policy-panel-stat">
-              <strong>{sortedPolicies.length}</strong>
-              <span>Policies</span>
-            </div>
-            <div className="policy-panel-stat">
-              <strong>{pdfCount}</strong>
-              <span>Official PDFs</span>
-            </div>
-            <div className="policy-panel-stat">
-              <strong>{POLICY_PILLARS.length}</strong>
-              <span>Core Pillars</span>
-            </div>
-          </div>
-
-          <p className="policy-hero-panel-note">
-            Transparent campus recruitment rules balancing merit-based student
-            opportunity with institutional commitments to hiring partners.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="placement-subhero"
+      eyebrow={"CAREER & PLACEMENT GUIDELINES"}
+      title={"Placement Policy"}
+      subtitle={"Eligibility Norms, Code of Conduct & Process Guidelines"}
+    />
   );
 
   if (loading) {

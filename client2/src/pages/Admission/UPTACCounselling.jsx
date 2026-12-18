@@ -21,7 +21,9 @@ import {
   getUptacPdfDownloadUrl,
 } from "../../services/uptacCounsellingService";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./UPTACCounselling.css";
+import "./admissionHero.css";
 
 const counsellingSteps = [
   {
@@ -165,56 +167,19 @@ const UPTACCounselling = () => {
      HERO HELPER FOR LOADING / EMPTY STATES
   ===================================================== */
 
-  const FallbackHero = ({ statusLabel = "Pending" }) => (
-    <section className="uptacPublicHero" aria-labelledby="uptac-hero-title">
-      <div className="uptacHeroGrid">
-        <div className="uptacPublicHeroContent">
-          <span className="uptacPublicHeroLabel">Admissions • UPTAC</span>
-          <h1 id="uptac-hero-title">UPTAC Counselling</h1>
-          <p>
-            Official UPTAC counselling notification, seat allotment schedule,
-            and reporting guidelines for admission to IMS Engineering College,
-            Ghaziabad.
-          </p>
-        </div>
-
-        <aside
-          className="uptacHeroPanel"
-          aria-label="UPTAC Counselling Snapshot"
-        >
-          <div className="uptacHeroPanelHead">
-            <span>Counselling Overview</span>
-            <span className="uptacHeroPanelPill">UPTAC Portal</span>
-          </div>
-
-          <div className="uptacHeroPanelStats">
-            <div className="uptacPanelStat">
-              <strong>{counsellingSteps.length}</strong>
-              <span>Steps</span>
-            </div>
-            <div className="uptacPanelStat">
-              <strong>{requiredDocuments.length}</strong>
-              <span>Documents</span>
-            </div>
-            <div className="uptacPanelStat">
-              <strong>{statusLabel}</strong>
-              <span>Circular</span>
-            </div>
-          </div>
-
-          <p className="uptacHeroPanelNote">
-            Online registration, choice locking, round-wise seat allotment, and
-            campus document verification details for prospective students.
-          </p>
-        </aside>
-      </div>
-    </section>
+  const FallbackHero = () => (
+    <DepartmentSubHero
+      className="admission-subhero"
+      eyebrow="ADMISSIONS • UPTAC"
+      title="UPTAC Counselling"
+      subtitle="UPTAC Counselling Notification, Seat Allotment & Reporting Guidelines"
+    />
   );
 
   if (loading) {
     return (
       <main className="uptacPublicPage">
-        <FallbackHero statusLabel="Loading" />
+        <FallbackHero />
         <div className="uptacPublicLoading">
           <div className="uptacPublicSpinner" aria-hidden="true" />
           <h3>Loading UPTAC Counselling...</h3>
@@ -227,7 +192,7 @@ const UPTACCounselling = () => {
   if (error && !counselling) {
     return (
       <main className="uptacPublicPage">
-        <FallbackHero statusLabel="Error" />
+        <FallbackHero />
         <div className="uptacPublicMessage">
           <div className="uptacMessageIcon">
             <FaUniversity />
@@ -242,7 +207,7 @@ const UPTACCounselling = () => {
   if (!counselling) {
     return (
       <main className="uptacPublicPage">
-        <FallbackHero statusLabel="Pending" />
+        <FallbackHero />
         <div className="uptacPublicMessage">
           <div className="uptacMessageIcon">
             <FaFilePdf />
@@ -258,99 +223,12 @@ const UPTACCounselling = () => {
 
   return (
     <main className="uptacPublicPage">
-      {/* =================================================
-          HERO
-      ================================================= */}
-      <section className="uptacPublicHero" aria-labelledby="uptac-hero-title">
-        <div className="uptacHeroGrid">
-          <div className="uptacPublicHeroContent">
-            <span className="uptacPublicHeroLabel">Admissions • UPTAC</span>
-
-            <h1 id="uptac-hero-title">
-              {counselling.title || "UPTAC Counselling"}
-            </h1>
-
-            <p>
-              {counselling.description ||
-                "View the latest UPTAC counselling notification, seat allotment process, and reporting requirements for IMS Engineering College, Ghaziabad."}
-            </p>
-
-            <div className="uptacHeroActions">
-              <button
-                type="button"
-                className="uptacHeroBtn is-primary"
-                onClick={() =>
-                  scrollToSection(
-                    counselling.pdfFile
-                      ? "uptac-pdf-section"
-                      : "uptac-steps-section",
-                  )
-                }
-              >
-                <span>
-                  {counselling.pdfFile ? "Notification PDF" : "Counselling Steps"}
-                </span>
-                <FaArrowRight aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                className="uptacHeroBtn is-secondary"
-                onClick={() => scrollToSection("uptac-steps-section")}
-              >
-                Counselling Roadmap
-              </button>
-
-              <Link
-                to="/Admissions/AdmissionsProcess"
-                className="uptacHeroBtn is-secondary"
-              >
-                Admission Process
-              </Link>
-
-              <Link
-                to="/Admissions/ApplyforAdmission"
-                className="uptacHeroBtn is-secondary"
-              >
-                Apply Online
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="uptacHeroPanel"
-            aria-label="UPTAC Counselling Snapshot"
-          >
-            <div className="uptacHeroPanelHead">
-              <span>Counselling Overview</span>
-              <span className="uptacHeroPanelPill">
-                {counselling.session || "Upcoming Session"}
-              </span>
-            </div>
-
-            <div className="uptacHeroPanelStats">
-              <div className="uptacPanelStat">
-                <strong>{counsellingSteps.length}</strong>
-                <span>Steps</span>
-              </div>
-              <div className="uptacPanelStat">
-                <strong>{requiredDocuments.length}</strong>
-                <span>Documents</span>
-              </div>
-              <div className="uptacPanelStat">
-                <strong>{counselling.pdfFile ? "Ready" : "Pending"}</strong>
-                <span>Circular</span>
-              </div>
-            </div>
-
-            <p className="uptacHeroPanelNote">
-              Follow the round-wise allotment guidelines, review the official
-              circular below, and prepare original documents for campus
-              reporting.
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="admission-subhero"
+        eyebrow="ADMISSIONS • UPTAC"
+        title={counselling.title || "UPTAC Counselling"}
+        subtitle="UPTAC Counselling Notification, Seat Allotment & Reporting Guidelines"
+      />
 
       {/* =================================================
           PDF DOCUMENT SECTION

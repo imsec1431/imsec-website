@@ -18,6 +18,8 @@ import {
 
 import counsellingSupportService from "../../services/counsellingSupportService";
 import "./counsellingSupport.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./welfareHero.css";
 
 const DEFAULT_DATA = {
   title: "Counselling Support",
@@ -105,80 +107,13 @@ const CounsellingSupport = () => {
     loadData();
   }, [loadData]);
 
-  const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="cs-hero">
-      <div className="cs-hero-grid">
-        <div className="cs-hero-content">
-          <span className="cs-hero-eyebrow">Student Welfare</span>
-          <h1>{data.title || DEFAULT_DATA.title}</h1>
-          <p>
-            Dedicated, empathetic guidance helping IMSEC students navigate
-            academic demands, personal well-being, campus transition, and career
-            growth with confidence.
-          </p>
-
-          <div className="cs-hero-actions">
-            <button
-              type="button"
-              className="cs-hero-btn is-primary"
-              onClick={() => scrollToSection("cs-counsellor-desk")}
-            >
-              Connect with Counsellor <FaArrowRight />
-            </button>
-            <button
-              type="button"
-              className="cs-hero-btn is-secondary"
-              onClick={() => scrollToSection("cs-areas-of-care")}
-            >
-              Areas of Care
-            </button>
-            <Link
-              to="/student-welfare/medical-support"
-              className="cs-hero-btn is-secondary"
-            >
-              Medical Support
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="cs-hero-panel"
-          aria-label="Counselling Support Highlights"
-        >
-          <div className="cs-hero-panel-head">
-            <span>Student Wellness</span>
-            <span className="cs-hero-panel-pill">Confidential Desk</span>
-          </div>
-
-          <div className="cs-hero-panel-stats">
-            <div className="cs-panel-stat">
-              <strong>{SUPPORT_AREAS.length}</strong>
-              <span>Care Areas</span>
-            </div>
-            <div className="cs-panel-stat">
-              <strong>{COUNSELLING_FAQS.length}</strong>
-              <span>Key FAQs</span>
-            </div>
-            <div className="cs-panel-stat">
-              <strong>Private</strong>
-              <span>Sessions</span>
-            </div>
-          </div>
-
-          <p className="cs-hero-panel-note">
-            Safe, non-judgmental campus counselling desk dedicated to emotional
-            resilience, academic clarity, and holistic student care.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="welfare-subhero"
+      eyebrow={"STUDENT WELFARE"}
+      title={data.title || DEFAULT_DATA.title}
+      subtitle={"Guidance for Academic, Personal & Career Well-being"}
+    />
   );
 
   if (loading) {

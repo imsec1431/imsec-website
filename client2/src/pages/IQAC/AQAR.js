@@ -23,6 +23,8 @@ import {
 } from "react-icons/fa";
 import aqarService from "../../services/aqarService";
 import "./aqar.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./iqacHero.css";
 
 const AQAR_CRITERIA = [
   {
@@ -119,12 +121,6 @@ const AQAR = () => {
     loadAQAR();
   }, [loadAQAR]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   const hasDocument = Boolean(!error && data.published && data.pdfUrl);
   const formattedDate = formatUpdatedDate(data.updatedAt);
@@ -143,79 +139,13 @@ const AQAR = () => {
 
   return (
     <main className="aqar-public-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="aqar-public-hero">
-        <div className="aqar-hero-grid">
-          <div className="aqar-hero-content">
-            <span className="aqar-hero-label">
-              INTERNAL QUALITY ASSURANCE CELL
-            </span>
-            <h1>{data.title || "AQAR"}</h1>
-            <p className="aqar-hero-subtitle">
-              Annual Quality Assurance Report
-            </p>
-            <p className="aqar-hero-lead">
-              Annual Quality Assurance Report (AQAR) documenting yearly academic
-              outcomes, quality benchmarks, and institutional progress at IMS
-              Engineering College under NAAC guidelines.
-            </p>
-
-            <div className="aqar-hero-actions">
-              <button
-                type="button"
-                className="aqar-hero-btn is-primary"
-                onClick={() => scrollToSection("aqar-document")}
-              >
-                <span>{hasDocument ? "Official Report" : "Report Status"}</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="aqar-hero-btn is-secondary"
-                onClick={() => scrollToSection("aqar-criteria")}
-              >
-                <span>7 NAAC Criteria</span>
-              </button>
-              <Link to="/iqac/iqac" className="aqar-hero-btn is-secondary">
-                <span>IQAC Cell</span>
-              </Link>
-              <Link to="/iqac/naac" className="aqar-hero-btn is-secondary">
-                <span>NAAC</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside className="aqar-hero-panel" aria-label="AQAR Snapshot">
-            <div className="aqar-hero-panel-head">
-              <span>AQAR SNAPSHOT</span>
-              <span className="aqar-hero-panel-pill">
-                {hasDocument ? "REPORT PUBLISHED" : "ANNUAL CYCLE"}
-              </span>
-            </div>
-
-            <div className="aqar-hero-panel-stats">
-              <div className="aqar-panel-stat">
-                <strong>{AQAR_CRITERIA.length}</strong>
-                <span>Criteria</span>
-              </div>
-              <div className="aqar-panel-stat">
-                <strong>{hasDocument ? "1 PDF" : "Pending"}</strong>
-                <span>Report File</span>
-              </div>
-              <div className="aqar-panel-stat">
-                <strong>{formattedDate ? "Live" : "Annual"}</strong>
-                <span>{formattedDate || "Review Cycle"}</span>
-              </div>
-            </div>
-
-            <p className="aqar-hero-panel-note">
-              Structured institutional self-review across all seven NAAC
-              assessment criteria covering curriculum delivery, research,
-              infrastructure, student progression, and governance.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="iqac-subhero"
+        eyebrow={"INTERNAL QUALITY ASSURANCE CELL"}
+        title={data.title || "AQAR"}
+        subtitle={"Annual Quality Assurance Report"}
+      />
 
       {/* ================= Main Content Area (90% Width) ================= */}
       <div className="aqar-content">

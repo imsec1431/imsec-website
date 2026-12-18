@@ -17,6 +17,7 @@ import {
 } from "react-icons/fa6";
 import { FaExternalLinkAlt, FaUniversity } from "react-icons/fa";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./location.css";
 
 /* ===========================================
@@ -78,110 +79,14 @@ const Location = () => {
     }
   };
 
-  const scrollToMap = () => {
-    const target = document.getElementById("location-map-section");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
     <main className="location-page">
-      {/* ================= Hero / First Section ================= */}
-      <section
-        className="location-hero"
-        aria-labelledby="location-hero-title"
-      >
-        <div className="location-hero-grid">
-          <div className="location-hero-content">
-            <span className="location-hero-eyebrow">
-              About IMSEC • NH-09 Ghaziabad
-            </span>
-            <h1 id="location-hero-title">Location &amp; How to Reach</h1>
-            <p className="location-hero-subtitle">
-              NH-09, Adhyatmik Nagar, Ghaziabad, Uttar Pradesh — 201015
-            </p>
-            <p className="location-hero-lead">
-              Situated along the NH-09 (Delhi-Meerut Expressway) corridor in
-              Ghaziabad, IMS Engineering College offers convenient multi-modal
-              connectivity from Delhi NCR by road, Ghaziabad Junction railway
-              station, Red Line metro, and regional airports.
-            </p>
-
-            <div className="location-hero-actions">
-              <button
-                type="button"
-                className="location-hero-btn is-primary"
-                onClick={scrollToMap}
-              >
-                <span>View Campus Map</span>
-                <FaArrowRight aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                className="location-hero-btn is-secondary"
-                onClick={() =>
-                  window.open(
-                    locationData.directionsUrl,
-                    "_blank",
-                    "noopener,noreferrer",
-                  )
-                }
-              >
-                <span>Get Directions</span>
-                <FaExternalLinkAlt aria-hidden="true" />
-              </button>
-
-              <Link
-                to="/about/Campus"
-                className="location-hero-btn is-secondary"
-              >
-                Explore Campus
-              </Link>
-
-              <Link
-                to="/about/ContactUs"
-                className="location-hero-btn is-secondary"
-              >
-                Contact Us
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="location-hero-panel"
-            aria-label="Campus connectivity overview"
-          >
-            <div className="location-hero-panel-header">
-              <span className="location-hero-panel-kicker">
-                Transit &amp; Campus Access
-              </span>
-              <h2>Connectivity Snapshot</h2>
-            </div>
-
-            <div className="location-hero-stats">
-              <div className="location-hero-stat">
-                <strong>{travelInfo.length}</strong>
-                <span>Transit Modes (Road, Rail, Metro, Air)</span>
-              </div>
-              <div className="location-hero-stat">
-                <strong>NH-09</strong>
-                <span>Delhi-Meerut Expressway Access</span>
-              </div>
-              <div className="location-hero-stat">
-                <strong>Mon–Sat</strong>
-                <span>08:40 AM – 04:40 PM Office Hours</span>
-              </div>
-            </div>
-
-            <p className="location-hero-panel-note">
-              Campus Address: {locationData.address}. Contact{" "}
-              {locationData.phone} or {locationData.email} for route guidance.
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="location-subhero"
+        eyebrow="ABOUT IMSEC • NH-09 GHAZIABAD"
+        title="Location & How to Reach"
+        subtitle="NH-09, Adhyatmik Nagar, Ghaziabad, Uttar Pradesh — 201015"
+      />
 
       {/* ================= Campus Info & Map ================= */}
       <section id="location-map-section" className="location-details">

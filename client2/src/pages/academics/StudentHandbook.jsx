@@ -24,6 +24,8 @@ import {
 import { getStudentHandbooks } from "../../services/studentHandbookService";
 
 import "./StudentHandbook.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./academicsHero.css";
 
 const HANDBOOK_PILLARS = [
   {
@@ -98,11 +100,6 @@ const StudentHandbook = () => {
     loadHandbooks();
   }, [loadHandbooks]);
 
-  const pdfCount = useMemo(
-    () => handbooks.filter((item) => Boolean(item?.pdfLink)).length,
-    [handbooks]
-  );
-
   const filteredHandbooks = useMemo(() => {
     const query = searchText.trim().toLowerCase();
 
@@ -127,87 +124,17 @@ const StudentHandbook = () => {
     return matched;
   }, [handbooks, searchText, sortBy]);
 
-  const scrollToDirectory = () => {
-    const el = document.getElementById("handbook-directory");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   /* =========================================================
      RENDER HERO
   ========================================================= */
 
   const renderHero = () => (
-    <section className="publicStudentHandbookHero">
-      <div className="handbook-hero-grid">
-        <div className="publicStudentHandbookHeroContainer">
-          <span className="publicStudentHandbookEyebrow">
-            Academics &amp; Governance
-          </span>
-
-          <h1>Student Handbook</h1>
-
-          <p>
-            Access official student handbooks, academic guidelines, attendance
-            regulations, and campus conduct policies provided by IMS Engineering
-            College.
-          </p>
-
-          <div className="handbook-hero-actions">
-            <button
-              type="button"
-              className="handbook-hero-btn is-primary"
-              onClick={scrollToDirectory}
-            >
-              Browse Handbooks <FaArrowRight />
-            </button>
-            <Link
-              to="/Academics/RulesRegulations"
-              className="handbook-hero-btn is-secondary"
-            >
-              Rules &amp; Regulations <FaArrowRight />
-            </Link>
-            <Link
-              to="/Academics/AcademicCalendar"
-              className="handbook-hero-btn is-secondary"
-            >
-              <FaCalendarAlt /> Academic Calendar
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="handbook-hero-panel"
-          aria-label="Student Handbook Repository Snapshot"
-        >
-          <div className="handbook-hero-panel-head">
-            <span>Handbook Repository</span>
-            <span className="handbook-hero-panel-pill">Official Guides</span>
-          </div>
-
-          <div className="handbook-hero-panel-stats">
-            <div className="handbook-panel-stat">
-              <strong>{handbooks.length}</strong>
-              <span>Published</span>
-            </div>
-            <div className="handbook-panel-stat">
-              <strong>{pdfCount}</strong>
-              <span>Official PDFs</span>
-            </div>
-            <div className="handbook-panel-stat">
-              <strong>{HANDBOOK_PILLARS.length}</strong>
-              <span>Key Areas</span>
-            </div>
-          </div>
-
-          <p className="handbook-hero-panel-note">
-            Essential academic reference outlining institutional expectations,
-            examination rules, student facilities, and campus support systems.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="academics-subhero"
+      eyebrow={"ACADEMICS & GOVERNANCE"}
+      title={"Student Handbook"}
+      subtitle={"Academic Guidelines, Attendance Regulations & Campus Conduct"}
+    />
   );
 
   /* =========================================================

@@ -20,6 +20,8 @@ import {
 
 import { getLanguageCommunicationLab } from "../../services/languageCommunicationLabService";
 import "./LanguageCommunicationLab.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./lifeHero.css";
 
 const DEFAULT_DATA = {
   hero: {
@@ -184,76 +186,13 @@ const LanguageCommunicationLab = () => {
     loadData();
   }, [loadData]);
 
-  const scrollToSection = (sectionId) => {
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="lcl-public-hero">
-      <div className="lcl-hero-grid">
-        <div className="lcl-hero-content">
-          <span className="lcl-hero-eyebrow">Life @ IMSEC</span>
-          <h1>{data.hero?.title || DEFAULT_DATA.hero.title}</h1>
-          <p>{data.hero?.subtitle || DEFAULT_DATA.hero.subtitle}</p>
-
-          <div className="lcl-hero-actions">
-            <button
-              type="button"
-              className="lcl-hero-btn lcl-hero-btn-primary"
-              onClick={() => scrollToSection("lcl-features")}
-            >
-              <FaComments /> Key Modules
-            </button>
-            <button
-              type="button"
-              className="lcl-hero-btn lcl-hero-btn-outline"
-              onClick={() => scrollToSection("lcl-practice")}
-            >
-              <FaMicrophone /> Practice Activities
-            </button>
-            <Link
-              to="/Placements/CDCTeam"
-              className="lcl-hero-btn lcl-hero-btn-outline"
-            >
-              Career Development <FaArrowRight />
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="lcl-hero-panel"
-          aria-label="Language Lab Snapshot"
-        >
-          <div className="lcl-hero-panel-head">
-            <span>Communication Hub</span>
-            <span className="lcl-hero-panel-pill">LSRW Lab</span>
-          </div>
-
-          <div className="lcl-hero-panel-stats">
-            <div className="lcl-panel-stat">
-              <strong>{data.features.length}</strong>
-              <span>Core Modules</span>
-            </div>
-            <div className="lcl-panel-stat">
-              <strong>{PRACTICE_PILLARS.length}</strong>
-              <span>Practice Tracks</span>
-            </div>
-            <div className="lcl-panel-stat">
-              <strong>4</strong>
-              <span>LSRW Pillars</span>
-            </div>
-          </div>
-
-          <p className="lcl-hero-panel-note">
-            Interactive audio-visual workstations designed for spoken fluency,
-            pronunciation refinement, group discussions, and corporate readiness.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="life-subhero"
+      eyebrow={"LIFE @ IMSEC"}
+      title={data.hero?.title || DEFAULT_DATA.hero.title}
+      subtitle={"Communication Skills, Soft Skills & Language Training"}
+    />
   );
 
   if (loading) {

@@ -16,6 +16,7 @@ import {
 } from "react-icons/fa";
 
 import { getPublicAdmissionProcess } from "../../services/admissionProcessPublicService.js";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 
 import "./AdmissionProcess.css";
 
@@ -194,109 +195,18 @@ const AdmissionProcess = () => {
     ? admissionProcess.requiredDocuments
     : [];
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   /* =======================================================
      PAGE
   ======================================================= */
 
   return (
     <main className="admissionProcessPage">
-      {/* =================================================
-          HERO (Solid #002147 + 2-Col Snapshot, 90% Width)
-      ================================================= */}
-
-      <section className="admissionHero">
-        <div className="adm-hero-grid">
-          <div className="admissionHeroContent">
-            <span className="admissionHeroTag">
-              {admissionProcess.heroTag || "ADMISSIONS OPEN"}
-            </span>
-
-            <h1>
-              {admissionProcess.heroTitle || "Admission"}
-              <span> {admissionProcess.heroTitleHighlight || "Process"}</span>
-            </h1>
-
-            <p className="adm-hero-subtitle">
-              Merit Counselling, Clear Eligibility &amp; Guided Enrollment
-            </p>
-
-            <p className="adm-hero-lead">
-              {admissionProcess.heroDescription ||
-                "Begin your engineering and management journey at IMS Engineering College with a transparent step-by-step admission pathway, clear programme eligibility criteria, and dedicated counselling guidance."}
-            </p>
-
-            <div className="admissionHeroActions">
-              <Link
-                to="/Admissions/ApplyforAdmission"
-                className="admissionPrimaryButton"
-              >
-                <span>{admissionProcess.applyButtonText || "Apply Now"}</span>
-                <FaArrowRight />
-              </Link>
-
-              <button
-                type="button"
-                className="admissionSecondaryButton"
-                onClick={() => scrollToSection("adm-journey-section")}
-              >
-                <span>Admission Steps</span>
-              </button>
-
-              <Link
-                to="/Admissions/FeeStructure"
-                className="admissionSecondaryButton"
-              >
-                <span>Fee Structure</span>
-              </Link>
-
-              <Link
-                to="/Admissions/FAQ"
-                className="admissionSecondaryButton"
-              >
-                <span>Admissions FAQ</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="adm-hero-panel"
-            aria-label="Admission Process Snapshot"
-          >
-            <div className="adm-hero-panel-head">
-              <span>ADMISSIONS SNAPSHOT</span>
-              <span className="adm-hero-panel-pill">LIVE PATHWAY</span>
-            </div>
-
-            <div className="adm-hero-panel-stats">
-              <div className="adm-panel-stat">
-                <strong>{admissionSteps.length}</strong>
-                <span>Steps</span>
-              </div>
-              <div className="adm-panel-stat">
-                <strong>{eligibility.length}</strong>
-                <span>Programmes</span>
-              </div>
-              <div className="adm-panel-stat">
-                <strong>{admissionModes.length}</strong>
-                <span>Pathways</span>
-              </div>
-            </div>
-
-            <p className="adm-hero-panel-note">
-              {requiredDocuments.length > 0
-                ? `Prepare ${requiredDocuments.length} checklist documents for verification during counselling and admission confirmation at IMSEC.`
-                : "Review step-by-step enrollment stages, programme eligibility norms, admission modes, and verification documents below."}
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="admission-subhero"
+        eyebrow={admissionProcess.heroTag || "ADMISSIONS OPEN"}
+        title={`${admissionProcess.heroTitle || "Admission"} ${admissionProcess.heroTitleHighlight || "Process"}`}
+        subtitle="Merit Counselling, Clear Eligibility & Guided Enrollment"
+      />
 
       {/* =================================================
           ADMISSION JOURNEY

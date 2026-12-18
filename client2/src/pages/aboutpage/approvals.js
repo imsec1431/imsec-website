@@ -11,6 +11,7 @@ import {
   FaTimes,
   FaFolderOpen,
 } from "react-icons/fa";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./approvals.css";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
@@ -109,102 +110,14 @@ const Approvals = () => {
     });
   }, [documents, activeFilter, searchQuery]);
 
-  const scrollToDocuments = () => {
-    const target = document.getElementById("approvals-documents");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const handleQuickFilter = (type) => {
-    setActiveFilter(type);
-    scrollToDocuments();
-  };
-
   return (
     <main className="approvals-page">
-      {/* ================= HERO ================= */}
-      <section className="approvals-hero" aria-labelledby="approvals-hero-title">
-        <div className="approvals-hero-grid">
-          <div className="approvals-hero-content">
-            <span className="approvals-hero-eyebrow">
-              About IMSEC • Statutory Recognition
-            </span>
-            <h1 id="approvals-hero-title">Approvals &amp; Affiliations</h1>
-            <p>
-              Official institutional approvals, university affiliations,
-              accreditation certificates, and statutory compliance records of
-              IMS Engineering College, Ghaziabad.
-            </p>
-
-            <div className="approvals-hero-actions">
-              <button
-                type="button"
-                className="approvals-hero-btn is-primary"
-                onClick={scrollToDocuments}
-              >
-                <span>Browse Documents</span>
-                <FaArrowRight aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                className="approvals-hero-btn is-secondary"
-                onClick={() => handleQuickFilter("Approval")}
-              >
-                Approvals ({loading ? "..." : typeCounts.Approval})
-              </button>
-
-              <button
-                type="button"
-                className="approvals-hero-btn is-secondary"
-                onClick={() => handleQuickFilter("Affiliation")}
-              >
-                Affiliations ({loading ? "..." : typeCounts.Affiliation})
-              </button>
-
-              <Link
-                to="/about/aboutimsec"
-                className="approvals-hero-btn is-secondary"
-              >
-                About IMSEC
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="approvals-hero-panel"
-            aria-label="Approvals and Affiliations Snapshot"
-          >
-            <div className="approvals-hero-panel-head">
-              <span>Compliance Archive</span>
-              <span className="approvals-hero-panel-pill">
-                AICTE &amp; AKTU
-              </span>
-            </div>
-
-            <div className="approvals-hero-panel-stats">
-              <div className="approvals-hero-stat">
-                <strong>{loading ? "..." : documents.length}</strong>
-                <span>Documents</span>
-              </div>
-              <div className="approvals-hero-stat">
-                <strong>{loading ? "..." : typeCounts.Approval}</strong>
-                <span>Approvals</span>
-              </div>
-              <div className="approvals-hero-stat">
-                <strong>{loading ? "..." : typeCounts.Affiliation}</strong>
-                <span>Affiliations</span>
-              </div>
-            </div>
-
-            <p className="approvals-hero-panel-note">
-              Filter official statutory records by document type or search by
-              issuing authority and academic session below.
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="approvals-subhero"
+        eyebrow="ABOUT IMSEC • STATUTORY RECOGNITION"
+        title="Approvals & Affiliations"
+        subtitle="Official Institutional Approvals, University Affiliations & Accreditation Records"
+      />
 
       {/* ================= CONTROLS & DOCUMENTS ================= */}
       <section

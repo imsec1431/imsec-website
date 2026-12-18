@@ -18,6 +18,8 @@ import {
 
 import medicalSupportService from "../../../services/medicalSupportService";
 import "./medicalSupport.css";
+import DepartmentSubHero from "../../Departments/shared/DepartmentSubHero";
+import "../welfareHero.css";
 
 const DEFAULT_DATA = {
   title: "Medical Support",
@@ -92,77 +94,13 @@ const MedicalSupport = () => {
     fetchMedicalSupport();
   }, [fetchMedicalSupport]);
 
-  const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="ms-hero">
-      <div className="ms-hero-grid">
-        <div className="ms-hero-content">
-          <span className="ms-hero-eyebrow">Student Welfare</span>
-          <h1>{data.title || DEFAULT_DATA.title}</h1>
-          <p>
-            Dedicated on-campus healthcare support, first-aid readiness, and
-            student health assistance ensuring a safe and caring environment at
-            IMSEC.
-          </p>
-
-          <div className="ms-hero-actions">
-            <button
-              type="button"
-              className="ms-hero-btn is-primary"
-              onClick={() => scrollToSection("ms-support-desk")}
-            >
-              Contact Health Desk <FaArrowRight />
-            </button>
-            <button
-              type="button"
-              className="ms-hero-btn is-secondary"
-              onClick={() => scrollToSection("ms-campus-facilities")}
-            >
-              Campus Facilities
-            </button>
-            <Link
-              to="/student-welfare/counselling-support"
-              className="ms-hero-btn is-secondary"
-            >
-              Counselling Support
-            </Link>
-          </div>
-        </div>
-
-        <aside className="ms-hero-panel" aria-label="Medical Support Snapshot">
-          <div className="ms-hero-panel-head">
-            <span>Campus Healthcare</span>
-            <span className="ms-hero-panel-pill">Health &amp; Safety</span>
-          </div>
-
-          <div className="ms-hero-panel-stats">
-            <div className="ms-panel-stat">
-              <strong>{CARE_PILLARS.length}</strong>
-              <span>Care Pillars</span>
-            </div>
-            <div className="ms-panel-stat">
-              <strong>First-Aid</strong>
-              <span>Primary Care</span>
-            </div>
-            <div className="ms-panel-stat">
-              <strong>On-Campus</strong>
-              <span>Support Desk</span>
-            </div>
-          </div>
-
-          <p className="ms-hero-panel-note">
-            Immediate first-aid care, campus health assistance, and prompt
-            referral coordination prioritizing student and staff well-being.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="welfare-subhero"
+      eyebrow={"STUDENT WELFARE"}
+      title={data.title || DEFAULT_DATA.title}
+      subtitle={"On-Campus Healthcare, First Aid & Student Health"}
+    />
   );
 
   if (loading) {

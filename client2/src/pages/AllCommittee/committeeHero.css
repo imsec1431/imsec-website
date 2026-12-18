@@ -1,0 +1,22 @@
+/* All Committees page: department-style hero, aligned with the 90% content width */
+main.publicAllCommitteePage {
+  padding-top: 12px;
+}
+
+.csdFacHero.committee-subhero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 26px;
+}
+
+@media (max-width: 768px) {
+  main.publicAllCommitteePage {
+    padding-top: 10px;
+  }
+
+  .csdFacHero.committee-subhero {
+    width: 94%;
+    max-width: 94%;
+    margin: 0 auto 20px;
+  }
+}

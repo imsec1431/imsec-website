@@ -20,6 +20,8 @@ import { FaArrowUpRightFromSquare, FaCalendarDays } from "react-icons/fa6";
 import { getPublicActivityCalendars } from "../../services/activityCalendarService";
 
 import "./ActivityCalendar.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./academicsHero.css";
 
 const ACTIVITY_HIGHLIGHTS = [
   {
@@ -169,11 +171,6 @@ const ActivityCalendar = () => {
     return counts;
   }, [calendars]);
 
-  const withPdfCount = useMemo(
-    () => calendars.filter((item) => Boolean(item.pdfUrl)).length,
-    [calendars]
-  );
-
   const filteredCalendars = useMemo(() => {
     const query = searchText.trim().toLowerCase();
     const list = calendars.filter((item) => {
@@ -221,9 +218,6 @@ const ActivityCalendar = () => {
     setSelectedSemester("All");
   };
 
-  const latestSession = calendars[0]?.academicSession || "";
-  const sessionCount = Math.max(sessionOptions.length - 1, 0);
-
   /* =====================================================
      VIEW, PREVIEW & DOWNLOAD PDF
   ===================================================== */
@@ -250,13 +244,6 @@ const ActivityCalendar = () => {
     setPreviewId((prev) => (prev === id ? null : id));
   };
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   /* =====================================================
      LOADING
   ===================================================== */
@@ -277,89 +264,13 @@ const ActivityCalendar = () => {
   ===================================================== */
   return (
     <main className="pub-activity-calendar-page">
-      {/* ================= HERO HEADER (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="pub-activity-calendar-header">
-        <div className="act-hero-grid">
-          <div className="pub-activity-calendar-header-container">
-            <span className="pub-activity-calendar-eyebrow">
-              ACADEMICS • CO-CURRICULAR SCHEDULES
-            </span>
-
-            <h1>Activity Calendar</h1>
-
-            <p className="act-hero-subtitle">
-              Student Activities, Workshops, Cultural Fests &amp; Club Events
-            </p>
-
-            <p className="act-hero-lead">
-              Explore semester-wise academic activity calendars featuring
-              technical workshops, club events, cultural celebrations, and
-              student engagement initiatives at IMS Engineering College.
-            </p>
-
-            <div className="act-hero-actions">
-              <button
-                type="button"
-                className="act-hero-btn is-primary"
-                onClick={() => scrollToSection("act-directory-section")}
-              >
-                <span>Activity Calendars</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="act-hero-btn is-secondary"
-                onClick={() => scrollToSection("act-highlights-section")}
-              >
-                <span>Activity Tracks</span>
-              </button>
-              <Link
-                to="/Academics/AcademicCalendar"
-                className="act-hero-btn is-secondary"
-              >
-                <span>Academic Calendar</span>
-              </Link>
-              <Link
-                to="/Academics/courses"
-                className="act-hero-btn is-secondary"
-              >
-                <span>Offered Courses</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="act-hero-panel"
-            aria-label="Activity Calendar Snapshot"
-          >
-            <div className="act-hero-panel-head">
-              <span>ACTIVITY SNAPSHOT</span>
-              <span className="act-hero-panel-pill">CAMPUS EVENTS</span>
-            </div>
-
-            <div className="act-hero-panel-stats">
-              <div className="act-panel-stat">
-                <strong>{calendars.length}</strong>
-                <span>Calendars</span>
-              </div>
-              <div className="act-panel-stat">
-                <strong>{sessionCount}</strong>
-                <span>Sessions</span>
-              </div>
-              <div className="act-panel-stat">
-                <strong>{withPdfCount}</strong>
-                <span>PDFs</span>
-              </div>
-            </div>
-
-            <p className="act-hero-panel-note">
-              {latestSession
-                ? `Latest published activity session: ${latestSession}. Preview semester activity schedules inline or download official PDF copies.`
-                : "Coordinated technical, cultural, and co-curricular schedules enriching campus life alongside academic instruction across IMSEC."}
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="academics-subhero"
+        eyebrow={"ACADEMICS • CO-CURRICULAR SCHEDULES"}
+        title={"Activity Calendar"}
+        subtitle={"Student Activities, Workshops, Cultural Fests & Club Events"}
+      />
 
       <div className="pub-activity-calendar-container">
         {error ? (

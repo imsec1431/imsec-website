@@ -1,8 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
-import { Link } from "react-router-dom";
 import {
-  FaArrowRight,
   FaExternalLinkAlt,
   FaFacebookF,
   FaGraduationCap,
@@ -17,6 +15,8 @@ import {
 import { FaXTwitter } from "react-icons/fa6";
 
 import "./Convocation.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./academicsHero.css";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
@@ -125,100 +125,18 @@ const Convocation = () => {
     );
   };
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
     <main className="convocationPage">
       {/* ==========================================
           Hero (Solid #002147 + 2-Col Convocation Snapshot, 90% WIDTH)
       ========================================== */}
-      <section className="convocationHero">
-        <div className="conv-hero-grid">
-          <div className="convocationHeroContainer">
-            <span className="convocationEyebrow">
-              ACADEMICS • ANNUAL CONVOCATION
-            </span>
-
-            <h1>Convocation</h1>
-
-            <p className="conv-hero-subtitle">
-              Celebrating Graduating Scholars, Academic Distinction &amp;
-              Milestones
-            </p>
-
-            <p className="conv-hero-lead">
-              Honoring the dedication of graduating scholars, academic rank
-              holders, and proud institutional milestones celebrated during IMS
-              Engineering College&apos;s annual convocation ceremonies.
-            </p>
-
-            <div className="conv-hero-actions">
-              <button
-                type="button"
-                className="conv-hero-btn is-primary"
-                onClick={() => scrollToSection("convocation-content-section")}
-              >
-                <span>Convocation Highlights</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="conv-hero-btn is-secondary"
-                onClick={() => scrollToSection("convocation-archive-section")}
-              >
-                <span>Previous Editions</span>
-              </button>
-              <Link
-                to="/Academics/courses"
-                className="conv-hero-btn is-secondary"
-              >
-                <span>Offered Courses</span>
-              </Link>
-              <Link
-                to="/Academics/AcademicCalendar"
-                className="conv-hero-btn is-secondary"
-              >
-                <span>Academic Calendar</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="conv-hero-panel"
-            aria-label="Convocation Overview Snapshot"
-          >
-            <div className="conv-hero-panel-head">
-              <span>CONVOCATION SNAPSHOT</span>
-              <span className="conv-hero-panel-pill">ANNUAL CEREMONY</span>
-            </div>
-
-            <div className="conv-hero-panel-stats">
-              <div className="conv-panel-stat">
-                <strong>{convocations.length}</strong>
-                <span>Editions</span>
-              </div>
-              <div className="conv-panel-stat">
-                <strong>{priorityConvocation?.year || "—"}</strong>
-                <span>Latest Year</span>
-              </div>
-              <div className="conv-panel-stat">
-                <strong>{previousConvocations.length}</strong>
-                <span>Archived</span>
-              </div>
-            </div>
-
-            <p className="conv-hero-panel-note">
-              Explore featured convocation ceremony highlights, official event
-              photographs, and historical editions archived below.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="academics-subhero"
+        eyebrow={"ACADEMICS • ANNUAL CONVOCATION"}
+        title={"Convocation"}
+        subtitle={"Celebrating Graduating Scholars, Academic Distinction & Milestones"}
+      />
 
       <div className="convocationContainer" id="convocation-content-section">
         <div className="convocationContent">

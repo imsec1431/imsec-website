@@ -1,0 +1,24 @@
+/* COE pages (MOUs, Industry Academics Collaboration): department-style hero */
+div.mou-page,
+div.iac-page {
+  padding-top: 12px;
+}
+
+.csdFacHero.coe-subhero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 26px;
+}
+
+@media (max-width: 768px) {
+  div.mou-page,
+  div.iac-page {
+    padding-top: 10px;
+  }
+
+  .csdFacHero.coe-subhero {
+    width: 94%;
+    max-width: 94%;
+    margin: 0 auto 20px;
+  }
+}

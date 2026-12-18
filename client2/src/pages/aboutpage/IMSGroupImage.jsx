@@ -18,6 +18,7 @@ import {
   FaUserTie,
 } from "react-icons/fa";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./IMSGroupImage.css";
 import { fetchIMSGroupImage } from "../../services/imsGroupImageService";
 
@@ -138,49 +139,12 @@ const IMSGroupImage = () => {
   if (loading) {
     return (
       <main className="ims-group-image-page">
-        <section className="oc-hero" aria-labelledby="oc-hero-title">
-          <div className="oc-hero-grid">
-            <div className="oc-hero-content">
-              <span className="oc-hero-eyebrow">About IMSEC • Governance</span>
-              <h1 id="oc-hero-title">Organizational Chart</h1>
-              <p>
-                Institutional hierarchy, administrative leadership, and academic
-                governance framework of IMS Engineering College under the IMS
-                Society.
-              </p>
-            </div>
-
-            <aside
-              className="oc-hero-panel"
-              aria-label="Governance Structure Snapshot"
-            >
-              <div className="oc-hero-panel-head">
-                <span>Governance Structure</span>
-                <span className="oc-hero-panel-pill">IMSEC Governance</span>
-              </div>
-
-              <div className="oc-hero-stats">
-                <div className="oc-hero-stat">
-                  <strong>{GOVERNANCE_LINKS.length}</strong>
-                  <span>Bodies</span>
-                </div>
-                <div className="oc-hero-stat">
-                  <strong>Loading</strong>
-                  <span>Chart</span>
-                </div>
-                <div className="oc-hero-stat">
-                  <strong>{Math.round(zoom * 100)}%</strong>
-                  <span>Zoom</span>
-                </div>
-              </div>
-
-              <p className="oc-hero-panel-note">
-                Statutory councils, academic leadership, and administrative
-                reporting channels shaping institutional governance.
-              </p>
-            </aside>
-          </div>
-        </section>
+        <DepartmentSubHero
+          className="oc-subhero"
+          eyebrow="ABOUT IMSEC • GOVERNANCE"
+          title="Organizational Chart"
+          subtitle="Institutional Hierarchy, Administrative Leadership & Academic Governance"
+        />
 
         <div className="oc-status">
           <Spinner animation="border" role="status" className="oc-spinner" />
@@ -193,97 +157,12 @@ const IMSGroupImage = () => {
 
   return (
     <main className="ims-group-image-page">
-      {/* Hero / First Section */}
-      <section className="oc-hero" aria-labelledby="oc-hero-title">
-        <div className="oc-hero-grid">
-          <div className="oc-hero-content">
-            <span className="oc-hero-eyebrow">About IMSEC • Governance</span>
-            <h1 id="oc-hero-title">{pageTitle}</h1>
-            <p>
-              Institutional hierarchy, administrative leadership, and academic
-              governance framework of IMS Engineering College under the IMS
-              Society.
-            </p>
-
-            <div className="oc-hero-actions">
-              {page?.image && !imageFailed ? (
-                <>
-                  <button
-                    type="button"
-                    className="oc-hero-btn is-primary"
-                    onClick={() => scrollToSection("oc-chart-section")}
-                  >
-                    <span>Inspect Chart</span>
-                    <FaArrowRight aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    className="oc-hero-btn is-secondary"
-                    onClick={handleOpenModal}
-                  >
-                    Full Screen
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  className="oc-hero-btn is-primary"
-                  onClick={() => scrollToSection("oc-governance-section")}
-                >
-                  <span>Governance Bodies</span>
-                  <FaArrowRight aria-hidden="true" />
-                </button>
-              )}
-
-              <Link
-                to="/about/GoverningBody"
-                className="oc-hero-btn is-secondary"
-              >
-                Governing Body
-              </Link>
-
-              <Link
-                to="/about/ExecutiveCouncil"
-                className="oc-hero-btn is-secondary"
-              >
-                Executive Council
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="oc-hero-panel"
-            aria-label="Governance Structure Snapshot"
-          >
-            <div className="oc-hero-panel-head">
-              <span>Governance Structure</span>
-              <span className="oc-hero-panel-pill">IMSEC Governance</span>
-            </div>
-
-            <div className="oc-hero-stats">
-              <div className="oc-hero-stat">
-                <strong>{GOVERNANCE_LINKS.length}</strong>
-                <span>Bodies</span>
-              </div>
-              <div className="oc-hero-stat">
-                <strong>
-                  {page?.image && !imageFailed ? "Ready" : "Pending"}
-                </strong>
-                <span>Chart</span>
-              </div>
-              <div className="oc-hero-stat">
-                <strong>{Math.round(zoom * 100)}%</strong>
-                <span>Zoom</span>
-              </div>
-            </div>
-
-            <p className="oc-hero-panel-note">
-              Statutory councils, academic leadership, and administrative
-              reporting channels guiding institutional excellence.
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="oc-subhero"
+        eyebrow="ABOUT IMSEC • GOVERNANCE"
+        title={pageTitle}
+        subtitle="Institutional Hierarchy, Administrative Leadership & Academic Governance"
+      />
 
       <div className="oc-content">
         <div className="oc-container">

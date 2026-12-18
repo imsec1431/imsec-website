@@ -22,6 +22,8 @@ import {
 } from "../../services/conferencePaperService";
 
 import "./ConferencePublications.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./researchHero.css";
 
 const defaultContent = {
   heroTitle: "Conference Publications",
@@ -283,17 +285,7 @@ const ConferencePublications = () => {
     }
   };
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
-  const indexingCount = Math.max(
-    content?.indexingDatabases?.length || indexingOptions.length - 1,
-    0
-  );
 
   if (loading) {
     return (
@@ -309,98 +301,13 @@ const ConferencePublications = () => {
 
   return (
     <main className="conference-publications-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="conference-publications-hero">
-        <div className="conf-hero-grid">
-          <div className="conference-publications-hero-content">
-            <span className="conf-hero-eyebrow">
-              {content?.sectionTag || "RESEARCH DISSEMINATION"}
-            </span>
-            <h1>{content?.heroTitle || "Conference Publications"}</h1>
-            <p className="conf-hero-subtitle">
-              National &amp; International Proceedings Directory
-            </p>
-            <p className="conf-hero-lead">
-              National and international conference proceedings, peer-reviewed
-              technical papers, and global academic collaborations by IMS
-              Engineering College faculty and researchers.
-            </p>
-
-            <div className="conf-hero-actions">
-              <button
-                type="button"
-                className="conf-hero-btn is-primary"
-                onClick={() => scrollToSection("conference-table-view")}
-              >
-                <span>Proceedings Directory</span>
-                <FaArrowRight />
-              </button>
-              {content?.statistics && content.statistics.length > 0 && (
-                <button
-                  type="button"
-                  className="conf-hero-btn is-secondary"
-                  onClick={() => scrollToSection("conf-metrics")}
-                >
-                  <span>Key Metrics</span>
-                </button>
-              )}
-              {content?.conferenceCategories &&
-                content.conferenceCategories.length > 0 && (
-                  <button
-                    type="button"
-                    className="conf-hero-btn is-secondary"
-                    onClick={() => scrollToSection("conf-platforms")}
-                  >
-                    <span>Platforms</span>
-                  </button>
-                )}
-              <Link
-                to="/Research/ResearchPublications"
-                className="conf-hero-btn is-secondary"
-              >
-                <span>Journals</span>
-              </Link>
-              <Link
-                to="/Research/ResearchPolicy"
-                className="conf-hero-btn is-secondary"
-              >
-                <span>Research Policy</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="conf-hero-panel"
-            aria-label="Conference Publications Snapshot"
-          >
-            <div className="conf-hero-panel-head">
-              <span>CONFERENCE SNAPSHOT</span>
-              <span className="conf-hero-panel-pill">LIVE ARCHIVE</span>
-            </div>
-
-            <div className="conf-hero-panel-stats">
-              <div className="conf-panel-stat">
-                <strong>{conferencePapers.length}</strong>
-                <span>Papers</span>
-              </div>
-              <div className="conf-panel-stat">
-                <strong>{Math.max(departmentOptions.length - 1, 0)}</strong>
-                <span>Departments</span>
-              </div>
-              <div className="conf-panel-stat">
-                <strong>{indexingCount}</strong>
-                <span>Platforms</span>
-              </div>
-            </div>
-
-            <p className="conf-hero-panel-note">
-              Peer-reviewed technical papers presented across IEEE, Springer,
-              ACM, and Elsevier international scientific venues indexed in Scopus
-              and Web of Science.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="research-subhero"
+        eyebrow={content?.sectionTag || "RESEARCH DISSEMINATION"}
+        title={content?.heroTitle || "Conference Publications"}
+        subtitle={"National & International Proceedings Directory"}
+      />
 
       {/* ================= Content Area (90% Width) ================= */}
       <section className="conference-publications-content">

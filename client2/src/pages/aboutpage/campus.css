@@ -12,7 +12,26 @@
   background: #f4f7fb;
   color: #172033;
   font-family: "Poppins", "Segoe UI", sans-serif;
+  padding-top: 12px;
   padding-bottom: 55px;
+}
+
+.csdFacHero.campus-subhero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 26px;
+}
+
+@media (max-width: 768px) {
+  .campus-public-page {
+    padding-top: 10px;
+  }
+
+  .csdFacHero.campus-subhero {
+    width: 94%;
+    max-width: 94%;
+    margin: 0 auto 20px;
+  }
 }
 
 /* =========================================================

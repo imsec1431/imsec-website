@@ -19,6 +19,8 @@ import {
 } from "react-icons/fa";
 import { fetchCDCStructure } from "../../services/cdcStructureService";
 import "./CDCStructure.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./placementHero.css";
 
 const CDC_VERTICALS = [
   {
@@ -120,79 +122,16 @@ const CDCStructure = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [showImage]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const formattedDate = formatUpdatedDate(page?.updatedAt);
   const hasChart = Boolean(page?.isPublished !== false && page?.image);
 
   const renderHero = () => (
-    <section className="cdc-public-hero">
-      <div className="cdc-public-hero-grid">
-        <div className="cdc-public-hero-content">
-          <span className="cdc-hero-eyebrow">Career Development Centre</span>
-          <h1>{page?.title || "CDC Structure"}</h1>
-          <p>
-            Organizational hierarchy, functional wings, and governance framework
-            driving training, internships, and campus placements at IMSEC.
-          </p>
-
-          <div className="cdc-hero-actions">
-            <button
-              type="button"
-              className="cdc-hero-btn cdc-hero-btn-primary"
-              onClick={() => scrollToSection("cdc-official-chart")}
-            >
-              <FaSitemap /> Official Chart
-            </button>
-            <button
-              type="button"
-              className="cdc-hero-btn cdc-hero-btn-outline"
-              onClick={() => scrollToSection("cdc-verticals")}
-            >
-              <FaUsers /> Operational Wings
-            </button>
-            <Link
-              to="/Placements/CDCTeam"
-              className="cdc-hero-btn cdc-hero-btn-outline"
-            >
-              Meet CDC Team <FaArrowRight />
-            </Link>
-          </div>
-        </div>
-
-        <aside className="cdc-hero-panel" aria-label="CDC Governance Snapshot">
-          <div className="cdc-hero-panel-head">
-            <span>Governance Snapshot</span>
-            <span className="cdc-hero-panel-pill">4-Wing Model</span>
-          </div>
-
-          <div className="cdc-hero-panel-stats">
-            <div className="cdc-panel-stat">
-              <strong>{CDC_VERTICALS.length}</strong>
-              <span>Core Wings</span>
-            </div>
-            <div className="cdc-panel-stat">
-              <strong>{WORKFLOW_STAGES.length}</strong>
-              <span>Drive Stages</span>
-            </div>
-            <div className="cdc-panel-stat">
-              <strong>{hasChart ? "Live" : "Sync"}</strong>
-              <span>Org Chart</span>
-            </div>
-          </div>
-
-          <p className="cdc-hero-panel-note">
-            Structured single-window governance linking corporate relations,
-            employability training, and department coordinators.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="placement-subhero"
+      eyebrow={"CAREER DEVELOPMENT CENTRE"}
+      title={page?.title || "CDC Structure"}
+      subtitle={"Organizational Hierarchy & Governance Framework"}
+    />
   );
 
   if (loading) {

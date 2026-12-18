@@ -24,6 +24,8 @@ import {
 } from "react-icons/fa";
 import { getResearchPolicies } from "../../services/researchPolicyService";
 import "./ResearchPolicy.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./researchHero.css";
 
 /* ==========================================================
    STATIC DATA
@@ -175,100 +177,16 @@ const ResearchPolicy = () => {
     return list;
   }, [policies, docSearch, docSort]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   return (
     <main className="research-policy-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="research-policy-hero">
-        <div className="policy-hero-grid">
-          <div className="research-policy-hero-content">
-            <span className="research-policy-eyebrow">
-              RESEARCH GOVERNANCE
-            </span>
-            <h1>Research Policy</h1>
-            <p className="policy-hero-subtitle">
-              Ethics, Sponsored Projects &amp; Intellectual Property Framework
-            </p>
-            <p className="policy-hero-lead">
-              Institutional framework governing research ethics, sponsored
-              projects, intellectual property protection, and academic
-              integrity at IMS Engineering College.
-            </p>
-
-            <div className="policy-hero-actions">
-              <button
-                type="button"
-                className="policy-hero-btn is-primary"
-                onClick={() => scrollToSection("policy-documents")}
-              >
-                <span>Policy Documents</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="policy-hero-btn is-secondary"
-                onClick={() => scrollToSection("policy-objectives")}
-              >
-                <span>Objectives</span>
-              </button>
-              <button
-                type="button"
-                className="policy-hero-btn is-secondary"
-                onClick={() => scrollToSection("policy-ethics")}
-              >
-                <span>Ethics &amp; Integrity</span>
-              </button>
-              <Link
-                to="/Research/About"
-                className="policy-hero-btn is-secondary"
-              >
-                <span>Research @ IMSEC</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="policy-hero-panel"
-            aria-label="Research Governance Snapshot"
-          >
-            <div className="policy-hero-panel-head">
-              <span>GOVERNANCE SNAPSHOT</span>
-              <span className="policy-hero-panel-pill">
-                {loadingPolicies ? "LOADING" : "ACTIVE POLICY"}
-              </span>
-            </div>
-
-            <div className="policy-hero-panel-stats">
-              <div className="policy-panel-stat">
-                <strong>{policies.length}</strong>
-                <span>
-                  {policies.length === 1 ? "Document" : "Documents"}
-                </span>
-              </div>
-              <div className="policy-panel-stat">
-                <strong>{ethics.length}</strong>
-                <span>Ethics Norms</span>
-              </div>
-              <div className="policy-panel-stat">
-                <strong>{iprAreas.length}</strong>
-                <span>IPR Pillars</span>
-              </div>
-            </div>
-
-            <p className="policy-hero-panel-note">
-              Clear institutional protocols spanning zero-plagiarism norms,
-              faculty seed grants, patent protection, technology transfer, and
-              R&amp;D governance accountability.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="research-subhero"
+        eyebrow={"RESEARCH GOVERNANCE"}
+        title={"Research Policy"}
+        subtitle={"Ethics, Sponsored Projects & Intellectual Property Framework"}
+      />
 
       {/* ================= Content Area (90% Width) ================= */}
       <section className="research-policy-content">

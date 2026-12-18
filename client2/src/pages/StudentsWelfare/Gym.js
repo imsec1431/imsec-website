@@ -23,6 +23,8 @@ import {
 
 import gymService from "../../services/gymService";
 import "./gym.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./welfareHero.css";
 
 const DEFAULT_DATA = {
   title: "Gym",
@@ -143,80 +145,13 @@ const Gym = () => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [lightboxIndex, handlePrevPhoto, handleNextPhoto]);
 
-  const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="gym-hero">
-      <div className="gym-hero-grid">
-        <div className="gym-hero-content">
-          <span className="gym-hero-eyebrow">Student Welfare</span>
-          <h1>{data.title || DEFAULT_DATA.title}</h1>
-          <p>
-            Empowering IMSEC students and staff with modern fitness equipment,
-            structured workout hours, and a motivating environment for physical
-            well-being.
-          </p>
-
-          <div className="gym-hero-actions">
-            <button
-              type="button"
-              className="gym-hero-btn is-primary"
-              onClick={() => scrollToSection("gym-schedule-location")}
-            >
-              Timings &amp; Location <FaArrowRight />
-            </button>
-            <button
-              type="button"
-              className="gym-hero-btn is-secondary"
-              onClick={() => scrollToSection("gym-overview-gallery")}
-            >
-              Facilities &amp; Gallery
-            </button>
-            <Link
-              to="/student-welfare/sports"
-              className="gym-hero-btn is-secondary"
-            >
-              Sports Facilities
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="gym-hero-panel"
-          aria-label="Gym & Fitness Centre Snapshot"
-        >
-          <div className="gym-hero-panel-head">
-            <span>Fitness Centre</span>
-            <span className="gym-hero-panel-pill">Active Campus</span>
-          </div>
-
-          <div className="gym-hero-panel-stats">
-            <div className="gym-panel-stat">
-              <strong>{FITNESS_PILLARS.length}</strong>
-              <span>Focus Areas</span>
-            </div>
-            <div className="gym-panel-stat">
-              <strong>{photos.length}</strong>
-              <span>Facility Views</span>
-            </div>
-            <div className="gym-panel-stat">
-              <strong>Mon–Sat</strong>
-              <span>Open Hours</span>
-            </div>
-          </div>
-
-          <p className="gym-hero-panel-note">
-            Dedicated strength and cardiovascular zones encouraging stamina,
-            energy, and balanced wellness alongside rigorous engineering studies.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="welfare-subhero"
+      eyebrow={"STUDENT WELFARE"}
+      title={data.title || DEFAULT_DATA.title}
+      subtitle={"Modern Fitness Equipment & Structured Workout Hours"}
+    />
   );
 
   if (loading) {

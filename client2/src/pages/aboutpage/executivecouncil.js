@@ -12,6 +12,7 @@ import {
   FaCogs,
 } from "react-icons/fa";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./executivecouncil.css";
 import { getMembers } from "../../services/executiveCouncilService";
 
@@ -89,96 +90,13 @@ const ExecutiveCouncil = () => {
       .map((part) => part[0]?.toUpperCase())
       .join("") || "EC";
 
-  const scrollToSection = (sectionId) => {
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const HeroSection = () => (
-    <section className="executive-hero" aria-labelledby="executive-hero-title">
-      <div className="executive-hero-grid">
-        <div className="executive-hero-content">
-          <span className="executive-hero-eyebrow">
-            About IMSEC • Leadership &amp; Governance
-          </span>
-          <h1 id="executive-hero-title">Executive Council</h1>
-          <p>
-            Experienced academicians, mentors, and administrators guiding IMS
-            Engineering College toward academic rigor, research excellence, and
-            holistic student growth.
-          </p>
-
-          {!loading && (
-            <div className="executive-hero-actions">
-              <button
-                type="button"
-                className="executive-hero-btn is-primary"
-                onClick={() => scrollToSection("executive-members-section")}
-              >
-                <span>Council Members</span>
-                <FaArrowRight aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                className="executive-hero-btn is-secondary"
-                onClick={() =>
-                  scrollToSection("executive-responsibilities-section")
-                }
-              >
-                Responsibilities
-              </button>
-
-              <Link
-                to="/about/GoverningBody"
-                className="executive-hero-btn is-secondary"
-              >
-                Governing Body
-              </Link>
-
-              <Link
-                to="/about/OrganizationalChart"
-                className="executive-hero-btn is-secondary"
-              >
-                Org Chart
-              </Link>
-            </div>
-          )}
-        </div>
-
-        <aside
-          className="executive-hero-panel"
-          aria-label="Executive Council Snapshot"
-        >
-          <div className="executive-hero-panel-head">
-            <span>Leadership Council</span>
-            <span className="executive-hero-panel-pill">IMSEC Leadership</span>
-          </div>
-
-          <div className="executive-hero-panel-stats">
-            <div className="executive-hero-stat">
-              <strong>{loading ? "..." : members.length}</strong>
-              <span>Members</span>
-            </div>
-            <div className="executive-hero-stat">
-              <strong>{councilResponsibilities.length}</strong>
-              <span>Functions</span>
-            </div>
-            <div className="executive-hero-stat">
-              <strong>3</strong>
-              <span>Mandates</span>
-            </div>
-          </div>
-
-          <p className="executive-hero-panel-note">
-            Academic leaders and administrators fostering innovation, industry
-            partnerships, and outcome-based student development.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="executive-subhero"
+      eyebrow="ABOUT IMSEC • LEADERSHIP & GOVERNANCE"
+      title="Executive Council"
+      subtitle="Academic Rigor, Research Excellence & Holistic Student Growth"
+    />
   );
 
   if (loading) {

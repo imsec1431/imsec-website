@@ -1,0 +1,38 @@
+/* Placement pages: department-style hero, aligned with the 90% content width */
+main.cdc-team-page,
+main.major-public-page,
+main.cdc-public-page,
+main.shining-stars-page,
+main.training-public-page,
+main.tp-public-page,
+main.placement-notices-page,
+main.placement-record-page,
+main.placement-policy-page {
+  padding-top: 12px;
+}
+
+.csdFacHero.placement-subhero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 26px;
+}
+
+@media (max-width: 768px) {
+  main.cdc-team-page,
+  main.major-public-page,
+  main.cdc-public-page,
+  main.shining-stars-page,
+  main.training-public-page,
+  main.tp-public-page,
+  main.placement-notices-page,
+  main.placement-record-page,
+  main.placement-policy-page {
+    padding-top: 10px;
+  }
+
+  .csdFacHero.placement-subhero {
+    width: 94%;
+    max-width: 94%;
+    margin: 0 auto 20px;
+  }
+}

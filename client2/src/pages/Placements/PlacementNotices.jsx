@@ -20,6 +20,8 @@ import {
 } from "react-icons/fa";
 import { fetchPlacementNotices } from "../../services/placementNoticeService";
 import "./PlacementNotices.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./placementHero.css";
 
 const CATEGORY_LABELS = {
   placement: "Placement",
@@ -100,11 +102,6 @@ const PlacementNotices = () => {
         return dateB - dateA;
       });
   }, [notices]);
-
-  const attachmentCount = useMemo(
-    () => sortedNotices.filter((n) => Boolean(n.documentLink)).length,
-    [sortedNotices]
-  );
 
   const recentCount = useMemo(
     () => sortedNotices.filter((n) => isRecentNotice(n.noticeDate)).length,
@@ -245,80 +242,13 @@ const PlacementNotices = () => {
     }
   };
 
-  const scrollToBoard = () => {
-    const listEl = document.getElementById("notices-board-view");
-    if (listEl) {
-      listEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="placement-notices-hero">
-      <div className="notices-hero-grid">
-        <div className="placement-notices-hero-content">
-          <span className="notices-hero-eyebrow">
-            CDC Announcements &amp; Circulars
-          </span>
-          <h1>Placement Notices</h1>
-          <p>
-            Stay updated with the latest campus placement drives, interview
-            schedules, training notifications, and official CDC announcements.
-          </p>
-
-          <div className="notices-hero-actions">
-            <button
-              type="button"
-              className="notices-hero-btn is-primary"
-              onClick={scrollToBoard}
-            >
-              Browse Notice Board <FaArrowRight />
-            </button>
-            <Link
-              to="/Placements/PlacementsRecords"
-              className="notices-hero-btn is-secondary"
-            >
-              Placement Records <FaArrowRight />
-            </Link>
-            <Link
-              to="/Placements/PlacementPolicy"
-              className="notices-hero-btn is-secondary"
-            >
-              Placement Policy
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="notices-hero-panel"
-          aria-label="Placement Notice Board Snapshot"
-        >
-          <div className="notices-hero-panel-head">
-            <span>Notice Board</span>
-            <span className="notices-hero-panel-pill">Live Circulars</span>
-          </div>
-
-          <div className="notices-hero-panel-stats">
-            <div className="notices-panel-stat">
-              <strong>{sortedNotices.length}</strong>
-              <span>Notices</span>
-            </div>
-            <div className="notices-panel-stat">
-              <strong>{attachmentCount}</strong>
-              <span>Circular PDFs</span>
-            </div>
-            <div className="notices-panel-stat">
-              <strong>{recentCount}</strong>
-              <span>Recent</span>
-            </div>
-          </div>
-
-          <p className="notices-hero-panel-note">
-            Centralized CDC circular feed with drive schedules, eligibility
-            rosters, internship openings, and downloadable attachments.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="placement-subhero"
+      eyebrow={"CDC ANNOUNCEMENTS & CIRCULARS"}
+      title={"Placement Notices"}
+      subtitle={"Placement Drives, Interview Schedules & Training Updates"}
+    />
   );
 
   if (loading) {

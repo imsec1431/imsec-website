@@ -17,7 +17,6 @@ import {
   FaExpandAlt,
   FaFutbol,
   FaHeartbeat,
-  FaImages,
   FaMapMarkerAlt,
   FaMedal,
   FaPhone,
@@ -34,6 +33,8 @@ import {
 import sportsService from "../../services/sportsService";
 import campusSportsImg from "../images/imsecsports.jpg";
 import "./sports.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./welfareHero.css";
 
 const DEFAULT_DATA = {
   title: "Sports",
@@ -393,84 +394,13 @@ const Sports = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightboxIndex, handlePrevImage, handleNextImage]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="sp-hero">
-      <div className="sp-hero-grid">
-        <div className="sp-hero-content">
-          <span className="sp-hero-eyebrow">
-            Student Welfare • Sports &amp; Athletics
-          </span>
-          <h1>{data.title || DEFAULT_DATA.title}</h1>
-          <p>{data.heroSubtitle || DEFAULT_DATA.heroSubtitle}</p>
-
-          <div className="sp-hero-meta">
-            <span>
-              <FaTrophy /> {activeFacilities.length} Sports &amp; Fitness
-              Facilities
-            </span>
-            <span>
-              <FaClock /> {data.timings || DEFAULT_DATA.timings}
-            </span>
-            <span>
-              <FaMedal /> Tournaments &amp; Recreation
-            </span>
-          </div>
-
-          <div className="sp-hero-actions">
-            <button
-              type="button"
-              className="sp-hero-btn is-primary"
-              onClick={() => scrollToSection("sp-facilities")}
-            >
-              Explore Facilities <FaArrowRight />
-            </button>
-            <button
-              type="button"
-              className="sp-hero-btn is-secondary"
-              onClick={() => scrollToSection("sp-gallery")}
-            >
-              <FaImages /> Sports Gallery
-            </button>
-            <button
-              type="button"
-              className="sp-hero-btn is-secondary"
-              onClick={() => scrollToSection("sp-coordinator")}
-            >
-              Coordinator Info
-            </button>
-          </div>
-        </div>
-
-        <div className="sp-hero-visual">
-          <button
-            type="button"
-            className="sp-hero-photo-frame"
-            onClick={() => setLightboxIndex(0)}
-            aria-label="View IMSEC campus sports ground photo"
-          >
-            <img
-              src={campusSportsImg}
-              alt="IMSEC Campus Basketball Court and Sports Ground"
-            />
-            <div className="sp-hero-photo-badge">
-              <span>
-                <FaTrophy /> Campus Sports Arena
-              </span>
-              <small>
-                <FaExpandAlt /> View Photo
-              </small>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="welfare-subhero"
+      eyebrow={"STUDENT WELFARE • SPORTS & ATHLETICS"}
+      title={data.title || DEFAULT_DATA.title}
+      subtitle={"Indoor & Outdoor Sports, Tournaments & Athletics"}
+    />
   );
 
   if (loading) {

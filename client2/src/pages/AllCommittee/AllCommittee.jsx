@@ -21,6 +21,8 @@ import {
 
 import { getPublishedCommittees } from "../../../src/admin/services/allCommitteeService";
 import "./AllCommittee.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./committeeHero.css";
 
 const safeHref = (url) => {
   if (!url || typeof url !== "string") {
@@ -105,11 +107,6 @@ const AllCommittee = () => {
     loadCommittees();
   }, [loadCommittees]);
 
-  const pdfCount = useMemo(
-    () => committees.filter((item) => Boolean(safeHref(item?.pdfLink))).length,
-    [committees]
-  );
-
   const filteredCommittees = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
 
@@ -169,76 +166,13 @@ const AllCommittee = () => {
     }
   };
 
-  const scrollToDirectory = () => {
-    const dirEl = document.getElementById("ac-directory-view");
-    if (dirEl) {
-      dirEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="ac-hero">
-      <div className="ac-hero-grid">
-        <div className="ac-hero-content">
-          <span className="ac-hero-eyebrow">Institutional Governance</span>
-          <h1>Important Committees</h1>
-          <p>
-            Access official notifications, composition orders, and charter
-            documents of statutory, academic, and student welfare committees at
-            IMS Engineering College.
-          </p>
-
-          <div className="ac-hero-actions">
-            <button
-              type="button"
-              className="ac-hero-btn is-primary"
-              onClick={scrollToDirectory}
-            >
-              Browse Committees <FaArrowRight />
-            </button>
-            <Link
-              to="/mandatory-disclosure"
-              className="ac-hero-btn is-secondary"
-            >
-              Mandatory Disclosure <FaArrowRight />
-            </Link>
-            <Link
-              to="/Grievance/InternalGrievanceCommittee"
-              className="ac-hero-btn is-secondary"
-            >
-              Grievance Redressal
-            </Link>
-          </div>
-        </div>
-
-        <aside className="ac-hero-panel" aria-label="Committees Snapshot">
-          <div className="ac-hero-panel-head">
-            <span>Governance Desk</span>
-            <span className="ac-hero-panel-pill">Statutory &amp; Academic</span>
-          </div>
-
-          <div className="ac-hero-panel-stats">
-            <div className="ac-panel-stat">
-              <strong>{committees.length}</strong>
-              <span>Committees</span>
-            </div>
-            <div className="ac-panel-stat">
-              <strong>{pdfCount}</strong>
-              <span>Official PDFs</span>
-            </div>
-            <div className="ac-panel-stat">
-              <strong>{totalPages}</strong>
-              <span>{totalPages === 1 ? "Page" : "Pages"}</span>
-            </div>
-          </div>
-
-          <p className="ac-hero-panel-note">
-            Official institutional constitution orders, member rosters, and
-            statutory mandates maintaining campus transparency and accountability.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="committee-subhero"
+      eyebrow="INSTITUTIONAL GOVERNANCE"
+      title="Important Committees"
+      subtitle="Statutory, Academic & Student Welfare Committees"
+    />
   );
 
   if (loading) {

@@ -1,0 +1,34 @@
+/* Research pages: department-style hero, aligned with the 90% content width */
+main.research-about-page,
+main.research-policy-page,
+main.research-publications-page,
+main.conference-publications-page,
+main.books-chapters-page,
+main.patents-page,
+main.fdp-page {
+  padding-top: 12px;
+}
+
+.csdFacHero.research-subhero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 26px;
+}
+
+@media (max-width: 768px) {
+  main.research-about-page,
+  main.research-policy-page,
+  main.research-publications-page,
+  main.conference-publications-page,
+  main.books-chapters-page,
+  main.patents-page,
+  main.fdp-page {
+    padding-top: 10px;
+  }
+
+  .csdFacHero.research-subhero {
+    width: 94%;
+    max-width: 94%;
+    margin: 0 auto 20px;
+  }
+}

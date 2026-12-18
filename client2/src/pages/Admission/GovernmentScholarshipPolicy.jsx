@@ -13,7 +13,9 @@ import {
   getGovernmentScholarshipDownloadUrl,
 } from "../../services/governmentScholarshipPolicyService.js";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./GovernmentScholarshipPolicy.css";
+import "./admissionHero.css";
 
 const GovernmentScholarshipPolicy = () => {
   const [policy, setPolicy] = useState(null);
@@ -156,6 +158,12 @@ const GovernmentScholarshipPolicy = () => {
 
   return (
     <div className="government-scholarship-public-page">
+      <DepartmentSubHero
+        className="admission-subhero"
+        eyebrow="ADMISSIONS • SCHOLARSHIPS"
+        title={policy.title || "Government Scholarship Policies"}
+        subtitle="Official Government Scholarship Policy & Guidelines at IMSEC"
+      />
       <div className="government-scholarship-container">
         {error && (
           <Alert

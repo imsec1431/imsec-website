@@ -36,6 +36,8 @@ import eventService, {
 } from "../../services/eventService";
 
 import "./Events.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./lifeHero.css";
 
 /* =========================================================
    CONSTANTS & HELPERS
@@ -994,70 +996,13 @@ const Events = () => {
   };
 
   const heroTitle = data.hero?.title || "Events @ IMSEC";
-  const heroSubtitle =
-    data.hero?.subtitle ||
-    "Discover events, activities and memorable moments at IMSEC";
-
   const renderHero = () => (
-    <section className="ev-hero">
-      <div className="ev-hero-grid">
-        <div className="ev-hero-content">
-          <span className="ev-hero-eyebrow">Life @ IMSEC</span>
-          <h1>{heroTitle}</h1>
-          <p>{heroSubtitle}</p>
-
-          <div className="ev-hero-actions">
-            {totalPublishedCount > 0 && (
-              <a href="#events-directory" className="ev-hero-btn is-primary">
-                Explore Events <FaArrowRight />
-              </a>
-            )}
-            {latestList.length > 0 && (
-              <a href="#events-latest" className="ev-hero-btn is-secondary">
-                Latest Events
-              </a>
-            )}
-            {memorableList.length > 0 && (
-              <a href="#events-memorable" className="ev-hero-btn is-secondary">
-                Memorable Moments
-              </a>
-            )}
-            {signatureList.length > 0 && (
-              <a href="#events-signature" className="ev-hero-btn is-secondary">
-                Signature Events
-              </a>
-            )}
-          </div>
-        </div>
-
-        <aside className="ev-hero-panel" aria-label="Campus Events Snapshot">
-          <div className="ev-hero-panel-head">
-            <span>Campus Calendar</span>
-            <span className="ev-hero-panel-pill">IMSEC Events</span>
-          </div>
-
-          <div className="ev-hero-panel-stats">
-            <div className="ev-panel-stat">
-              <strong>{totalPublishedCount}</strong>
-              <span>Published</span>
-            </div>
-            <div className="ev-panel-stat">
-              <strong>{latestList.length}</strong>
-              <span>Latest</span>
-            </div>
-            <div className="ev-panel-stat">
-              <strong>{categories.length}</strong>
-              <span>Categories</span>
-            </div>
-          </div>
-
-          <p className="ev-hero-panel-note">
-            Technical fests, cultural celebrations, keynote lectures, and
-            student-led symposiums shaping vibrant campus life.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="life-subhero"
+      eyebrow={"LIFE @ IMSEC"}
+      title={heroTitle}
+      subtitle={"Technical Fests, Cultural Celebrations & Campus Events"}
+    />
   );
 
   if (loading) {

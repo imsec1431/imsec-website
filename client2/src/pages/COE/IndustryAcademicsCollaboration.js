@@ -22,6 +22,8 @@ import {
 
 import industryAcademicsService from "../../services/industryAcademicsService";
 import "./industryAcademics.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "../academics/coeHero.css";
 
 const COE_OUTCOMES = [
   {
@@ -186,102 +188,15 @@ const IndustryAcademicsCollaboration = () => {
     setSelectedItem(null);
   };
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const pageTitle = data?.title || "Industry Academics Collaboration";
 
   const renderHero = () => (
-    <section className="iac-hero">
-      <div className="iac-hero-grid">
-        <div className="iac-hero-content">
-          <span className="iac-hero-eyebrow">Centre of Excellence</span>
-          <h1>{pageTitle}</h1>
-          <p>
-            Promoting applied innovation, hands-on technical training, joint
-            certification pathways, and sustained collaboration between leading
-            industry partners and IMSEC academia.
-          </p>
-
-          <div className="iac-hero-meta">
-            <span>
-              <FaIndustry />
-              <strong>{items.length}</strong> Active Collaboration
-              {items.length === 1 ? "" : "s"}
-            </span>
-            <span>
-              <FaCogs /> Industry-Aligned CoE Labs
-            </span>
-            <span>
-              <FaAward /> Skill &amp; Certification Programs
-            </span>
-          </div>
-
-          <div className="iac-hero-actions">
-            <button
-              type="button"
-              className="iac-hero-btn is-primary"
-              onClick={() => scrollToSection("iac-directory")}
-            >
-              Explore Partnerships <FaArrowRight />
-            </button>
-            <button
-              type="button"
-              className="iac-hero-btn is-secondary"
-              onClick={() => scrollToSection("iac-outcomes")}
-            >
-              <FaAward /> Key Outcomes
-            </button>
-            <Link to="/coe/MOUs" className="iac-hero-btn is-secondary">
-              <FaHandshake /> Institutional MoUs
-            </Link>
-          </div>
-        </div>
-
-        <aside className="iac-hero-panel">
-          <div className="iac-hero-panel-head">
-            <div className="iac-hero-panel-icon">
-              <FaHandshake />
-            </div>
-            <div>
-              <span>INDUSTRY SYNERGY</span>
-              <h3>CoE Impact Overview</h3>
-            </div>
-          </div>
-
-          <div className="iac-hero-stats-grid">
-            <div className="iac-hero-stat">
-              <strong>{counts.all}</strong>
-              <span>Active CoEs</span>
-            </div>
-            <div className="iac-hero-stat">
-              <strong>{counts.links}</strong>
-              <span>Program Portals</span>
-            </div>
-            <div className="iac-hero-stat">
-              <strong>{counts.certificates}</strong>
-              <span>Certified Tracks</span>
-            </div>
-          </div>
-
-          <ul className="iac-hero-panel-list">
-            <li>
-              <FaCheckCircle /> Hands-on Enterprise Technology Labs
-            </li>
-            <li>
-              <FaCheckCircle /> Faculty Enablement &amp; Industry Workshops
-            </li>
-            <li>
-              <FaCheckCircle /> Capstone Project &amp; Career Mentorship
-            </li>
-          </ul>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="coe-subhero"
+      eyebrow={"CENTRE OF EXCELLENCE"}
+      title={pageTitle}
+      subtitle={"Applied Innovation, Training & Joint Certification"}
+    />
   );
 
   if (loading) {

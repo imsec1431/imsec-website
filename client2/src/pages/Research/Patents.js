@@ -20,6 +20,8 @@ import {
   getPublicPatents,
 } from "../../services/patentService.js";
 import "./Patents.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./researchHero.css";
 
 const DEFAULT_ABOUT_IMAGE =
   "https://images.unsplash.com/photo-1581092335397-9583eb92d232?w=1200&q=80";
@@ -167,12 +169,6 @@ const Patents = () => {
     }
   };
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   const dynamicStats = [
     {
@@ -220,86 +216,13 @@ const Patents = () => {
 
   return (
     <main className="patents-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="patents-hero">
-        <div className="patent-hero-grid">
-          <div className="patents-hero-content">
-            <span className="patent-hero-eyebrow">
-              {content?.sectionTag || "RESEARCH & INNOVATION"}
-            </span>
-            <h1>Patents &amp; Intellectual Property</h1>
-            <p className="patent-hero-subtitle">
-              Inventions, IPR Protection &amp; Technology Commercialization
-            </p>
-            <p className="patent-hero-lead">
-              Protecting novel inventions, engineering prototypes, and applied
-              technological breakthroughs by IMS Engineering College faculty
-              members and student inventors.
-            </p>
-
-            <div className="patent-hero-actions">
-              <button
-                type="button"
-                className="patent-hero-btn is-primary"
-                onClick={() => scrollToSection("patents-table-view")}
-              >
-                <span>Patents Registry</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="patent-hero-btn is-secondary"
-                onClick={() => scrollToSection("patents-metrics")}
-              >
-                <span>IPR Metrics</span>
-              </button>
-              <Link
-                to="/Research/ResearchPolicy"
-                className="patent-hero-btn is-secondary"
-              >
-                <span>IPR Policy</span>
-              </Link>
-              <Link
-                to="/Research/About"
-                className="patent-hero-btn is-secondary"
-              >
-                <span>Research @ IMSEC</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="patent-hero-panel"
-            aria-label="Patents Registry Snapshot"
-          >
-            <div className="patent-hero-panel-head">
-              <span>IPR SNAPSHOT</span>
-              <span className="patent-hero-panel-pill">LIVE REGISTRY</span>
-            </div>
-
-            <div className="patent-hero-panel-stats">
-              <div className="patent-panel-stat">
-                <strong>{patents.length}</strong>
-                <span>Patents</span>
-              </div>
-              <div className="patent-panel-stat">
-                <strong>{statusCounts.Granted}</strong>
-                <span>Granted</span>
-              </div>
-              <div className="patent-panel-stat">
-                <strong>{statusCounts.Published}</strong>
-                <span>Published</span>
-              </div>
-            </div>
-
-            <p className="patent-hero-panel-note">
-              Dedicated R&amp;D and IPR Cell mentorship supporting prior-art
-              searches, patent drafting, prosecution, and industry technology
-              transfer.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="research-subhero"
+        eyebrow={content?.sectionTag || "RESEARCH & INNOVATION"}
+        title={"Patents & Intellectual Property"}
+        subtitle={"Inventions, IPR Protection & Technology Commercialization"}
+      />
 
       {/* ================= Content Area (90% Width) ================= */}
       <section className="patents-content">

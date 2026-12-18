@@ -23,6 +23,8 @@ import {
   getPublicFDPs,
 } from "../../services/facultyDevelopmentProgramService.js";
 import "./FacultyDevelopmentPrograms.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./researchHero.css";
 
 const DEFAULT_ABOUT_IMAGE =
   "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&q=80";
@@ -313,12 +315,6 @@ const FacultyDevelopmentPrograms = () => {
     }
   };
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   const statItems =
     content?.stats && content.stats.length > 0
@@ -360,84 +356,13 @@ const FacultyDevelopmentPrograms = () => {
 
   return (
     <main className="fdp-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="fdp-hero">
-        <div className="fdp-hero-grid">
-          <div className="fdp-hero-content">
-            <span className="fdp-hero-eyebrow">
-              {content?.sectionTag || "CONTINUOUS LEARNING"}
-            </span>
-            <h1>Faculty Development Programs</h1>
-            <p className="fdp-hero-subtitle">
-              Pedagogical Excellence, Emerging Technologies &amp; Upskilling
-            </p>
-            <p className="fdp-hero-lead">
-              Advancing pedagogical excellence, interdisciplinary research, and
-              industry-aligned technical upskilling for IMS Engineering College
-              faculty members through structured workshops, STTPs, and refresher
-              programs.
-            </p>
-
-            <div className="fdp-hero-actions">
-              <button
-                type="button"
-                className="fdp-hero-btn is-primary"
-                onClick={() => scrollToSection("fdp-table-view")}
-              >
-                <span>FDP Directory</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="fdp-hero-btn is-secondary"
-                onClick={() => scrollToSection("fdp-metrics")}
-              >
-                <span>Impact Metrics</span>
-              </button>
-              <Link
-                to="/Research/ResearchPolicy"
-                className="fdp-hero-btn is-secondary"
-              >
-                <span>Research Policy</span>
-              </Link>
-              <Link to="/Research/About" className="fdp-hero-btn is-secondary">
-                <span>Research @ IMSEC</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="fdp-hero-panel"
-            aria-label="FDP Directory Snapshot"
-          >
-            <div className="fdp-hero-panel-head">
-              <span>TRAINING SNAPSHOT</span>
-              <span className="fdp-hero-panel-pill">LIVE DIRECTORY</span>
-            </div>
-
-            <div className="fdp-hero-panel-stats">
-              <div className="fdp-panel-stat">
-                <strong>{fdpData.length}</strong>
-                <span>Programs</span>
-              </div>
-              <div className="fdp-panel-stat">
-                <strong>{departmentCount}</strong>
-                <span>Departments</span>
-              </div>
-              <div className="fdp-panel-stat">
-                <strong>{brochureCount}</strong>
-                <span>Brochures</span>
-              </div>
-            </div>
-
-            <p className="fdp-hero-panel-note">
-              Dedicated Faculty Excellence Cell supporting AICTE-ATAL, NITTTR,
-              STTPs, and industry-partnered training modules across{" "}
-              {categoryItems.length} core specialization domains.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="research-subhero"
+        eyebrow={content?.sectionTag || "CONTINUOUS LEARNING"}
+        title={"Faculty Development Programs"}
+        subtitle={"Pedagogical Excellence, Emerging Technologies & Upskilling"}
+      />
 
       {/* ================= Content Area (90% Width) ================= */}
       <section className="fdp-content">

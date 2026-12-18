@@ -1,0 +1,32 @@
+/* Admission pages: department-style split diagonal hero, aligned with 90% content width */
+.csdFacHero.admission-subhero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 26px;
+}
+
+main.apply-admission-page,
+div.publicFeePage,
+main.uptacPublicPage,
+div.publicFaqPage,
+div.payment-procedure-public-page,
+div.government-scholarship-public-page {
+  padding-top: 12px;
+}
+
+@media (max-width: 768px) {
+  main.apply-admission-page,
+  div.publicFeePage,
+  main.uptacPublicPage,
+  div.publicFaqPage,
+  div.payment-procedure-public-page,
+  div.government-scholarship-public-page {
+    padding-top: 10px;
+  }
+
+  .csdFacHero.admission-subhero {
+    width: 94%;
+    max-width: 94%;
+    margin: 0 auto 20px;
+  }
+}

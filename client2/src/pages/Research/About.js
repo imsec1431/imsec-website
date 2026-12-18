@@ -12,7 +12,6 @@ import {
   FaExclamationCircle,
   FaExternalLinkAlt,
   FaEye,
-  FaFileAlt,
   FaFlask,
   FaLaptopCode,
   FaLeaf,
@@ -30,6 +29,8 @@ import {
 import { getResearchAbout } from "../../services/researchAboutService";
 import { getResearchPartners } from "../../services/researchPartnerPublicService";
 import "./About.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./researchHero.css";
 
 /* =====================================================
    STATIC RESEARCH ECOSYSTEM
@@ -306,12 +307,6 @@ const ResearchAbout = () => {
       .map((paragraph, index) => <p key={index}>{paragraph}</p>);
   };
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   if (loading) {
     return (
@@ -327,88 +322,13 @@ const ResearchAbout = () => {
 
   return (
     <main className="research-about-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="research-about-hero">
-        <div className="research-hero-grid">
-          <div className="research-about-hero-content">
-            <span className="research-hero-eyebrow">
-              RESEARCH &amp; INNOVATION
-            </span>
-            <h1>Research @ IMSEC</h1>
-            <p className="research-hero-subtitle">
-              Applied Research, Patents &amp; Industry Collaboration
-            </p>
-            <p className="research-hero-lead">
-              Fostering interdisciplinary discovery, applied innovation, patents,
-              indexed research publications, and meaningful industry-academic
-              collaborations at IMS Engineering College.
-            </p>
-
-            <div className="research-hero-actions">
-              <button
-                type="button"
-                className="research-hero-btn is-primary"
-                onClick={() => scrollToSection("research-ecosystem")}
-              >
-                <span>Research Ecosystem</span>
-                <FaArrowRight />
-              </button>
-              <button
-                type="button"
-                className="research-hero-btn is-secondary"
-                onClick={() => scrollToSection("research-focus")}
-              >
-                <span>Focus Areas</span>
-              </button>
-              {partners.length > 0 && (
-                <button
-                  type="button"
-                  className="research-hero-btn is-secondary"
-                  onClick={() => scrollToSection("research-partners")}
-                >
-                  <span>Partners</span>
-                </button>
-              )}
-              <Link
-                to="/Research/ResearchPolicy"
-                className="research-hero-btn is-secondary"
-              >
-                <FaFileAlt />
-                <span>Research Policy</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside className="research-hero-panel" aria-label="Research Snapshot">
-            <div className="research-hero-panel-head">
-              <span>RESEARCH SNAPSHOT</span>
-              <span className="research-hero-panel-pill">INNOVATION HUB</span>
-            </div>
-
-            <div className="research-hero-panel-stats">
-              <div className="research-panel-stat">
-                <strong>{focusAreas.length}</strong>
-                <span>Thrust Areas</span>
-              </div>
-              <div className="research-panel-stat">
-                <strong>{partners.length}</strong>
-                <span>Partners</span>
-              </div>
-              <div className="research-panel-stat">
-                <strong>{sdgs.length}</strong>
-                <span>UN SDGs</span>
-              </div>
-            </div>
-
-            <p className="research-hero-panel-note">
-              Driving applied engineering outcomes across{" "}
-              {ecosystem.length} core institutional pillars covering dedicated
-              research laboratories, patent filing, consultancy, and sponsored
-              grants.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="research-subhero"
+        eyebrow={"RESEARCH & INNOVATION"}
+        title={"Research @ IMSEC"}
+        subtitle={"Applied Research, Patents & Industry Collaboration"}
+      />
 
       {/* ================= Main Content (90% Width) ================= */}
       <section className="research-about-content">

@@ -19,6 +19,8 @@ import {
 } from "react-icons/fa";
 import { fetchMajorRecruiters } from "../../services/majorRecruiterService";
 import "./OurRecruiters.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./placementHero.css";
 
 const CATEGORY_LABELS = {
   "major-recruiter": "Major Recruiter",
@@ -177,11 +179,6 @@ const OurRecruiters = () => {
     );
   }, [selectedRecruiter, filteredRecruiters]);
 
-  const websiteCount = useMemo(
-    () => sortedRecruiters.filter((r) => Boolean(r.website)).length,
-    [sortedRecruiters]
-  );
-
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
     const gridEl = document.getElementById("recruiters-directory-view");
@@ -190,79 +187,13 @@ const OurRecruiters = () => {
     }
   };
 
-  const scrollToDirectory = () => {
-    const gridEl = document.getElementById("recruiters-directory-view");
-    if (gridEl) {
-      gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="major-public-hero">
-      <div className="major-hero-grid">
-        <div className="major-public-hero-content">
-          <span className="major-hero-eyebrow">Corporate Partnerships</span>
-          <h1>Major Recruiters &amp; Industry Partners</h1>
-          <p>
-            Leading enterprises, global technology innovators, and core
-            engineering employers recruiting talent from IMS Engineering
-            College.
-          </p>
-
-          <div className="major-hero-actions">
-            <button
-              type="button"
-              className="major-hero-btn is-primary"
-              onClick={scrollToDirectory}
-            >
-              Explore Recruiters <FaArrowRight />
-            </button>
-            <Link
-              to="/Placements/PlacementsRecords"
-              className="major-hero-btn is-secondary"
-            >
-              Placement Records <FaArrowRight />
-            </Link>
-            <Link
-              to="/placements/shining-stars"
-              className="major-hero-btn is-secondary"
-            >
-              <FaTrophy /> Shining Stars
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="major-hero-panel"
-          aria-label="Corporate Partnerships Snapshot"
-        >
-          <div className="major-hero-panel-head">
-            <span>Recruiter Network</span>
-            <span className="major-hero-panel-pill">Industry Connect</span>
-          </div>
-
-          <div className="major-hero-panel-stats">
-            <div className="major-panel-stat">
-              <strong>{sortedRecruiters.length}</strong>
-              <span>Partners</span>
-            </div>
-            <div className="major-panel-stat">
-              <strong>{Math.max(categoryCounts.length - 1, 0)}</strong>
-              <span>Categories</span>
-            </div>
-            <div className="major-panel-stat">
-              <strong>{websiteCount}</strong>
-              <span>Portals</span>
-            </div>
-          </div>
-
-          <p className="major-hero-panel-note">
-            Long-standing campus hiring collaborations spanning IT services,
-            product engineering, consulting, and core manufacturing sectors.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="placement-subhero"
+      eyebrow={"CORPORATE PARTNERSHIPS"}
+      title={"Major Recruiters & Industry Partners"}
+      subtitle={"Leading Employers Recruiting IMSEC Talent"}
+    />
   );
 
   if (loading) {

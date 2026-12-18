@@ -17,7 +17,9 @@ import {
 
 import { getPublicPaymentProcedure } from "../../services/paymentProcedureService.js";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./PaymentProcedure.css";
+import "./admissionHero.css";
 
 const PaymentProcedure = () => {
   const [paymentProcedure, setPaymentProcedure] = useState(null);
@@ -227,110 +229,12 @@ const PaymentProcedure = () => {
 
   return (
     <div className="payment-procedure-public-page">
-      {/* ===================================================
-          HERO / FIRST SECTION (Solid Navy #002147 + Gold Accent)
-      =================================================== */}
-
-      <section
-        className="payment-procedure-public-hero"
-        aria-labelledby="payment-procedure-title"
-      >
-        <div className="payment-hero-grid">
-          <div className="payment-procedure-public-hero-container">
-            <span className="payment-public-eyebrow">
-              Admissions • Fee Payment
-            </span>
-
-            <h1 id="payment-procedure-title">Payment Procedure</h1>
-
-            <p className="payment-hero-subtitle">
-              Online ERP Fee Portal, Scan &amp; Pay QR, and RTGS / NEFT Bank
-              Transfer Details
-            </p>
-
-            <p className="payment-hero-lead">
-              Follow the official payment instructions below for making your
-              academic or hostel fee payment at IMS Engineering College using the
-              online transaction portal, QR code, or verified institutional bank
-              account details.
-            </p>
-
-            <div className="payment-hero-actions">
-              <button
-                type="button"
-                className="payment-hero-btn is-primary"
-                onClick={() => scrollToSection("payment-bank-section")}
-              >
-                <span>Bank Account Details</span>
-                <FaArrowRight aria-hidden="true" />
-              </button>
-
-              {erpUrl && (
-                <button
-                  type="button"
-                  className="payment-hero-btn is-secondary"
-                  onClick={() =>
-                    window.open(erpUrl, "_blank", "noopener,noreferrer")
-                  }
-                >
-                  <span>ERP Portal</span>
-                  <FaExternalLinkAlt aria-hidden="true" />
-                </button>
-              )}
-
-              <Link
-                to="/Admissions/FeeStructure"
-                className="payment-hero-btn is-secondary"
-              >
-                Fee Structure
-              </Link>
-
-              <Link
-                to="/Admissions/ApplyforAdmission"
-                className="payment-hero-btn is-secondary"
-              >
-                Apply for Admission
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="payment-hero-panel"
-            aria-label="Payment procedure overview"
-          >
-            <div className="payment-hero-panel-header">
-              <span className="payment-hero-panel-kicker">
-                Payment Channels
-              </span>
-              <h2>Transaction Snapshot</h2>
-            </div>
-
-            <div className="payment-hero-stats">
-              <div className="payment-hero-stat">
-                <strong>{activeChannelsCount}</strong>
-                <span>Active Payment Modes</span>
-              </div>
-              <div className="payment-hero-stat">
-                <strong>
-                  {populatedBankFields}/{bankRows.length}
-                </strong>
-                <span>Bank Account Fields</span>
-              </div>
-              <div className="payment-hero-stat">
-                <strong>
-                  {paymentProcedure.qrCodeUrl ? "Ready" : "Not Set"}
-                </strong>
-                <span>Scan &amp; Pay QR</span>
-              </div>
-            </div>
-
-            <p className="payment-hero-panel-note">
-              After completing your transaction, upload your payment confirmation
-              details on the ERP / Portal using the Online Transaction option.
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="admission-subhero"
+        eyebrow="ADMISSIONS • FEE PAYMENT"
+        title="Payment Procedure"
+        subtitle="Online ERP Fee Portal, Scan & Pay QR, and RTGS / NEFT Bank Transfer Details"
+      />
 
       <div className="payment-procedure-public-container">
         {/* ===================================================

@@ -13,6 +13,7 @@ import {
 } from "react-icons/fa6";
 import { FaUniversity, FaCompass } from "react-icons/fa";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import "./contact.css";
 import { sendMessage } from "../../services/contactService";
 
@@ -99,93 +100,14 @@ const ContactUs = () => {
     }
   };
 
-  const scrollToForm = () => {
-    const target = document.getElementById("contact-form-section");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
     <main className="contact-page">
-      {/* ================= HERO ================= */}
-      <section className="contact-hero" aria-labelledby="contact-hero-title">
-        <div className="contact-hero-grid">
-          <div className="contact-hero-content">
-            <span className="contact-hero-eyebrow">
-              About IMSEC • Helpdesk
-            </span>
-            <h1 id="contact-hero-title">Contact Us</h1>
-            <p>
-              Have questions about admissions, academic programmes, placements,
-              or campus visits? Reach out directly to our admissions and
-              administrative team at IMS Engineering College, Ghaziabad.
-            </p>
-
-            <div className="contact-hero-actions">
-              <button
-                type="button"
-                className="contact-hero-btn is-primary"
-                onClick={scrollToForm}
-              >
-                <span>Send a Message</span>
-                <FaArrowRight aria-hidden="true" />
-              </button>
-
-              <a
-                href="tel:01204940000"
-                className="contact-hero-btn is-secondary"
-              >
-                Call 0120-4940000
-              </a>
-
-              <a
-                href="mailto:imsec@imsec.ac.in"
-                className="contact-hero-btn is-secondary"
-              >
-                Email Desk
-              </a>
-
-              <Link
-                to="/about/Location"
-                className="contact-hero-btn is-secondary"
-              >
-                Location Map
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="contact-hero-panel"
-            aria-label="Campus Contact Snapshot"
-          >
-            <div className="contact-hero-panel-head">
-              <span>Campus Helpdesk</span>
-              <span className="contact-hero-panel-pill">Mon–Sat</span>
-            </div>
-
-            <div className="contact-hero-panel-stats">
-              <div className="contact-hero-stat">
-                <strong>4</strong>
-                <span>Channels</span>
-              </div>
-              <div className="contact-hero-stat">
-                <strong>Mon–Sat</strong>
-                <span>Days</span>
-              </div>
-              <div className="contact-hero-stat">
-                <strong>NH-09</strong>
-                <span>Campus</span>
-              </div>
-            </div>
-
-            <p className="contact-hero-panel-note">
-              Office hours: Monday – Saturday, 08:40 AM – 04:40 PM. Call
-              0120-4940000 or email imsec@imsec.ac.in for inquiry support.
-            </p>
-          </aside>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="contact-subhero"
+        eyebrow="ABOUT IMSEC • HELPDESK"
+        title="Contact Us"
+        subtitle="Admissions, Academic Programmes, Placements & Campus Visits"
+      />
 
       {/* ================= CONTACT INFO CARDS ================= */}
       <section className="contact-info">

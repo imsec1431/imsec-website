@@ -13,7 +13,6 @@ import {
   FaExternalLinkAlt,
   FaEye,
   FaEyeSlash,
-  FaFileAlt,
   FaFilePdf,
   FaLayerGroup,
   FaPhone,
@@ -27,6 +26,8 @@ import {
 } from "react-icons/fa";
 import iqacService from "../../services/iqacService";
 import "./iqac.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./iqacHero.css";
 
 const DEFAULT_DATA = {
   title: "IQAC",
@@ -252,97 +253,13 @@ const IQAC = () => {
 
   return (
     <main className="iqac-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="iqac-hero">
-        <div className="iqac-hero-grid">
-          <div className="iqac-hero-content">
-            <span className="iqac-hero-tag">
-              INTERNAL QUALITY ASSURANCE CELL
-            </span>
-            <h1>{data.title || "IQAC"}</h1>
-            {data.heroSubtitle && (
-              <p className="iqac-hero-subtitle">{data.heroSubtitle}</p>
-            )}
-            <p className="iqac-hero-lead">
-              {data.description ||
-                "Driving continuous quality assurance across curriculum delivery, academic audits, stakeholder feedback, and institutional benchmarking at IMS Engineering College."}
-            </p>
-
-            <div className="iqac-hero-actions">
-              <button
-                type="button"
-                className="iqac-hero-btn is-primary"
-                onClick={() => scrollToSection("iqac-functions")}
-              >
-                <span>Core Functions</span>
-                <FaArrowRight />
-              </button>
-              {members.length > 0 && (
-                <button
-                  type="button"
-                  className="iqac-hero-btn is-secondary"
-                  onClick={() => scrollToSection("iqac-composition")}
-                >
-                  <span>Composition</span>
-                </button>
-              )}
-              {initiatives.length > 0 && (
-                <button
-                  type="button"
-                  className="iqac-hero-btn is-secondary"
-                  onClick={() => scrollToSection("iqac-initiatives")}
-                >
-                  <span>Initiatives</span>
-                </button>
-              )}
-              {documents.length > 0 && (
-                <button
-                  type="button"
-                  className="iqac-hero-btn is-secondary"
-                  onClick={() => scrollToSection("iqac-documents")}
-                >
-                  <FaFileAlt />
-                  <span>Reports &amp; Minutes</span>
-                </button>
-              )}
-              <Link to="/iqac/aqar" className="iqac-hero-btn is-secondary">
-                <span>AQAR Archive</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside className="iqac-hero-panel" aria-label="IQAC Snapshot">
-            <div className="iqac-hero-panel-head">
-              <span>IQAC SNAPSHOT</span>
-              <span className="iqac-hero-panel-pill">QUALITY BENCHMARK</span>
-            </div>
-
-            <div className="iqac-hero-panel-stats">
-              <div className="iqac-panel-stat">
-                <strong>{IQAC_CORE_FUNCTIONS.length}</strong>
-                <span>Core Pillars</span>
-              </div>
-              <div className="iqac-panel-stat">
-                <strong>{members.length}</strong>
-                <span>Members</span>
-              </div>
-              <div className="iqac-panel-stat">
-                <strong>{documents.length}</strong>
-                <span>Documents</span>
-              </div>
-            </div>
-
-            <p className="iqac-hero-panel-note">
-              Structured quality monitoring across{" "}
-              {initiatives.length > 0
-                ? `${initiatives.length} active institutional quality initiatives, `
-                : ""}
-              academic audits, stakeholder feedback reviews, and accreditation
-              readiness at IMS Engineering College.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="iqac-subhero"
+        eyebrow={"INTERNAL QUALITY ASSURANCE CELL"}
+        title={data.title || "IQAC"}
+        subtitle={data.heroSubtitle}
+      />
 
       {/* ================= Main Content Container (90% Width) ================= */}
       <div className="iqac-content">

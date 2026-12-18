@@ -12,7 +12,26 @@
   color: #172033;
   overflow-x: hidden;
   font-family: "Poppins", "Segoe UI", sans-serif;
+  padding-top: 12px;
   padding-bottom: 55px;
+}
+
+.csdFacHero.contact-subhero {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 auto 26px;
+}
+
+@media (max-width: 768px) {
+  .contact-page {
+    padding-top: 10px;
+  }
+
+  .csdFacHero.contact-subhero {
+    width: 94%;
+    max-width: 94%;
+    margin: 0 auto 20px;
+  }
 }
 
 /* ===========================================

@@ -20,6 +20,7 @@ import {
   FaUsers,
 } from "react-icons/fa";
 
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
 import { getDirector } from "../../services/directorService";
 import "./directorPage.css";
 
@@ -175,18 +176,12 @@ const DirectorMessage = () => {
   if (loading) {
     return (
       <div className="director-page">
-        <section className="dm-hero">
-          <div className="dm-hero-content">
-            <span className="dm-hero-eyebrow">
-              About IMSEC • Academic Leadership
-            </span>
-            <h1>Director&apos;s Message</h1>
-            <p>
-              Fostering academic excellence, innovation, and industry readiness
-              at IMS Engineering College.
-            </p>
-          </div>
-        </section>
+        <DepartmentSubHero
+          className="dm-subhero"
+          eyebrow="ABOUT IMSEC • ACADEMIC LEADERSHIP"
+          title="Director's Message"
+          subtitle="Fostering Academic Excellence, Innovation & Industry Readiness"
+        />
 
         <div className="dm-status">
           <Spinner animation="border" role="status" className="dm-spinner" />
@@ -199,31 +194,12 @@ const DirectorMessage = () => {
 
   return (
     <div className="director-page">
-      {/* Hero Banner */}
-      <section className="dm-hero">
-        <div className="dm-hero-content">
-          <span className="dm-hero-eyebrow">
-            About IMSEC • Academic Leadership
-          </span>
-          <h1>Director&apos;s Message</h1>
-          <p>
-            Fostering academic excellence, innovation, and industry readiness at
-            IMS Engineering College.
-          </p>
-
-          <div className="dm-hero-meta">
-            <span>
-              <FaLandmark /> IMS Engineering College
-            </span>
-            <span>
-              <FaAward /> Academic &amp; Research Leadership
-            </span>
-            <span>
-              <FaGraduationCap /> Future-Ready Education
-            </span>
-          </div>
-        </div>
-      </section>
+      <DepartmentSubHero
+        className="dm-subhero"
+        eyebrow="ABOUT IMSEC • ACADEMIC LEADERSHIP"
+        title="Director's Message"
+        subtitle="Fostering Academic Excellence, Innovation & Industry Readiness"
+      />
 
       <main className="dm-content">
         <div className="dm-container">

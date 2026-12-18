@@ -7,7 +7,6 @@ import {
   FaBook,
   FaBookOpen,
   FaBriefcase,
-  FaCheck,
   FaChevronLeft,
   FaChevronRight,
   FaClock,
@@ -40,6 +39,8 @@ import { getLibraryGuidelines } from "../../services/libraryGuidelinePublicServi
 import { getLibraryTiming } from "../../services/libraryTimingPublicService";
 import { getLibrarianProfile } from "../../services/librarianProfilePublicService";
 import "./Library.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./libraryHero.css";
 
 const LIBRARY_FEATURES = [
   {
@@ -297,108 +298,13 @@ const Library = () => {
       ? gallery[lightboxIndex]
       : null;
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="library-hero">
-      <div className="library-hero-grid">
-        <div className="library-hero-content">
-          <span className="library-hero-eyebrow">Academic Knowledge Hub</span>
-          <h1>
-            Central <span>Library</span>
-          </h1>
-          <p>
-            The Central Library is the academic knowledge hub of IMS Engineering
-            College, providing students and faculty with extensive collections
-            of books, journals, reference materials, digital portals, and a
-            focused learning environment.
-          </p>
-
-          <div className="library-hero-meta">
-            <span>
-              <FaBookOpen />
-              <strong>{LIBRARY_FACILITIES.length}</strong> Core Services
-            </span>
-            <span>
-              <FaGlobe />
-              <strong>{DIGITAL_PORTALS.length}</strong> E-Portals
-            </span>
-            <span>
-              <FaUniversity /> Reading Hall &amp; Book Bank
-            </span>
-            {gallery.length > 0 && (
-              <span>
-                <FaImages />
-                <strong>{gallery.length}</strong> Gallery Views
-              </span>
-            )}
-          </div>
-
-          <div className="library-hero-actions">
-            <button
-              type="button"
-              className="library-hero-btn is-primary"
-              onClick={() => scrollToSection("library-facilities")}
-            >
-              Facilities &amp; Services <FaArrowRight />
-            </button>
-            <button
-              type="button"
-              className="library-hero-btn is-secondary"
-              onClick={() => scrollToSection("library-digital-portals")}
-            >
-              <FaLaptop /> E-Resources
-            </button>
-            <button
-              type="button"
-              className="library-hero-btn is-secondary"
-              onClick={() => scrollToSection("library-rules-timings")}
-            >
-              <FaClock /> Timings &amp; Rules
-            </button>
-          </div>
-        </div>
-
-        <aside className="library-hero-panel">
-          <div className="library-hero-panel-head">
-            <div className="library-hero-panel-icon">
-              <FaBookOpen />
-            </div>
-            <div>
-              <span>AT YOUR SERVICE</span>
-              <h3>IMSEC Knowledge Desk</h3>
-            </div>
-          </div>
-
-          <ul className="library-hero-panel-list">
-            <li>
-              <FaCheck /> Print Textbooks, Handbooks &amp; Reference Archives
-            </li>
-            <li>
-              <FaCheck /> Semester Book Bank &amp; Quiet Reading Spaces
-            </li>
-            <li>
-              <FaCheck /> NDLI, DELNET &amp; NPTEL Digital Access
-            </li>
-          </ul>
-
-          {timings && timings.active && timings.mondayFriday && (
-            <div className="library-hero-hours-chip">
-              <FaClock />
-              <div>
-                <small>Mon – Fri Working Hours</small>
-                <strong>{timings.mondayFriday}</strong>
-              </div>
-            </div>
-          )}
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="library-subhero"
+      eyebrow="ACADEMIC KNOWLEDGE HUB"
+      title="Central Library"
+      subtitle="Books, Journals, E-Resources & Digital Learning"
+    />
   );
 
   if (loading) {

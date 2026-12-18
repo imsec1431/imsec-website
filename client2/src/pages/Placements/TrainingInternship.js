@@ -22,6 +22,8 @@ import {
 } from "react-icons/fa";
 import trainingInternshipService from "../../services/trainingInternshipService";
 import "./trainingInternship.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./placementHero.css";
 
 const DEFAULT_DESCRIPTION =
   "The Training and Internship Cell facilitates structured industrial training, summer internships, live project mentorship, and technical skill-building opportunities to bridge academic concepts with real-world industry practices.";
@@ -139,88 +141,13 @@ const TrainingInternship = () => {
     );
   }, [documents, docSearch]);
 
-  const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const renderHero = () => (
-    <section className="training-public-hero">
-      <div className="training-hero-grid">
-        <div className="training-hero-content">
-          <span className="training-hero-eyebrow">
-            Career &amp; Industry Readiness
-          </span>
-          <h1>{data.hero.title}</h1>
-          <p>{data.hero.subtitle}</p>
-
-          <div className="training-hero-actions">
-            {detailItems.length > 0 && (
-              <button
-                type="button"
-                className="training-hero-btn is-primary"
-                onClick={() => scrollToSection("training-opportunities")}
-              >
-                Explore Programs <FaArrowRight />
-              </button>
-            )}
-            {documents.length > 0 && (
-              <button
-                type="button"
-                className="training-hero-btn is-secondary"
-                onClick={() => scrollToSection("training-documents")}
-              >
-                Documents &amp; Circulars
-              </button>
-            )}
-            <Link
-              to="/Placements/PlacementsRecords"
-              className="training-hero-btn is-secondary"
-            >
-              Placement Records <FaArrowRight />
-            </Link>
-            <Link
-              to="/Placements/T&PActivities"
-              className="training-hero-btn is-secondary"
-            >
-              T&amp;P Activities
-            </Link>
-          </div>
-        </div>
-
-        <aside
-          className="training-hero-panel"
-          aria-label="Training and Internship Cell Snapshot"
-        >
-          <div className="training-hero-panel-head">
-            <span>Cell Snapshot</span>
-            <span className="training-hero-panel-pill">Industry Bridge</span>
-          </div>
-
-          <div className="training-hero-panel-stats">
-            <div className="training-panel-stat">
-              <strong>{teamMembers.length}</strong>
-              <span>Coordinators</span>
-            </div>
-            <div className="training-panel-stat">
-              <strong>{detailItems.length}</strong>
-              <span>Programs</span>
-            </div>
-            <div className="training-panel-stat">
-              <strong>{documents.length}</strong>
-              <span>Guides</span>
-            </div>
-          </div>
-
-          <p className="training-hero-panel-note">
-            Coordinating industrial training, summer internships, NOC processes,
-            and corporate project mentoring across engineering departments.
-          </p>
-        </aside>
-      </div>
-    </section>
+    <DepartmentSubHero
+      className="placement-subhero"
+      eyebrow={"CAREER & INDUSTRY READINESS"}
+      title={data.hero?.title || "Training & Internship"}
+      subtitle={data.hero?.subtitle}
+    />
   );
 
   if (loading) {

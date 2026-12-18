@@ -21,6 +21,8 @@ import {
 } from "../../services/bookService";
 
 import "./BooksBookChapters.css";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./researchHero.css";
 
 const defaultContent = {
   heroTitle: "Books & Book Chapters",
@@ -152,10 +154,6 @@ const BooksBookChapters = () => {
     [books]
   );
 
-  const publisherCount = useMemo(
-    () => new Set(books.map((item) => item.publisher).filter(Boolean)).size,
-    [books]
-  );
 
   const hasActiveFilters =
     Boolean(search.trim()) ||
@@ -251,12 +249,6 @@ const BooksBookChapters = () => {
     }
   };
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   if (loading) {
     return (
@@ -272,97 +264,13 @@ const BooksBookChapters = () => {
 
   return (
     <main className="books-chapters-page">
-      {/* ================= Hero Banner (Solid #002147 + 2-Col Snapshot) ================= */}
-      <section className="books-chapters-hero">
-        <div className="book-hero-grid">
-          <div className="books-chapters-hero-content">
-            <span className="book-hero-eyebrow">
-              {content.sectionTag || "KNOWLEDGE CREATION"}
-            </span>
-            <h1>{content.heroTitle || "Books & Book Chapters"}</h1>
-            <p className="book-hero-subtitle">
-              Authored Textbooks, Edited Volumes &amp; Reference Chapters
-            </p>
-            <p className="book-hero-lead">
-              Authored textbooks, edited volumes, monographs, and specialized
-              book chapters published by IMS Engineering College faculty with
-              reputed national and international publishing houses.
-            </p>
-
-            <div className="book-hero-actions">
-              <button
-                type="button"
-                className="book-hero-btn is-primary"
-                onClick={() => scrollToSection("books-table-view")}
-              >
-                <span>Books Directory</span>
-                <FaArrowRight />
-              </button>
-              {content.statistics && content.statistics.length > 0 && (
-                <button
-                  type="button"
-                  className="book-hero-btn is-secondary"
-                  onClick={() => scrollToSection("books-metrics")}
-                >
-                  <span>Key Metrics</span>
-                </button>
-              )}
-              {content.categories && content.categories.length > 0 && (
-                <button
-                  type="button"
-                  className="book-hero-btn is-secondary"
-                  onClick={() => scrollToSection("books-categories")}
-                >
-                  <span>Categories</span>
-                </button>
-              )}
-              <Link
-                to="/Research/ResearchPublications"
-                className="book-hero-btn is-secondary"
-              >
-                <span>Journals</span>
-              </Link>
-              <Link
-                to="/Research/Patents"
-                className="book-hero-btn is-secondary"
-              >
-                <span>Patents</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="book-hero-panel"
-            aria-label="Books Catalogue Snapshot"
-          >
-            <div className="book-hero-panel-head">
-              <span>CATALOGUE SNAPSHOT</span>
-              <span className="book-hero-panel-pill">LIVE ARCHIVE</span>
-            </div>
-
-            <div className="book-hero-panel-stats">
-              <div className="book-panel-stat">
-                <strong>{books.length}</strong>
-                <span>Titles</span>
-              </div>
-              <div className="book-panel-stat">
-                <strong>{publisherCount}</strong>
-                <span>Publishers</span>
-              </div>
-              <div className="book-panel-stat">
-                <strong>{Math.max(typeOptions.length - 1, 0)}</strong>
-                <span>Formats</span>
-              </div>
-            </div>
-
-            <p className="book-hero-panel-note">
-              Scholarly books, edited collections, and domain reference chapters
-              reflecting multidisciplinary academic expertise across IMSEC
-              departments.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="research-subhero"
+        eyebrow={content.sectionTag || "KNOWLEDGE CREATION"}
+        title={content.heroTitle || "Books & Book Chapters"}
+        subtitle={"Authored Textbooks, Edited Volumes & Reference Chapters"}
+      />
 
       {/* ================= Content Area (90% Width) ================= */}
       <section className="books-chapters-content">

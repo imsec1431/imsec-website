@@ -1,8 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Col, Container, Form, Modal, Row, Spinner } from "react-bootstrap";
-import { Link } from "react-router-dom";
 import {
-  FaArrowRight,
   FaBullhorn,
   FaCalendarAlt,
   FaDownload,
@@ -17,6 +15,8 @@ import {
 
 import "./circular-noticed.css";
 import { getCircularNotices } from "../../services/circularNoticeService";
+import DepartmentSubHero from "../Departments/shared/DepartmentSubHero";
+import "./academicsHero.css";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -71,11 +71,6 @@ const CircularNotice = () => {
       "All",
       ...new Set(notices.map((item) => item.category).filter(Boolean)),
     ],
-    [notices],
-  );
-
-  const importantCount = useMemo(
-    () => notices.filter((item) => item.important).length,
     [notices],
   );
 
@@ -152,13 +147,6 @@ const CircularNotice = () => {
     return pages;
   }, [safePage, totalPages]);
 
-  const scrollToNotices = () => {
-    const el = document.getElementById("notice-directory-section");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   if (loading) {
     return (
       <main className="circularNoticePage">
@@ -172,87 +160,13 @@ const CircularNotice = () => {
 
   return (
     <main className="circularNoticePage">
-      {/* ================= HERO (Solid #002147 + 2-Col Snapshot, 90% WIDTH) ================= */}
-      <section className="notice-hero">
-        <div className="notice-hero-grid">
-          <div className="noticeHeroContainer">
-            <span className="noticeEyebrow">
-              ACADEMICS • OFFICIAL ANNOUNCEMENTS
-            </span>
-
-            <h1>Circulars &amp; Notices</h1>
-
-            <p className="notice-hero-subtitle">
-              Official Circulars, Academic Directives &amp; Office Orders
-            </p>
-
-            <p className="notice-hero-lead">
-              Stay updated with official circulars, examination schedules,
-              academic advisories, office orders, and priority announcements
-              issued for students and faculty at IMS Engineering College.
-            </p>
-
-            <div className="notice-hero-actions">
-              <button
-                type="button"
-                className="notice-hero-btn is-primary"
-                onClick={scrollToNotices}
-              >
-                <span>Latest Announcements</span>
-                <FaArrowRight />
-              </button>
-              <Link
-                to="/Academics/AcademicCalendar"
-                className="notice-hero-btn is-secondary"
-              >
-                <span>Academic Calendar</span>
-              </Link>
-              <Link
-                to="/Academics/RulesRegulations"
-                className="notice-hero-btn is-secondary"
-              >
-                <span>Rules &amp; Regulations</span>
-              </Link>
-              <Link
-                to="/Academics/courses"
-                className="notice-hero-btn is-secondary"
-              >
-                <span>Offered Courses</span>
-              </Link>
-            </div>
-          </div>
-
-          <aside
-            className="notice-hero-panel"
-            aria-label="Circulars and Notices Snapshot"
-          >
-            <div className="notice-hero-panel-head">
-              <span>NOTICEBOARD SNAPSHOT</span>
-              <span className="notice-hero-panel-pill">OFFICIAL FEED</span>
-            </div>
-
-            <div className="notice-hero-panel-stats">
-              <div className="notice-panel-stat">
-                <strong>{notices.length}</strong>
-                <span>Notices</span>
-              </div>
-              <div className="notice-panel-stat">
-                <strong>{importantCount}</strong>
-                <span>Pinned</span>
-              </div>
-              <div className="notice-panel-stat">
-                <strong>{Math.max(categories.length - 1, 0)}</strong>
-                <span>Categories</span>
-              </div>
-            </div>
-
-            <p className="notice-hero-panel-note">
-              Filter notices by category or keyword below to preview circular
-              PDFs inline or download official institutional documents.
-            </p>
-          </aside>
-        </div>
-      </section>
+      {/* ================= Hero (same design as department pages) ================= */}
+      <DepartmentSubHero
+        className="academics-subhero"
+        eyebrow={"ACADEMICS • OFFICIAL ANNOUNCEMENTS"}
+        title={"Circulars & Notices"}
+        subtitle={"Official Circulars, Academic Directives & Office Orders"}
+      />
 
       <div className="circularNoticeContainer" id="notice-directory-section">
         {error && (
